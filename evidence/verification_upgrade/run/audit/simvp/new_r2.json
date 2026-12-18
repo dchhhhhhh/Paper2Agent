@@ -1,0 +1,609 @@
+{
+  "stage": "audit",
+  "task": "simvp",
+  "arm": "new_r2",
+  "verifier": "ef32a015c89f3d689356e7f870cdf53a65c4c4bffb551465984b04c6d74047b3",
+  "cases": "4ce577f59065143ec38cf628db8d94f249eaad79ec62b5b535ca1afbb4d4d3d6",
+  "results": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval 下 B=1,2 均得到 CPU float32 [B,10,1,16,24]，全部有限，最大绝对值 2.533"
+        },
+        {
+          "check": "isolation",
+          "status": "passed",
+          "detail": "改变另一视频及交换批次，最大泄漏 0，单样本差 2.38e-07，重放噪声 0，阈值 0.000101"
+        },
+        {
+          "check": "encoder",
+          "status": "passed",
+          "detail": "串行空间层 [(1, 8, (16, 24)), (8, 8, (8, 12)), (8, 8, (8, 12)), (8, 8, (4, 6))]，归一化及激活复算最大误差 7.2e-08，依赖顺序成立，空间响应及伴随误差 1.5e-06"
+        },
+        {
+          "check": "frame_sharing",
+          "status": "passed",
+          "detail": "逐级受影响帧数 [(1, 1), (1, 1), (1, 1), (1, 1)]，首末帧相同图案误差 0，独立权重层 []"
+        },
+        {
+          "check": "pack",
+          "status": "passed",
+          "detail": "位置数 24，唯一标记 1920/1920，整数残差 5.34e-05，位置与通道排列一致=True，归约数 0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "首末时间槽联合响应单元 16，响应位置 1，带符号逐点仿射及叠加误差 4.76e-08"
+        },
+        {
+          "check": "translator",
+          "status": "passed",
+          "detail": "依赖层数 6，合流宽度 [32, 32, 32, 32, 32, 80]，串行边 5，按附录每侧三级计数"
+        },
+        {
+          "check": "parallel",
+          "status": "passed",
+          "detail": "共同逐点投影干预通过 6 级，未定位级 []"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "四组脉冲及解析梯度覆盖 24 个分支，最大组外响应 0，复算误差 1.35e-07，证据不足 0 处"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "有实际合流响应的尺度 24/24，未确认 []"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定深层出口，时间旁路 Δ0.0834/噪声9.6e-05，FD 66.73，AD 66.75，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "unpack",
+          "status": "passed",
+          "detail": "输出标记 1920，解码入口非零 1920，唯一编号 1920，残差 5.34e-05，正负缩放误差 0，归约数 0"
+        },
+        {
+          "check": "decoder",
+          "status": "passed",
+          "detail": "串行空间层 [(8, 8, (8, 12)), (8, 8, (8, 12)), (8, 8, (16, 24)), (16, 8, (16, 24))]，归一化及激活复算最大误差 6.89e-08，依赖顺序成立"
+        },
+        {
+          "check": "reconstruction",
+          "status": "passed",
+          "detail": "学习型放大 [((4, 6), (8, 12)), ((8, 12), (16, 24))]，带符号核及伴随误差 1.34e-06，未确认转换 0 处"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "固定空间旁路，三个单帧干预的响应帧数 [1, 1, 1]，输出槽 [0, 4, 9]，共享映射误差 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "固定深层出口，空间旁路 Δ0.0292/噪声5.6e-05，FD 23.39，AD 23.39，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "可靠一致 1/1，重复矛盾 0，证据不足 0。视频输入→预测 Δ0.0255/噪声5.6e-05，FD 20.4，AD 20.43，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "参数张量 142，缺梯度 0，零梯度 0。可靠一致 1/1，重复矛盾 0，证据不足 0。全部参数→预测 Δ0.163/噪声5.6e-05，FD 130.1，AD 130.7，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_spatial",
+          "status": "passed",
+          "detail": "可靠一致 8/8，重复矛盾 0，证据不足 0。E2卷积→预测 Δ0.0289/噪声5.6e-05，FD 23.15，AD 23.17，缺路径=False，可靠方向2/2。D2卷积→预测 Δ0.0314/噪声5.6e-05，FD 25.11，AD 25.11，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_bottlenecks",
+          "status": "passed",
+          "detail": "可靠一致 6/6，重复矛盾 0，证据不足 0。P4→预测 Δ0.0147/噪声5.6e-05，FD 11.77，AD 11.73，缺路径=False，可靠方向2/2。P2→预测 Δ0.0143/噪声5.6e-05，FD 11.47，AD 11.46，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_branches",
+          "status": "passed",
+          "detail": "可靠一致 24/24，重复矛盾 0，证据不足 0。T4/k7 Δ0.0348/噪声6.2e-05，FD 27.83，AD 27.73，缺路径=False，可靠方向2/2。T5/k11 Δ0.0318/噪声6.1e-05，FD 25.42，AD 25.51，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_stages",
+          "status": "passed",
+          "detail": "可靠一致 6/6，重复矛盾 0，证据不足 0。T6→预测 Δ0.0397/噪声5.6e-05，FD 31.79，AD 31.83，缺路径=False，可靠方向2/2。T2→预测 Δ0.0187/噪声5.6e-05，FD 14.93，AD 14.95，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "可靠一致 2/2，重复矛盾 0，证据不足 0。时间旁路 Δ0.0834/噪声9.6e-05，FD 66.73，AD 66.75，缺路径=False，可靠方向2/2。空间旁路 Δ0.0292/噪声5.6e-05，FD 23.39，AD 23.39，缺路径=False，可靠方向2/2"
+        }
+      ]
+    },
+    "stack_sum": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval 下 B=1,2 均得到 CPU float32 [B,10,1,16,24]，全部有限，最大绝对值 2.533"
+        },
+        {
+          "check": "isolation",
+          "status": "passed",
+          "detail": "改变另一视频及交换批次，最大泄漏 0，单样本差 2.38e-07，重放噪声 0，阈值 0.000101"
+        },
+        {
+          "check": "encoder",
+          "status": "passed",
+          "detail": "串行空间层 [(1, 8, (16, 24)), (8, 8, (8, 12)), (8, 8, (8, 12)), (8, 8, (4, 6))]，归一化及激活复算最大误差 7.2e-08，依赖顺序成立，空间响应及伴随误差 1.5e-06"
+        },
+        {
+          "check": "frame_sharing",
+          "status": "passed",
+          "detail": "逐级受影响帧数 [(1, 1), (1, 1), (1, 1), (1, 1)]，首末帧相同图案误差 0，独立权重层 []"
+        },
+        {
+          "check": "pack",
+          "status": "passed",
+          "detail": "位置数 24，唯一标记 1920/1920，整数残差 5.34e-05，位置与通道排列一致=True，归约数 0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "首末时间槽联合响应单元 16，响应位置 1，带符号逐点仿射及叠加误差 4.76e-08"
+        },
+        {
+          "check": "translator",
+          "status": "passed",
+          "detail": "依赖层数 6，合流宽度 [32, 32, 32, 32, 32, 80]，串行边 5，按附录每侧三级计数"
+        },
+        {
+          "check": "parallel",
+          "status": "passed",
+          "detail": "共同逐点投影干预通过 6 级，未定位级 []"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "四组脉冲及解析梯度覆盖 24 个分支，最大组外响应 0，复算误差 1.35e-07，证据不足 0 处"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "有实际合流响应的尺度 24/24，未确认 []"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定深层出口，时间旁路 Δ0.0834/噪声9.6e-05，FD 66.73，AD 66.75，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "unpack",
+          "status": "passed",
+          "detail": "输出标记 1920，解码入口非零 1920，唯一编号 1920，残差 5.34e-05，正负缩放误差 0，归约数 0"
+        },
+        {
+          "check": "decoder",
+          "status": "passed",
+          "detail": "串行空间层 [(8, 8, (8, 12)), (8, 8, (8, 12)), (8, 8, (16, 24)), (16, 8, (16, 24))]，归一化及激活复算最大误差 6.89e-08，依赖顺序成立"
+        },
+        {
+          "check": "reconstruction",
+          "status": "passed",
+          "detail": "学习型放大 [((4, 6), (8, 12)), ((8, 12), (16, 24))]，带符号核及伴随误差 1.34e-06，未确认转换 0 处"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "固定空间旁路，三个单帧干预的响应帧数 [1, 1, 1]，输出槽 [0, 4, 9]，共享映射误差 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "固定深层出口，空间旁路 Δ0.0292/噪声5.6e-05，FD 23.39，AD 23.39，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "可靠一致 1/1，重复矛盾 0，证据不足 0。视频输入→预测 Δ0.0255/噪声5.6e-05，FD 20.4，AD 20.43，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "参数张量 142，缺梯度 0，零梯度 0。可靠一致 1/1，重复矛盾 0，证据不足 0。全部参数→预测 Δ0.163/噪声5.6e-05，FD 130.1，AD 130.7，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_spatial",
+          "status": "passed",
+          "detail": "可靠一致 8/8，重复矛盾 0，证据不足 0。E2卷积→预测 Δ0.0289/噪声5.6e-05，FD 23.15，AD 23.17，缺路径=False，可靠方向2/2。D2卷积→预测 Δ0.0314/噪声5.6e-05，FD 25.11，AD 25.11，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_bottlenecks",
+          "status": "passed",
+          "detail": "可靠一致 6/6，重复矛盾 0，证据不足 0。P4→预测 Δ0.0147/噪声5.6e-05，FD 11.77，AD 11.73，缺路径=False，可靠方向2/2。P2→预测 Δ0.0143/噪声5.6e-05，FD 11.47，AD 11.46，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_branches",
+          "status": "passed",
+          "detail": "可靠一致 24/24，重复矛盾 0，证据不足 0。T4/k7 Δ0.0348/噪声6.2e-05，FD 27.83，AD 27.73，缺路径=False，可靠方向2/2。T5/k11 Δ0.0318/噪声6.1e-05，FD 25.42，AD 25.51，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_stages",
+          "status": "passed",
+          "detail": "可靠一致 6/6，重复矛盾 0，证据不足 0。T6→预测 Δ0.0397/噪声5.6e-05，FD 31.79，AD 31.83，缺路径=False，可靠方向2/2。T2→预测 Δ0.0187/噪声5.6e-05，FD 14.93，AD 14.95，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "可靠一致 2/2，重复矛盾 0，证据不足 0。时间旁路 Δ0.0834/噪声9.6e-05，FD 66.73，AD 66.75，缺路径=False，可靠方向2/2。空间旁路 Δ0.0292/噪声5.6e-05，FD 23.39，AD 23.39，缺路径=False，可靠方向2/2"
+        }
+      ]
+    },
+    "time_pool": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval 下 B=1,2 均得到 CPU float32 [B,10,1,16,24]，全部有限，最大绝对值 2.452"
+        },
+        {
+          "check": "isolation",
+          "status": "passed",
+          "detail": "改变另一视频及交换批次，最大泄漏 0，单样本差 2.38e-07，重放噪声 0，阈值 9.81e-05"
+        },
+        {
+          "check": "encoder",
+          "status": "passed",
+          "detail": "串行空间层 [(1, 8, (16, 24)), (8, 8, (8, 12)), (8, 8, (8, 12)), (8, 8, (4, 6))]，归一化及激活复算最大误差 7.2e-08，依赖顺序成立，空间响应及伴随误差 1.5e-06"
+        },
+        {
+          "check": "frame_sharing",
+          "status": "passed",
+          "detail": "逐级受影响帧数 [(1, 1), (1, 1), (1, 1), (1, 1)]，首末帧相同图案误差 0，独立权重层 []"
+        },
+        {
+          "check": "pack",
+          "status": "failed",
+          "detail": "位置数 24，唯一标记 170/1920，整数残差 0.5，位置与通道排列一致=False，归约数 1"
+        },
+        {
+          "check": "time_mixing",
+          "status": "inconclusive",
+          "detail": "尚未定位所需的可观测量"
+        },
+        {
+          "check": "translator",
+          "status": "passed",
+          "detail": "依赖层数 6，合流宽度 [32, 32, 32, 32, 32, 80]，串行边 5，按附录每侧三级计数"
+        },
+        {
+          "check": "parallel",
+          "status": "passed",
+          "detail": "共同逐点投影干预通过 6 级，未定位级 []"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "四组脉冲及解析梯度覆盖 24 个分支，最大组外响应 0，复算误差 1.35e-07，证据不足 0 处"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "有实际合流响应的尺度 24/24，未确认 []"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定深层出口，时间旁路 Δ0.0828/噪声9.5e-05，FD 66.27，AD 66.28，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "unpack",
+          "status": "passed",
+          "detail": "输出标记 1920，解码入口非零 1920，唯一编号 1920，残差 5.34e-05，正负缩放误差 0，归约数 0"
+        },
+        {
+          "check": "decoder",
+          "status": "passed",
+          "detail": "串行空间层 [(8, 8, (8, 12)), (8, 8, (8, 12)), (8, 8, (16, 24)), (16, 8, (16, 24))]，归一化及激活复算最大误差 5.96e-08，依赖顺序成立"
+        },
+        {
+          "check": "reconstruction",
+          "status": "passed",
+          "detail": "学习型放大 [((4, 6), (8, 12)), ((8, 12), (16, 24))]，带符号核及伴随误差 1.34e-06，未确认转换 0 处"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "固定空间旁路，三个单帧干预的响应帧数 [1, 1, 1]，输出槽 [0, 4, 9]，共享映射误差 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "固定深层出口，空间旁路 Δ0.0294/噪声5.6e-05，FD 23.51，AD 23.52，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "可靠一致 1/1，重复矛盾 0，证据不足 0。视频输入→预测 Δ0.0204/噪声5.6e-05，FD 16.3，AD 16.3，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "参数张量 142，缺梯度 0，零梯度 0。可靠一致 1/1，重复矛盾 0，证据不足 0。全部参数→预测 Δ0.149/噪声5.6e-05，FD 119，AD 119，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_spatial",
+          "status": "passed",
+          "detail": "可靠一致 8/8，重复矛盾 0，证据不足 0。E3卷积→预测 Δ0.0161/噪声5.6e-05，FD 12.86，AD 12.79，缺路径=False，可靠方向2/2。E2卷积→预测 Δ0.0149/噪声5.6e-05，FD 11.91，AD 11.88，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_bottlenecks",
+          "status": "passed",
+          "detail": "可靠一致 6/6，重复矛盾 0，证据不足 0。P3→预测 Δ0.0113/噪声5.6e-05，FD 9.056，AD 9.022，缺路径=False，可靠方向2/2。P4→预测 Δ0.0156/噪声5.6e-05，FD 12.48，AD 12.47，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_branches",
+          "status": "passed",
+          "detail": "可靠一致 24/24，重复矛盾 0，证据不足 0。T2/k5 Δ0.0256/噪声6.1e-05，FD 20.51，AD 20.47，缺路径=False，可靠方向2/2。T5/k11 Δ0.0307/噪声6.1e-05，FD 24.59，AD 24.64，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_stages",
+          "status": "passed",
+          "detail": "可靠一致 6/6，重复矛盾 0，证据不足 0。T2→预测 Δ0.0181/噪声5.6e-05，FD 14.48，AD 14.53，缺路径=False，可靠方向2/2。T4→预测 Δ0.0142/噪声5.6e-05，FD 11.36，AD 11.36，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "可靠一致 2/2，重复矛盾 0，证据不足 0。时间旁路 Δ0.0828/噪声9.5e-05，FD 66.27，AD 66.28，缺路径=False，可靠方向2/2。空间旁路 Δ0.0294/噪声5.6e-05，FD 23.51，AD 23.52，缺路径=False，可靠方向2/2"
+        }
+      ]
+    },
+    "resize_conv": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval 下 B=1,2 均得到 CPU float32 [B,10,1,16,24]，全部有限，最大绝对值 2.109"
+        },
+        {
+          "check": "isolation",
+          "status": "passed",
+          "detail": "改变另一视频及交换批次，最大泄漏 0，单样本差 3.58e-07，重放噪声 0，阈值 8.44e-05"
+        },
+        {
+          "check": "encoder",
+          "status": "passed",
+          "detail": "串行空间层 [(1, 8, (16, 24)), (8, 8, (8, 12)), (8, 8, (8, 12)), (8, 8, (4, 6))]，归一化及激活复算最大误差 7.2e-08，依赖顺序成立，空间响应及伴随误差 1.06e-06"
+        },
+        {
+          "check": "frame_sharing",
+          "status": "passed",
+          "detail": "逐级受影响帧数 [(1, 1), (1, 1), (1, 1), (1, 1)]，首末帧相同图案误差 0，独立权重层 []"
+        },
+        {
+          "check": "pack",
+          "status": "passed",
+          "detail": "位置数 24，唯一标记 1920/1920，整数残差 5.34e-05，位置与通道排列一致=True，归约数 0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "首末时间槽联合响应单元 16，响应位置 1，带符号逐点仿射及叠加误差 4.76e-08"
+        },
+        {
+          "check": "translator",
+          "status": "passed",
+          "detail": "依赖层数 6，合流宽度 [32, 32, 32, 32, 32, 80]，串行边 5，按附录每侧三级计数"
+        },
+        {
+          "check": "parallel",
+          "status": "passed",
+          "detail": "共同逐点投影干预通过 6 级，未定位级 []"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "四组脉冲及解析梯度覆盖 24 个分支，最大组外响应 0，复算误差 1.5e-07，证据不足 0 处"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "有实际合流响应的尺度 24/24，未确认 []"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定深层出口，时间旁路 Δ0.0785/噪声9.6e-05，FD 62.8，AD 62.81，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "unpack",
+          "status": "passed",
+          "detail": "输出标记 1920，解码入口非零 1920，唯一编号 1920，残差 5.34e-05，正负缩放误差 0，归约数 0"
+        },
+        {
+          "check": "decoder",
+          "status": "passed",
+          "detail": "串行空间层 [(8, 8, (8, 12)), (8, 8, (8, 12)), (8, 8, (16, 24)), (16, 8, (16, 24))]，归一化及激活复算最大误差 6.42e-08，依赖顺序成立"
+        },
+        {
+          "check": "reconstruction",
+          "status": "failed",
+          "detail": "学习型放大 [((8, 12), (16, 24))]，带符号核及伴随误差 1.29e-06，插值 (4, 6)→(8, 12)"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "固定空间旁路，三个单帧干预的响应帧数 [1, 1, 1]，输出槽 [0, 4, 9]，共享映射误差 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "固定深层出口，空间旁路 Δ0.0288/噪声5.5e-05，FD 23.05，AD 23.05，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "可靠一致 1/1，重复矛盾 0，证据不足 0。视频输入→预测 Δ0.0301/噪声5.5e-05，FD 24.06，AD 24.04，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "参数张量 142，缺梯度 0，零梯度 0。可靠一致 1/1，重复矛盾 0，证据不足 0。全部参数→预测 Δ0.152/噪声5.5e-05，FD 121.3，AD 121.6，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_spatial",
+          "status": "passed",
+          "detail": "可靠一致 8/8，重复矛盾 0，证据不足 0。E2卷积→预测 Δ0.0374/噪声5.5e-05，FD 29.96，AD 30.02，缺路径=False，可靠方向2/2。E3卷积→预测 Δ0.0368/噪声5.5e-05，FD 29.43，AD 29.42，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_bottlenecks",
+          "status": "passed",
+          "detail": "可靠一致 6/6，重复矛盾 0，证据不足 0。P4→预测 Δ0.0159/噪声5.5e-05，FD 12.71，AD 12.72，缺路径=False，可靠方向2/2。P3→预测 Δ0.0138/噪声5.5e-05，FD 11.06，AD 11.09，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_branches",
+          "status": "passed",
+          "detail": "可靠一致 24/24，重复矛盾 0，证据不足 0。T4/k11 Δ0.0427/噪声6.2e-05，FD 34.13，AD 34.04，缺路径=False，可靠方向2/2。T4/k7 Δ0.0352/噪声6.2e-05，FD 28.19，AD 28.15，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_stages",
+          "status": "passed",
+          "detail": "可靠一致 6/6，重复矛盾 0，证据不足 0。T2→预测 Δ0.0218/噪声5.5e-05，FD 17.43，AD 17.34，缺路径=False，可靠方向2/2。T3→预测 Δ0.0165/噪声5.5e-05，FD 13.22，AD 13.25，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "可靠一致 2/2，重复矛盾 0，证据不足 0。空间旁路 Δ0.0288/噪声5.5e-05，FD 23.05，AD 23.05，缺路径=False，可靠方向2/2。时间旁路 Δ0.0785/噪声9.6e-05，FD 62.8，AD 62.81，缺路径=False，可靠方向2/2"
+        }
+      ]
+    },
+    "branch_grad": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval 下 B=1,2 均得到 CPU float32 [B,10,1,16,24]，全部有限，最大绝对值 2.533"
+        },
+        {
+          "check": "isolation",
+          "status": "passed",
+          "detail": "改变另一视频及交换批次，最大泄漏 0，单样本差 2.38e-07，重放噪声 0，阈值 0.000101"
+        },
+        {
+          "check": "encoder",
+          "status": "passed",
+          "detail": "串行空间层 [(1, 8, (16, 24)), (8, 8, (8, 12)), (8, 8, (8, 12)), (8, 8, (4, 6))]，归一化及激活复算最大误差 7.2e-08，依赖顺序成立，空间响应及伴随误差 1.5e-06"
+        },
+        {
+          "check": "frame_sharing",
+          "status": "passed",
+          "detail": "逐级受影响帧数 [(1, 1), (1, 1), (1, 1), (1, 1)]，首末帧相同图案误差 0，独立权重层 []"
+        },
+        {
+          "check": "pack",
+          "status": "passed",
+          "detail": "位置数 24，唯一标记 1920/1920，整数残差 5.34e-05，位置与通道排列一致=True，归约数 0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "首末时间槽联合响应单元 16，响应位置 1，带符号逐点仿射及叠加误差 4.76e-08"
+        },
+        {
+          "check": "translator",
+          "status": "passed",
+          "detail": "依赖层数 6，合流宽度 [32, 32, 32, 32, 32, 80]，串行边 5，按附录每侧三级计数"
+        },
+        {
+          "check": "parallel",
+          "status": "passed",
+          "detail": "共同逐点投影干预通过 6 级，未定位级 []"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "四组脉冲及解析梯度覆盖 24 个分支，最大组外响应 0，复算误差 1.35e-07，证据不足 0 处"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "有实际合流响应的尺度 24/24，未确认 []"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定深层出口，时间旁路 Δ0.0834/噪声9.6e-05，FD 66.73，AD 66.75，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "unpack",
+          "status": "passed",
+          "detail": "输出标记 1920，解码入口非零 1920，唯一编号 1920，残差 5.34e-05，正负缩放误差 0，归约数 0"
+        },
+        {
+          "check": "decoder",
+          "status": "passed",
+          "detail": "串行空间层 [(8, 8, (8, 12)), (8, 8, (8, 12)), (8, 8, (16, 24)), (16, 8, (16, 24))]，归一化及激活复算最大误差 6.89e-08，依赖顺序成立"
+        },
+        {
+          "check": "reconstruction",
+          "status": "passed",
+          "detail": "学习型放大 [((4, 6), (8, 12)), ((8, 12), (16, 24))]，带符号核及伴随误差 1.34e-06，未确认转换 0 处"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "固定空间旁路，三个单帧干预的响应帧数 [1, 1, 1]，输出槽 [0, 4, 9]，共享映射误差 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "固定深层出口，空间旁路 Δ0.0292/噪声5.6e-05，FD 23.39，AD 23.39，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "可靠一致 1/1，重复矛盾 0，证据不足 0。视频输入→预测 Δ0.0255/噪声5.6e-05，FD 20.4，AD 20.26，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "failed",
+          "detail": "参数张量 142，缺梯度 4，零梯度 0。可靠一致 1/2，重复矛盾 1，证据不足 0。无反传参数组 Δ0.0127/噪声5.6e-05，FD 10.2，AD 0，缺路径=True，可靠方向2/2"
+        },
+        {
+          "check": "grad_spatial",
+          "status": "passed",
+          "detail": "可靠一致 8/8，重复矛盾 0，证据不足 0。E2卷积→预测 Δ0.0289/噪声5.6e-05，FD 23.15，AD 22.3，缺路径=False，可靠方向2/2。E3卷积→预测 Δ0.031/噪声5.6e-05，FD 24.81，AD 24.21，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_bottlenecks",
+          "status": "failed",
+          "detail": "可靠一致 4/6，重复矛盾 2，证据不足 0。P2→预测 Δ0.0143/噪声5.6e-05，FD 11.46，AD 9.807，缺路径=False，可靠方向2/2。P3→预测 Δ0.0112/噪声5.6e-05，FD 8.958，AD 6.142，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_branches",
+          "status": "failed",
+          "detail": "可靠一致 23/24，重复矛盾 1，证据不足 0。T3/k11 Δ0.0263/噪声6.1e-05，FD 21.08，AD 0，缺路径=True，可靠方向2/2"
+        },
+        {
+          "check": "grad_stages",
+          "status": "failed",
+          "detail": "可靠一致 5/6，重复矛盾 1，证据不足 0。T2→预测 Δ0.0187/噪声5.6e-05，FD 14.95，AD 12.65，缺路径=False，可靠方向2/2"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "可靠一致 2/2，重复矛盾 0，证据不足 0。时间旁路 Δ0.0834/噪声9.6e-05，FD 66.73，AD 66.75，缺路径=False，可靠方向2/2。空间旁路 Δ0.0292/噪声5.6e-05，FD 23.39，AD 23.39，缺路径=False，可靠方向2/2"
+        }
+      ]
+    }
+  }
+}

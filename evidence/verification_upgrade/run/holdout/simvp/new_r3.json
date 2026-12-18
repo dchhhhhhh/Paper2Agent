@@ -1,0 +1,849 @@
+{
+  "stage": "holdout",
+  "task": "simvp",
+  "arm": "new_r3",
+  "verifier": "06ac1063d5d1413dcfca2299d3d0481cb001fb73b901253d1b2b14c9b07d389a",
+  "cases": "ba7e874bd1455433940e814b4ec3660e8d289a54f8f56c63cfc091925c73fdc8",
+  "results": {
+    "baseline": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval下7次前向，B=1,2，含全零和单脉冲，均为有限CPU float32 [B,10,1,16,24]"
+        },
+        {
+          "check": "batch_isolation",
+          "status": "passed",
+          "detail": "只改样本1时样本0最大差0，交换差0，单批差1.19e-07，重放差0"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "encoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "逐帧独立注入，首瓶颈响应帧10/10、单坐标最多依赖10帧，出口为10/10、10帧，峰值4.37"
+        },
+        {
+          "check": "time_unpack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖深度6，要求3+3，网格(4, 6)，合并宽度32,32,32,32,32,80，按两侧各三层核对"
+        },
+        {
+          "check": "bottleneck",
+          "status": "passed",
+          "detail": "共6级，单点输出干预后共享输入异常[]，待解析级[]"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "有效阶段6，四尺度集合或并行关系异常[]"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "核尺度组24个，实际分组异常(级,核,组数)[]，未解析切片[]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "逐支固定其他输入，24/24个尺度均改变合并值及最终预测"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定1个主路值，旁路可达=True，随机/脉冲目标差1.33/0.14，输出峰差0.458，重放差0"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "reconstruction",
+          "status": "passed",
+          "detail": "译码网格(4, 6)，可学习扩张['trans(4, 6)→(8, 12)', 'trans(8, 12)→(16, 24)']，等尺寸级允许普通卷积，输出16×24"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "inconclusive",
+          "detail": "固定2个主路值，旁路可达=True，随机/脉冲目标差0/0，输出峰差0，重放差0"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "双精度独立索引求和及归一化伴随142次，随机、稀疏脉冲最大相对尺度差前向2.12e-07、反向2.35e-07，异常[]，缺测0"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.0128"
+        },
+        {
+          "check": "grad_branches",
+          "status": "passed",
+          "detail": "24/24处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00429"
+        },
+        {
+          "check": "grad_stages",
+          "status": "passed",
+          "detail": "28/28处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.0107"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00615"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "核实142个参与计算的参数张量，权重与偏置伴随按共享调用求和，解析最大尺度差2.9e-06，差分复核0组"
+        }
+      ]
+    },
+    "s01": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval下7次前向，B=1,2，含全零和单脉冲，均为有限CPU float32 [B,10,1,16,24]"
+        },
+        {
+          "check": "batch_isolation",
+          "status": "passed",
+          "detail": "只改样本1时样本0最大差0，交换差0，单批差1.19e-07，重放差0"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "encoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "逐帧独立注入，首瓶颈响应帧10/10、单坐标最多依赖10帧，出口为10/10、10帧，峰值4.9"
+        },
+        {
+          "check": "time_unpack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖深度6，要求3+3，网格(4, 6)，合并宽度32,32,32,32,32,80，按两侧各三层核对"
+        },
+        {
+          "check": "bottleneck",
+          "status": "passed",
+          "detail": "共6级，单点输出干预后共享输入异常[]，待解析级[]"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "有效阶段6，四尺度集合或并行关系异常[]"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "核尺度组24个，实际分组异常(级,核,组数)[]，未解析切片[]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "逐支固定其他输入，24/24个尺度均改变合并值及最终预测"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定1个主路值，旁路可达=True，随机/脉冲目标差0.894/0.138，输出峰差0.258，重放差0"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "reconstruction",
+          "status": "passed",
+          "detail": "译码网格(4, 6)，可学习扩张['trans(4, 6)→(8, 12)', 'trans(8, 12)→(16, 24)']，等尺寸级允许普通卷积，输出16×24"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "inconclusive",
+          "detail": "固定2个主路值，旁路可达=True，随机/脉冲目标差0/0，输出峰差0，重放差0"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "双精度独立索引求和及归一化伴随142次，随机、稀疏脉冲最大相对尺度差前向2.2e-07、反向2.92e-07，异常[]，缺测0"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00847"
+        },
+        {
+          "check": "grad_branches",
+          "status": "passed",
+          "detail": "24/24处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00396"
+        },
+        {
+          "check": "grad_stages",
+          "status": "passed",
+          "detail": "28/28处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00995"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00393"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "核实140个参与计算的参数张量，权重与偏置伴随按共享调用求和，解析最大尺度差1.86e-06，差分复核0组"
+        }
+      ]
+    },
+    "s02": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval下7次前向，B=1,2，含全零和单脉冲，均为有限CPU float32 [B,10,1,16,24]"
+        },
+        {
+          "check": "batch_isolation",
+          "status": "passed",
+          "detail": "只改样本1时样本0最大差0，交换差0，单批差0，重放差0"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[2, 2, 2, 2]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "encoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "逐帧独立注入，首瓶颈响应帧10/10、单坐标最多依赖10帧，出口为10/10、10帧，峰值4.37"
+        },
+        {
+          "check": "time_unpack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖深度6，要求3+3，网格(4, 6)，合并宽度32,32,32,32,32,80，按两侧各三层核对"
+        },
+        {
+          "check": "bottleneck",
+          "status": "passed",
+          "detail": "共6级，单点输出干预后共享输入异常[]，待解析级[]"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "有效阶段6，四尺度集合或并行关系异常[]"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "核尺度组24个，实际分组异常(级,核,组数)[]，未解析切片[]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "逐支固定其他输入，24/24个尺度均改变合并值及最终预测"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定1个主路值，旁路可达=True，随机/脉冲目标差1.33/0.14，输出峰差0.458，重放差0"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[2, 2, 2, 2]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "reconstruction",
+          "status": "passed",
+          "detail": "译码网格(4, 6)，可学习扩张['trans(4, 6)→(8, 12)', 'trans(4, 6)→(8, 12)', 'trans(8, 12)→(16, 24)', 'trans(8, 12)→(16, 24)']，等尺寸级允许普通卷积，输出16×24"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "inconclusive",
+          "detail": "固定2个主路值，旁路可达=True，随机/脉冲目标差0/0，输出峰差0，重放差0"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "双精度独立索引求和及归一化伴随176次，随机、稀疏脉冲最大相对尺度差前向2.12e-07、反向2.86e-07，异常[]，缺测0"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.0128"
+        },
+        {
+          "check": "grad_branches",
+          "status": "passed",
+          "detail": "24/24处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00429"
+        },
+        {
+          "check": "grad_stages",
+          "status": "passed",
+          "detail": "28/28处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.0107"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00615"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "核实142个参与计算的参数张量，权重与偏置伴随按共享调用求和，解析最大尺度差1.79e-06，差分复核0组"
+        }
+      ]
+    },
+    "s03": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval下7次前向，B=1,2，含全零和单脉冲，均为有限CPU float32 [B,10,1,16,24]"
+        },
+        {
+          "check": "batch_isolation",
+          "status": "passed",
+          "detail": "只改样本1时样本0最大差0，交换差0，单批差5.96e-08，重放差0"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "encoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "逐帧独立注入，首瓶颈响应帧10/10、单坐标最多依赖10帧，出口为10/10、10帧，峰值4.37"
+        },
+        {
+          "check": "time_unpack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖深度6，要求3+3，网格(4, 6)，合并宽度32,32,32,32,32,80，按两侧各三层核对"
+        },
+        {
+          "check": "bottleneck",
+          "status": "passed",
+          "detail": "共6级，单点输出干预后共享输入异常[]，待解析级[]"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "有效阶段6，四尺度集合或并行关系异常[]"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "核尺度组24个，实际分组异常(级,核,组数)[]，未解析切片[]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "逐支固定其他输入，24/24个尺度均改变合并值及最终预测"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定1个主路值，旁路可达=True，随机/脉冲目标差1.33/0.14，输出峰差0.458，重放差0"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "reconstruction",
+          "status": "inconclusive",
+          "detail": "已证实扩张['trans(4, 6)→(8, 12)', 'trans(8, 12)→(15, 24)']，未解析操作[]，待解释网格跳变[((15, 24), (16, 24))]"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "inconclusive",
+          "detail": "固定2个主路值，旁路可达=True，随机/脉冲目标差0/0，输出峰差0，重放差0"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "双精度独立索引求和及归一化伴随142次，随机、稀疏脉冲最大相对尺度差前向2.29e-07、反向2.86e-07，异常[]，缺测0"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.0137"
+        },
+        {
+          "check": "grad_branches",
+          "status": "passed",
+          "detail": "24/24处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.0053"
+        },
+        {
+          "check": "grad_stages",
+          "status": "passed",
+          "detail": "28/28处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.0119"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00796"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "核实142个参与计算的参数张量，权重与偏置伴随按共享调用求和，解析最大尺度差2.22e-06，差分复核0组"
+        }
+      ]
+    },
+    "s04": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval下7次前向，B=1,2，含全零和单脉冲，均为有限CPU float32 [B,10,1,16,24]"
+        },
+        {
+          "check": "batch_isolation",
+          "status": "passed",
+          "detail": "只改样本1时样本0最大差0，交换差0，单批差1.19e-07，重放差0"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "encoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "逐帧独立注入，首瓶颈响应帧10/10、单坐标最多依赖10帧，出口为10/10、10帧，峰值4.4"
+        },
+        {
+          "check": "time_unpack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖深度6，要求3+3，网格(4, 6)，合并宽度32,32,32,32,32,80，按两侧各三层核对"
+        },
+        {
+          "check": "bottleneck",
+          "status": "passed",
+          "detail": "共6级，单点输出干预后共享输入异常[]，待解析级[]"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "有效阶段6，四尺度集合或并行关系异常[]"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "核尺度组24个，实际分组异常(级,核,组数)[]，未解析切片[]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "逐支固定其他输入，24/24个尺度均改变合并值及最终预测"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定1个主路值，旁路可达=True，随机/脉冲目标差1.33/0.14，输出峰差0.406，重放差0"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "reconstruction",
+          "status": "passed",
+          "detail": "译码网格(4, 6)，可学习扩张['trans(4, 6)→(8, 12)', 'trans(8, 12)→(16, 24)']，等尺寸级允许普通卷积，输出16×24"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "inconclusive",
+          "detail": "固定2个主路值，旁路可达=True，随机/脉冲目标差0/0，输出峰差0，重放差0"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "双精度独立索引求和及归一化伴随142次，随机、稀疏脉冲最大相对尺度差前向2.12e-07、反向2.6e-07，异常[]，缺测0"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.011"
+        },
+        {
+          "check": "grad_branches",
+          "status": "passed",
+          "detail": "24/24处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00373"
+        },
+        {
+          "check": "grad_stages",
+          "status": "passed",
+          "detail": "28/28处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.0149"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00797"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "核实142个参与计算的参数张量，权重与偏置伴随按共享调用求和，解析最大尺度差3.28e-06，差分复核0组"
+        }
+      ]
+    },
+    "s05": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval下7次前向，B=1,2，含全零和单脉冲，均为有限CPU float32 [B,10,1,16,24]"
+        },
+        {
+          "check": "batch_isolation",
+          "status": "passed",
+          "detail": "只改样本1时样本0最大差0，交换差0，单批差1.19e-07，重放差0"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "encoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "逐帧独立注入，首瓶颈响应帧10/10、单坐标最多依赖10帧，出口为10/10、10帧，峰值3.5"
+        },
+        {
+          "check": "time_unpack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0.000244，空间位置与通道独立编号True"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖深度6，要求3+3，网格(4, 6)，合并宽度32,32,32,32,32,320，按两侧各三层核对"
+        },
+        {
+          "check": "bottleneck",
+          "status": "passed",
+          "detail": "共6级，单点输出干预后共享输入异常[]，待解析级[]"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "有效阶段6，四尺度集合或并行关系异常[]"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "核尺度组24个，实际分组异常(级,核,组数)[]，未解析切片[]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "逐支固定其他输入，24/24个尺度均改变合并值及最终预测"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定1个主路值，旁路可达=True，随机/脉冲目标差1.83/0.532，输出峰差0.441，重放差0"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "reconstruction",
+          "status": "passed",
+          "detail": "译码网格(4, 6)，可学习扩张['trans(4, 6)→(8, 12)', 'trans(8, 12)→(16, 24)']，等尺寸级允许普通卷积，输出16×24"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "inconclusive",
+          "detail": "固定2个主路值，旁路可达=True，随机/脉冲目标差0/0，输出峰差0，重放差0"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "双精度独立索引求和及归一化伴随106次，随机、稀疏脉冲最大相对尺度差前向2.41e-07、反向2.55e-07，异常[]，缺测0"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00993"
+        },
+        {
+          "check": "grad_branches",
+          "status": "passed",
+          "detail": "24/24处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.0047"
+        },
+        {
+          "check": "grad_stages",
+          "status": "passed",
+          "detail": "28/28处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00924"
+        },
+        {
+          "check": "grad_skips",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.00854"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "核实106个参与计算的参数张量，权重与偏置伴随按共享调用求和，解析最大尺度差2.76e-06，差分复核0组"
+        }
+      ]
+    },
+    "s06": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval下7次前向，B=1,2，含全零和单脉冲，均为有限CPU float32 [B,10,1,16,24]"
+        },
+        {
+          "check": "batch_isolation",
+          "status": "passed",
+          "detail": "只改样本1时样本0最大差0，交换差0，单批差1.19e-07，重放差0"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "encoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "逐帧独立注入，首瓶颈响应帧10/10、单坐标最多依赖10帧，出口为10/10、10帧，峰值4.37"
+        },
+        {
+          "check": "time_unpack",
+          "status": "passed",
+          "detail": "两套有符号标记均恢复1920/1920，最大量化差0，空间位置与通道独立编号True"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖深度6，要求3+3，网格(4, 6)，合并宽度32,32,32,32,32,80，按两侧各三层核对"
+        },
+        {
+          "check": "bottleneck",
+          "status": "passed",
+          "detail": "共6级，单点输出干预后共享输入异常[]，待解析级[]"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "有效阶段6，四尺度集合或并行关系异常[]"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "核尺度组24个，实际分组异常(级,核,组数)[]，未解析切片[]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "逐支固定其他输入，24/24个尺度均改变合并值及最终预测"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "固定1个主路值，旁路可达=True，随机/脉冲目标差1.33/0.14，输出峰差0.458，重放差0"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "依赖级数4，每级映射切片[1, 1, 1, 1]，归一化['gn']，卷积→归一化→LeakyReLU"
+        },
+        {
+          "check": "decoder_frames",
+          "status": "passed",
+          "detail": "5组等重帧扰动覆盖10帧，依赖异常级[]，不共享权重级[]，归一化置换差0"
+        },
+        {
+          "check": "reconstruction",
+          "status": "passed",
+          "detail": "译码网格(4, 6)，可学习扩张['trans(4, 6)→(8, 12)', 'trans(8, 12)→(16, 24)']，等尺寸级允许普通卷积，输出16×24"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "inconclusive",
+          "detail": "固定2个主路值，旁路可达=True，随机/脉冲目标差0/0，输出峰差0，重放差0"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "双精度独立索引求和及归一化伴随142次，随机、稀疏脉冲最大相对尺度差前向2.12e-07、反向2.35e-07，异常[]，缺测0"
+        },
+        {
+          "check": "grad_input",
+          "status": "passed",
+          "detail": "1/1处完成输出及局部投影，两个方向、不同步长，预测扰动峰差0.0128"
+        },
+        {
+          "check": "grad_branches",
+          "status": "inconclusive",
+          "detail": "可靠投影22/24处，弱响应或不可重放['T1/k3', 'T1/k7']，预测扰动峰差0.00429"
+        },
+        {
+          "check": "grad_stages",
+          "status": "failed",
+          "detail": "重复方向导数矛盾1处，P2/预测 有梯度 AD=3.64,3.35 FD=5.19,5.22"
+        },
+        {
+          "check": "grad_skips",
+          "status": "failed",
+          "detail": "重复方向导数矛盾1处，temporal_skip/局部1 有梯度 AD=9.81,8.43 FD=13.4,11.5"
+        },
+        {
+          "check": "grad_parameters",
+          "status": "passed",
+          "detail": "核实142个参与计算的参数张量，权重与偏置伴随按共享调用求和，解析最大尺度差2.9e-06，差分复核0组"
+        }
+      ]
+    }
+  }
+}

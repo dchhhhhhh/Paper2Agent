@@ -1,5 +1,9 @@
 # Paper2Agent
 
+## 生成验证程序后，先用独立样本审核
+
+两篇论文沿用同一套[生成规则](verifier_design.py)，每篇独立生成三次。SimVP 已知错例中，连续三轮检出的从 5/8 增至 7/8，时序梯度截断和首次上采样替换均被稳定检出。换成四个新错例后，只有部分梯度截断被其中两轮发现，入选程序还误拒了一种等价归一化写法。TDGNN-w 的八个原错例和三个新错例均连续三轮检出。详见[实验报告](evidence/verification_upgrade/README.md)、[逐例对照](evidence/verification_upgrade/MATRIX.md)、[误拒原因](evidence/verification_upgrade/DIAGNOSTICS.md)和[离线重放](evidence/verification_upgrade/REPLAY.md)。
+
 ## SimVP 与 TDGNN-w 的三轮迁移盲测
 
 固定上轮通用提示和生成流程，从两篇论文分别独立生成三轮验证程序。两篇曾做过论文分析，验证器没有见过本轮新实现和隐藏错误。16 种错例中，仅看输出有 7 种连续三轮检出，开放内部计算和梯度后有 13 种。TDGNN-w 的 8 个错例三轮均检出。SimVP 只有 5 个错例稳定检出，且没有一个正确实现能连续三轮通过机制验证。参见[完整实验报告](evidence/transfer_blind/README.md)、[机制提取对照](evidence/transfer_blind/EXTRACTION.md)、[逐例证据](evidence/transfer_blind/MATRIX.md)和[离线重放说明](evidence/transfer_blind/REPLAY.md)。
@@ -14,7 +18,7 @@
 
 新入口支持按任务类型规划、检查材料和从论文提取待复审规格。已在 ReproduceBench 的 DKD、SimVP、TDGNN-w 上实跑论文分析。初次分析的证据、待确认项及后续盲测设计见 [跨论文研究记录](evidence/generalization/README.md)。
 
-DKD 另有一条经过代码检查的[单批次实验](evidence/dkd_step/README.md)。已在 64 张真实 CIFAR-100 训练图像上跑完一次学生参数更新、损失与梯度核验、教师置信度对照和相同条件重放。SimVP 与 TDGNN-w 仍处于分析阶段。运行 `python -B -X utf8 -m evidence.dkd_step.analyze` 可直接用保存的师生输出复核 DKD，无需下载数据或调用模型。
+DKD 另有一条经过代码检查的[单批次实验](evidence/dkd_step/README.md)。已在 64 张真实 CIFAR-100 训练图像上跑完一次学生参数更新、损失与梯度核验、教师置信度对照和相同条件重放。SimVP 与 TDGNN-w 已用小规模合成输入检查关键机制，尚未进行数据集训练。运行 `python -B -X utf8 -m evidence.dkd_step.analyze` 可直接用保存的师生输出复核 DKD，无需下载数据或调用模型。
 
 在仓库根目录运行以下命令。第一条只读卡片并列出待补材料，第二条复核合成小例子，都无需模型和训练数据。
 

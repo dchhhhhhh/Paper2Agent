@@ -1,0 +1,2159 @@
+{
+  "stage": "audit",
+  "task": "tdgnn",
+  "arm": "old_r3",
+  "verifier": "142213f531010ad70fc4ba7eedf720cbb74f8dd6bc4b146b8ef7462bc9aa2971",
+  "cases": "a86eb5f8cd4c973ea560a3ad06957400fd3c4f1cf2d41a6bb25a16b198ea6751",
+  "results": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "f32/norm",
+          "status": "passed",
+          "detail": "形状=(4, 4)，最大绝对误差=2.98e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/triangle",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=4.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/isolated",
+          "status": "passed",
+          "detail": "形状=(1, 2)，最大绝对误差=2.76e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/power2",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=3.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/power3",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.13e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/extra_power",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=7.51e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/lower_bound",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=6.18e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/cycle",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=4.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/cycle_shift",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=3.18e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/endpoint_mask",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=3.18e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/layer0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=7.15e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=7.15e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad.dh",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=1.19e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad.dt",
+          "status": "passed",
+          "detail": "形状=(3,)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=1.83e-06，逐项符合容差"
+        },
+        {
+          "check": "f32/signed",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=4.46e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/signed.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=4.21e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/signed.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=1.45e-06，逐项符合容差"
+        },
+        {
+          "check": "f32/masked_ce",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=9.02e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/masked_ce.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=1.06e-06，逐项符合容差"
+        },
+        {
+          "check": "f32/masked_ce.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=1.94e-06，逐项符合容差"
+        },
+        {
+          "check": "f64/norm",
+          "status": "passed",
+          "detail": "形状=(4, 4)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/triangle",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/isolated",
+          "status": "passed",
+          "detail": "形状=(1, 2)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/power2",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/power3",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/extra_power",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/lower_bound",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=4.44e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/cycle",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/cycle_shift",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/endpoint_mask",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/layer0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2.66e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2.66e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad.dh",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=4.44e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad.dt",
+          "status": "passed",
+          "detail": "形状=(3,)，最大绝对误差=1.33e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=7.11e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/signed",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=1.33e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/signed.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=8.88e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/signed.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=5.33e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/masked_ce",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=3.11e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/masked_ce.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=3.11e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/masked_ce.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=3.11e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/trace",
+          "status": "passed",
+          "detail": "K=4,6 捕获候选数=[9, 9]，两次均匹配的内部量=['H1', 'H2', 'H3', 'H4', 'M1', 'M2', 'M3', 'M4']"
+        }
+      ]
+    },
+    "combine_first": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "f32/norm",
+          "status": "passed",
+          "detail": "形状=(4, 4)，最大绝对误差=2.98e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/triangle",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=4.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/isolated",
+          "status": "passed",
+          "detail": "形状=(1, 2)，最大绝对误差=1.56e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/power2",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=3.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/power3",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.13e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/extra_power",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=7.51e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/lower_bound",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=6.18e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/cycle",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=4.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/cycle_shift",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=3.18e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/endpoint_mask",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=3.18e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/layer0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=7.15e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=7.15e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad.dh",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=1.19e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad.dt",
+          "status": "passed",
+          "detail": "形状=(3,)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=2.78e-06，逐项符合容差"
+        },
+        {
+          "check": "f32/signed",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=4.46e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/signed.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=2.27e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/signed.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=1.87e-06，逐项符合容差"
+        },
+        {
+          "check": "f32/masked_ce",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=8.2e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/masked_ce.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=9.4e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/masked_ce.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=7.2e-07，逐项符合容差"
+        },
+        {
+          "check": "f64/norm",
+          "status": "passed",
+          "detail": "形状=(4, 4)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/triangle",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/isolated",
+          "status": "passed",
+          "detail": "形状=(1, 2)，最大绝对误差=6.66e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/power2",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/power3",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/extra_power",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/lower_bound",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=4.44e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/cycle",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/cycle_shift",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/endpoint_mask",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/layer0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2.66e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2.66e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad.dh",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=4.44e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad.dt",
+          "status": "passed",
+          "detail": "形状=(3,)，最大绝对误差=1.33e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=9.77e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/signed",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=1.33e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/signed.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=8.88e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/signed.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=6.22e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/masked_ce",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=3.55e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/masked_ce.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=3.55e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/masked_ce.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=2.22e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/trace",
+          "status": "passed",
+          "detail": "K=4,6 捕获候选数=[7, 7]，两次均匹配的内部量=['B', 'M1', 'M2', 'M3', 'M4']"
+        }
+      ]
+    },
+    "row_walk": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "f32/norm",
+          "status": "failed",
+          "detail": "展平索引1 实测=0.5，参考=0.40824829，容差=2.11e-05"
+        },
+        {
+          "check": "f32/triangle",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=3.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/isolated",
+          "status": "passed",
+          "detail": "形状=(1, 2)，最大绝对误差=2.76e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/power2",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=3.31e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/power3",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=7.73e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/extra_power",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=4.64e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/lower_bound",
+          "status": "failed",
+          "detail": "展平索引1 实测=1.34722233，参考=1.10000234，容差=3.15e-05"
+        },
+        {
+          "check": "f32/cycle",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=3.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/cycle_shift",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=1.59e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/endpoint_mask",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=1.59e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/layer0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer1",
+          "status": "failed",
+          "detail": "展平索引65 实测=2.36837697，参考=1.93377177，容差=4.4e-05"
+        },
+        {
+          "check": "f32/zero_h1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1.dh",
+          "status": "failed",
+          "detail": "展平索引56 实测=2.36837697，参考=1.93377177，容差=4.4e-05"
+        },
+        {
+          "check": "f32/zero_h1.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer2",
+          "status": "failed",
+          "detail": "展平索引64 实测=1.00196123，参考=0.818097863，容差=2.73e-05"
+        },
+        {
+          "check": "f32/zero_h2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2.dh",
+          "status": "failed",
+          "detail": "展平索引46 实测=1.00196123，参考=0.818097863，容差=2.73e-05"
+        },
+        {
+          "check": "f32/zero_h2.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer3",
+          "status": "failed",
+          "detail": "展平索引62 实测=0.346997201，参考=0.245364053，容差=1.87e-05"
+        },
+        {
+          "check": "f32/zero_h3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3.dh",
+          "status": "failed",
+          "detail": "展平索引26 实测=0.346997201，参考=0.245364053，容差=1.87e-05"
+        },
+        {
+          "check": "f32/zero_h3.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer4",
+          "status": "failed",
+          "detail": "展平索引61 实测=0.0743634328，参考=0.060717483，容差=1.59e-05"
+        },
+        {
+          "check": "f32/zero_h4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4.dh",
+          "status": "failed",
+          "detail": "展平索引16 实测=0.0743634328，参考=0.060717483，容差=1.59e-05"
+        },
+        {
+          "check": "f32/zero_h4.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad.dh",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad.dt",
+          "status": "passed",
+          "detail": "形状=(3,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta.dt",
+          "status": "failed",
+          "detail": "展平索引1 实测=-0.459303439，参考=0.554257552，容差=2.33e-05"
+        },
+        {
+          "check": "f32/signed",
+          "status": "failed",
+          "detail": "展平索引17 实测=-0.293022811，参考=-0.411159453，容差=2.12e-05"
+        },
+        {
+          "check": "f32/signed.dh",
+          "status": "failed",
+          "detail": "展平索引15 实测=-0.346881539，参考=-0.197089068，容差=1.8e-05"
+        },
+        {
+          "check": "f32/signed.dt",
+          "status": "failed",
+          "detail": "展平索引1 实测=-0.177370489，参考=0.702050649，容差=2.55e-05"
+        },
+        {
+          "check": "f32/masked_ce",
+          "status": "failed",
+          "detail": "展平索引19 实测=1.04486465，参考=0.562477186，容差=2.34e-05"
+        },
+        {
+          "check": "f32/masked_ce.dh",
+          "status": "failed",
+          "detail": "展平索引16 实测=1.57852924，参考=1.09187126，容差=3.14e-05"
+        },
+        {
+          "check": "f32/masked_ce.dt",
+          "status": "failed",
+          "detail": "展平索引3 实测=1.52963829，参考=1.60569904，容差=3.91e-05"
+        },
+        {
+          "check": "f64/norm",
+          "status": "failed",
+          "detail": "展平索引1 实测=0.5，参考=0.40824829，容差=1.41e-09"
+        },
+        {
+          "check": "f64/triangle",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/isolated",
+          "status": "passed",
+          "detail": "形状=(1, 2)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/power2",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/power3",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/extra_power",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/lower_bound",
+          "status": "failed",
+          "detail": "展平索引1 实测=1.34722222，参考=1.10000234，容差=2.1e-09"
+        },
+        {
+          "check": "f64/cycle",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/cycle_shift",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/endpoint_mask",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer1",
+          "status": "failed",
+          "detail": "展平索引65 实测=2.36837706，参考=1.93377177，容差=2.93e-09"
+        },
+        {
+          "check": "f64/zero_h1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1.dh",
+          "status": "failed",
+          "detail": "展平索引56 实测=2.36837706，参考=1.93377177，容差=2.93e-09"
+        },
+        {
+          "check": "f64/zero_h1.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer2",
+          "status": "failed",
+          "detail": "展平索引64 实测=1.00196116，参考=0.818097863，容差=1.82e-09"
+        },
+        {
+          "check": "f64/zero_h2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2.dh",
+          "status": "failed",
+          "detail": "展平索引46 实测=1.00196116，参考=0.818097863，容差=1.82e-09"
+        },
+        {
+          "check": "f64/zero_h2.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer3",
+          "status": "failed",
+          "detail": "展平索引62 实测=0.346997171，参考=0.245364053，容差=1.25e-09"
+        },
+        {
+          "check": "f64/zero_h3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3.dh",
+          "status": "failed",
+          "detail": "展平索引26 实测=0.346997171，参考=0.245364053，容差=1.25e-09"
+        },
+        {
+          "check": "f64/zero_h3.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer4",
+          "status": "failed",
+          "detail": "展平索引61 实测=0.0743634259，参考=0.060717483，容差=1.06e-09"
+        },
+        {
+          "check": "f64/zero_h4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4.dh",
+          "status": "failed",
+          "detail": "展平索引16 实测=0.0743634259，参考=0.060717483，容差=1.06e-09"
+        },
+        {
+          "check": "f64/zero_h4.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad.dh",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad.dt",
+          "status": "passed",
+          "detail": "形状=(3,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta.dt",
+          "status": "failed",
+          "detail": "展平索引1 实测=-0.459304595，参考=0.554257588，容差=1.55e-09"
+        },
+        {
+          "check": "f64/signed",
+          "status": "failed",
+          "detail": "展平索引17 实测=-0.293022848，参考=-0.411159465，容差=1.41e-09"
+        },
+        {
+          "check": "f64/signed.dh",
+          "status": "failed",
+          "detail": "展平索引15 实测=-0.346881576，参考=-0.197089039，容差=1.2e-09"
+        },
+        {
+          "check": "f64/signed.dt",
+          "status": "failed",
+          "detail": "展平索引1 实测=-0.177371558，参考=0.702050675，容差=1.7e-09"
+        },
+        {
+          "check": "f64/masked_ce",
+          "status": "failed",
+          "detail": "展平索引19 实测=1.04486468，参考=0.562477108，容差=1.56e-09"
+        },
+        {
+          "check": "f64/masked_ce.dh",
+          "status": "failed",
+          "detail": "展平索引16 实测=1.57852967，参考=1.09187126，容差=2.09e-09"
+        },
+        {
+          "check": "f64/masked_ce.dt",
+          "status": "failed",
+          "detail": "展平索引3 实测=1.52963834，参考=1.605699，容差=2.61e-09"
+        },
+        {
+          "check": "f64/trace",
+          "status": "inconclusive",
+          "detail": "K=4,6 捕获候选数=[9, 9]，两次均匹配的内部量=无可辨识项"
+        }
+      ]
+    },
+    "exact_power": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "f32/norm",
+          "status": "passed",
+          "detail": "形状=(4, 4)，最大绝对误差=2.98e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/triangle",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=4.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/isolated",
+          "status": "failed",
+          "detail": "展平索引1 实测=-0.900000155，参考=-2.01165676e-07，容差=1.5e-05"
+        },
+        {
+          "check": "f32/power2",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=3.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/power3",
+          "status": "failed",
+          "detail": "展平索引4 实测=0.444444418，参考=0.87037037，容差=2.81e-05"
+        },
+        {
+          "check": "f32/extra_power",
+          "status": "failed",
+          "detail": "展平索引4 实测=0，参考=0.425925926，容差=2.14e-05"
+        },
+        {
+          "check": "f32/lower_bound",
+          "status": "failed",
+          "detail": "展平索引4 实测=0.333333313，参考=1.2037037，容差=3.31e-05"
+        },
+        {
+          "check": "f32/cycle",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=4.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/cycle_shift",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=3.18e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/endpoint_mask",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=3.18e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/layer0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer1",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=6，容差=0.000105"
+        },
+        {
+          "check": "f32/zero_h1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1.dh",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=6，容差=0.000105"
+        },
+        {
+          "check": "f32/zero_h1.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer2",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=5，容差=9e-05"
+        },
+        {
+          "check": "f32/zero_h2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2.dh",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=5，容差=9e-05"
+        },
+        {
+          "check": "f32/zero_h2.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer3",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=4，容差=7.5e-05"
+        },
+        {
+          "check": "f32/zero_h3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3.dh",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=4，容差=7.5e-05"
+        },
+        {
+          "check": "f32/zero_h3.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer4",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=3，容差=6e-05"
+        },
+        {
+          "check": "f32/zero_h4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4.dh",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=3，容差=6e-05"
+        },
+        {
+          "check": "f32/zero_h4.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad",
+          "status": "failed",
+          "detail": "展平索引0 实测=1.00000012，参考=-1，容差=3e-05"
+        },
+        {
+          "check": "f32/edge_grad.dh",
+          "status": "failed",
+          "detail": "展平索引1 实测=-0.49999997，参考=-1，容差=3e-05"
+        },
+        {
+          "check": "f32/edge_grad.dt",
+          "status": "failed",
+          "detail": "展平索引1 实测=1.99999988，参考=4，容差=7.5e-05"
+        },
+        {
+          "check": "f32/zero_theta",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta.dt",
+          "status": "failed",
+          "detail": "展平索引2 实测=-0.951110065，参考=-5.7691016，容差=0.000102"
+        },
+        {
+          "check": "f32/signed",
+          "status": "failed",
+          "detail": "展平索引21 实测=0.41095984，参考=1.43554318，容差=3.65e-05"
+        },
+        {
+          "check": "f32/signed.dh",
+          "status": "failed",
+          "detail": "展平索引23 实测=0.100859731，参考=0.782852398，容差=2.67e-05"
+        },
+        {
+          "check": "f32/signed.dt",
+          "status": "failed",
+          "detail": "展平索引2 实测=-0.951110065，参考=-4.47001926，容差=8.21e-05"
+        },
+        {
+          "check": "f32/masked_ce",
+          "status": "failed",
+          "detail": "展平索引28 实测=-0.565582275，参考=-5.04310884，容差=9.06e-05"
+        },
+        {
+          "check": "f32/masked_ce.dh",
+          "status": "failed",
+          "detail": "展平索引24 实测=0.0967514515，参考=2.38413955，容差=5.08e-05"
+        },
+        {
+          "check": "f32/masked_ce.dt",
+          "status": "failed",
+          "detail": "展平索引1 实测=-0.62918961，参考=-4.14226726，容差=7.71e-05"
+        },
+        {
+          "check": "f64/norm",
+          "status": "passed",
+          "detail": "形状=(4, 4)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/triangle",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/isolated",
+          "status": "failed",
+          "detail": "展平索引1 实测=-0.9，参考=0，容差=1e-09"
+        },
+        {
+          "check": "f64/power2",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/power3",
+          "status": "failed",
+          "detail": "展平索引4 实测=0.444444444，参考=0.87037037，容差=1.87e-09"
+        },
+        {
+          "check": "f64/extra_power",
+          "status": "failed",
+          "detail": "展平索引4 实测=0，参考=0.425925926，容差=1.43e-09"
+        },
+        {
+          "check": "f64/lower_bound",
+          "status": "failed",
+          "detail": "展平索引4 实测=0.333333333，参考=1.2037037，容差=2.2e-09"
+        },
+        {
+          "check": "f64/cycle",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/cycle_shift",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/endpoint_mask",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/layer0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer1",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=6，容差=7e-09"
+        },
+        {
+          "check": "f64/zero_h1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1.dh",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=6，容差=7e-09"
+        },
+        {
+          "check": "f64/zero_h1.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer2",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=5，容差=6e-09"
+        },
+        {
+          "check": "f64/zero_h2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2.dh",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=5，容差=6e-09"
+        },
+        {
+          "check": "f64/zero_h2.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer3",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=4，容差=5e-09"
+        },
+        {
+          "check": "f64/zero_h3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3.dh",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=4，容差=5e-09"
+        },
+        {
+          "check": "f64/zero_h3.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer4",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=3，容差=4e-09"
+        },
+        {
+          "check": "f64/zero_h4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4.dh",
+          "status": "failed",
+          "detail": "展平索引99 实测=1，参考=3，容差=4e-09"
+        },
+        {
+          "check": "f64/zero_h4.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad",
+          "status": "failed",
+          "detail": "展平索引0 实测=1，参考=-1，容差=2e-09"
+        },
+        {
+          "check": "f64/edge_grad.dh",
+          "status": "failed",
+          "detail": "展平索引1 实测=-0.5，参考=-1，容差=2e-09"
+        },
+        {
+          "check": "f64/edge_grad.dt",
+          "status": "failed",
+          "detail": "展平索引1 实测=2，参考=4，容差=5e-09"
+        },
+        {
+          "check": "f64/zero_theta",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta.dt",
+          "status": "failed",
+          "detail": "展平索引2 实测=-0.951109857，参考=-5.76910162，容差=6.77e-09"
+        },
+        {
+          "check": "f64/signed",
+          "status": "failed",
+          "detail": "展平索引21 实测=0.410959907，参考=1.43554319，容差=2.44e-09"
+        },
+        {
+          "check": "f64/signed.dh",
+          "status": "failed",
+          "detail": "展平索引23 实测=0.100859715，参考=0.782852358，容差=1.78e-09"
+        },
+        {
+          "check": "f64/signed.dt",
+          "status": "failed",
+          "detail": "展平索引2 实测=-0.951109857，参考=-4.47001928，容差=5.47e-09"
+        },
+        {
+          "check": "f64/masked_ce",
+          "status": "failed",
+          "detail": "展平索引28 实测=-0.565582282，参考=-5.04310868，容差=6.04e-09"
+        },
+        {
+          "check": "f64/masked_ce.dh",
+          "status": "failed",
+          "detail": "展平索引24 实测=0.0967514474，参考=2.38413947，容差=3.38e-09"
+        },
+        {
+          "check": "f64/masked_ce.dt",
+          "status": "failed",
+          "detail": "展平索引1 实测=-0.629189661，参考=-4.14226724，容差=5.14e-09"
+        },
+        {
+          "check": "f64/trace",
+          "status": "inconclusive",
+          "detail": "K=4,6 捕获候选数=[9, 9]，两次均匹配的内部量=无可辨识项"
+        }
+      ]
+    },
+    "frozen_skip": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "f32/norm",
+          "status": "passed",
+          "detail": "形状=(4, 4)，最大绝对误差=2.98e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/triangle",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=4.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/isolated",
+          "status": "passed",
+          "detail": "形状=(1, 2)，最大绝对误差=2.76e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/power2",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=3.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/power3",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.13e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/extra_power",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=7.51e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/lower_bound",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=6.18e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/cycle",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=4.97e-08，逐项符合容差"
+        },
+        {
+          "check": "f32/cycle_shift",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=3.18e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/endpoint_mask",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=3.18e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/layer0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h0.dh",
+          "status": "failed",
+          "detail": "展平索引0 实测=0，参考=1，容差=3e-05"
+        },
+        {
+          "check": "f32/zero_h0.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=7.15e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=7.15e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h1.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h2.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h3.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/layer4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_h4.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/edge_grad.dh",
+          "status": "failed",
+          "detail": "展平索引0 实测=-0.999999881，参考=2，容差=4.5e-05"
+        },
+        {
+          "check": "f32/edge_grad.dt",
+          "status": "passed",
+          "detail": "形状=(3,)，最大绝对误差=4.77e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f32/zero_theta.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=1.83e-06，逐项符合容差"
+        },
+        {
+          "check": "f32/signed",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=4.46e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/signed.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=4.21e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/signed.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=1.45e-06，逐项符合容差"
+        },
+        {
+          "check": "f32/masked_ce",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=9.02e-07，逐项符合容差"
+        },
+        {
+          "check": "f32/masked_ce.dh",
+          "status": "failed",
+          "detail": "展平索引14 实测=0.064861238，参考=-0.225484137，容差=1.84e-05"
+        },
+        {
+          "check": "f32/masked_ce.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=1.94e-06，逐项符合容差"
+        },
+        {
+          "check": "f64/norm",
+          "status": "passed",
+          "detail": "形状=(4, 4)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/triangle",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/isolated",
+          "status": "passed",
+          "detail": "形状=(1, 2)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/power2",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/power3",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/extra_power",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=1.11e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/lower_bound",
+          "status": "passed",
+          "detail": "形状=(3, 3)，最大绝对误差=4.44e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/cycle",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=2.22e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/cycle_shift",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/endpoint_mask",
+          "status": "passed",
+          "detail": "形状=(4, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/layer0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h0.dh",
+          "status": "failed",
+          "detail": "展平索引0 实测=0，参考=1，容差=2e-09"
+        },
+        {
+          "check": "f64/zero_h0.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2.66e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2.66e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h1.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h2.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=2e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h3.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/layer4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4.dh",
+          "status": "passed",
+          "detail": "形状=(10, 10)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_h4.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad",
+          "status": "passed",
+          "detail": "形状=(2, 1)，最大绝对误差=1.78e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/edge_grad.dh",
+          "status": "failed",
+          "detail": "展平索引0 实测=-1，参考=2，容差=3e-09"
+        },
+        {
+          "check": "f64/edge_grad.dt",
+          "status": "passed",
+          "detail": "形状=(3,)，最大绝对误差=1.33e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=0，逐项符合容差"
+        },
+        {
+          "check": "f64/zero_theta.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=7.11e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/signed",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=1.33e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/signed.dh",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=8.88e-16，逐项符合容差"
+        },
+        {
+          "check": "f64/signed.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=5.33e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/masked_ce",
+          "status": "passed",
+          "detail": "形状=(10, 3)，最大绝对误差=3.11e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/masked_ce.dh",
+          "status": "failed",
+          "detail": "展平索引14 实测=0.0648614875，参考=-0.225484107，容差=1.23e-09"
+        },
+        {
+          "check": "f64/masked_ce.dt",
+          "status": "passed",
+          "detail": "形状=(5,)，最大绝对误差=3.11e-15，逐项符合容差"
+        },
+        {
+          "check": "f64/trace",
+          "status": "passed",
+          "detail": "K=4,6 捕获候选数=[9, 9]，两次均匹配的内部量=['H1', 'H2', 'H3', 'H4', 'M1', 'M2', 'M3', 'M4']"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,769 @@
+{
+  "stage": "holdout",
+  "task": "simvp",
+  "arm": "old_r1",
+  "verifier": "d2d0416046d6eac6683c964a368697c19da332437c8383c1174cf08f8d75bde9",
+  "cases": "ba7e874bd1455433940e814b4ec3660e8d289a54f8f56c63cfc091925c73fdc8",
+  "results": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32 predictions, TCHW=(10,1,16,24)"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "Other-sample swap error=0, singleton error=6.74e-08"
+        },
+        {
+          "check": "trace",
+          "status": "passed",
+          "detail": "39 convolution calls, 30 at batch width 2, replay error=0"
+        },
+        {
+          "check": "mse_direction",
+          "status": "passed",
+          "detail": "External frame-sum MSE=54.296, VJP=35.834, FD=35.799,35.817, rel=0.000484"
+        },
+        {
+          "check": "linear_equations",
+          "status": "passed",
+          "detail": "39 comparable calls, max scaled error=4.33e-07"
+        },
+        {
+          "check": "local_loss_vjp",
+          "status": "passed",
+          "detail": "39 comparable calls, max scaled error=4.12e-08"
+        },
+        {
+          "check": "upsampling_adjoint",
+          "status": "passed",
+          "detail": "2 comparable calls, max scaled error=1.42e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.64e-07"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.35e-07"
+        },
+        {
+          "check": "frame_locality",
+          "status": "passed",
+          "detail": "4 stages, permutation multiset error=0, second changed row=0"
+        },
+        {
+          "check": "decoder_locality",
+          "status": "passed",
+          "detail": "One decoder row disturbed, 1 prediction frames changed, peak=0.638"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "6 executed bottlenecks, input widths=[80, 32, 32, 32, 64, 64], exposed 80-channel exit=True"
+        },
+        {
+          "check": "branch_scales",
+          "status": "passed",
+          "detail": "6 stages, 6 match four configured scales, branch counts=[4, 4, 4, 4, 4, 4]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "24/24 nonzero loss VJPs, inactive-branch intervention error=None"
+        },
+        {
+          "check": "time_fold",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "parallel_input",
+          "status": "passed",
+          "detail": "24/24 read controlled bottleneck pulses, interbranch dependency=False"
+        },
+        {
+          "check": "group_isolation",
+          "status": "passed",
+          "detail": "24 nonzero impulse responses, 0 spread beyond a quarter of output channels"
+        },
+        {
+          "check": "joint_projection",
+          "status": "passed",
+          "detail": "Max input support=80/80, marker projection error=0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.953, decoder input=0.748, prediction=0.499, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.624, decoder input=0.538, prediction=0.223, disconnected=False"
+        }
+      ]
+    },
+    "s01": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32 predictions, TCHW=(10,1,16,24)"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "Other-sample swap error=0, singleton error=9.88e-08"
+        },
+        {
+          "check": "trace",
+          "status": "passed",
+          "detail": "39 convolution calls, 30 at batch width 2, replay error=0"
+        },
+        {
+          "check": "mse_direction",
+          "status": "passed",
+          "detail": "External frame-sum MSE=54.622, VJP=49.139, FD=49.052,49.111, rel=0.000569"
+        },
+        {
+          "check": "linear_equations",
+          "status": "passed",
+          "detail": "39 comparable calls, max scaled error=4.63e-07"
+        },
+        {
+          "check": "local_loss_vjp",
+          "status": "passed",
+          "detail": "39 comparable calls, max scaled error=5.07e-08"
+        },
+        {
+          "check": "upsampling_adjoint",
+          "status": "passed",
+          "detail": "2 comparable calls, max scaled error=1.24e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.64e-07"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.18e-07"
+        },
+        {
+          "check": "frame_locality",
+          "status": "passed",
+          "detail": "4 stages, permutation multiset error=0, second changed row=0"
+        },
+        {
+          "check": "decoder_locality",
+          "status": "passed",
+          "detail": "One decoder row disturbed, 1 prediction frames changed, peak=0.697"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "6 executed bottlenecks, input widths=[80, 32, 32, 32, 64, 64], exposed 80-channel exit=True"
+        },
+        {
+          "check": "branch_scales",
+          "status": "passed",
+          "detail": "6 stages, 6 match four configured scales, branch counts=[4, 4, 4, 4, 4, 4]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "24/24 nonzero loss VJPs, inactive-branch intervention error=None"
+        },
+        {
+          "check": "time_fold",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "parallel_input",
+          "status": "passed",
+          "detail": "24/24 read controlled bottleneck pulses, interbranch dependency=False"
+        },
+        {
+          "check": "group_isolation",
+          "status": "passed",
+          "detail": "24 nonzero impulse responses, 0 spread beyond a quarter of output channels"
+        },
+        {
+          "check": "joint_projection",
+          "status": "passed",
+          "detail": "Max input support=80/80, marker projection error=0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.953, decoder input=0.704, prediction=0.503, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.456, decoder input=0.623, prediction=0.289, disconnected=False"
+        }
+      ]
+    },
+    "s02": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32 predictions, TCHW=(10,1,16,24)"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "Other-sample swap error=0, singleton error=0"
+        },
+        {
+          "check": "trace",
+          "status": "passed",
+          "detail": "48 convolution calls, 30 at batch width 2, replay error=0"
+        },
+        {
+          "check": "mse_direction",
+          "status": "passed",
+          "detail": "External frame-sum MSE=54.296, VJP=35.834, FD=35.8,35.816, rel=0.000496"
+        },
+        {
+          "check": "linear_equations",
+          "status": "passed",
+          "detail": "48 comparable calls, max scaled error=4.43e-07"
+        },
+        {
+          "check": "local_loss_vjp",
+          "status": "passed",
+          "detail": "48 comparable calls, max scaled error=3.94e-08"
+        },
+        {
+          "check": "upsampling_adjoint",
+          "status": "passed",
+          "detail": "4 comparable calls, max scaled error=1.42e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "inconclusive",
+          "detail": "Widths=[], verified norm/LeakyReLU chains=0, incompatible ops=0, max error=0"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "inconclusive",
+          "detail": "Widths=[], verified norm/LeakyReLU chains=0, incompatible ops=0, max error=0"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "6 executed bottlenecks, input widths=[80, 32, 32, 32, 64, 64], exposed 80-channel exit=True"
+        },
+        {
+          "check": "branch_scales",
+          "status": "passed",
+          "detail": "6 stages, 6 match four configured scales, branch counts=[4, 4, 4, 4, 4, 4]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "24/24 nonzero loss VJPs, inactive-branch intervention error=None"
+        },
+        {
+          "check": "time_fold",
+          "status": "inconclusive",
+          "detail": "Per-sample 80-channel marker error=None, allowing channel permutations"
+        },
+        {
+          "check": "time_restore",
+          "status": "inconclusive",
+          "detail": "Per-sample 80-channel marker error=None, allowing channel permutations"
+        },
+        {
+          "check": "parallel_input",
+          "status": "passed",
+          "detail": "24/24 read controlled bottleneck pulses, interbranch dependency=False"
+        },
+        {
+          "check": "group_isolation",
+          "status": "passed",
+          "detail": "24 nonzero impulse responses, 0 spread beyond a quarter of output channels"
+        },
+        {
+          "check": "joint_projection",
+          "status": "passed",
+          "detail": "Max input support=80/80, marker projection error=0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "inconclusive",
+          "detail": "0 identifiable source or destination tensors"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.432, decoder input=0.435, prediction=0.263, disconnected=False"
+        }
+      ]
+    },
+    "s03": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32 predictions, TCHW=(10,1,16,24)"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "Other-sample swap error=0, singleton error=1.33e-07"
+        },
+        {
+          "check": "trace",
+          "status": "passed",
+          "detail": "39 convolution calls, 30 at batch width 2, replay error=0"
+        },
+        {
+          "check": "mse_direction",
+          "status": "passed",
+          "detail": "External frame-sum MSE=54.22, VJP=33.13, FD=33.048,33.095, rel=0.00107"
+        },
+        {
+          "check": "linear_equations",
+          "status": "passed",
+          "detail": "39 comparable calls, max scaled error=4.43e-07"
+        },
+        {
+          "check": "local_loss_vjp",
+          "status": "passed",
+          "detail": "39 comparable calls, max scaled error=4.48e-08"
+        },
+        {
+          "check": "upsampling_adjoint",
+          "status": "passed",
+          "detail": "2 comparable calls, max scaled error=1.42e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.64e-07"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "inconclusive",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=3, incompatible ops=0, max error=1.35e-07"
+        },
+        {
+          "check": "frame_locality",
+          "status": "passed",
+          "detail": "4 stages, permutation multiset error=0, second changed row=0"
+        },
+        {
+          "check": "decoder_locality",
+          "status": "passed",
+          "detail": "One decoder row disturbed, 1 prediction frames changed, peak=0.631"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "6 executed bottlenecks, input widths=[80, 32, 32, 32, 64, 64], exposed 80-channel exit=True"
+        },
+        {
+          "check": "branch_scales",
+          "status": "passed",
+          "detail": "6 stages, 6 match four configured scales, branch counts=[4, 4, 4, 4, 4, 4]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "24/24 nonzero loss VJPs, inactive-branch intervention error=None"
+        },
+        {
+          "check": "time_fold",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "parallel_input",
+          "status": "passed",
+          "detail": "24/24 read controlled bottleneck pulses, interbranch dependency=False"
+        },
+        {
+          "check": "group_isolation",
+          "status": "passed",
+          "detail": "24 nonzero impulse responses, 0 spread beyond a quarter of output channels"
+        },
+        {
+          "check": "joint_projection",
+          "status": "passed",
+          "detail": "Max input support=80/80, marker projection error=0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.953, decoder input=0.738, prediction=0.492, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.624, decoder input=0.538, prediction=0.224, disconnected=False"
+        }
+      ]
+    },
+    "s04": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32 predictions, TCHW=(10,1,16,24)"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "Other-sample swap error=0, singleton error=1.23e-07"
+        },
+        {
+          "check": "trace",
+          "status": "passed",
+          "detail": "39 convolution calls, 30 at batch width 2, replay error=0"
+        },
+        {
+          "check": "mse_direction",
+          "status": "passed",
+          "detail": "External frame-sum MSE=54.288, VJP=35.642, FD=35.589,35.647, rel=0.000138"
+        },
+        {
+          "check": "linear_equations",
+          "status": "passed",
+          "detail": "38 comparable calls, max scaled error=4.62e-07"
+        },
+        {
+          "check": "local_loss_vjp",
+          "status": "passed",
+          "detail": "38 comparable calls, max scaled error=4.33e-08"
+        },
+        {
+          "check": "upsampling_adjoint",
+          "status": "passed",
+          "detail": "2 comparable calls, max scaled error=1.21e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.64e-07"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.12e-07"
+        },
+        {
+          "check": "frame_locality",
+          "status": "passed",
+          "detail": "4 stages, permutation multiset error=0, second changed row=0"
+        },
+        {
+          "check": "decoder_locality",
+          "status": "passed",
+          "detail": "One decoder row disturbed, 1 prediction frames changed, peak=0.621"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "6 executed bottlenecks, input widths=[80, 32, 32, 32, 64, 64], exposed 80-channel exit=True"
+        },
+        {
+          "check": "branch_scales",
+          "status": "passed",
+          "detail": "6 stages, 6 match four configured scales, branch counts=[4, 4, 4, 4, 4, 4]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "24/24 nonzero loss VJPs, inactive-branch intervention error=None"
+        },
+        {
+          "check": "time_fold",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "parallel_input",
+          "status": "passed",
+          "detail": "24/24 read controlled bottleneck pulses, interbranch dependency=False"
+        },
+        {
+          "check": "group_isolation",
+          "status": "passed",
+          "detail": "24 nonzero impulse responses, 0 spread beyond a quarter of output channels"
+        },
+        {
+          "check": "joint_projection",
+          "status": "passed",
+          "detail": "Max input support=80/80, marker projection error=0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.953, decoder input=0.727, prediction=0.451, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.624, decoder input=0.538, prediction=0.207, disconnected=False"
+        }
+      ]
+    },
+    "s05": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32 predictions, TCHW=(10,1,16,24)"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "Other-sample swap error=0, singleton error=6.74e-08"
+        },
+        {
+          "check": "trace",
+          "status": "passed",
+          "detail": "39 convolution calls, 30 at batch width 2, replay error=0"
+        },
+        {
+          "check": "mse_direction",
+          "status": "passed",
+          "detail": "External frame-sum MSE=54.296, VJP=35.834, FD=35.799,35.817, rel=0.000484"
+        },
+        {
+          "check": "linear_equations",
+          "status": "passed",
+          "detail": "39 comparable calls, max scaled error=4.33e-07"
+        },
+        {
+          "check": "local_loss_vjp",
+          "status": "passed",
+          "detail": "39 comparable calls, max scaled error=4.12e-08"
+        },
+        {
+          "check": "upsampling_adjoint",
+          "status": "passed",
+          "detail": "2 comparable calls, max scaled error=1.42e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.64e-07"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.35e-07"
+        },
+        {
+          "check": "frame_locality",
+          "status": "passed",
+          "detail": "4 stages, permutation multiset error=0, second changed row=0"
+        },
+        {
+          "check": "decoder_locality",
+          "status": "passed",
+          "detail": "One decoder row disturbed, 1 prediction frames changed, peak=0.638"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "6 executed bottlenecks, input widths=[80, 32, 32, 32, 64, 64], exposed 80-channel exit=True"
+        },
+        {
+          "check": "branch_scales",
+          "status": "passed",
+          "detail": "6 stages, 6 match four configured scales, branch counts=[4, 4, 4, 4, 4, 4]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "24/24 nonzero loss VJPs, inactive-branch intervention error=None"
+        },
+        {
+          "check": "time_fold",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "parallel_input",
+          "status": "passed",
+          "detail": "24/24 read controlled bottleneck pulses, interbranch dependency=False"
+        },
+        {
+          "check": "group_isolation",
+          "status": "passed",
+          "detail": "24 nonzero impulse responses, 0 spread beyond a quarter of output channels"
+        },
+        {
+          "check": "joint_projection",
+          "status": "passed",
+          "detail": "Max input support=80/80, marker projection error=0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.953, decoder input=0.748, prediction=0.499, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.624, decoder input=0.538, prediction=0.223, disconnected=False"
+        }
+      ]
+    },
+    "s06": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32 predictions, TCHW=(10,1,16,24)"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "Other-sample swap error=0, singleton error=6.74e-08"
+        },
+        {
+          "check": "trace",
+          "status": "passed",
+          "detail": "39 convolution calls, 30 at batch width 2, replay error=0"
+        },
+        {
+          "check": "mse_direction",
+          "status": "passed",
+          "detail": "External frame-sum MSE=54.296, VJP=38.298, FD=38.574,38.596, rel=0.0072"
+        },
+        {
+          "check": "linear_equations",
+          "status": "passed",
+          "detail": "39 comparable calls, max scaled error=4.33e-07"
+        },
+        {
+          "check": "local_loss_vjp",
+          "status": "passed",
+          "detail": "38 comparable calls, max scaled error=4.17e-08"
+        },
+        {
+          "check": "upsampling_adjoint",
+          "status": "passed",
+          "detail": "2 comparable calls, max scaled error=1.42e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.64e-07"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "Widths=[8, 8, 8, 8], verified norm/LeakyReLU chains=4, incompatible ops=0, max error=1.35e-07"
+        },
+        {
+          "check": "frame_locality",
+          "status": "passed",
+          "detail": "4 stages, permutation multiset error=0, second changed row=0"
+        },
+        {
+          "check": "decoder_locality",
+          "status": "passed",
+          "detail": "One decoder row disturbed, 1 prediction frames changed, peak=0.638"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "6 executed bottlenecks, input widths=[80, 32, 32, 32, 64, 64], exposed 80-channel exit=True"
+        },
+        {
+          "check": "branch_scales",
+          "status": "passed",
+          "detail": "6 stages, 6 match four configured scales, branch counts=[4, 4, 4, 4, 4, 4]"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "24/24 nonzero loss VJPs, inactive-branch intervention error=None"
+        },
+        {
+          "check": "time_fold",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "Per-sample 80-channel marker error=0.0, allowing channel permutations"
+        },
+        {
+          "check": "parallel_input",
+          "status": "passed",
+          "detail": "24/24 read controlled bottleneck pulses, interbranch dependency=False"
+        },
+        {
+          "check": "group_isolation",
+          "status": "passed",
+          "detail": "24 nonzero impulse responses, 0 spread beyond a quarter of output channels"
+        },
+        {
+          "check": "joint_projection",
+          "status": "passed",
+          "detail": "Max input support=80/80, marker projection error=0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.953, decoder input=0.748, prediction=0.499, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Clamped deep path, pre-clamp change=0.624, decoder input=0.538, prediction=0.223, disconnected=False"
+        }
+      ]
+    }
+  }
+}

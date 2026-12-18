@@ -1,0 +1,16 @@
+{
+  "task": "tdgnn",
+  "state": "approved",
+  "selected": "new_r1",
+  "repair_from": null,
+  "audit_files": {
+    "new_r1": "482fa241d281ddea39da26947e755143c969f539bdc95d5286f94feceafe2a24",
+    "new_r2": "d118a7924701d2422740a4f08f1088041411169ae8c1d63df0316ef49e633c4e",
+    "new_r3": "cdcdf5248465b8a8c5775dd887ce631a998802d7295625dbaeb2bd5a33cd2bbc"
+  },
+  "qualified": {
+    "new_r1": true,
+    "new_r2": true,
+    "new_r3": true
+  }
+}

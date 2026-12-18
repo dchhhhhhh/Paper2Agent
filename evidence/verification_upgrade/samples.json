@@ -1,0 +1,8 @@
+{
+  "audit/simvp": "4ce577f59065143ec38cf628db8d94f249eaad79ec62b5b535ca1afbb4d4d3d6",
+  "audit/tdgnn": "a86eb5f8cd4c973ea560a3ad06957400fd3c4f1cf2d41a6bb25a16b198ea6751",
+  "regression/simvp": "edb7b795334eb36cb71d8e2142e0bc45c0fee8f28ec04fbbddf44cc1471546b0",
+  "regression/tdgnn": "5b472a9a3898d50f474f8c42f622e71dd948273fe917cdd33d5e1175d3d525e0",
+  "holdout/simvp": "ba7e874bd1455433940e814b4ec3660e8d289a54f8f56c63cfc091925c73fdc8",
+  "holdout/tdgnn": "131bbad13bbe2d7585ae1d751f232a27850495a39d5bb552a22ee990d9ae0761"
+}

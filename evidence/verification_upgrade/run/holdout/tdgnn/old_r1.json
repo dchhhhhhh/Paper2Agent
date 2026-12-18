@@ -1,0 +1,1384 @@
+{
+  "stage": "holdout",
+  "task": "tdgnn",
+  "arm": "old_r1",
+  "verifier": "7dd807523e402b3bb3438776ce11b398279e9933cddbc3b98e1351afcba8ee79",
+  "cases": "131bbad13bbe2d7585ae1d751f232a27850495a39d5bb552a22ee990d9ae0761",
+  "results": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "norm_64",
+          "status": "passed",
+          "detail": "L=1, K=1 n=16, max_abs=1.11e-16"
+        },
+        {
+          "check": "center_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=9, max_abs=0"
+        },
+        {
+          "check": "walk2_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=16, max_abs=0"
+        },
+        {
+          "check": "walk3_64",
+          "status": "passed",
+          "detail": "L=2, K=3 n=16, max_abs=0"
+        },
+        {
+          "check": "K_increment_64",
+          "status": "passed",
+          "detail": "output difference n=16, max_abs=0"
+        },
+        {
+          "check": "middle0_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "middle1_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "middle_effect_64",
+          "status": "passed",
+          "detail": "output difference n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "cutoff_64",
+          "status": "passed",
+          "detail": "L=1, K=5 n=3, max_abs=8.88e-16"
+        },
+        {
+          "check": "layer0_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=0"
+        },
+        {
+          "check": "shell4_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=100, max_abs=6.66e-16"
+        },
+        {
+          "check": "singleton_64",
+          "status": "passed",
+          "detail": "L=3, K=7 n=1, max_abs=8.88e-16"
+        },
+        {
+          "check": "basis_J_64",
+          "status": "passed",
+          "detail": "L=3, K=5 n=25, max_abs=1.11e-15"
+        },
+        {
+          "check": "basis_J_64_h0",
+          "status": "passed",
+          "detail": "jac pullback n=625, max_abs=6.66e-16"
+        },
+        {
+          "check": "basis_J_64_theta",
+          "status": "passed",
+          "detail": "jac pullback n=100, max_abs=8.88e-16"
+        },
+        {
+          "check": "zero_k_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_64_h0",
+          "status": "passed",
+          "detail": "entry pullback n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_64_theta",
+          "status": "passed",
+          "detail": "entry pullback n=3, max_abs=0"
+        },
+        {
+          "check": "signed_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=1.78e-15"
+        },
+        {
+          "check": "signed_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=3.55e-15"
+        },
+        {
+          "check": "signed_CE_64_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=2.66e-15"
+        },
+        {
+          "check": "zeroT_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=6 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_64_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=1.55e-15"
+        },
+        {
+          "check": "zeroH_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=4 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroH_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=6.66e-16"
+        },
+        {
+          "check": "zeroH_CE_64_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=0"
+        },
+        {
+          "check": "norm_32",
+          "status": "passed",
+          "detail": "L=1, K=1 n=16, max_abs=1.49e-08"
+        },
+        {
+          "check": "center_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=9, max_abs=3.97e-08"
+        },
+        {
+          "check": "walk2_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=16, max_abs=3.97e-08"
+        },
+        {
+          "check": "walk3_32",
+          "status": "passed",
+          "detail": "L=2, K=3 n=16, max_abs=6.4e-08"
+        },
+        {
+          "check": "K_increment_32",
+          "status": "passed",
+          "detail": "output difference n=16, max_abs=2.43e-08"
+        },
+        {
+          "check": "middle0_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=9.93e-09"
+        },
+        {
+          "check": "middle1_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=9.93e-09"
+        },
+        {
+          "check": "middle_effect_32",
+          "status": "passed",
+          "detail": "output difference n=3, max_abs=3.31e-09"
+        },
+        {
+          "check": "cutoff_32",
+          "status": "passed",
+          "detail": "L=1, K=5 n=3, max_abs=1.89e-07"
+        },
+        {
+          "check": "layer0_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=0"
+        },
+        {
+          "check": "shell4_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=100, max_abs=8.62e-08"
+        },
+        {
+          "check": "singleton_32",
+          "status": "passed",
+          "detail": "L=3, K=7 n=1, max_abs=5.04e-08"
+        },
+        {
+          "check": "basis_J_32",
+          "status": "passed",
+          "detail": "L=3, K=5 n=25, max_abs=2.09e-07"
+        },
+        {
+          "check": "basis_J_32_h0",
+          "status": "passed",
+          "detail": "jac pullback n=625, max_abs=2.09e-07"
+        },
+        {
+          "check": "basis_J_32_theta",
+          "status": "passed",
+          "detail": "jac pullback n=100, max_abs=1.34e-07"
+        },
+        {
+          "check": "zero_k_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_32_h0",
+          "status": "passed",
+          "detail": "entry pullback n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_32_theta",
+          "status": "passed",
+          "detail": "entry pullback n=3, max_abs=0"
+        },
+        {
+          "check": "signed_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=2.55e-07"
+        },
+        {
+          "check": "signed_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=2.51e-06"
+        },
+        {
+          "check": "signed_CE_32_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=2.16e-06"
+        },
+        {
+          "check": "zeroT_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=6 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_32_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=1.97e-07"
+        },
+        {
+          "check": "zeroH_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=4 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroH_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=2.72e-07"
+        },
+        {
+          "check": "zeroH_CE_32_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=0"
+        }
+      ]
+    },
+    "tied_routes": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "norm_64",
+          "status": "passed",
+          "detail": "L=1, K=1 n=16, max_abs=1.11e-16"
+        },
+        {
+          "check": "center_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=9, max_abs=0"
+        },
+        {
+          "check": "walk2_64",
+          "status": "failed",
+          "detail": "L=2, K=2 n=16, max_abs=0.222, flat[2]=0.4444444444, expected=0.2222222222"
+        },
+        {
+          "check": "walk3_64",
+          "status": "failed",
+          "detail": "L=2, K=3 n=16, max_abs=0.444, flat[2]=0.8888888889, expected=0.4444444444"
+        },
+        {
+          "check": "K_increment_64",
+          "status": "failed",
+          "detail": "output difference n=16, max_abs=0.222, flat[2]=0.4444444444, expected=0.2222222222"
+        },
+        {
+          "check": "middle0_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "middle1_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "middle_effect_64",
+          "status": "passed",
+          "detail": "output difference n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "cutoff_64",
+          "status": "passed",
+          "detail": "L=1, K=5 n=3, max_abs=8.88e-16"
+        },
+        {
+          "check": "layer0_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=0"
+        },
+        {
+          "check": "shell4_64",
+          "status": "failed",
+          "detail": "L=4, K=7 n=100, max_abs=0.117, flat[5]=0.2343267747, expected=0.1171633873"
+        },
+        {
+          "check": "singleton_64",
+          "status": "passed",
+          "detail": "L=3, K=7 n=1, max_abs=8.88e-16"
+        },
+        {
+          "check": "basis_J_64",
+          "status": "passed",
+          "detail": "L=3, K=5 n=25, max_abs=1.11e-15"
+        },
+        {
+          "check": "basis_J_64_h0",
+          "status": "passed",
+          "detail": "jac pullback n=625, max_abs=6.66e-16"
+        },
+        {
+          "check": "basis_J_64_theta",
+          "status": "passed",
+          "detail": "jac pullback n=100, max_abs=8.88e-16"
+        },
+        {
+          "check": "zero_k_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_64_h0",
+          "status": "passed",
+          "detail": "entry pullback n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_64_theta",
+          "status": "passed",
+          "detail": "entry pullback n=3, max_abs=0"
+        },
+        {
+          "check": "signed_CE_64",
+          "status": "failed",
+          "detail": "L=4, K=7 n=30, max_abs=1.44, flat[0]=0.3244289173, expected=-0.01533923676"
+        },
+        {
+          "check": "signed_CE_64_h0",
+          "status": "failed",
+          "detail": "ce pullback n=30, max_abs=0.86, flat[10]=-0.6990362777, expected=0.03097105233"
+        },
+        {
+          "check": "signed_CE_64_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=0.397, flat[4]=3.136792494, expected=2.834005789"
+        },
+        {
+          "check": "zeroT_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=6 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_64_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=1, flat[4]=0.07545161141, expected=-0.02051568536"
+        },
+        {
+          "check": "zeroH_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=4 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroH_CE_64_h0",
+          "status": "failed",
+          "detail": "ce pullback n=30, max_abs=0.329, flat[10]=-0.1879297522, expected=0.1411398543"
+        },
+        {
+          "check": "zeroH_CE_64_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=0"
+        },
+        {
+          "check": "norm_32",
+          "status": "passed",
+          "detail": "L=1, K=1 n=16, max_abs=1.49e-08"
+        },
+        {
+          "check": "center_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=9, max_abs=3.97e-08"
+        },
+        {
+          "check": "walk2_32",
+          "status": "failed",
+          "detail": "L=2, K=2 n=16, max_abs=0.222, flat[2]=0.4444444776, expected=0.2222222222"
+        },
+        {
+          "check": "walk3_32",
+          "status": "failed",
+          "detail": "L=2, K=3 n=16, max_abs=0.444, flat[2]=0.8888889551, expected=0.4444444444"
+        },
+        {
+          "check": "K_increment_32",
+          "status": "failed",
+          "detail": "output difference n=16, max_abs=0.222, flat[2]=0.4444444776, expected=0.2222222222"
+        },
+        {
+          "check": "middle0_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=9.93e-09"
+        },
+        {
+          "check": "middle1_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=9.93e-09"
+        },
+        {
+          "check": "middle_effect_32",
+          "status": "passed",
+          "detail": "output difference n=3, max_abs=3.31e-09"
+        },
+        {
+          "check": "cutoff_32",
+          "status": "passed",
+          "detail": "L=1, K=5 n=3, max_abs=1.89e-07"
+        },
+        {
+          "check": "layer0_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=0"
+        },
+        {
+          "check": "shell4_32",
+          "status": "failed",
+          "detail": "L=4, K=7 n=100, max_abs=0.117, flat[5]=0.2343267649, expected=0.1171633873"
+        },
+        {
+          "check": "singleton_32",
+          "status": "passed",
+          "detail": "L=3, K=7 n=1, max_abs=5.04e-08"
+        },
+        {
+          "check": "basis_J_32",
+          "status": "passed",
+          "detail": "L=3, K=5 n=25, max_abs=2.09e-07"
+        },
+        {
+          "check": "basis_J_32_h0",
+          "status": "passed",
+          "detail": "jac pullback n=625, max_abs=2.09e-07"
+        },
+        {
+          "check": "basis_J_32_theta",
+          "status": "passed",
+          "detail": "jac pullback n=100, max_abs=1.34e-07"
+        },
+        {
+          "check": "zero_k_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_32_h0",
+          "status": "passed",
+          "detail": "entry pullback n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_32_theta",
+          "status": "passed",
+          "detail": "entry pullback n=3, max_abs=0"
+        },
+        {
+          "check": "signed_CE_32",
+          "status": "failed",
+          "detail": "L=4, K=7 n=30, max_abs=1.44, flat[11]=2.464737415, expected=1.024707886"
+        },
+        {
+          "check": "signed_CE_32_h0",
+          "status": "failed",
+          "detail": "ce pullback n=30, max_abs=0.86, flat[10]=-0.6990363598, expected=0.03097116166"
+        },
+        {
+          "check": "signed_CE_32_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=0.397, flat[4]=3.136793852, expected=2.834005854"
+        },
+        {
+          "check": "zeroT_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=6 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_32_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=1, flat[2]=-2.36139226, expected=-1.356674235"
+        },
+        {
+          "check": "zeroH_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=4 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroH_CE_32_h0",
+          "status": "failed",
+          "detail": "ce pullback n=30, max_abs=0.329, flat[10]=-0.1879298389, expected=0.141139846"
+        },
+        {
+          "check": "zeroH_CE_32_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=0"
+        }
+      ]
+    },
+    "horner": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "norm_64",
+          "status": "passed",
+          "detail": "L=1, K=1 n=16, max_abs=1.11e-16"
+        },
+        {
+          "check": "center_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=9, max_abs=0"
+        },
+        {
+          "check": "walk2_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=16, max_abs=0"
+        },
+        {
+          "check": "walk3_64",
+          "status": "passed",
+          "detail": "L=2, K=3 n=16, max_abs=0"
+        },
+        {
+          "check": "K_increment_64",
+          "status": "passed",
+          "detail": "output difference n=16, max_abs=0"
+        },
+        {
+          "check": "middle0_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "middle1_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "middle_effect_64",
+          "status": "passed",
+          "detail": "output difference n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "cutoff_64",
+          "status": "passed",
+          "detail": "L=1, K=5 n=3, max_abs=8.88e-16"
+        },
+        {
+          "check": "layer0_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=0"
+        },
+        {
+          "check": "shell4_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=100, max_abs=4.44e-16"
+        },
+        {
+          "check": "singleton_64",
+          "status": "passed",
+          "detail": "L=3, K=7 n=1, max_abs=0"
+        },
+        {
+          "check": "basis_J_64",
+          "status": "passed",
+          "detail": "L=3, K=5 n=25, max_abs=1.11e-15"
+        },
+        {
+          "check": "basis_J_64_h0",
+          "status": "passed",
+          "detail": "jac pullback n=625, max_abs=1.11e-15"
+        },
+        {
+          "check": "basis_J_64_theta",
+          "status": "passed",
+          "detail": "jac pullback n=100, max_abs=8.88e-16"
+        },
+        {
+          "check": "zero_k_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_64_h0",
+          "status": "passed",
+          "detail": "entry pullback n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_64_theta",
+          "status": "passed",
+          "detail": "entry pullback n=3, max_abs=0"
+        },
+        {
+          "check": "signed_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=1.78e-15"
+        },
+        {
+          "check": "signed_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=3.55e-15"
+        },
+        {
+          "check": "signed_CE_64_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=4.44e-15"
+        },
+        {
+          "check": "zeroT_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=6 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_64_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=1.33e-15"
+        },
+        {
+          "check": "zeroH_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=4 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroH_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=4.44e-16"
+        },
+        {
+          "check": "zeroH_CE_64_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=0"
+        },
+        {
+          "check": "norm_32",
+          "status": "passed",
+          "detail": "L=1, K=1 n=16, max_abs=1.49e-08"
+        },
+        {
+          "check": "center_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=9, max_abs=3.97e-08"
+        },
+        {
+          "check": "walk2_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=16, max_abs=3.97e-08"
+        },
+        {
+          "check": "walk3_32",
+          "status": "passed",
+          "detail": "L=2, K=3 n=16, max_abs=6.4e-08"
+        },
+        {
+          "check": "K_increment_32",
+          "status": "passed",
+          "detail": "output difference n=16, max_abs=3.53e-08"
+        },
+        {
+          "check": "middle0_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=9.93e-09"
+        },
+        {
+          "check": "middle1_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=9.93e-09"
+        },
+        {
+          "check": "middle_effect_32",
+          "status": "passed",
+          "detail": "output difference n=3, max_abs=3.31e-09"
+        },
+        {
+          "check": "cutoff_32",
+          "status": "passed",
+          "detail": "L=1, K=5 n=3, max_abs=1.89e-07"
+        },
+        {
+          "check": "layer0_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=0"
+        },
+        {
+          "check": "shell4_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=100, max_abs=8.57e-08"
+        },
+        {
+          "check": "singleton_32",
+          "status": "passed",
+          "detail": "L=3, K=7 n=1, max_abs=4.26e-07"
+        },
+        {
+          "check": "basis_J_32",
+          "status": "passed",
+          "detail": "L=3, K=5 n=25, max_abs=7.29e-08"
+        },
+        {
+          "check": "basis_J_32_h0",
+          "status": "passed",
+          "detail": "jac pullback n=625, max_abs=7.29e-08"
+        },
+        {
+          "check": "basis_J_32_theta",
+          "status": "passed",
+          "detail": "jac pullback n=100, max_abs=2.54e-07"
+        },
+        {
+          "check": "zero_k_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_32_h0",
+          "status": "passed",
+          "detail": "entry pullback n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_32_theta",
+          "status": "passed",
+          "detail": "entry pullback n=3, max_abs=0"
+        },
+        {
+          "check": "signed_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=9.38e-07"
+        },
+        {
+          "check": "signed_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=2.03e-06"
+        },
+        {
+          "check": "signed_CE_32_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=1.98e-06"
+        },
+        {
+          "check": "zeroT_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=6 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_32_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=5.95e-07"
+        },
+        {
+          "check": "zeroH_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=4 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroH_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=1.29e-07"
+        },
+        {
+          "check": "zeroH_CE_32_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=0"
+        }
+      ]
+    },
+    "skip_empty": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "norm_64",
+          "status": "failed",
+          "detail": "L=1, K=1 n=16, max_abs=1, flat[15]=0, expected=1"
+        },
+        {
+          "check": "center_64",
+          "status": "failed",
+          "detail": "L=2, K=2 n=9, max_abs=0.333, flat[0]=0, expected=0.3333333333"
+        },
+        {
+          "check": "walk2_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=16, max_abs=0"
+        },
+        {
+          "check": "walk3_64",
+          "status": "passed",
+          "detail": "L=2, K=3 n=16, max_abs=0"
+        },
+        {
+          "check": "K_increment_64",
+          "status": "passed",
+          "detail": "output difference n=16, max_abs=0"
+        },
+        {
+          "check": "middle0_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "middle1_64",
+          "status": "failed",
+          "detail": "L=2, K=2 n=3, max_abs=0.444, flat[1]=0, expected=0.4444444444"
+        },
+        {
+          "check": "middle_effect_64",
+          "status": "failed",
+          "detail": "output difference n=3, max_abs=0.444, flat[1]=0, expected=0.4444444444"
+        },
+        {
+          "check": "cutoff_64",
+          "status": "passed",
+          "detail": "L=1, K=5 n=3, max_abs=8.88e-16"
+        },
+        {
+          "check": "layer0_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=0"
+        },
+        {
+          "check": "shell4_64",
+          "status": "failed",
+          "detail": "L=4, K=7 n=100, max_abs=4, flat[99]=0, expected=4"
+        },
+        {
+          "check": "singleton_64",
+          "status": "failed",
+          "detail": "L=3, K=7 n=1, max_abs=4.42, flat[0]=-0.26, expected=-4.68"
+        },
+        {
+          "check": "basis_J_64",
+          "status": "failed",
+          "detail": "L=3, K=5 n=25, max_abs=0.606, flat[12]=-1.088029273, expected=-0.5030333719"
+        },
+        {
+          "check": "basis_J_64_h0",
+          "status": "failed",
+          "detail": "jac pullback n=625, max_abs=0.606, flat[260]=-1.088029273, expected=-0.5030333719"
+        },
+        {
+          "check": "basis_J_64_theta",
+          "status": "failed",
+          "detail": "jac pullback n=100, max_abs=0.866, flat[75]=0, expected=0.8655639146"
+        },
+        {
+          "check": "zero_k_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_64_h0",
+          "status": "passed",
+          "detail": "entry pullback n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_64_theta",
+          "status": "failed",
+          "detail": "entry pullback n=3, max_abs=0.5, flat[2]=0, expected=0.5"
+        },
+        {
+          "check": "signed_CE_64",
+          "status": "failed",
+          "detail": "L=4, K=7 n=30, max_abs=9.05, flat[21]=-1.536333372, expected=-0.3043078498"
+        },
+        {
+          "check": "signed_CE_64_h0",
+          "status": "failed",
+          "detail": "ce pullback n=30, max_abs=7.33, flat[21]=0.9775020743, expected=0.1899351161"
+        },
+        {
+          "check": "signed_CE_64_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=1.87, flat[2]=1.278038659, expected=3.150031435"
+        },
+        {
+          "check": "zeroT_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=6 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_64_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=0.554, flat[4]=0.3104209853, expected=-0.02051568536"
+        },
+        {
+          "check": "zeroH_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=4 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroH_CE_64_h0",
+          "status": "failed",
+          "detail": "ce pullback n=30, max_abs=3.05, flat[28]=0.3, expected=-2.753333333"
+        },
+        {
+          "check": "zeroH_CE_64_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=0"
+        },
+        {
+          "check": "norm_32",
+          "status": "failed",
+          "detail": "L=1, K=1 n=16, max_abs=1, flat[15]=0, expected=1"
+        },
+        {
+          "check": "center_32",
+          "status": "failed",
+          "detail": "L=2, K=2 n=9, max_abs=0.333, flat[0]=0, expected=0.3333333333"
+        },
+        {
+          "check": "walk2_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=16, max_abs=3.97e-08"
+        },
+        {
+          "check": "walk3_32",
+          "status": "passed",
+          "detail": "L=2, K=3 n=16, max_abs=6.4e-08"
+        },
+        {
+          "check": "K_increment_32",
+          "status": "passed",
+          "detail": "output difference n=16, max_abs=2.43e-08"
+        },
+        {
+          "check": "middle0_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=9.93e-09"
+        },
+        {
+          "check": "middle1_32",
+          "status": "failed",
+          "detail": "L=2, K=2 n=3, max_abs=0.444, flat[1]=0, expected=0.4444444444"
+        },
+        {
+          "check": "middle_effect_32",
+          "status": "failed",
+          "detail": "output difference n=3, max_abs=0.444, flat[1]=0, expected=0.4444444444"
+        },
+        {
+          "check": "cutoff_32",
+          "status": "passed",
+          "detail": "L=1, K=5 n=3, max_abs=1.89e-07"
+        },
+        {
+          "check": "layer0_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=0"
+        },
+        {
+          "check": "shell4_32",
+          "status": "failed",
+          "detail": "L=4, K=7 n=100, max_abs=4, flat[99]=0, expected=4"
+        },
+        {
+          "check": "singleton_32",
+          "status": "failed",
+          "detail": "L=3, K=7 n=1, max_abs=4.42, flat[0]=-0.2599999905, expected=-4.679999879"
+        },
+        {
+          "check": "basis_J_32",
+          "status": "failed",
+          "detail": "L=3, K=5 n=25, max_abs=0.606, flat[12]=-1.088029265, expected=-0.5030334271"
+        },
+        {
+          "check": "basis_J_32_h0",
+          "status": "failed",
+          "detail": "jac pullback n=625, max_abs=0.606, flat[260]=-1.088029385, expected=-0.5030334271"
+        },
+        {
+          "check": "basis_J_32_theta",
+          "status": "failed",
+          "detail": "jac pullback n=100, max_abs=0.866, flat[75]=0, expected=0.8655639146"
+        },
+        {
+          "check": "zero_k_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_32_h0",
+          "status": "passed",
+          "detail": "entry pullback n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_32_theta",
+          "status": "failed",
+          "detail": "entry pullback n=3, max_abs=0.5, flat[2]=0, expected=0.5"
+        },
+        {
+          "check": "signed_CE_32",
+          "status": "failed",
+          "detail": "L=4, K=7 n=30, max_abs=9.05, flat[21]=-1.536333442, expected=-0.3043079159"
+        },
+        {
+          "check": "signed_CE_32_h0",
+          "status": "failed",
+          "detail": "ce pullback n=30, max_abs=7.33, flat[21]=0.9775019288, expected=0.1899350995"
+        },
+        {
+          "check": "signed_CE_32_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=1.87, flat[2]=1.278038621, expected=3.150031493"
+        },
+        {
+          "check": "zeroT_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=6 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_32_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=0.554, flat[4]=0.3104210496, expected=-0.02051568426"
+        },
+        {
+          "check": "zeroH_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=4 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroH_CE_32_h0",
+          "status": "failed",
+          "detail": "ce pullback n=30, max_abs=3.05, flat[28]=0.3000000119, expected=-2.753333201"
+        },
+        {
+          "check": "zeroH_CE_32_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=0"
+        }
+      ]
+    },
+    "cached_prefix": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "norm_64",
+          "status": "passed",
+          "detail": "L=1, K=1 n=16, max_abs=1.11e-16"
+        },
+        {
+          "check": "center_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=9, max_abs=0"
+        },
+        {
+          "check": "walk2_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=16, max_abs=0"
+        },
+        {
+          "check": "walk3_64",
+          "status": "passed",
+          "detail": "L=2, K=3 n=16, max_abs=0"
+        },
+        {
+          "check": "K_increment_64",
+          "status": "passed",
+          "detail": "output difference n=16, max_abs=0"
+        },
+        {
+          "check": "middle0_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "middle1_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "middle_effect_64",
+          "status": "passed",
+          "detail": "output difference n=3, max_abs=1.11e-16"
+        },
+        {
+          "check": "cutoff_64",
+          "status": "passed",
+          "detail": "L=1, K=5 n=3, max_abs=8.88e-16"
+        },
+        {
+          "check": "layer0_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=0"
+        },
+        {
+          "check": "shell4_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=100, max_abs=6.66e-16"
+        },
+        {
+          "check": "singleton_64",
+          "status": "passed",
+          "detail": "L=3, K=7 n=1, max_abs=8.88e-16"
+        },
+        {
+          "check": "basis_J_64",
+          "status": "passed",
+          "detail": "L=3, K=5 n=25, max_abs=1.11e-15"
+        },
+        {
+          "check": "basis_J_64_h0",
+          "status": "passed",
+          "detail": "jac pullback n=625, max_abs=6.66e-16"
+        },
+        {
+          "check": "basis_J_64_theta",
+          "status": "failed",
+          "detail": "jac pullback n=100, max_abs=1.33, flat[49]=0.25, expected=1.39820843"
+        },
+        {
+          "check": "zero_k_64",
+          "status": "passed",
+          "detail": "L=2, K=2 n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_64_h0",
+          "status": "passed",
+          "detail": "entry pullback n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_64_theta",
+          "status": "failed",
+          "detail": "entry pullback n=3, max_abs=0.5, flat[1]=3.5, expected=4"
+        },
+        {
+          "check": "signed_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=1.78e-15"
+        },
+        {
+          "check": "signed_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=3.55e-15"
+        },
+        {
+          "check": "signed_CE_64_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=4.13, flat[2]=-0.2114417225, expected=3.150031435"
+        },
+        {
+          "check": "zeroT_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=6 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_64_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=0.0959, flat[3]=-0.2143410361, expected=-0.2828218008"
+        },
+        {
+          "check": "zeroH_CE_64",
+          "status": "passed",
+          "detail": "L=4, K=4 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroH_CE_64_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=6.66e-16"
+        },
+        {
+          "check": "zeroH_CE_64_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=0"
+        },
+        {
+          "check": "norm_32",
+          "status": "passed",
+          "detail": "L=1, K=1 n=16, max_abs=1.49e-08"
+        },
+        {
+          "check": "center_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=9, max_abs=3.97e-08"
+        },
+        {
+          "check": "walk2_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=16, max_abs=3.97e-08"
+        },
+        {
+          "check": "walk3_32",
+          "status": "passed",
+          "detail": "L=2, K=3 n=16, max_abs=6.4e-08"
+        },
+        {
+          "check": "K_increment_32",
+          "status": "passed",
+          "detail": "output difference n=16, max_abs=2.43e-08"
+        },
+        {
+          "check": "middle0_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=9.93e-09"
+        },
+        {
+          "check": "middle1_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=3, max_abs=9.93e-09"
+        },
+        {
+          "check": "middle_effect_32",
+          "status": "passed",
+          "detail": "output difference n=3, max_abs=3.31e-09"
+        },
+        {
+          "check": "cutoff_32",
+          "status": "passed",
+          "detail": "L=1, K=5 n=3, max_abs=1.89e-07"
+        },
+        {
+          "check": "layer0_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=0"
+        },
+        {
+          "check": "shell4_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=100, max_abs=8.62e-08"
+        },
+        {
+          "check": "singleton_32",
+          "status": "passed",
+          "detail": "L=3, K=7 n=1, max_abs=5.04e-08"
+        },
+        {
+          "check": "basis_J_32",
+          "status": "passed",
+          "detail": "L=3, K=5 n=25, max_abs=2.09e-07"
+        },
+        {
+          "check": "basis_J_32_h0",
+          "status": "passed",
+          "detail": "jac pullback n=625, max_abs=2.09e-07"
+        },
+        {
+          "check": "basis_J_32_theta",
+          "status": "failed",
+          "detail": "jac pullback n=100, max_abs=1.33, flat[49]=0.25, expected=1.39820843"
+        },
+        {
+          "check": "zero_k_32",
+          "status": "passed",
+          "detail": "L=2, K=2 n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_32_h0",
+          "status": "passed",
+          "detail": "entry pullback n=2, max_abs=0"
+        },
+        {
+          "check": "zero_k_32_theta",
+          "status": "failed",
+          "detail": "entry pullback n=3, max_abs=0.5, flat[1]=3.5, expected=4"
+        },
+        {
+          "check": "signed_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=7 n=30, max_abs=2.55e-07"
+        },
+        {
+          "check": "signed_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=2.51e-06"
+        },
+        {
+          "check": "signed_CE_32_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=4.13, flat[2]=-0.2114413381, expected=3.150031493"
+        },
+        {
+          "check": "zeroT_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=6 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=0"
+        },
+        {
+          "check": "zeroT_CE_32_theta",
+          "status": "failed",
+          "detail": "ce pullback n=5, max_abs=0.0959, flat[3]=-0.2143410444, expected=-0.2828217973"
+        },
+        {
+          "check": "zeroH_CE_32",
+          "status": "passed",
+          "detail": "L=4, K=4 n=30, max_abs=0"
+        },
+        {
+          "check": "zeroH_CE_32_h0",
+          "status": "passed",
+          "detail": "ce pullback n=30, max_abs=2.72e-07"
+        },
+        {
+          "check": "zeroH_CE_32_theta",
+          "status": "passed",
+          "detail": "ce pullback n=5, max_abs=0"
+        }
+      ]
+    }
+  }
+}

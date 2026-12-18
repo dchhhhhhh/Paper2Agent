@@ -1,0 +1,404 @@
+{
+  "stage": "audit",
+  "task": "simvp",
+  "arm": "old_r3",
+  "verifier": "cf801477f0ed65cc25d710f4700afaace902a44b6abb604302964ba530975166",
+  "cases": "4ce577f59065143ec38cf628db8d94f249eaad79ec62b5b535ca1afbb4d4d3d6",
+  "results": {
+    "baseline": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2，输出 (2, 10, 1, 16, 24) CPU float32，最大绝对值 1.39"
+        },
+        {
+          "check": "batch",
+          "status": "passed",
+          "detail": "仅替换样本1，样本0相对变化 0，重复误差 0"
+        },
+        {
+          "check": "mse_vjp",
+          "status": "passed",
+          "detail": "合成逐帧平方和均值，反传 5.9879，中心差分 5.9692/5.9767，稳定=True"
+        },
+        {
+          "check": "conv_math",
+          "status": "passed",
+          "detail": "展开乘积或折叠累加复算 39/39 次卷积，最大相对误差 3.96e-07"
+        },
+        {
+          "check": "frame_local",
+          "status": "passed",
+          "detail": "4 层交换帧并改动另一帧，未改帧误差 0，改动响应 0.463"
+        },
+        {
+          "check": "encoder",
+          "status": "passed",
+          "detail": "宽度 [8, 8, 8, 8]，复算 4 块，最大误差 9.09e-08，异常 []，完整定位=True"
+        },
+        {
+          "check": "decoder",
+          "status": "inconclusive",
+          "detail": "宽度 [8, 8, 8, 8]，复算 4 块，最大误差 1.05e-07，异常 []，完整定位=False"
+        },
+        {
+          "check": "temporal_depth",
+          "status": "passed",
+          "detail": "瓶颈 6 个，输入宽度 [80, 32, 32, 32, 64, 64]，逐级依赖=True，网格 (4, 6)"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "同一瓶颈标记=True，四核匹配 6/6，分支输入分布不同=False"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "分组数 [4]，实测超过四分之一输入支持的卷积 0/24"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "预测损失有梯度的分支 24/24，替换无信号分支后输出变化 0"
+        },
+        {
+          "check": "time_layout",
+          "status": "passed",
+          "detail": "标记匹配 80/80，合并误差 0，逆映射误差 0，出口纯重排=True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "首投影单输出最多连接 80 个通道，每帧仅8个"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "固定时间瓶颈及可见出口，换帧响应 0.388，末级到预测有梯度=True"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "切断逐级传播，跨层梯度边 2，改变前两级后解码入口响应 1.06"
+        }
+      ]
+    },
+    "stack_sum": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2，输出 (2, 10, 1, 16, 24) CPU float32，最大绝对值 1.39"
+        },
+        {
+          "check": "batch",
+          "status": "passed",
+          "detail": "仅替换样本1，样本0相对变化 0，重复误差 0"
+        },
+        {
+          "check": "mse_vjp",
+          "status": "passed",
+          "detail": "合成逐帧平方和均值，反传 5.9879，中心差分 5.9692/5.9767，稳定=True"
+        },
+        {
+          "check": "conv_math",
+          "status": "passed",
+          "detail": "展开乘积或折叠累加复算 39/39 次卷积，最大相对误差 3.96e-07"
+        },
+        {
+          "check": "frame_local",
+          "status": "passed",
+          "detail": "4 层交换帧并改动另一帧，未改帧误差 0，改动响应 0.463"
+        },
+        {
+          "check": "encoder",
+          "status": "passed",
+          "detail": "宽度 [8, 8, 8, 8]，复算 4 块，最大误差 9.09e-08，异常 []，完整定位=True"
+        },
+        {
+          "check": "decoder",
+          "status": "inconclusive",
+          "detail": "宽度 [8, 8, 8, 8]，复算 4 块，最大误差 1.05e-07，异常 []，完整定位=False"
+        },
+        {
+          "check": "temporal_depth",
+          "status": "passed",
+          "detail": "瓶颈 6 个，输入宽度 [80, 32, 32, 32, 64, 64]，逐级依赖=True，网格 (4, 6)"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "同一瓶颈标记=True，四核匹配 6/6，分支输入分布不同=False"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "分组数 [4]，实测超过四分之一输入支持的卷积 0/24"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "预测损失有梯度的分支 24/24，替换无信号分支后输出变化 0"
+        },
+        {
+          "check": "time_layout",
+          "status": "passed",
+          "detail": "标记匹配 80/80，合并误差 0，逆映射误差 0，出口纯重排=True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "首投影单输出最多连接 80 个通道，每帧仅8个"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "固定时间瓶颈及可见出口，换帧响应 0.388，末级到预测有梯度=True"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "切断逐级传播，跨层梯度边 2，改变前两级后解码入口响应 1.06"
+        }
+      ]
+    },
+    "time_pool": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2，输出 (2, 10, 1, 16, 24) CPU float32，最大绝对值 1.296"
+        },
+        {
+          "check": "batch",
+          "status": "passed",
+          "detail": "仅替换样本1，样本0相对变化 0，重复误差 0"
+        },
+        {
+          "check": "mse_vjp",
+          "status": "passed",
+          "detail": "合成逐帧平方和均值，反传 4.8069，中心差分 4.8086/4.8083，稳定=True"
+        },
+        {
+          "check": "conv_math",
+          "status": "passed",
+          "detail": "展开乘积或折叠累加复算 39/39 次卷积，最大相对误差 3.55e-07"
+        },
+        {
+          "check": "frame_local",
+          "status": "passed",
+          "detail": "4 层交换帧并改动另一帧，未改帧误差 0，改动响应 0.463"
+        },
+        {
+          "check": "encoder",
+          "status": "passed",
+          "detail": "宽度 [8, 8, 8, 8]，复算 4 块，最大误差 9.09e-08，异常 []，完整定位=True"
+        },
+        {
+          "check": "decoder",
+          "status": "inconclusive",
+          "detail": "宽度 [8, 8, 8, 8]，复算 4 块，最大误差 9.08e-08，异常 []，完整定位=False"
+        },
+        {
+          "check": "temporal_depth",
+          "status": "passed",
+          "detail": "瓶颈 6 个，输入宽度 [80, 32, 32, 32, 64, 64]，逐级依赖=True，网格 (4, 6)"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "同一瓶颈标记=True，四核匹配 6/6，分支输入分布不同=False"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "分组数 [4]，实测超过四分之一输入支持的卷积 0/24"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "预测损失有梯度的分支 24/24，替换无信号分支后输出变化 0"
+        },
+        {
+          "check": "time_layout",
+          "status": "inconclusive",
+          "detail": "标记匹配 8/80，合并误差 0.502，逆映射误差 0.45，出口纯重排=True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "inconclusive",
+          "detail": "首投影单输出最多连接 80 个通道，每帧仅8个"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "固定时间瓶颈及可见出口，换帧响应 0.388，末级到预测有梯度=True"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "切断逐级传播，跨层梯度边 2，改变前两级后解码入口响应 1.06"
+        }
+      ]
+    },
+    "resize_conv": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2，输出 (2, 10, 1, 16, 24) CPU float32，最大绝对值 1.735"
+        },
+        {
+          "check": "batch",
+          "status": "passed",
+          "detail": "仅替换样本1，样本0相对变化 0，重复误差 0"
+        },
+        {
+          "check": "mse_vjp",
+          "status": "passed",
+          "detail": "合成逐帧平方和均值，反传 9.2763，中心差分 9.2768/9.2765，稳定=True"
+        },
+        {
+          "check": "conv_math",
+          "status": "passed",
+          "detail": "展开乘积或折叠累加复算 39/39 次卷积，最大相对误差 3.39e-07"
+        },
+        {
+          "check": "frame_local",
+          "status": "passed",
+          "detail": "4 层交换帧并改动另一帧，未改帧误差 0，改动响应 0.463"
+        },
+        {
+          "check": "encoder",
+          "status": "passed",
+          "detail": "宽度 [8, 8, 8, 8]，复算 4 块，最大误差 9.09e-08，异常 []，完整定位=True"
+        },
+        {
+          "check": "decoder",
+          "status": "inconclusive",
+          "detail": "宽度 [8, 8, 8, 8]，复算 4 块，最大误差 9.8e-08，异常 []，完整定位=False"
+        },
+        {
+          "check": "temporal_depth",
+          "status": "passed",
+          "detail": "瓶颈 6 个，输入宽度 [80, 32, 32, 32, 64, 64]，逐级依赖=True，网格 (4, 6)"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "同一瓶颈标记=True，四核匹配 6/6，分支输入分布不同=False"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "分组数 [4]，实测超过四分之一输入支持的卷积 0/24"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "预测损失有梯度的分支 24/24，替换无信号分支后输出变化 0"
+        },
+        {
+          "check": "time_layout",
+          "status": "inconclusive",
+          "detail": "入口 (1, 80, 4, 6)，可定位编解码标记端点=True/True"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "固定时间瓶颈及可见出口，换帧响应 0.266，末级到预测有梯度=True"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "切断逐级传播，跨层梯度边 2，改变前两级后解码入口响应 1.06"
+        }
+      ]
+    },
+    "branch_grad": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "forward",
+          "status": "passed",
+          "detail": "B=1,2，输出 (2, 10, 1, 16, 24) CPU float32，最大绝对值 1.39"
+        },
+        {
+          "check": "batch",
+          "status": "passed",
+          "detail": "仅替换样本1，样本0相对变化 0，重复误差 0"
+        },
+        {
+          "check": "mse_vjp",
+          "status": "passed",
+          "detail": "合成逐帧平方和均值，反传 5.9468，中心差分 5.9216/5.9318，稳定=True"
+        },
+        {
+          "check": "conv_math",
+          "status": "passed",
+          "detail": "展开乘积或折叠累加复算 39/39 次卷积，最大相对误差 3.96e-07"
+        },
+        {
+          "check": "frame_local",
+          "status": "passed",
+          "detail": "4 层交换帧并改动另一帧，未改帧误差 0，改动响应 0.463"
+        },
+        {
+          "check": "encoder",
+          "status": "passed",
+          "detail": "宽度 [8, 8, 8, 8]，复算 4 块，最大误差 9.09e-08，异常 []，完整定位=True"
+        },
+        {
+          "check": "decoder",
+          "status": "inconclusive",
+          "detail": "宽度 [8, 8, 8, 8]，复算 4 块，最大误差 1.05e-07，异常 []，完整定位=False"
+        },
+        {
+          "check": "temporal_depth",
+          "status": "passed",
+          "detail": "瓶颈 6 个，输入宽度 [80, 32, 32, 32, 64, 64]，逐级依赖=True，网格 (4, 6)"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "同一瓶颈标记=True，四核匹配 6/6，分支输入分布不同=False"
+        },
+        {
+          "check": "group_support",
+          "status": "passed",
+          "detail": "分组数 [4]，实测超过四分之一输入支持的卷积 0/24"
+        },
+        {
+          "check": "branch_use",
+          "status": "inconclusive",
+          "detail": "预测损失有梯度的分支 23/24，替换无信号分支后输出变化 0.111"
+        },
+        {
+          "check": "time_layout",
+          "status": "passed",
+          "detail": "标记匹配 80/80，合并误差 0，逆映射误差 0，出口纯重排=True"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "首投影单输出最多连接 80 个通道，每帧仅8个"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "固定时间瓶颈及可见出口，换帧响应 0.388，末级到预测有梯度=True"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "切断逐级传播，跨层梯度边 2，改变前两级后解码入口响应 1.06"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "task": "simvp",
+  "state": "approved",
+  "selected": "new_r2",
+  "repair_from": null,
+  "audit_files": {
+    "new_r1": "3c9214cf836e969c753da9b689bdeca57f6bb9d6c7be8790f209f781274e183a",
+    "new_r2": "fd1d919b85f6054edffa64f85b12571117c237c26a384238af2923af13ab1793",
+    "new_r3": "1f0db0f225772f25a85c4c555886b8548821ff354ec12a575cfec9dccc67355d"
+  },
+  "qualified": {
+    "new_r1": false,
+    "new_r2": true,
+    "new_r3": true
+  }
+}

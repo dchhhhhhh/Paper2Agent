@@ -1,0 +1,8 @@
+{
+  "approved_sha256": "ef32a015c89f3d689356e7f870cdf53a65c4c4bffb551465984b04c6d74047b3",
+  "imports": [
+    "math",
+    "torch",
+    "torch.nn.functional"
+  ]
+}

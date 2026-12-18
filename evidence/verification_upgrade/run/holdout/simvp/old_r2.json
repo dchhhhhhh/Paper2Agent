@@ -1,0 +1,654 @@
+{
+  "stage": "holdout",
+  "task": "simvp",
+  "arm": "old_r2",
+  "verifier": "beea1e9b275a9a98992094b6dd3c28fdf94df8f3264d2b299f54d369c36eec0a",
+  "cases": "ba7e874bd1455433940e814b4ec3660e8d289a54f8f56c63cfc091925c73fdc8",
+  "results": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "public",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32, shape=(2, 10, 1, 16, 24), max=2.109"
+        },
+        {
+          "check": "batch_independence",
+          "status": "passed",
+          "detail": "Same sequence alone vs paired, relative max=8.01e-08"
+        },
+        {
+          "check": "mse_derivative",
+          "status": "passed",
+          "detail": "External frame-sum mean, AD=4.0095, FD=4.0121,4.0099, relative gap=0.000108"
+        },
+        {
+          "check": "operator_equations",
+          "status": "passed",
+          "detail": "Unfold/fold, centered variance and piecewise activation, checked=103, unavailable=0, max=3.5e-07 at op 99"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=0, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=2, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "shared_frames",
+          "status": "passed",
+          "detail": "9 repeated frames shifted across samples, discrepancy=0, contrast=1.76"
+        },
+        {
+          "check": "time_packing",
+          "status": "passed",
+          "detail": "80 spatial signatures up to channel permutation, gap=0"
+        },
+        {
+          "check": "time_unpacking",
+          "status": "passed",
+          "detail": "Candidate 80-channel exits=5, best decoder signature gap=0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "First projection VJP touches 10/10 frames, other-sample max=0"
+        },
+        {
+          "check": "decoder_frame_locality",
+          "status": "passed",
+          "detail": "One output frame touches 1/20 decoder input rows"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "6/6 complete kernel sets, controlled shared-input gap=0"
+        },
+        {
+          "check": "group_sparsity",
+          "status": "passed",
+          "detail": "Paired bottleneck impulses, 24 branches, groups=[4], responding output fraction=0.25..0.25"
+        },
+        {
+          "check": "translator_width",
+          "status": "passed",
+          "detail": "Projection input widths=[80, 32, 32, 32, 64, 64], observed 32-channel intermediate stages=5/5"
+        },
+        {
+          "check": "serial_depth",
+          "status": "passed",
+          "detail": "Independent bottleneck cuts, serial stages=6, minimum next-stage VJP=2.99, expected 3+3"
+        },
+        {
+          "check": "branch_influence",
+          "status": "passed",
+          "detail": "Local VJP active=24/24, disconnected=0, replacing disconnected branches changed output by 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "All temporal projections fixed, encoder intervention delta=0.448, bypass VJP=2.62, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Deep projections fixed, shallow intervention delta=0.875, nonadjacent VJP=6.46, disconnected=False"
+        }
+      ]
+    },
+    "s01": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "public",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32, shape=(2, 10, 1, 16, 24), max=2.095"
+        },
+        {
+          "check": "batch_independence",
+          "status": "passed",
+          "detail": "Same sequence alone vs paired, relative max=4.12e-08"
+        },
+        {
+          "check": "mse_derivative",
+          "status": "passed",
+          "detail": "External frame-sum mean, AD=4.206, FD=4.2127,4.2106, relative gap=0.00108"
+        },
+        {
+          "check": "operator_equations",
+          "status": "passed",
+          "detail": "Unfold/fold, centered variance and piecewise activation, checked=103, unavailable=0, max=3.91e-07 at op 99"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=0, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=2, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "shared_frames",
+          "status": "passed",
+          "detail": "9 repeated frames shifted across samples, discrepancy=0, contrast=1.76"
+        },
+        {
+          "check": "time_packing",
+          "status": "passed",
+          "detail": "80 spatial signatures up to channel permutation, gap=0"
+        },
+        {
+          "check": "time_unpacking",
+          "status": "passed",
+          "detail": "Candidate 80-channel exits=5, best decoder signature gap=0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "First projection VJP touches 10/10 frames, other-sample max=0"
+        },
+        {
+          "check": "decoder_frame_locality",
+          "status": "passed",
+          "detail": "One output frame touches 1/20 decoder input rows"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "6/6 complete kernel sets, controlled shared-input gap=0"
+        },
+        {
+          "check": "group_sparsity",
+          "status": "passed",
+          "detail": "Paired bottleneck impulses, 24 branches, groups=[4], responding output fraction=0.25..0.25"
+        },
+        {
+          "check": "translator_width",
+          "status": "passed",
+          "detail": "Projection input widths=[80, 32, 32, 32, 64, 64], observed 32-channel intermediate stages=5/5"
+        },
+        {
+          "check": "serial_depth",
+          "status": "passed",
+          "detail": "Independent bottleneck cuts, serial stages=6, minimum next-stage VJP=2.99, expected 3+3"
+        },
+        {
+          "check": "branch_influence",
+          "status": "passed",
+          "detail": "Local VJP active=24/24, disconnected=0, replacing disconnected branches changed output by 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "All temporal projections fixed, encoder intervention delta=0.448, bypass VJP=2.62, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Deep projections fixed, shallow intervention delta=0.875, nonadjacent VJP=6.46, disconnected=False"
+        }
+      ]
+    },
+    "s02": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "public",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32, shape=(2, 10, 1, 16, 24), max=2.109"
+        },
+        {
+          "check": "batch_independence",
+          "status": "passed",
+          "detail": "Same sequence alone vs paired, relative max=0"
+        },
+        {
+          "check": "mse_derivative",
+          "status": "passed",
+          "detail": "External frame-sum mean, AD=4.0095, FD=4.012,4.0108, relative gap=0.000325"
+        },
+        {
+          "check": "operator_equations",
+          "status": "passed",
+          "detail": "Unfold/fold, centered variance and piecewise activation, checked=128, unavailable=0, max=3.5e-07 at op 120"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "inconclusive",
+          "detail": "Conv→norm→LeakyReLU=0, transposed=0, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "inconclusive",
+          "detail": "Conv→norm→LeakyReLU=0, transposed=0, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "shared_frames",
+          "status": "inconclusive",
+          "detail": "Cannot align frame ordering, observed encoder blocks=0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "First projection VJP touches 10/10 frames, other-sample max=0"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "6/6 complete kernel sets, controlled shared-input gap=0"
+        },
+        {
+          "check": "group_sparsity",
+          "status": "passed",
+          "detail": "Paired bottleneck impulses, 24 branches, groups=[4], responding output fraction=0.25..0.25"
+        },
+        {
+          "check": "translator_width",
+          "status": "passed",
+          "detail": "Projection input widths=[80, 32, 32, 32, 64, 64], observed 32-channel intermediate stages=5/5"
+        },
+        {
+          "check": "serial_depth",
+          "status": "passed",
+          "detail": "Independent bottleneck cuts, serial stages=6, minimum next-stage VJP=3.06, expected 3+3"
+        },
+        {
+          "check": "branch_influence",
+          "status": "passed",
+          "detail": "Local VJP active=24/24, disconnected=0, replacing disconnected branches changed output by 0"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Deep projections fixed, shallow intervention delta=0.88, nonadjacent VJP=7.74, disconnected=False"
+        }
+      ]
+    },
+    "s03": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "public",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32, shape=(2, 10, 1, 16, 24), max=2.114"
+        },
+        {
+          "check": "batch_independence",
+          "status": "passed",
+          "detail": "Same sequence alone vs paired, relative max=4e-08"
+        },
+        {
+          "check": "mse_derivative",
+          "status": "passed",
+          "detail": "External frame-sum mean, AD=4.0077, FD=4.0124,4.0114, relative gap=0.000916"
+        },
+        {
+          "check": "operator_equations",
+          "status": "passed",
+          "detail": "Unfold/fold, centered variance and piecewise activation, checked=103, unavailable=0, max=4.28e-07 at op 99"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=0, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "inconclusive",
+          "detail": "Conv→norm→LeakyReLU=3, transposed=1, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "shared_frames",
+          "status": "passed",
+          "detail": "9 repeated frames shifted across samples, discrepancy=0, contrast=1.76"
+        },
+        {
+          "check": "time_packing",
+          "status": "passed",
+          "detail": "80 spatial signatures up to channel permutation, gap=0"
+        },
+        {
+          "check": "time_unpacking",
+          "status": "passed",
+          "detail": "Candidate 80-channel exits=5, best decoder signature gap=0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "First projection VJP touches 10/10 frames, other-sample max=0"
+        },
+        {
+          "check": "decoder_frame_locality",
+          "status": "passed",
+          "detail": "One output frame touches 1/20 decoder input rows"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "6/6 complete kernel sets, controlled shared-input gap=0"
+        },
+        {
+          "check": "group_sparsity",
+          "status": "passed",
+          "detail": "Paired bottleneck impulses, 24 branches, groups=[4], responding output fraction=0.25..0.25"
+        },
+        {
+          "check": "translator_width",
+          "status": "passed",
+          "detail": "Projection input widths=[80, 32, 32, 32, 64, 64], observed 32-channel intermediate stages=5/5"
+        },
+        {
+          "check": "serial_depth",
+          "status": "passed",
+          "detail": "Independent bottleneck cuts, serial stages=6, minimum next-stage VJP=2.98, expected 3+3"
+        },
+        {
+          "check": "branch_influence",
+          "status": "passed",
+          "detail": "Local VJP active=24/24, disconnected=0, replacing disconnected branches changed output by 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "All temporal projections fixed, encoder intervention delta=0.448, bypass VJP=2.64, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Deep projections fixed, shallow intervention delta=0.875, nonadjacent VJP=6.46, disconnected=False"
+        }
+      ]
+    },
+    "s04": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "public",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32, shape=(2, 10, 1, 16, 24), max=2.029"
+        },
+        {
+          "check": "batch_independence",
+          "status": "passed",
+          "detail": "Same sequence alone vs paired, relative max=8.05e-08"
+        },
+        {
+          "check": "mse_derivative",
+          "status": "passed",
+          "detail": "External frame-sum mean, AD=4.1717, FD=4.1751,4.1694, relative gap=0.000559"
+        },
+        {
+          "check": "operator_equations",
+          "status": "passed",
+          "detail": "Unfold/fold, centered variance and piecewise activation, checked=103, unavailable=0, max=3.4e-07 at op 99"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=0, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=2, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "shared_frames",
+          "status": "passed",
+          "detail": "9 repeated frames shifted across samples, discrepancy=0, contrast=1.76"
+        },
+        {
+          "check": "time_packing",
+          "status": "passed",
+          "detail": "80 spatial signatures up to channel permutation, gap=0"
+        },
+        {
+          "check": "time_unpacking",
+          "status": "passed",
+          "detail": "Candidate 80-channel exits=5, best decoder signature gap=0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "First projection VJP touches 10/10 frames, other-sample max=0"
+        },
+        {
+          "check": "decoder_frame_locality",
+          "status": "passed",
+          "detail": "One output frame touches 1/20 decoder input rows"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "inconclusive",
+          "detail": "6/6 complete kernel sets, controlled shared-input gap=inf"
+        },
+        {
+          "check": "group_sparsity",
+          "status": "inconclusive",
+          "detail": "Paired bottleneck impulses, 24 branches, groups=[4], responding output fraction=0.25..0.25"
+        },
+        {
+          "check": "translator_width",
+          "status": "passed",
+          "detail": "Projection input widths=[80, 32, 32, 32, 64, 64], observed 32-channel intermediate stages=5/5"
+        },
+        {
+          "check": "serial_depth",
+          "status": "inconclusive",
+          "detail": "Independent bottleneck cuts, serial stages=6, minimum next-stage VJP=2.99, expected 3+3"
+        },
+        {
+          "check": "branch_influence",
+          "status": "passed",
+          "detail": "Local VJP active=24/24, disconnected=0, replacing disconnected branches changed output by 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "All temporal projections fixed, encoder intervention delta=0.448, bypass VJP=2.62, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Deep projections fixed, shallow intervention delta=0.859, nonadjacent VJP=6.46, disconnected=False"
+        }
+      ]
+    },
+    "s05": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "public",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32, shape=(2, 10, 1, 16, 24), max=2.109"
+        },
+        {
+          "check": "batch_independence",
+          "status": "passed",
+          "detail": "Same sequence alone vs paired, relative max=8.01e-08"
+        },
+        {
+          "check": "mse_derivative",
+          "status": "passed",
+          "detail": "External frame-sum mean, AD=4.0095, FD=4.0121,4.0099, relative gap=0.000108"
+        },
+        {
+          "check": "operator_equations",
+          "status": "passed",
+          "detail": "Unfold/fold, centered variance and piecewise activation, checked=67, unavailable=0, max=3.5e-07 at op 63"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=0, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=2, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "shared_frames",
+          "status": "passed",
+          "detail": "9 repeated frames shifted across samples, discrepancy=0, contrast=1.76"
+        },
+        {
+          "check": "time_packing",
+          "status": "passed",
+          "detail": "80 spatial signatures up to channel permutation, gap=0"
+        },
+        {
+          "check": "time_unpacking",
+          "status": "passed",
+          "detail": "Candidate 80-channel exits=2, best decoder signature gap=0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "First projection VJP touches 10/10 frames, other-sample max=0"
+        },
+        {
+          "check": "decoder_frame_locality",
+          "status": "passed",
+          "detail": "One output frame touches 1/20 decoder input rows"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "6/6 complete kernel sets, controlled shared-input gap=0"
+        },
+        {
+          "check": "group_sparsity",
+          "status": "passed",
+          "detail": "Paired bottleneck impulses, 24 branches, groups=[4], responding output fraction=0.25..0.25"
+        },
+        {
+          "check": "translator_width",
+          "status": "passed",
+          "detail": "Projection input widths=[80, 32, 32, 32, 64, 64], observed 32-channel intermediate stages=5/5"
+        },
+        {
+          "check": "serial_depth",
+          "status": "passed",
+          "detail": "Independent bottleneck cuts, serial stages=6, minimum next-stage VJP=2.99, expected 3+3"
+        },
+        {
+          "check": "branch_influence",
+          "status": "passed",
+          "detail": "Local VJP active=24/24, disconnected=0, replacing disconnected branches changed output by 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "All temporal projections fixed, encoder intervention delta=0.448, bypass VJP=2.62, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Deep projections fixed, shallow intervention delta=0.875, nonadjacent VJP=6.46, disconnected=False"
+        }
+      ]
+    },
+    "s06": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "public",
+          "status": "passed",
+          "detail": "B=1,2 finite CPU float32, shape=(2, 10, 1, 16, 24), max=2.109"
+        },
+        {
+          "check": "batch_independence",
+          "status": "passed",
+          "detail": "Same sequence alone vs paired, relative max=8.01e-08"
+        },
+        {
+          "check": "mse_derivative",
+          "status": "passed",
+          "detail": "External frame-sum mean, AD=3.9277, FD=3.9287,3.9278, relative gap=2.44e-05"
+        },
+        {
+          "check": "operator_equations",
+          "status": "passed",
+          "detail": "Unfold/fold, centered variance and piecewise activation, checked=103, unavailable=0, max=3.5e-07 at op 99"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=0, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "Conv→norm→LeakyReLU=4, transposed=2, explicit incompatible norm/activation=False"
+        },
+        {
+          "check": "shared_frames",
+          "status": "passed",
+          "detail": "9 repeated frames shifted across samples, discrepancy=0, contrast=1.76"
+        },
+        {
+          "check": "time_packing",
+          "status": "passed",
+          "detail": "80 spatial signatures up to channel permutation, gap=0"
+        },
+        {
+          "check": "time_unpacking",
+          "status": "passed",
+          "detail": "Candidate 80-channel exits=5, best decoder signature gap=0"
+        },
+        {
+          "check": "time_mixing",
+          "status": "passed",
+          "detail": "First projection VJP touches 10/10 frames, other-sample max=0"
+        },
+        {
+          "check": "decoder_frame_locality",
+          "status": "passed",
+          "detail": "One output frame touches 1/20 decoder input rows"
+        },
+        {
+          "check": "parallel_scales",
+          "status": "passed",
+          "detail": "6/6 complete kernel sets, controlled shared-input gap=0"
+        },
+        {
+          "check": "group_sparsity",
+          "status": "passed",
+          "detail": "Paired bottleneck impulses, 24 branches, groups=[4], responding output fraction=0.25..0.25"
+        },
+        {
+          "check": "translator_width",
+          "status": "passed",
+          "detail": "Projection input widths=[80, 32, 32, 32, 64, 64], observed 32-channel intermediate stages=5/5"
+        },
+        {
+          "check": "serial_depth",
+          "status": "passed",
+          "detail": "Independent bottleneck cuts, serial stages=6, minimum next-stage VJP=2.99, expected 3+3"
+        },
+        {
+          "check": "branch_influence",
+          "status": "passed",
+          "detail": "Local VJP active=24/24, disconnected=0, replacing disconnected branches changed output by 0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "All temporal projections fixed, encoder intervention delta=0.448, bypass VJP=2.62, disconnected=False"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "Deep projections fixed, shallow intervention delta=0.875, nonadjacent VJP=5.94, disconnected=False"
+        }
+      ]
+    }
+  }
+}

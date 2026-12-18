@@ -6,6 +6,9 @@
 /examples/reproducebench/*/verification_api.json -text
 /evidence/auto_verification/** -text
 /evidence/transfer_blind/** -text
+/evidence/verification_upgrade/** -text
+/verifier_design.py -text
+/verifier_quality.py -text
 /model_call.py -text
 /paper_analysis.py -text
 /task_input.py -text

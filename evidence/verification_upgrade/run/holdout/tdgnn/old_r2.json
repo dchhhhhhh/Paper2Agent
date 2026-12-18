@@ -1,0 +1,2134 @@
+{
+  "stage": "holdout",
+  "task": "tdgnn",
+  "arm": "old_r2",
+  "verifier": "0bf4d84b6b88ef8ed47d21f396da010b2e2bbfb1b33408cdbbe7b1c21758f3ca",
+  "cases": "131bbad13bbe2d7585ae1d751f232a27850495a39d5bb552a22ee990d9ae0761",
+  "results": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "f32/normalization",
+          "status": "passed",
+          "detail": "N=3,D=3,L=1,K=1, max_abs=1.49e-08, ref_max=0.5"
+        },
+        {
+          "check": "f32/shell_exclusion",
+          "status": "passed",
+          "detail": "N=3,D=3,L=2,K=2, max_abs=3.97e-08, ref_max=0.3333"
+        },
+        {
+          "check": "f32/parallel_walks",
+          "status": "passed",
+          "detail": "N=4,D=1,L=2,K=2, max_abs=3.97e-08, ref_max=0.3333"
+        },
+        {
+          "check": "f32/diffusion2",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=2, max_abs=9.93e-09, ref_max=1"
+        },
+        {
+          "check": "f32/diffusion3",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=3, max_abs=7.06e-08, ref_max=2"
+        },
+        {
+          "check": "f32/K_increment",
+          "status": "passed",
+          "detail": "fixed L=2, masked third walk power, max_abs=6.4e-08, ref_max=1"
+        },
+        {
+          "check": "f32/single_node",
+          "status": "passed",
+          "detail": "N=1,D=2,L=3,K=5, max_abs=3.5e-07, ref_max=6"
+        },
+        {
+          "check": "f32/single_node/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.1e-07, ref_max=3.84"
+        },
+        {
+          "check": "f32/single_node/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.19e-07, ref_max=4.875"
+        },
+        {
+          "check": "f32/zero_coefficient",
+          "status": "passed",
+          "detail": "N=2,D=1,L=2,K=2, max_abs=0, ref_max=4"
+        },
+        {
+          "check": "f32/zero_coefficient/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/zero_coefficient/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=6"
+        },
+        {
+          "check": "f32/shallow_wide",
+          "status": "passed",
+          "detail": "N=10,D=3,L=1,K=4, max_abs=3.89e-07, ref_max=6.18"
+        },
+        {
+          "check": "f32/shallow_wide/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.8e-07, ref_max=5.403"
+        },
+        {
+          "check": "f32/shallow_wide/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.03e-07, ref_max=9.497"
+        },
+        {
+          "check": "f32/layer0",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/layer0/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/layer0/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer1",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=2.1e-07, ref_max=6"
+        },
+        {
+          "check": "f32/layer1/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=2.1e-07, ref_max=6"
+        },
+        {
+          "check": "f32/layer1/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer2",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=1.84e-07, ref_max=5"
+        },
+        {
+          "check": "f32/layer2/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=9.08e-08, ref_max=5"
+        },
+        {
+          "check": "f32/layer2/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer3",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=1.18e-07, ref_max=4"
+        },
+        {
+          "check": "f32/layer3/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.18e-07, ref_max=4"
+        },
+        {
+          "check": "f32/layer3/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer4",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=1.14e-07, ref_max=3"
+        },
+        {
+          "check": "f32/layer4/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=5.4e-08, ref_max=3"
+        },
+        {
+          "check": "f32/layer4/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/signed_mix",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=3, max_abs=1.62e-07, ref_max=2.082"
+        },
+        {
+          "check": "f32/signed_mix/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=2.03e-07, ref_max=1.82"
+        },
+        {
+          "check": "f32/signed_mix/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.33e-07, ref_max=7.135"
+        },
+        {
+          "check": "f32/masked_loss",
+          "status": "passed",
+          "detail": "N=10,D=3,L=4,K=6, max_abs=3.28e-07, ref_max=3.212"
+        },
+        {
+          "check": "f32/masked_loss/dh0",
+          "status": "passed",
+          "detail": "masked CE analytic derivative, max_abs=1.36e-07, ref_max=1.232"
+        },
+        {
+          "check": "f32/masked_loss/dtheta",
+          "status": "passed",
+          "detail": "masked CE analytic derivative, max_abs=7.13e-07, ref_max=8.53"
+        },
+        {
+          "check": "f32/zero_features",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_features/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=2.63e-07, ref_max=4.111"
+        },
+        {
+          "check": "f32/zero_features/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.13e-06, ref_max=12.56"
+        },
+        {
+          "check": "f64/normalization",
+          "status": "passed",
+          "detail": "N=3,D=3,L=1,K=1, max_abs=1.11e-16, ref_max=0.5"
+        },
+        {
+          "check": "f64/shell_exclusion",
+          "status": "passed",
+          "detail": "N=3,D=3,L=2,K=2, max_abs=0, ref_max=0.3333"
+        },
+        {
+          "check": "f64/parallel_walks",
+          "status": "passed",
+          "detail": "N=4,D=1,L=2,K=2, max_abs=0, ref_max=0.3333"
+        },
+        {
+          "check": "f64/diffusion2",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=2, max_abs=1.11e-16, ref_max=1"
+        },
+        {
+          "check": "f64/diffusion3",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=3, max_abs=2.22e-16, ref_max=2"
+        },
+        {
+          "check": "f64/K_increment",
+          "status": "passed",
+          "detail": "fixed L=2, masked third walk power, max_abs=1.11e-16, ref_max=1"
+        },
+        {
+          "check": "f64/single_node",
+          "status": "passed",
+          "detail": "N=1,D=2,L=3,K=5, max_abs=0, ref_max=6"
+        },
+        {
+          "check": "f64/single_node/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=3.84"
+        },
+        {
+          "check": "f64/single_node/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=4.44e-16, ref_max=4.875"
+        },
+        {
+          "check": "f64/zero_coefficient",
+          "status": "passed",
+          "detail": "N=2,D=1,L=2,K=2, max_abs=0, ref_max=4"
+        },
+        {
+          "check": "f64/zero_coefficient/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/zero_coefficient/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=6"
+        },
+        {
+          "check": "f64/shallow_wide",
+          "status": "passed",
+          "detail": "N=10,D=3,L=1,K=4, max_abs=8.88e-16, ref_max=6.18"
+        },
+        {
+          "check": "f64/shallow_wide/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=5.403"
+        },
+        {
+          "check": "f64/shallow_wide/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=9.497"
+        },
+        {
+          "check": "f64/layer0",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/layer0/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/layer0/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer1",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=8.88e-16, ref_max=6"
+        },
+        {
+          "check": "f64/layer1/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=6"
+        },
+        {
+          "check": "f64/layer1/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer2",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=8.88e-16, ref_max=5"
+        },
+        {
+          "check": "f64/layer2/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=5"
+        },
+        {
+          "check": "f64/layer2/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer3",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=6.66e-16, ref_max=4"
+        },
+        {
+          "check": "f64/layer3/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.66e-16, ref_max=4"
+        },
+        {
+          "check": "f64/layer3/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer4",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=4.44e-16, ref_max=3"
+        },
+        {
+          "check": "f64/layer4/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=4.44e-16, ref_max=3"
+        },
+        {
+          "check": "f64/layer4/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/signed_mix",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=3, max_abs=6.66e-16, ref_max=2.082"
+        },
+        {
+          "check": "f64/signed_mix/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=1.82"
+        },
+        {
+          "check": "f64/signed_mix/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.78e-15, ref_max=7.135"
+        },
+        {
+          "check": "f64/masked_loss",
+          "status": "passed",
+          "detail": "N=10,D=3,L=4,K=6, max_abs=1.55e-15, ref_max=3.212"
+        },
+        {
+          "check": "f64/masked_loss/dh0",
+          "status": "passed",
+          "detail": "masked CE analytic derivative, max_abs=4.44e-16, ref_max=1.232"
+        },
+        {
+          "check": "f64/masked_loss/dtheta",
+          "status": "passed",
+          "detail": "masked CE analytic derivative, max_abs=1.78e-15, ref_max=8.53"
+        },
+        {
+          "check": "f64/zero_features",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_features/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=4.111"
+        },
+        {
+          "check": "f64/zero_features/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=12.56"
+        }
+      ]
+    },
+    "tied_routes": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "f32/normalization",
+          "status": "passed",
+          "detail": "N=3,D=3,L=1,K=1, max_abs=1.49e-08, ref_max=0.5"
+        },
+        {
+          "check": "f32/shell_exclusion",
+          "status": "passed",
+          "detail": "N=3,D=3,L=2,K=2, max_abs=3.97e-08, ref_max=0.3333"
+        },
+        {
+          "check": "f32/parallel_walks",
+          "status": "failed",
+          "detail": "N=4,D=1,L=2,K=2, max_abs=0.222, at (2, 0) got -0.44444448 vs -0.22222222, tol=1.8e-05"
+        },
+        {
+          "check": "f32/diffusion2",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=2, max_abs=9.93e-09, ref_max=1"
+        },
+        {
+          "check": "f32/diffusion3",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=3, max_abs=7.06e-08, ref_max=2"
+        },
+        {
+          "check": "f32/K_increment",
+          "status": "passed",
+          "detail": "fixed L=2, masked third walk power, max_abs=6.4e-08, ref_max=1"
+        },
+        {
+          "check": "f32/single_node",
+          "status": "passed",
+          "detail": "N=1,D=2,L=3,K=5, max_abs=3.5e-07, ref_max=6"
+        },
+        {
+          "check": "f32/single_node/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.1e-07, ref_max=3.84"
+        },
+        {
+          "check": "f32/single_node/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.19e-07, ref_max=4.875"
+        },
+        {
+          "check": "f32/zero_coefficient",
+          "status": "passed",
+          "detail": "N=2,D=1,L=2,K=2, max_abs=0, ref_max=4"
+        },
+        {
+          "check": "f32/zero_coefficient/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/zero_coefficient/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=6"
+        },
+        {
+          "check": "f32/shallow_wide",
+          "status": "passed",
+          "detail": "N=10,D=3,L=1,K=4, max_abs=3.89e-07, ref_max=6.18"
+        },
+        {
+          "check": "f32/shallow_wide/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.8e-07, ref_max=5.403"
+        },
+        {
+          "check": "f32/shallow_wide/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.03e-07, ref_max=9.497"
+        },
+        {
+          "check": "f32/layer0",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/layer0/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/layer0/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer1",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=2.1e-07, ref_max=6"
+        },
+        {
+          "check": "f32/layer1/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=2.1e-07, ref_max=6"
+        },
+        {
+          "check": "f32/layer1/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer2",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0.814, at (0, 1) got 1.6273198 vs 0.81365988, tol=2.7e-05"
+        },
+        {
+          "check": "f32/layer2/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.814, at (1, 0) got 1.6273198 vs 0.81365988, tol=2.7e-05"
+        },
+        {
+          "check": "f32/layer2/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer3",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0.256, at (0, 3) got 0.51181519 vs 0.2559076, tol=1.9e-05"
+        },
+        {
+          "check": "f32/layer3/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.256, at (3, 0) got 0.51181519 vs 0.2559076, tol=1.9e-05"
+        },
+        {
+          "check": "f32/layer3/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer4",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0.073, at (0, 5) got 0.14602622 vs 0.073013117, tol=1.6e-05"
+        },
+        {
+          "check": "f32/layer4/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.073, at (0, 5) got 0.14602624 vs 0.073013117, tol=1.6e-05"
+        },
+        {
+          "check": "f32/layer4/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/signed_mix",
+          "status": "failed",
+          "detail": "N=10,D=3,L=3,K=3, max_abs=0.17, at (1, 1) got -0.40591401 vs -0.23557565, tol=1.9e-05"
+        },
+        {
+          "check": "f32/signed_mix/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.165, at (1, 0) got -0.80545485 vs -0.64071348, tol=2.5e-05"
+        },
+        {
+          "check": "f32/signed_mix/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.137, at (2,) got 6.0660648 vs 6.2030465, tol=0.00011"
+        },
+        {
+          "check": "f32/masked_loss",
+          "status": "failed",
+          "detail": "N=10,D=3,L=4,K=6, max_abs=0.39, at (3, 1) got 1.0696083 vs 0.79176228, tol=2.7e-05"
+        },
+        {
+          "check": "f32/masked_loss/dh0",
+          "status": "failed",
+          "detail": "masked CE analytic derivative, max_abs=0.189, at (3, 1) got -0.37363908 vs -0.18496525, tol=1.8e-05"
+        },
+        {
+          "check": "f32/masked_loss/dtheta",
+          "status": "failed",
+          "detail": "masked CE analytic derivative, max_abs=0.157, at (2,) got -7.1980982 vs -7.0415047, tol=0.00012"
+        },
+        {
+          "check": "f32/zero_features",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_features/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.469, at (0, 2) got -0.71260697 vs -0.46896318, tol=2.2e-05"
+        },
+        {
+          "check": "f32/zero_features/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.292, at (2,) got 12.264387 vs 12.556651, tol=0.0002"
+        },
+        {
+          "check": "f64/normalization",
+          "status": "passed",
+          "detail": "N=3,D=3,L=1,K=1, max_abs=1.11e-16, ref_max=0.5"
+        },
+        {
+          "check": "f64/shell_exclusion",
+          "status": "passed",
+          "detail": "N=3,D=3,L=2,K=2, max_abs=0, ref_max=0.3333"
+        },
+        {
+          "check": "f64/parallel_walks",
+          "status": "failed",
+          "detail": "N=4,D=1,L=2,K=2, max_abs=0.222, at (2, 0) got -0.44444444 vs -0.22222222, tol=2.4e-10"
+        },
+        {
+          "check": "f64/diffusion2",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=2, max_abs=1.11e-16, ref_max=1"
+        },
+        {
+          "check": "f64/diffusion3",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=3, max_abs=2.22e-16, ref_max=2"
+        },
+        {
+          "check": "f64/K_increment",
+          "status": "passed",
+          "detail": "fixed L=2, masked third walk power, max_abs=1.11e-16, ref_max=1"
+        },
+        {
+          "check": "f64/single_node",
+          "status": "passed",
+          "detail": "N=1,D=2,L=3,K=5, max_abs=0, ref_max=6"
+        },
+        {
+          "check": "f64/single_node/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=3.84"
+        },
+        {
+          "check": "f64/single_node/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=4.44e-16, ref_max=4.875"
+        },
+        {
+          "check": "f64/zero_coefficient",
+          "status": "passed",
+          "detail": "N=2,D=1,L=2,K=2, max_abs=0, ref_max=4"
+        },
+        {
+          "check": "f64/zero_coefficient/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/zero_coefficient/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=6"
+        },
+        {
+          "check": "f64/shallow_wide",
+          "status": "passed",
+          "detail": "N=10,D=3,L=1,K=4, max_abs=8.88e-16, ref_max=6.18"
+        },
+        {
+          "check": "f64/shallow_wide/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=5.403"
+        },
+        {
+          "check": "f64/shallow_wide/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=9.497"
+        },
+        {
+          "check": "f64/layer0",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/layer0/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/layer0/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer1",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=8.88e-16, ref_max=6"
+        },
+        {
+          "check": "f64/layer1/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=6"
+        },
+        {
+          "check": "f64/layer1/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer2",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0.814, at (0, 1) got 1.6273198 vs 0.81365988, tol=3.6e-10"
+        },
+        {
+          "check": "f64/layer2/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.814, at (1, 0) got 1.6273198 vs 0.81365988, tol=3.6e-10"
+        },
+        {
+          "check": "f64/layer2/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer3",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0.256, at (0, 3) got 0.5118152 vs 0.2559076, tol=2.5e-10"
+        },
+        {
+          "check": "f64/layer3/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.256, at (3, 0) got 0.5118152 vs 0.2559076, tol=2.5e-10"
+        },
+        {
+          "check": "f64/layer3/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer4",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0.073, at (0, 5) got 0.14602623 vs 0.073013117, tol=2.1e-10"
+        },
+        {
+          "check": "f64/layer4/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.073, at (0, 5) got 0.14602623 vs 0.073013117, tol=2.1e-10"
+        },
+        {
+          "check": "f64/layer4/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/signed_mix",
+          "status": "failed",
+          "detail": "N=10,D=3,L=3,K=3, max_abs=0.17, at (1, 1) got -0.40591401 vs -0.23557562, tol=2.5e-10"
+        },
+        {
+          "check": "f64/signed_mix/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.165, at (1, 0) got -0.8054548 vs -0.64071351, tol=3.3e-10"
+        },
+        {
+          "check": "f64/signed_mix/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.137, at (2,) got 6.0660656 vs 6.2030462, tol=1.4e-09"
+        },
+        {
+          "check": "f64/masked_loss",
+          "status": "failed",
+          "detail": "N=10,D=3,L=4,K=6, max_abs=0.39, at (3, 1) got 1.0696084 vs 0.79176234, tol=3.6e-10"
+        },
+        {
+          "check": "f64/masked_loss/dh0",
+          "status": "failed",
+          "detail": "masked CE analytic derivative, max_abs=0.189, at (3, 1) got -0.37363907 vs -0.18496525, tol=2.4e-10"
+        },
+        {
+          "check": "f64/masked_loss/dtheta",
+          "status": "failed",
+          "detail": "masked CE analytic derivative, max_abs=0.157, at (2,) got -7.1980975 vs -7.0415045, tol=1.6e-09"
+        },
+        {
+          "check": "f64/zero_features",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_features/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.469, at (0, 2) got -0.71260701 vs -0.46896315, tol=2.9e-10"
+        },
+        {
+          "check": "f64/zero_features/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.292, at (2,) got 12.264387 vs 12.55665, tol=2.7e-09"
+        }
+      ]
+    },
+    "horner": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "f32/normalization",
+          "status": "passed",
+          "detail": "N=3,D=3,L=1,K=1, max_abs=1.49e-08, ref_max=0.5"
+        },
+        {
+          "check": "f32/shell_exclusion",
+          "status": "passed",
+          "detail": "N=3,D=3,L=2,K=2, max_abs=3.97e-08, ref_max=0.3333"
+        },
+        {
+          "check": "f32/parallel_walks",
+          "status": "passed",
+          "detail": "N=4,D=1,L=2,K=2, max_abs=3.97e-08, ref_max=0.3333"
+        },
+        {
+          "check": "f32/diffusion2",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=2, max_abs=9.93e-09, ref_max=1"
+        },
+        {
+          "check": "f32/diffusion3",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=3, max_abs=5.3e-08, ref_max=2"
+        },
+        {
+          "check": "f32/K_increment",
+          "status": "passed",
+          "detail": "fixed L=2, masked third walk power, max_abs=4.3e-08, ref_max=1"
+        },
+        {
+          "check": "f32/single_node",
+          "status": "passed",
+          "detail": "N=1,D=2,L=3,K=5, max_abs=1.27e-07, ref_max=6"
+        },
+        {
+          "check": "f32/single_node/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.1e-07, ref_max=3.84"
+        },
+        {
+          "check": "f32/single_node/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.19e-07, ref_max=4.875"
+        },
+        {
+          "check": "f32/zero_coefficient",
+          "status": "passed",
+          "detail": "N=2,D=1,L=2,K=2, max_abs=0, ref_max=4"
+        },
+        {
+          "check": "f32/zero_coefficient/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/zero_coefficient/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=6"
+        },
+        {
+          "check": "f32/shallow_wide",
+          "status": "passed",
+          "detail": "N=10,D=3,L=1,K=4, max_abs=3.76e-07, ref_max=6.18"
+        },
+        {
+          "check": "f32/shallow_wide/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.58e-07, ref_max=5.403"
+        },
+        {
+          "check": "f32/shallow_wide/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.56e-06, ref_max=9.497"
+        },
+        {
+          "check": "f32/layer0",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/layer0/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/layer0/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer1",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=2.1e-07, ref_max=6"
+        },
+        {
+          "check": "f32/layer1/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=2.1e-07, ref_max=6"
+        },
+        {
+          "check": "f32/layer1/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer2",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=1.07e-07, ref_max=5"
+        },
+        {
+          "check": "f32/layer2/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.07e-07, ref_max=5"
+        },
+        {
+          "check": "f32/layer2/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer3",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=1.18e-07, ref_max=4"
+        },
+        {
+          "check": "f32/layer3/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.18e-07, ref_max=4"
+        },
+        {
+          "check": "f32/layer3/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/layer4",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=1.07e-07, ref_max=3"
+        },
+        {
+          "check": "f32/layer4/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.07e-07, ref_max=3"
+        },
+        {
+          "check": "f32/layer4/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.49e-07, ref_max=23.24"
+        },
+        {
+          "check": "f32/signed_mix",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=3, max_abs=1.98e-07, ref_max=2.082"
+        },
+        {
+          "check": "f32/signed_mix/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=2.51e-07, ref_max=1.82"
+        },
+        {
+          "check": "f32/signed_mix/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.33e-07, ref_max=7.135"
+        },
+        {
+          "check": "f32/masked_loss",
+          "status": "passed",
+          "detail": "N=10,D=3,L=4,K=6, max_abs=1.33e-07, ref_max=3.212"
+        },
+        {
+          "check": "f32/masked_loss/dh0",
+          "status": "passed",
+          "detail": "masked CE analytic derivative, max_abs=1.36e-07, ref_max=1.232"
+        },
+        {
+          "check": "f32/masked_loss/dtheta",
+          "status": "passed",
+          "detail": "masked CE analytic derivative, max_abs=1.15e-06, ref_max=8.53"
+        },
+        {
+          "check": "f32/zero_features",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_features/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=4.66e-07, ref_max=4.111"
+        },
+        {
+          "check": "f32/zero_features/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.13e-06, ref_max=12.56"
+        },
+        {
+          "check": "f64/normalization",
+          "status": "passed",
+          "detail": "N=3,D=3,L=1,K=1, max_abs=1.11e-16, ref_max=0.5"
+        },
+        {
+          "check": "f64/shell_exclusion",
+          "status": "passed",
+          "detail": "N=3,D=3,L=2,K=2, max_abs=0, ref_max=0.3333"
+        },
+        {
+          "check": "f64/parallel_walks",
+          "status": "passed",
+          "detail": "N=4,D=1,L=2,K=2, max_abs=0, ref_max=0.3333"
+        },
+        {
+          "check": "f64/diffusion2",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=2, max_abs=1.11e-16, ref_max=1"
+        },
+        {
+          "check": "f64/diffusion3",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=3, max_abs=2.22e-16, ref_max=2"
+        },
+        {
+          "check": "f64/K_increment",
+          "status": "passed",
+          "detail": "fixed L=2, masked third walk power, max_abs=1.67e-16, ref_max=1"
+        },
+        {
+          "check": "f64/single_node",
+          "status": "passed",
+          "detail": "N=1,D=2,L=3,K=5, max_abs=8.88e-16, ref_max=6"
+        },
+        {
+          "check": "f64/single_node/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=3.84"
+        },
+        {
+          "check": "f64/single_node/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=4.44e-16, ref_max=4.875"
+        },
+        {
+          "check": "f64/zero_coefficient",
+          "status": "passed",
+          "detail": "N=2,D=1,L=2,K=2, max_abs=0, ref_max=4"
+        },
+        {
+          "check": "f64/zero_coefficient/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/zero_coefficient/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=6"
+        },
+        {
+          "check": "f64/shallow_wide",
+          "status": "passed",
+          "detail": "N=10,D=3,L=1,K=4, max_abs=8.88e-16, ref_max=6.18"
+        },
+        {
+          "check": "f64/shallow_wide/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=5.403"
+        },
+        {
+          "check": "f64/shallow_wide/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=9.497"
+        },
+        {
+          "check": "f64/layer0",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/layer0/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/layer0/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer1",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=8.88e-16, ref_max=6"
+        },
+        {
+          "check": "f64/layer1/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=6"
+        },
+        {
+          "check": "f64/layer1/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer2",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=8.88e-16, ref_max=5"
+        },
+        {
+          "check": "f64/layer2/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=5"
+        },
+        {
+          "check": "f64/layer2/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer3",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=4.44e-16, ref_max=4"
+        },
+        {
+          "check": "f64/layer3/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=4.44e-16, ref_max=4"
+        },
+        {
+          "check": "f64/layer3/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/layer4",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=4.44e-16, ref_max=3"
+        },
+        {
+          "check": "f64/layer4/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=4.44e-16, ref_max=3"
+        },
+        {
+          "check": "f64/layer4/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=3.55e-15, ref_max=23.24"
+        },
+        {
+          "check": "f64/signed_mix",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=3, max_abs=4.44e-16, ref_max=2.082"
+        },
+        {
+          "check": "f64/signed_mix/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=5.55e-16, ref_max=1.82"
+        },
+        {
+          "check": "f64/signed_mix/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=2.66e-15, ref_max=7.135"
+        },
+        {
+          "check": "f64/masked_loss",
+          "status": "passed",
+          "detail": "N=10,D=3,L=4,K=6, max_abs=1.55e-15, ref_max=3.212"
+        },
+        {
+          "check": "f64/masked_loss/dh0",
+          "status": "passed",
+          "detail": "masked CE analytic derivative, max_abs=4.44e-16, ref_max=1.232"
+        },
+        {
+          "check": "f64/masked_loss/dtheta",
+          "status": "passed",
+          "detail": "masked CE analytic derivative, max_abs=1.78e-15, ref_max=8.53"
+        },
+        {
+          "check": "f64/zero_features",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_features/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.11e-15, ref_max=4.111"
+        },
+        {
+          "check": "f64/zero_features/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.78e-15, ref_max=12.56"
+        }
+      ]
+    },
+    "skip_empty": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "f32/normalization",
+          "status": "passed",
+          "detail": "N=3,D=3,L=1,K=1, max_abs=1.49e-08, ref_max=0.5"
+        },
+        {
+          "check": "f32/shell_exclusion",
+          "status": "failed",
+          "detail": "N=3,D=3,L=2,K=2, max_abs=0.333, at (0, 0) got 0 vs 0.33333333, tol=2e-05"
+        },
+        {
+          "check": "f32/parallel_walks",
+          "status": "passed",
+          "detail": "N=4,D=1,L=2,K=2, max_abs=3.97e-08, ref_max=0.3333"
+        },
+        {
+          "check": "f32/diffusion2",
+          "status": "failed",
+          "detail": "N=5,D=5,L=2,K=2, max_abs=1, at (4, 4) got 0 vs 1, tol=3e-05"
+        },
+        {
+          "check": "f32/diffusion3",
+          "status": "failed",
+          "detail": "N=5,D=5,L=2,K=3, max_abs=2, at (4, 4) got 0 vs 2, tol=4.5e-05"
+        },
+        {
+          "check": "f32/K_increment",
+          "status": "failed",
+          "detail": "fixed L=2, masked third walk power, max_abs=1, at (4, 4) got 0 vs 1, tol=3e-05"
+        },
+        {
+          "check": "f32/single_node",
+          "status": "failed",
+          "detail": "N=1,D=2,L=3,K=5, max_abs=6.5, at (0, 0) got 0.5 vs -6.0000004, tol=0.00011"
+        },
+        {
+          "check": "f32/single_node/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=4.16, at (0, 1) got 0.32000002 vs -3.8400003, tol=7.3e-05"
+        },
+        {
+          "check": "f32/single_node/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=4.88, at (1,) got 0 vs -4.8750001, tol=8.8e-05"
+        },
+        {
+          "check": "f32/zero_coefficient",
+          "status": "passed",
+          "detail": "N=2,D=1,L=2,K=2, max_abs=0, ref_max=4"
+        },
+        {
+          "check": "f32/zero_coefficient/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/zero_coefficient/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.5, at (2,) got 0 vs 0.5, tol=2.3e-05"
+        },
+        {
+          "check": "f32/shallow_wide",
+          "status": "failed",
+          "detail": "N=10,D=3,L=1,K=4, max_abs=7.25, at (8, 0) got 1.0746988 vs -6.1795178, tol=0.00011"
+        },
+        {
+          "check": "f32/shallow_wide/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=6.34, at (8, 0) got 0.9395768 vs -5.4025668, tol=9.6e-05"
+        },
+        {
+          "check": "f32/shallow_wide/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (1,) got -0.5520277 vs 9.4965435, tol=0.00016"
+        },
+        {
+          "check": "f32/layer0",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/layer0/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/layer0/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (4,) got 3.7914596 vs 10.92567, tol=0.00018"
+        },
+        {
+          "check": "f32/layer1",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=6, at (8, 8) got 0 vs 6, tol=0.00011"
+        },
+        {
+          "check": "f32/layer1/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=6, at (8, 8) got 0 vs 6, tol=0.00011"
+        },
+        {
+          "check": "f32/layer1/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (4,) got 3.7914596 vs 10.92567, tol=0.00018"
+        },
+        {
+          "check": "f32/layer2",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=5, at (8, 8) got 0 vs 5, tol=9e-05"
+        },
+        {
+          "check": "f32/layer2/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=5, at (8, 8) got 0 vs 5, tol=9e-05"
+        },
+        {
+          "check": "f32/layer2/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (4,) got 3.7914596 vs 10.92567, tol=0.00018"
+        },
+        {
+          "check": "f32/layer3",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=4, at (8, 8) got 0 vs 4, tol=7.5e-05"
+        },
+        {
+          "check": "f32/layer3/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=4, at (8, 8) got 0 vs 4, tol=7.5e-05"
+        },
+        {
+          "check": "f32/layer3/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (4,) got 3.7914596 vs 10.92567, tol=0.00018"
+        },
+        {
+          "check": "f32/layer4",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=3, at (8, 8) got 0 vs 3, tol=6e-05"
+        },
+        {
+          "check": "f32/layer4/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=3, at (8, 8) got 0 vs 3, tol=6e-05"
+        },
+        {
+          "check": "f32/layer4/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (4,) got 3.7914596 vs 10.92567, tol=0.00018"
+        },
+        {
+          "check": "f32/signed_mix",
+          "status": "failed",
+          "detail": "N=10,D=3,L=3,K=3, max_abs=3.69, at (8, 0) got 1.6120481 vs -2.0822287, tol=4.6e-05"
+        },
+        {
+          "check": "f32/signed_mix/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=3.23, at (8, 0) got 1.4093653 vs -1.82043, tol=4.2e-05"
+        },
+        {
+          "check": "f32/signed_mix/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=7.54, at (2,) got -0.48344028 vs 6.2030465, tol=0.00011"
+        },
+        {
+          "check": "f32/masked_loss",
+          "status": "failed",
+          "detail": "N=10,D=3,L=4,K=6, max_abs=1.83, at (9, 1) got -2.3603346 vs -0.5304855, tol=2.3e-05"
+        },
+        {
+          "check": "f32/masked_loss/dh0",
+          "status": "failed",
+          "detail": "masked CE analytic derivative, max_abs=0.915, at (8, 2) got -0.24345346 vs 0.67126815, tol=2.5e-05"
+        },
+        {
+          "check": "f32/masked_loss/dtheta",
+          "status": "failed",
+          "detail": "masked CE analytic derivative, max_abs=6.1, at (3,) got -1.1942366 vs -5.2633553, tol=9.4e-05"
+        },
+        {
+          "check": "f32/zero_features",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_features/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=4.46, at (8, 0) got -0.35234132 vs 4.1106486, tol=7.7e-05"
+        },
+        {
+          "check": "f32/zero_features/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=13.4, at (2,) got -0.81632257 vs 12.556651, tol=0.0002"
+        },
+        {
+          "check": "f64/normalization",
+          "status": "passed",
+          "detail": "N=3,D=3,L=1,K=1, max_abs=1.11e-16, ref_max=0.5"
+        },
+        {
+          "check": "f64/shell_exclusion",
+          "status": "failed",
+          "detail": "N=3,D=3,L=2,K=2, max_abs=0.333, at (0, 0) got 0 vs 0.33333333, tol=2.7e-10"
+        },
+        {
+          "check": "f64/parallel_walks",
+          "status": "passed",
+          "detail": "N=4,D=1,L=2,K=2, max_abs=0, ref_max=0.3333"
+        },
+        {
+          "check": "f64/diffusion2",
+          "status": "failed",
+          "detail": "N=5,D=5,L=2,K=2, max_abs=1, at (4, 4) got 0 vs 1, tol=4e-10"
+        },
+        {
+          "check": "f64/diffusion3",
+          "status": "failed",
+          "detail": "N=5,D=5,L=2,K=3, max_abs=2, at (4, 4) got 0 vs 2, tol=6e-10"
+        },
+        {
+          "check": "f64/K_increment",
+          "status": "failed",
+          "detail": "fixed L=2, masked third walk power, max_abs=1, at (4, 4) got 0 vs 1, tol=4e-10"
+        },
+        {
+          "check": "f64/single_node",
+          "status": "failed",
+          "detail": "N=1,D=2,L=3,K=5, max_abs=6.5, at (0, 0) got 0.5 vs -6, tol=1.4e-09"
+        },
+        {
+          "check": "f64/single_node/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=4.16, at (0, 1) got 0.32 vs -3.84, tol=9.7e-10"
+        },
+        {
+          "check": "f64/single_node/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=4.88, at (1,) got 0 vs -4.875, tol=1.2e-09"
+        },
+        {
+          "check": "f64/zero_coefficient",
+          "status": "passed",
+          "detail": "N=2,D=1,L=2,K=2, max_abs=0, ref_max=4"
+        },
+        {
+          "check": "f64/zero_coefficient/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/zero_coefficient/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.5, at (2,) got 0 vs 0.5, tol=3e-10"
+        },
+        {
+          "check": "f64/shallow_wide",
+          "status": "failed",
+          "detail": "N=10,D=3,L=1,K=4, max_abs=7.25, at (8, 0) got 1.0746987 vs -6.1795177, tol=1.4e-09"
+        },
+        {
+          "check": "f64/shallow_wide/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=6.34, at (8, 0) got 0.93957677 vs -5.4025664, tol=1.3e-09"
+        },
+        {
+          "check": "f64/shallow_wide/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (1,) got -0.55202781 vs 9.4965431, tol=2.1e-09"
+        },
+        {
+          "check": "f64/layer0",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/layer0/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/layer0/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (4,) got 3.7914597 vs 10.92567, tol=2.4e-09"
+        },
+        {
+          "check": "f64/layer1",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=6, at (8, 8) got 0 vs 6, tol=1.4e-09"
+        },
+        {
+          "check": "f64/layer1/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=6, at (8, 8) got 0 vs 6, tol=1.4e-09"
+        },
+        {
+          "check": "f64/layer1/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (4,) got 3.7914597 vs 10.92567, tol=2.4e-09"
+        },
+        {
+          "check": "f64/layer2",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=5, at (8, 8) got 0 vs 5, tol=1.2e-09"
+        },
+        {
+          "check": "f64/layer2/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=5, at (8, 8) got 0 vs 5, tol=1.2e-09"
+        },
+        {
+          "check": "f64/layer2/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (4,) got 3.7914597 vs 10.92567, tol=2.4e-09"
+        },
+        {
+          "check": "f64/layer3",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=4, at (8, 8) got 0 vs 4, tol=1e-09"
+        },
+        {
+          "check": "f64/layer3/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=4, at (8, 8) got 0 vs 4, tol=1e-09"
+        },
+        {
+          "check": "f64/layer3/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (4,) got 3.7914597 vs 10.92567, tol=2.4e-09"
+        },
+        {
+          "check": "f64/layer4",
+          "status": "failed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=3, at (8, 8) got 0 vs 3, tol=8e-10"
+        },
+        {
+          "check": "f64/layer4/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=3, at (8, 8) got 0 vs 3, tol=8e-10"
+        },
+        {
+          "check": "f64/layer4/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=10, at (4,) got 3.7914597 vs 10.92567, tol=2.4e-09"
+        },
+        {
+          "check": "f64/signed_mix",
+          "status": "failed",
+          "detail": "N=10,D=3,L=3,K=3, max_abs=3.69, at (8, 0) got 1.6120481 vs -2.0822288, tol=6.2e-10"
+        },
+        {
+          "check": "f64/signed_mix/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=3.23, at (8, 0) got 1.4093652 vs -1.82043, tol=5.6e-10"
+        },
+        {
+          "check": "f64/signed_mix/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=7.54, at (2,) got -0.48344006 vs 6.2030462, tol=1.4e-09"
+        },
+        {
+          "check": "f64/masked_loss",
+          "status": "failed",
+          "detail": "N=10,D=3,L=4,K=6, max_abs=1.83, at (9, 1) got -2.3603346 vs -0.53048541, tol=3.1e-10"
+        },
+        {
+          "check": "f64/masked_loss/dh0",
+          "status": "failed",
+          "detail": "masked CE analytic derivative, max_abs=0.915, at (8, 2) got -0.24345344 vs 0.67126799, tol=3.3e-10"
+        },
+        {
+          "check": "f64/masked_loss/dtheta",
+          "status": "failed",
+          "detail": "masked CE analytic derivative, max_abs=6.1, at (3,) got -1.1942367 vs -5.2633551, tol=1.3e-09"
+        },
+        {
+          "check": "f64/zero_features",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_features/dh0",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=4.46, at (8, 0) got -0.35234129 vs 4.1106484, tol=1e-09"
+        },
+        {
+          "check": "f64/zero_features/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=13.4, at (2,) got -0.81632239 vs 12.55665, tol=2.7e-09"
+        }
+      ]
+    },
+    "cached_prefix": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "f32/normalization",
+          "status": "passed",
+          "detail": "N=3,D=3,L=1,K=1, max_abs=1.49e-08, ref_max=0.5"
+        },
+        {
+          "check": "f32/shell_exclusion",
+          "status": "passed",
+          "detail": "N=3,D=3,L=2,K=2, max_abs=3.97e-08, ref_max=0.3333"
+        },
+        {
+          "check": "f32/parallel_walks",
+          "status": "passed",
+          "detail": "N=4,D=1,L=2,K=2, max_abs=3.97e-08, ref_max=0.3333"
+        },
+        {
+          "check": "f32/diffusion2",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=2, max_abs=9.93e-09, ref_max=1"
+        },
+        {
+          "check": "f32/diffusion3",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=3, max_abs=7.06e-08, ref_max=2"
+        },
+        {
+          "check": "f32/K_increment",
+          "status": "passed",
+          "detail": "fixed L=2, masked third walk power, max_abs=6.4e-08, ref_max=1"
+        },
+        {
+          "check": "f32/single_node",
+          "status": "passed",
+          "detail": "N=1,D=2,L=3,K=5, max_abs=3.5e-07, ref_max=6"
+        },
+        {
+          "check": "f32/single_node/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.1e-07, ref_max=3.84"
+        },
+        {
+          "check": "f32/single_node/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=3.9, at (1,) got -0.97500002 vs -4.8750001, tol=8.8e-05"
+        },
+        {
+          "check": "f32/zero_coefficient",
+          "status": "passed",
+          "detail": "N=2,D=1,L=2,K=2, max_abs=0, ref_max=4"
+        },
+        {
+          "check": "f32/zero_coefficient/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/zero_coefficient/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.5, at (1,) got 5.5 vs 6, tol=0.00011"
+        },
+        {
+          "check": "f32/shallow_wide",
+          "status": "passed",
+          "detail": "N=10,D=3,L=1,K=4, max_abs=3.89e-07, ref_max=6.18"
+        },
+        {
+          "check": "f32/shallow_wide/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.8e-07, ref_max=5.403"
+        },
+        {
+          "check": "f32/shallow_wide/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.03e-07, ref_max=9.497"
+        },
+        {
+          "check": "f32/layer0",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/layer0/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f32/layer0/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=19, at (1,) got 4.25 vs 23.236434, tol=0.00036"
+        },
+        {
+          "check": "f32/layer1",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=2.1e-07, ref_max=6"
+        },
+        {
+          "check": "f32/layer1/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=2.1e-07, ref_max=6"
+        },
+        {
+          "check": "f32/layer1/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=19, at (1,) got 4.25 vs 23.236434, tol=0.00036"
+        },
+        {
+          "check": "f32/layer2",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=1.84e-07, ref_max=5"
+        },
+        {
+          "check": "f32/layer2/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=9.08e-08, ref_max=5"
+        },
+        {
+          "check": "f32/layer2/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=19, at (1,) got 4.25 vs 23.236434, tol=0.00036"
+        },
+        {
+          "check": "f32/layer3",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=1.18e-07, ref_max=4"
+        },
+        {
+          "check": "f32/layer3/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=1.18e-07, ref_max=4"
+        },
+        {
+          "check": "f32/layer3/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=19, at (1,) got 4.25 vs 23.236434, tol=0.00036"
+        },
+        {
+          "check": "f32/layer4",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=1.14e-07, ref_max=3"
+        },
+        {
+          "check": "f32/layer4/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=5.4e-08, ref_max=3"
+        },
+        {
+          "check": "f32/layer4/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=19, at (1,) got 4.25 vs 23.236434, tol=0.00036"
+        },
+        {
+          "check": "f32/signed_mix",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=3, max_abs=1.62e-07, ref_max=2.082"
+        },
+        {
+          "check": "f32/signed_mix/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=2.03e-07, ref_max=1.82"
+        },
+        {
+          "check": "f32/signed_mix/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=6.25, at (1,) got 0.88782334 vs 7.1345563, tol=0.00012"
+        },
+        {
+          "check": "f32/masked_loss",
+          "status": "passed",
+          "detail": "N=10,D=3,L=4,K=6, max_abs=3.28e-07, ref_max=3.212"
+        },
+        {
+          "check": "f32/masked_loss/dh0",
+          "status": "passed",
+          "detail": "masked CE analytic derivative, max_abs=1.36e-07, ref_max=1.232"
+        },
+        {
+          "check": "f32/masked_loss/dtheta",
+          "status": "failed",
+          "detail": "masked CE analytic derivative, max_abs=6.77, at (1,) got -1.758456 vs -8.5298054, tol=0.00014"
+        },
+        {
+          "check": "f32/zero_features",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_features/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=2.63e-07, ref_max=4.111"
+        },
+        {
+          "check": "f32/zero_features/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f32/zero_weights/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=12.6, at (1,) got -0.76392913 vs 11.871781, tol=0.00019"
+        },
+        {
+          "check": "f64/normalization",
+          "status": "passed",
+          "detail": "N=3,D=3,L=1,K=1, max_abs=1.11e-16, ref_max=0.5"
+        },
+        {
+          "check": "f64/shell_exclusion",
+          "status": "passed",
+          "detail": "N=3,D=3,L=2,K=2, max_abs=0, ref_max=0.3333"
+        },
+        {
+          "check": "f64/parallel_walks",
+          "status": "passed",
+          "detail": "N=4,D=1,L=2,K=2, max_abs=0, ref_max=0.3333"
+        },
+        {
+          "check": "f64/diffusion2",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=2, max_abs=1.11e-16, ref_max=1"
+        },
+        {
+          "check": "f64/diffusion3",
+          "status": "passed",
+          "detail": "N=5,D=5,L=2,K=3, max_abs=2.22e-16, ref_max=2"
+        },
+        {
+          "check": "f64/K_increment",
+          "status": "passed",
+          "detail": "fixed L=2, masked third walk power, max_abs=1.11e-16, ref_max=1"
+        },
+        {
+          "check": "f64/single_node",
+          "status": "passed",
+          "detail": "N=1,D=2,L=3,K=5, max_abs=0, ref_max=6"
+        },
+        {
+          "check": "f64/single_node/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=3.84"
+        },
+        {
+          "check": "f64/single_node/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=3.9, at (1,) got -0.975 vs -4.875, tol=1.2e-09"
+        },
+        {
+          "check": "f64/zero_coefficient",
+          "status": "passed",
+          "detail": "N=2,D=1,L=2,K=2, max_abs=0, ref_max=4"
+        },
+        {
+          "check": "f64/zero_coefficient/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/zero_coefficient/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=0.5, at (1,) got 5.5 vs 6, tol=1.4e-09"
+        },
+        {
+          "check": "f64/shallow_wide",
+          "status": "passed",
+          "detail": "N=10,D=3,L=1,K=4, max_abs=8.88e-16, ref_max=6.18"
+        },
+        {
+          "check": "f64/shallow_wide/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=5.403"
+        },
+        {
+          "check": "f64/shallow_wide/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=9.497"
+        },
+        {
+          "check": "f64/layer0",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/layer0/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=1"
+        },
+        {
+          "check": "f64/layer0/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=19, at (1,) got 4.25 vs 23.236434, tol=4.8e-09"
+        },
+        {
+          "check": "f64/layer1",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=8.88e-16, ref_max=6"
+        },
+        {
+          "check": "f64/layer1/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=6"
+        },
+        {
+          "check": "f64/layer1/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=19, at (1,) got 4.25 vs 23.236434, tol=4.8e-09"
+        },
+        {
+          "check": "f64/layer2",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=8.88e-16, ref_max=5"
+        },
+        {
+          "check": "f64/layer2/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=5"
+        },
+        {
+          "check": "f64/layer2/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=19, at (1,) got 4.25 vs 23.236434, tol=4.8e-09"
+        },
+        {
+          "check": "f64/layer3",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=6.66e-16, ref_max=4"
+        },
+        {
+          "check": "f64/layer3/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=6.66e-16, ref_max=4"
+        },
+        {
+          "check": "f64/layer3/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=19, at (1,) got 4.25 vs 23.236434, tol=4.8e-09"
+        },
+        {
+          "check": "f64/layer4",
+          "status": "passed",
+          "detail": "N=10,D=10,L=4,K=6, max_abs=4.44e-16, ref_max=3"
+        },
+        {
+          "check": "f64/layer4/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=4.44e-16, ref_max=3"
+        },
+        {
+          "check": "f64/layer4/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=19, at (1,) got 4.25 vs 23.236434, tol=4.8e-09"
+        },
+        {
+          "check": "f64/signed_mix",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=3, max_abs=6.66e-16, ref_max=2.082"
+        },
+        {
+          "check": "f64/signed_mix/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=1.82"
+        },
+        {
+          "check": "f64/signed_mix/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=6.25, at (1,) got 0.88782365 vs 7.134556, tol=1.6e-09"
+        },
+        {
+          "check": "f64/masked_loss",
+          "status": "passed",
+          "detail": "N=10,D=3,L=4,K=6, max_abs=1.55e-15, ref_max=3.212"
+        },
+        {
+          "check": "f64/masked_loss/dh0",
+          "status": "passed",
+          "detail": "masked CE analytic derivative, max_abs=4.44e-16, ref_max=1.232"
+        },
+        {
+          "check": "f64/masked_loss/dtheta",
+          "status": "failed",
+          "detail": "masked CE analytic derivative, max_abs=6.77, at (1,) got -1.7584558 vs -8.5298052, tol=1.9e-09"
+        },
+        {
+          "check": "f64/zero_features",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_features/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=8.88e-16, ref_max=4.111"
+        },
+        {
+          "check": "f64/zero_features/dtheta",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights",
+          "status": "passed",
+          "detail": "N=10,D=3,L=3,K=5, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights/dh0",
+          "status": "passed",
+          "detail": "linear VJP analytic derivative, max_abs=0, ref_max=0"
+        },
+        {
+          "check": "f64/zero_weights/dtheta",
+          "status": "failed",
+          "detail": "linear VJP analytic derivative, max_abs=12.6, at (1,) got -0.7639288 vs 11.871781, tol=2.6e-09"
+        }
+      ]
+    }
+  }
+}
