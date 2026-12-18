@@ -7,7 +7,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 
-from task_input import Task
+from traffic_baseline import Task
 
 
 def inspect_training_batch(task: Task) -> dict:

@@ -1,4 +1,19 @@
-# Paper2Agent 第一次开发验收
+# Paper2Agent
+
+## 跨论文分析与原有基线
+
+新入口支持按任务类型规划、检查材料和从论文提取待复审规格。已在 ReproduceBench 的 DKD、SimVP、TDGNN-w 上实跑论文分析。三篇均未进入训练。实验依据、数值例子、待确认项及后续盲测设计见 [跨论文研究记录](evidence/generalization/README.md)。
+
+在仓库根目录运行以下命令。第一条只读卡片并列出待补材料，第二条复核合成小例子，都无需模型和训练数据。
+
+```powershell
+python -X utf8 check_task.py examples/reproducebench/simvp/task.json --plan
+python -X utf8 -m evidence.generalization.verify
+```
+
+准备好对应论文 PDF 并安装 requirements.txt 后，可用 `run_experiment.py analyze` 读取全文。默认不调用模型，显式添加 `--invoke` 才会提交论文和实验说明。研究输出始终保留为草稿。旧版生成和训练只接受历史无版本卡。
+
+## Traffic-96 第一次开发验收记录
 
 本轮只处理 iTransformer 在 Traffic 上的 96 步多变量预测。给定论文 PDF、实验说明、数据和加载器，用户要能用一条命令确认材料彼此匹配，并拿到一个真实训练批次。缺少材料时，程序返回具体字段，补齐后可以用同一张任务卡重试。
 

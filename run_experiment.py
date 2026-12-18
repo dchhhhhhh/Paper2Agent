@@ -13,7 +13,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from model_call import invoke_model
-from task_input import load_task
+
+
+def load_task(card):
+    """Only the legacy implementation has a trainer. Keep it off the v2 path."""
+    from traffic_baseline import load_task as load_legacy
+    return load_legacy(card)
 
 
 def save(path, value):
@@ -65,11 +70,12 @@ def publish_candidate(run, code, spec_hash, **fields):
 
 
 def generate(args):
+    task = load_task(args.card)
     from pypdf import PdfReader
+    from traffic_baseline import analysis_prompt, generation_prompt
 
     run = args.run
     run.mkdir(parents=True, exist_ok=True)
-    task = load_task(args.card)
     config = json.loads(args.config.read_text(encoding="utf-8-sig"))
     manifest = {"task_sha256": digest(args.card), "paper_sha256": digest(task.paper_path),
                 "config_sha256": digest(args.config), "task_id": task.task_id}
@@ -93,9 +99,7 @@ def generate(args):
         texts = {"type": "array", "items": text}
         analysis_schema = object_schema({"method": text, "requirements_with_page_evidence": texts,
                                          "data_and_evaluation": texts, "ambiguous_or_tunable": texts})
-        prompt = ("根据以下公开论文的选页和目标实验，独立提取可实施的方法规格。给出变量轴、归一化、"
-                  "编码层、残差、激活、预测头的依据和具体页码。区分论文设置和运行选择。输出中文 JSON。\n"
-                  + json.dumps(card["experiment"], ensure_ascii=False) + "\n" + pages)
+        prompt = analysis_prompt(card["experiment"], pages)
         answer = invoke_model(stage="analysis", prompt=prompt, log_dir=run/"calls", schema=analysis_schema)
         save(draft, json.loads(answer))
         event(run, "paper_analysis_saved", spec_sha256=digest(draft))
@@ -120,15 +124,7 @@ def generate(args):
             save(spec_file, approved)
             event(run, "spec_approved", spec_sha256=digest(spec_file))
     event(run, "code_generation_requested")
-    prompt = ("Implement the forecasting model described by this paper analysis. Return one complete Python module "
-              "under the python field. Export Forecaster(config: dict) as a torch.nn.Module, forward(x) maps "
-              "[B,seq_len,N] to [B,pred_len,N] for variable N, including training with subsets. Use real multi-head "
-              "attention and torch.nn.functional.scaled_dot_product_attention for an economical exact CPU implementation. "
-              "Honor d_model,n_heads,e_layers,d_ff,dropout. Use only torch and built-in Python, no file or network I/O, "
-              "no training script, external models, known performance values or test-data access. "
-              "Implement paper mechanisms, document dimensions, and use dropout only during training.\nSpec:\n"
-              + spec_file.read_text(encoding="utf8") + "\nFrozen CPU experiment configuration:\n"
-              + json.dumps(config))
+    prompt = generation_prompt(spec_file.read_text(encoding="utf8"), config)
     answer = invoke_model(stage="generation", prompt=prompt, log_dir=run/"calls",
                           schema=object_schema({"python": {"type": "string"}}))
     code = json.loads(answer)["python"].strip() + "\n"
@@ -141,8 +137,8 @@ def generate(args):
 
 def verify_inputs(args):
     run = args.run
-    manifest = json.loads((run/"inputs.json").read_text(encoding="utf8"))
     task = load_task(args.card)
+    manifest = json.loads((run/"inputs.json").read_text(encoding="utf8"))
     if (digest(args.card), digest(task.paper_path), digest(run/"config.json")) != (
         manifest["task_sha256"], manifest["paper_sha256"], manifest["config_sha256"]
     ):
@@ -254,14 +250,23 @@ def train(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["generate", "check", "repair", "train", "all"])
+    parser.add_argument("stage", choices=["analyze", "generate", "check", "repair", "train", "all"])
     parser.add_argument("--card", type=Path, required=True)
     parser.add_argument("--run", type=Path, required=True)
+    parser.add_argument("--invoke", action="store_true",
+                        help="Only for analyze. Send the paper and experiment description to the configured model.")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--protocol", choices=["baseline", "reviewed"], default=None,
                         help="Generation protocol; default reviewed. Older runs retain their protocol.")
     parser.add_argument("--python", default=sys.executable, help="Interpreter with torch for training")
     args = parser.parse_args()
+    if args.stage == "analyze":
+        if args.config or args.protocol:
+            parser.error("analyze uses only the v2 task card and paper")
+        from paper_analysis import analyze_cli
+        return analyze_cli(args.card, args.run, args.invoke)
+    if args.invoke:
+        parser.error("--invoke applies only to analyze")
     if args.stage in {"generate", "all"} and args.config is None:
         parser.error("--config is required to generate")
     if args.protocol and args.stage not in {"generate", "all"}:

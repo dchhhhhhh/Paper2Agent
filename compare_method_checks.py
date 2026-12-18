@@ -13,7 +13,7 @@ import torch
 
 from experiment_runner import preflight, read_series, sha256, write_json
 from method_checks import check_model
-from task_input import load_task
+from traffic_baseline import load_task
 
 
 ROOT = Path(__file__).resolve().parent
@@ -132,6 +132,7 @@ def summarize(rows, gate):
 
 
 def compare(card, *, controls_only=False, protocol_version=2):
+    task = load_task(card)
     files = [ROOT / "method_checks.py", Path(__file__), ROOT / "experiment_runner.py"]
     if protocol_version == 2:
         files.append(ROOT / "residual_check.py")
@@ -141,7 +142,6 @@ def compare(card, *, controls_only=False, protocol_version=2):
     config = json.loads(config_path.read_text(encoding="utf-8"))
     source = source_path.read_text(encoding="utf-8")
     torch.set_num_threads(config["threads"])
-    task = load_task(card)
     history = config["seq_len"]
     # Keep just the first training window plus its target for all paired cases.
     first_window = read_series(task, config, "train")[:history + config["pred_len"]].clone()

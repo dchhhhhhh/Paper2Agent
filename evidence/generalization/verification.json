@@ -1,0 +1,60 @@
+{
+  "synthetic_only": {
+    "dkd": {
+      "raw_target_and_non_target_kl": [
+        [
+          0.19274475702175753,
+          0.13081203594113713
+        ],
+        [
+          0.0,
+          0.13081203594113713
+        ]
+      ],
+      "three_sample_accuracy_percent": 66.66666666666666
+    },
+    "simvp": {
+      "pointwise_before_after": [
+        7.0,
+        5.0
+      ],
+      "per_frame": 0.03333333333333333,
+      "per_pixel": 8.138020833333333e-06
+    },
+    "tdgnn": {
+      "weighted_first_row": [
+        4.62962962962963,
+        1.6296296296296298,
+        1.3333333333333333,
+        1.6296296296296298
+      ],
+      "changed_labels_outside_test_mask": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "paper_checks": {
+    "dkd": {
+      "pages": 13,
+      "located": 3,
+      "open_questions": 5
+    },
+    "simvp": {
+      "pages": 12,
+      "located": 3,
+      "open_questions": 6
+    },
+    "tdgnn": {
+      "pages": 10,
+      "located": 3,
+      "open_questions": 5
+    }
+  },
+  "traffic_regression": {
+    "audit": "verified",
+    "test_elements": 282432576,
+    "original": 0.48807391010105955,
+    "generic": 0.48807391010105955
+  }
+}

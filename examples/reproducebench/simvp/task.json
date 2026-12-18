@@ -1,0 +1,26 @@
+{
+  "schema_version": 2,
+  "benchmark": "ReproduceBench",
+  "paper_path": "materials/paper.pdf",
+  "task_id": "reproducebench-simvp",
+  "paper_url": "https://arxiv.org/abs/2206.05099",
+  "family": "video_prediction",
+  "experiment": {
+    "method": "SimVP",
+    "dataset": "Moving MNIST",
+    "metric": {
+      "name": "MSE",
+      "reduction": "frame_sum_mean"
+    },
+    "evaluation_split": "test"
+  },
+  "inputs": {
+    "train_data": "materials/train-images-idx3-ubyte.gz",
+    "test_data": "materials/mnist_test_seq.npy",
+    "dataloader": "materials/dataloader.py"
+  },
+  "loader": {
+    "mode": "provided",
+    "entrypoint": "load_data"
+  }
+}

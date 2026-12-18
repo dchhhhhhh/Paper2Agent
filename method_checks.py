@@ -300,6 +300,10 @@ def check_behavior(model, config, version):
 
 def check_model(path, config, card=None, protocol_version=2):
     """Audit one generated Forecaster. Unsupported attention needs independent review."""
+    if card is not None:
+        from traffic_baseline import load_task
+        task = load_task(Path(card))
+        from experiment_runner import real_preflight
     path = Path(path).resolve()
     if protocol_version not in (1, 2):
         raise ValueError("Unknown method-check protocol version")
@@ -310,10 +314,6 @@ def check_model(path, config, card=None, protocol_version=2):
             raise ValueError(f"Expected positive integer config value for {name}")
     if config["d_model"] % config["n_heads"]:
         raise ValueError("d_model must be divisible by n_heads")
-    if card is not None:
-        from experiment_runner import real_preflight
-        from task_input import load_task
-        task = load_task(Path(card))
     source = path.read_bytes()
     sha = hashlib.sha256(source).hexdigest()
     module = types.ModuleType("p2a_method_check_" + sha)

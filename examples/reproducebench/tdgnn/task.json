@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "benchmark": "ReproduceBench",
+  "paper_path": "materials/paper.pdf",
+  "task_id": "reproducebench-tdgnn",
+  "paper_url": "https://arxiv.org/abs/2108.11022",
+  "family": "node_classification",
+  "experiment": {
+    "method": "TDGNN-w",
+    "dataset": "CiteSeer",
+    "split_protocol": "full_supervised random_split",
+    "metric": {
+      "name": "accuracy",
+      "reduction": "top1",
+      "unit": "fraction",
+      "selection": "mask"
+    },
+    "evaluation_split": "test"
+  },
+  "inputs": {
+    "graph": "materials/Citeseer",
+    "dataloader": "materials/dataset.py"
+  },
+  "loader": {
+    "mode": "provided",
+    "entrypoint": "get_dataset"
+  }
+}

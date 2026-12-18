@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "benchmark": "ReproduceBench",
+  "paper_path": "../../itransformer_traffic/materials/paper.pdf",
+  "task_id": "reproducebench-itransformer-planning",
+  "paper_url": "https://arxiv.org/abs/2310.06625v4",
+  "family": "series_forecasting",
+  "experiment": {
+    "method": "iTransformer",
+    "dataset": "Traffic",
+    "lookback_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "metric": {
+      "name": "MSE",
+      "reduction": "element_mean"
+    },
+    "evaluation_split": "test"
+  },
+  "inputs": {
+    "series": "../../itransformer_traffic/materials/traffic.csv",
+    "dataloader": "../../itransformer_traffic/materials/itransformer_loader/data_provider/data_factory.py"
+  },
+  "loader": {
+    "mode": "provided",
+    "entrypoint": "data_provider"
+  }
+}

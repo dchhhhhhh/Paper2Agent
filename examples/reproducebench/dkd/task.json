@@ -1,0 +1,29 @@
+{
+  "schema_version": 2,
+  "benchmark": "ReproduceBench",
+  "paper_path": "materials/paper.pdf",
+  "task_id": "reproducebench-dkd",
+  "paper_url": "https://arxiv.org/abs/2203.08679",
+  "family": "classification_distillation",
+  "experiment": {
+    "method": "DKD",
+    "dataset": "CIFAR-100",
+    "teacher": "resnet32x4",
+    "student": "resnet8x4",
+    "metric": {
+      "name": "accuracy",
+      "reduction": "top1",
+      "unit": "percent",
+      "selection": "all"
+    },
+    "evaluation_split": "test"
+  },
+  "inputs": {
+    "train_data": "materials/cifar-100-python/train",
+    "test_data": "materials/cifar-100-python/test",
+    "teacher_weights": "materials/resnet32x4_vanilla/ckpt_epoch_240.pth"
+  },
+  "loader": {
+    "mode": "build"
+  }
+}

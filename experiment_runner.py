@@ -19,7 +19,7 @@ from types import SimpleNamespace
 import numpy as np
 import torch
 
-from task_input import load_task
+from traffic_baseline import load_task
 
 
 def sha256(path):

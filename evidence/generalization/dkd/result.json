@@ -1,0 +1,33 @@
+{
+  "task_id": "reproducebench-dkd",
+  "family": "classification_distillation",
+  "stage": "paper_analysis",
+  "pages": 13,
+  "paper_sha256": "90fb79e5d6d3f17179905bcc34c7d52c11b052b4917ea87fd32191cb9303735a",
+  "card_sha256": "a0a40c8faf2125085b07634c534e3cbb07167070da88db392f1d6a6ec4dec14d",
+  "prompt_sha256": "bc7c1f56a170113d81739edc3793af03ed291cd6baa37c0119f57d3ab20e9da6",
+  "model_calls": 1,
+  "status": "evidence_located",
+  "training_authorized": false,
+  "evidence": {
+    "method": {
+      "page": 5,
+      "located": true
+    },
+    "training": {
+      "page": 11,
+      "located": true
+    },
+    "evaluation": {
+      "page": 6,
+      "located": true
+    }
+  },
+  "open_questions": [
+    "论文第5—6页将 CIFAR-100 的评测划分称为 validation，任务明确指定 test。所给材料没有确认二者是否对应完全相同的样本集合。本任务按 test 执行，不能将二者的等同性当作论文原文。",
+    "第11页说明采用20个 epoch 的线性 warmup，但未明确预热作用于整个 DKD、仅 NCKD、学习率还是其他系数，也未给出起始值及轮次边界。若采用将整个 DKD 权重从0线性增加到1并保持 CE 权重不变的方案，应标记为实现假设。",
+    "论文未明确主实验中教师检查点的来源和选择规则、教师是否严格冻结、师生的运行模式及停止梯度方式。第12页关于选择最佳教师 epoch 的描述属于噪声标签实验，不能直接推广到本任务。",
+    "算法1未明确 KL 散度在类别维与批次维上的具体归约方式。建议先对类别求和、再对样本取平均，并将此作为实现约定记录。",
+    "论文表6采用5次试验的平均值，任务中的 selection=all 指定使用全部评测样本，未明确独立训练次数、随机种子、学生检查点选择规则和跨试验汇总要求。若复现论文的汇总协议，应分别计算5次完整评测的学生准确率再取平均。"
+  ]
+}

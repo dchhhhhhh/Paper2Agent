@@ -1,0 +1,33 @@
+{
+  "task_id": "reproducebench-tdgnn",
+  "family": "node_classification",
+  "stage": "paper_analysis",
+  "pages": 10,
+  "paper_sha256": "3d9fd2d1d55ae7cad358e1b9b2e169c2abf6b228811ab6ed4033ca0524837f0f",
+  "card_sha256": "1773de5684596aaf68d7b7ee8e3ff75713599ae62a1b44db8ab9c23249707aad",
+  "prompt_sha256": "5884ef967a39251f3ba463730194ddf6192d964120574cdd9c93b28ead39cb68",
+  "model_calls": 1,
+  "status": "evidence_located",
+  "training_authorized": false,
+  "evidence": {
+    "method": {
+      "page": 5,
+      "located": true
+    },
+    "training": {
+      "page": 6,
+      "located": true
+    },
+    "evaluation": {
+      "page": 8,
+      "located": true
+    }
+  },
+  "open_questions": [
+    "第 8 页表 3 标明 CiteSeer 的 TDGNN-w 使用第 0 至 2 层邻域，但没有明确该配置的最大依赖跳数 K。不能从邻域层数直接推定 K=2。",
+    "第 7 页给出了超参数搜索范围，但所给正文没有列出该目标配置最终采用的隐藏维度、dropout、权重衰减、训练轮数及优化器，也未明确验证集选模指标、早停条件和检查点选择规则。",
+    "第 8 页脚注 4 指出文献 [24] 报告的 60%/20%/20% 与实际公开划分不同，并提及 [37]。正文采用 48%/32%/20%，但所给材料没有具体划分文件、版本、节点编号或掩码内容，无法据此独立核验 10 组划分的逐节点身份。",
+    "论文明确每组划分重复 10 次、共 100 次并报告均值和标准差，但没有说明标准差是根据全部 100 次准确率还是根据 10 个划分均值计算，也没有说明采用总体标准差还是样本标准差。两种分组方式在等次数重复时均值相同，标准差可能不同。",
+    "论文要求随机种子不参与调参，但没有给出各次运行的种子清单及随机性控制细节。"
+  ]
+}

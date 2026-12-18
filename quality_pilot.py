@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 from model_call import invoke_model
 from run_experiment import digest, exclusive_run, object_schema, save, verify_inputs
-from task_input import load_task
+from traffic_baseline import load_task
 
 
 RUBRIC = {
@@ -53,12 +53,12 @@ def prepare(run, root):
 
 
 def judge(folder, card_path, config_path):
+    task = load_task(card_path)
     from pypdf import PdfReader
 
     source = folder / "source.py"
     if (folder/"judgment.json").exists():
         raise ValueError("Existing blinded judgment; retain the first submission")
-    task = load_task(card_path)
     pdf = PdfReader(task.paper_path)
     pages = "\n".join(f"[PDF page {n}]\n{pdf.pages[n-1].extract_text()}" for n in (4, 5, 13))
     code = source.read_text(encoding="utf8")
@@ -94,6 +94,7 @@ def judge(folder, card_path, config_path):
 
 def release(run, card):
     """Record the arm's decision independently of its blinded source review."""
+    manifest, _ = verify_inputs(SimpleNamespace(card=card, run=run))
     import torch
     from compare_method_checks import load_model
     from experiment_runner import real_preflight
@@ -101,7 +102,6 @@ def release(run, card):
     model = run / "model.py"
     config = json.loads((run/"config.json").read_text(encoding="utf8"))
     torch.set_num_threads(config["threads"])
-    manifest, _ = verify_inputs(SimpleNamespace(card=card, run=run))
     inputs = {"model_sha256": digest(model), "config_sha256": digest(run/"config.json"),
               "spec_sha256": digest(run/"paper_spec.json"), "card_sha256": digest(card)}
     if manifest.get("protocol") == "reviewed-v1":

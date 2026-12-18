@@ -1,0 +1,34 @@
+{
+  "task_id": "reproducebench-simvp",
+  "family": "video_prediction",
+  "stage": "paper_analysis",
+  "pages": 12,
+  "paper_sha256": "cd87fb4820c0356f40579a130ac313d0de415ac6f40b35ffc37b2a1fb849b1b2",
+  "card_sha256": "294afe38452c36ab81127c5beb1f8ac0a75c9f51cd5b35cdd5cd152b8ed09b86",
+  "prompt_sha256": "4d20f9c8acead549d3834d229ebff0869855f7dd383bb9c140d5c9e600dd3313",
+  "model_calls": 1,
+  "status": "evidence_located",
+  "training_authorized": false,
+  "evidence": {
+    "method": {
+      "page": 4,
+      "located": true
+    },
+    "training": {
+      "page": 2,
+      "located": true
+    },
+    "evaluation": {
+      "page": 6,
+      "located": true
+    }
+  },
+  "open_questions": [
+    "第2页问题定义中的未来序列下标看起来从当前时刻 t 开始，与第6、12页所述根据前10帧预测未来10帧存在边界歧义。上述检查采用第6、12页的具体数据集描述，将输入与目标划为连续且不重叠的两段。",
+    "论文没有明确训练 MSE 在样本、时间、通道和空间轴上的具体归约方式，也没有说明训练损失与报告 MSE 是否使用相同归约。训练项中的全元素平均属于复现建议，评价项中的 frame_sum_mean 属于任务指定。",
+    "论文没有明确 Moving MNIST 的原始像素范围、读入时的缩放方式、预测值是否裁剪，以及评分前是否需要反归一化。第6、12页明确给出的 [0,1] 归一化针对 TrafficBJ，不能直接作为 Moving MNIST 的原文依据。评价探针采用的除以255仅为可核验的测试约定。",
+    "第3页编码器正文和公式使用 LayerNorm，图2标注 Groupnorm，第8页消融表中的完整 SimVP 配置也标注组归一化。编码器实际采用哪种归一化仍需确认。",
+    "第4页将 Nt 描述为 Translator 的 Inception 模块数，第12页将 Nt 定义为 Translator 编码端或解码端的层数。表10给出 Moving MNIST 的 Nt=3，但完整 Translator 的模块总数及两端计数方式仍有歧义。",
+    "第4页表2列出10000条训练样本和10000条测试样本，第12页同时说明可以生成无限多条序列。论文未明确训练序列是否逐轮重新生成，也未给出固定测试序列的生成种子或文件标识。"
+  ]
+}
