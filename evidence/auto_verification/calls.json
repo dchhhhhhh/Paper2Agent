@@ -1,0 +1,116 @@
+[
+  {
+    "task": "dkd",
+    "phase": "extract",
+    "artifact_sha256": "e72829dd44ad42a3ee4a6b7f43244dba200d41cd34143378aef2a9f9849ecb71",
+    "request_reconstructed": true,
+    "response_matches": true,
+    "attempt_id": "extract-01039b998ecf",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T02:23:55.528464+00:00",
+    "finished_utc": "2026-12-18T02:25:24.539303+00:00",
+    "usage": {
+      "input_tokens": 30196,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4781,
+      "reasoning_output_tokens": 2907
+    }
+  },
+  {
+    "task": "dkd",
+    "phase": "outputs",
+    "artifact_sha256": "ef5944dbbba4bcd86f911d446903a613f08e20a54da77bf29aba181a9ae1dcd9",
+    "request_reconstructed": true,
+    "response_matches": true,
+    "attempt_id": "outputs-0c9910bdbc9b",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T02:25:55.659137+00:00",
+    "finished_utc": "2026-12-18T02:30:02.354540+00:00",
+    "usage": {
+      "input_tokens": 32221,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 14172,
+      "reasoning_output_tokens": 11348
+    }
+  },
+  {
+    "task": "dkd",
+    "phase": "mechanisms",
+    "artifact_sha256": "e6a9c3a2dfdb8eeb01fd3d6b5c8024e5a2cda4041afb5f7097e5900804372429",
+    "request_reconstructed": true,
+    "response_matches": true,
+    "attempt_id": "mechanisms-dd9844825c4b",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T02:26:00.442580+00:00",
+    "finished_utc": "2026-12-18T02:31:07.857636+00:00",
+    "usage": {
+      "input_tokens": 32284,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 16742,
+      "reasoning_output_tokens": 13489
+    }
+  },
+  {
+    "task": "itransformer",
+    "phase": "extract",
+    "artifact_sha256": "6e7b7b2bcaa93de21d6372453321a81276ce3809876c469a9b2b07a9c6e55cda",
+    "request_reconstructed": true,
+    "response_matches": true,
+    "attempt_id": "extract-05d753fb400e",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T02:23:58.922284+00:00",
+    "finished_utc": "2026-12-18T02:26:35.321317+00:00",
+    "usage": {
+      "input_tokens": 45409,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 6753,
+      "reasoning_output_tokens": 4838
+    }
+  },
+  {
+    "task": "itransformer",
+    "phase": "outputs",
+    "artifact_sha256": "d738b4b60f8e2e1a82297971b5f0c354db9727e8f2350ac0e5e93ff7ffb8b0b6",
+    "request_reconstructed": true,
+    "response_matches": true,
+    "attempt_id": "outputs-9b04d443173f",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T02:27:01.829642+00:00",
+    "finished_utc": "2026-12-18T02:33:19.824413+00:00",
+    "usage": {
+      "input_tokens": 47477,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 17853,
+      "reasoning_output_tokens": 14318
+    }
+  },
+  {
+    "task": "itransformer",
+    "phase": "mechanisms",
+    "artifact_sha256": "3398a82ca1b1abd64d7429d15517f94a575e5c7ec79da84f014193906f3fa788",
+    "request_reconstructed": true,
+    "response_matches": true,
+    "attempt_id": "mechanisms-817a5f7164b7",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T02:27:07.093012+00:00",
+    "finished_utc": "2026-12-18T02:35:53.905220+00:00",
+    "usage": {
+      "input_tokens": 47534,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 24455,
+      "reasoning_output_tokens": 19440
+    }
+  }
+]

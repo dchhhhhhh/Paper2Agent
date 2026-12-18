@@ -1,0 +1,15 @@
+{
+  "kind": "factory",
+  "signature": "subject(config: dict) -> torch.nn.Module, forward(x: float tensor [B,seq_len,N]) -> float tensor [B,pred_len,N]. Variable N, shared parameters. Use B >= 2, small N. No other inputs.",
+  "config": {
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "d_model": 32,
+    "n_heads": 2,
+    "e_layers": 2,
+    "d_ff": 64,
+    "dropout": 0.1
+  },
+  "scope": "CPU time series module in eval mode. Ordinary torch.nn building blocks. Normalization enabled. No module names or private implementation layout are part of the contract."
+}

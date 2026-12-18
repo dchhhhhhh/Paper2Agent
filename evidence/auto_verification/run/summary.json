@@ -1,0 +1,310 @@
+{
+  "torch": "2.5.1+cpu",
+  "python": "3.12.5",
+  "reviewed_sha256": "6e482a4ce330f9e915a792ab1d39ca16c8c626ed81158eeb2ba99a9658ab099e",
+  "observations_sha256": "763e2d937dbe0bc06484e000a048e16f4a4c64bc3c79c8f130a4813cf422d18d",
+  "seed": 2701,
+  "counts": {
+    "dkd_main": {
+      "smoke": {
+        "incorrect": {
+          "failed": 0,
+          "passed": 6,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 2,
+          "inconclusive": 0
+        }
+      },
+      "manual": {
+        "incorrect": {
+          "failed": 6,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 2,
+          "inconclusive": 0
+        }
+      },
+      "outputs": {
+        "incorrect": {
+          "failed": 6,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 1,
+          "passed": 1,
+          "inconclusive": 0
+        }
+      },
+      "mechanisms": {
+        "incorrect": {
+          "failed": 6,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 1,
+          "passed": 1,
+          "inconclusive": 0
+        }
+      },
+      "smoke+outputs": {
+        "incorrect": {
+          "failed": 6,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 1,
+          "passed": 1,
+          "inconclusive": 0
+        }
+      },
+      "smoke+mechanisms": {
+        "incorrect": {
+          "failed": 6,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 1,
+          "passed": 1,
+          "inconclusive": 0
+        }
+      }
+    },
+    "itransformer_extra": {
+      "smoke": {
+        "incorrect": {
+          "failed": 0,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 2,
+          "inconclusive": 0
+        }
+      },
+      "manual": {
+        "incorrect": {
+          "failed": 0,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 2,
+          "inconclusive": 0
+        }
+      },
+      "outputs": {
+        "incorrect": {
+          "failed": 0,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 2,
+          "inconclusive": 0
+        }
+      },
+      "mechanisms": {
+        "incorrect": {
+          "failed": 0,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 2,
+          "inconclusive": 0
+        }
+      },
+      "smoke+outputs": {
+        "incorrect": {
+          "failed": 0,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 2,
+          "inconclusive": 0
+        }
+      },
+      "smoke+mechanisms": {
+        "incorrect": {
+          "failed": 0,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 2,
+          "inconclusive": 0
+        }
+      }
+    },
+    "itransformer_main": {
+      "smoke": {
+        "incorrect": {
+          "failed": 2,
+          "passed": 7,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 3,
+          "inconclusive": 0
+        }
+      },
+      "manual": {
+        "incorrect": {
+          "failed": 8,
+          "passed": 0,
+          "inconclusive": 1
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 3,
+          "inconclusive": 0
+        }
+      },
+      "outputs": {
+        "incorrect": {
+          "failed": 4,
+          "passed": 3,
+          "inconclusive": 2
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 3,
+          "inconclusive": 0
+        }
+      },
+      "mechanisms": {
+        "incorrect": {
+          "failed": 9,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 3,
+          "inconclusive": 0
+        }
+      },
+      "smoke+outputs": {
+        "incorrect": {
+          "failed": 4,
+          "passed": 3,
+          "inconclusive": 2
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 3,
+          "inconclusive": 0
+        }
+      },
+      "smoke+mechanisms": {
+        "incorrect": {
+          "failed": 9,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 3,
+          "inconclusive": 0
+        }
+      }
+    },
+    "all": {
+      "smoke": {
+        "incorrect": {
+          "failed": 2,
+          "passed": 13,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 7,
+          "inconclusive": 0
+        }
+      },
+      "manual": {
+        "incorrect": {
+          "failed": 14,
+          "passed": 0,
+          "inconclusive": 1
+        },
+        "correct": {
+          "failed": 0,
+          "passed": 7,
+          "inconclusive": 0
+        }
+      },
+      "outputs": {
+        "incorrect": {
+          "failed": 10,
+          "passed": 3,
+          "inconclusive": 2
+        },
+        "correct": {
+          "failed": 1,
+          "passed": 6,
+          "inconclusive": 0
+        }
+      },
+      "mechanisms": {
+        "incorrect": {
+          "failed": 15,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 1,
+          "passed": 6,
+          "inconclusive": 0
+        }
+      },
+      "smoke+outputs": {
+        "incorrect": {
+          "failed": 10,
+          "passed": 3,
+          "inconclusive": 2
+        },
+        "correct": {
+          "failed": 1,
+          "passed": 6,
+          "inconclusive": 0
+        }
+      },
+      "smoke+mechanisms": {
+        "incorrect": {
+          "failed": 15,
+          "passed": 0,
+          "inconclusive": 0
+        },
+        "correct": {
+          "failed": 1,
+          "passed": 6,
+          "inconclusive": 0
+        }
+      }
+    },
+    "execution_errors": 0,
+    "added_failures": {
+      "outputs": 8,
+      "mechanisms": 13
+    }
+  }
+}

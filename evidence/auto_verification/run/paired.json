@@ -1,0 +1,248 @@
+[
+  {
+    "task": "itransformer",
+    "name": "no_variable_mixing",
+    "control": "archived_generation",
+    "outputs": [],
+    "mechanisms": [
+      "attention1",
+      "attention2"
+    ]
+  },
+  {
+    "task": "itransformer",
+    "name": "attend_over_heads",
+    "control": "archived_generation",
+    "outputs": [],
+    "mechanisms": [
+      "attention1",
+      "attention2"
+    ]
+  },
+  {
+    "task": "itransformer",
+    "name": "causal_sensor_mask",
+    "control": "archived_generation",
+    "outputs": [
+      "variate_permutation",
+      "equal_tokens",
+      "replicate_2",
+      "replicate_3"
+    ],
+    "mechanisms": [
+      "permutation",
+      "replication",
+      "attention1",
+      "attention2"
+    ]
+  },
+  {
+    "task": "itransformer",
+    "name": "unscaled_dot_product",
+    "control": "archived_generation",
+    "outputs": [],
+    "mechanisms": [
+      "attention1",
+      "attention2"
+    ]
+  },
+  {
+    "task": "itransformer",
+    "name": "uniform_attention",
+    "control": "archived_generation",
+    "outputs": [],
+    "mechanisms": [
+      "attention1",
+      "attention2"
+    ]
+  },
+  {
+    "task": "itransformer",
+    "name": "missing_window_mean",
+    "control": "archived_generation",
+    "outputs": [
+      "translation",
+      "flat_translation",
+      "positive_affine"
+    ],
+    "mechanisms": [
+      "affine",
+      "readout"
+    ]
+  },
+  {
+    "task": "itransformer",
+    "name": "missing_ffn_residual",
+    "control": "archived_generation",
+    "outputs": [],
+    "mechanisms": [
+      "ff_residual1",
+      "ff_residual2"
+    ]
+  },
+  {
+    "task": "itransformer",
+    "name": "truncate_forecast",
+    "control": "archived_generation",
+    "outputs": [
+      "output_contract"
+    ],
+    "mechanisms": []
+  },
+  {
+    "task": "itransformer",
+    "name": "nonfinite_forecast",
+    "control": "archived_generation",
+    "outputs": [
+      "output_contract"
+    ],
+    "mechanisms": []
+  },
+  {
+    "task": "dkd",
+    "name": "reversed",
+    "control": "fixture_correct",
+    "outputs": [
+      "asymmetric_kl",
+      "tckd_only",
+      "nckd_only",
+      "teacher_target",
+      "relabel",
+      "swap_roles",
+      "kd_chain_rule",
+      "temperature_four",
+      "temperature_only",
+      "mixed_batch",
+      "duplicated_batch",
+      "cold_mixed",
+      "shift_permute",
+      "fractional_f32",
+      "c100_f32",
+      "teacher_extreme"
+    ],
+    "mechanisms": [
+      "TCKD",
+      "grad_TCKD",
+      "NCKD",
+      "grad_NCKD",
+      "KD_chain",
+      "grad_KD_chain",
+      "edge_grad_NCKD",
+      "edge_KD_chain",
+      "edge_grad_KD_chain"
+    ]
+  },
+  {
+    "task": "dkd",
+    "name": "no_temperature_square",
+    "control": "fixture_correct",
+    "outputs": [
+      "temperature_four",
+      "quadratic_scale",
+      "temperature_only",
+      "cold_mixed",
+      "shift_permute",
+      "fractional_f32",
+      "c100_f32"
+    ],
+    "mechanisms": [
+      "TCKD",
+      "grad_TCKD",
+      "NCKD",
+      "grad_NCKD",
+      "KD_chain",
+      "grad_KD_chain",
+      "temperature"
+    ]
+  },
+  {
+    "task": "dkd",
+    "name": "no_renormalization",
+    "control": "fixture_correct",
+    "outputs": [
+      "asymmetric_kl",
+      "tckd_only",
+      "nckd_only",
+      "teacher_target",
+      "relabel",
+      "swap_roles",
+      "decoupling",
+      "kd_chain_rule",
+      "temperature_four",
+      "temperature_only",
+      "mixed_batch",
+      "duplicated_batch",
+      "cold_mixed",
+      "shift_permute",
+      "fractional_f32",
+      "c100_f32",
+      "teacher_extreme"
+    ],
+    "mechanisms": [
+      "NCKD",
+      "grad_NCKD",
+      "N_target_zero",
+      "KD_chain",
+      "grad_KD_chain",
+      "teacher_decouple",
+      "student_exclude",
+      "edge_NCKD",
+      "edge_grad_NCKD",
+      "edge_exclusion"
+    ]
+  },
+  {
+    "task": "dkd",
+    "name": "coupled",
+    "control": "fixture_correct",
+    "outputs": [
+      "asymmetric_kl",
+      "nckd_only",
+      "teacher_target",
+      "swap_roles",
+      "decoupling",
+      "kd_chain_rule",
+      "temperature_four",
+      "temperature_only",
+      "mixed_batch",
+      "duplicated_batch",
+      "cold_mixed",
+      "shift_permute",
+      "fractional_f32",
+      "c100_f32",
+      "teacher_extreme"
+    ],
+    "mechanisms": [
+      "NCKD",
+      "grad_NCKD",
+      "KD_chain",
+      "grad_KD_chain",
+      "teacher_decouple",
+      "edge_NCKD",
+      "edge_grad_NCKD",
+      "edge_exclusion"
+    ]
+  },
+  {
+    "task": "dkd",
+    "name": "detached",
+    "control": "fixture_correct",
+    "outputs": [],
+    "mechanisms": [
+      "grad_NCKD",
+      "grad_KD_chain",
+      "edge_grad_NCKD"
+    ]
+  },
+  {
+    "task": "dkd",
+    "name": "zero_gradient",
+    "control": "fixture_correct",
+    "outputs": [],
+    "mechanisms": [
+      "grad_NCKD",
+      "grad_KD_chain",
+      "edge_grad_NCKD"
+    ]
+  }
+]

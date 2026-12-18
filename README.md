@@ -1,5 +1,11 @@
 # Paper2Agent
 
+## 从论文生成独立验证程序
+
+使用 iTransformer 和 DKD 做了[首轮对照实验](evidence/auto_verification/README.md)。给定论文、任务和调用接口，Agent 提取关键机制，再独立生成两种验证程序。在通过基础运行检查的 13 个历史错例上，只看输出能区分 6 个，允许核对内部计算和梯度能区分 13 个。两组都误拒了 1 个历史正确样本。两篇论文都来自之前的开发任务，陌生论文上的效果有待验证。
+
+按[复核说明](evidence/auto_verification/REPLAY.md)可离线重放 22 个版本上的 44 次检查，无需重新训练或调用模型。每次使用新的输出目录。
+
 ## 跨论文分析与原有基线
 
 新入口支持按任务类型规划、检查材料和从论文提取待复审规格。已在 ReproduceBench 的 DKD、SimVP、TDGNN-w 上实跑论文分析。初次分析的证据、待确认项及后续盲测设计见 [跨论文研究记录](evidence/generalization/README.md)。

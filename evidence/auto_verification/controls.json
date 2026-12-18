@@ -1,0 +1,200 @@
+[
+  {
+    "task": "itransformer",
+    "name": "archived_generation",
+    "label": "correct",
+    "group": "main",
+    "fingerprint": "169da95ae0a08edac44be67f5852dd4b66e5067bd7c64608568de77886c31f54",
+    "smoke": "passed",
+    "manual": "passed"
+  },
+  {
+    "task": "itransformer",
+    "name": "explicit_attention",
+    "label": "correct",
+    "group": "main",
+    "fingerprint": "0832f0fe0bd42f6757800622ebd6b2d0fa85a7d12bc739f9829b4bbff07de131",
+    "smoke": "passed",
+    "manual": "passed"
+  },
+  {
+    "task": "itransformer",
+    "name": "renamed_projections",
+    "label": "correct",
+    "group": "main",
+    "fingerprint": "a04211db314fd6ef37a34e8066b8b790cc8cdc18c16a5f2b10ee4e701da52e4b",
+    "smoke": "passed",
+    "manual": "passed"
+  },
+  {
+    "task": "itransformer",
+    "name": "no_variable_mixing",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "1017bbd7003d4404fb38e6ba8b83b7249f4a7972cec61f52b235795913798670",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "itransformer",
+    "name": "attend_over_heads",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "4159f5cf0fa877876302dc85cfc26f9f9fb193abe23d92db5aa3e0e0c50ccd6c",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "itransformer",
+    "name": "causal_sensor_mask",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "90a8b019b8968a510cbaf87b653d2e36fb1683e0e53b818c622dad9cca5cc387",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "itransformer",
+    "name": "unscaled_dot_product",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "2ae9f1203244820dd87c4498000316edcb4dd5db011ce5c5143a0a9ad4e0c479",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "itransformer",
+    "name": "uniform_attention",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "f2c268006c7c606a40697f81e982c4144f2d547420cb72d1d5b88846acc2e48b",
+    "smoke": "passed",
+    "manual": "inconclusive"
+  },
+  {
+    "task": "itransformer",
+    "name": "missing_window_mean",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "8f579ac8c38fe918de2cdc183f8b7f460dec50d4571454198b305f82b9873559",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "itransformer",
+    "name": "missing_ffn_residual",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "4bf2323aae6cb748c1bf3636f8038d80d1e8aefea2fb7db1a72b09b952d5f20a",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "itransformer",
+    "name": "truncate_forecast",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "b6e9c8a467b6ba26ea8d77adc37156e4ad6a10be9e7b4698ae3f3a271a9d4ae0",
+    "smoke": "failed",
+    "manual": "failed"
+  },
+  {
+    "task": "itransformer",
+    "name": "nonfinite_forecast",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "33716535d194896f343a4e9ce12c48222e26736ca9d34c32faefb3e3d6137903",
+    "smoke": "failed",
+    "manual": "failed"
+  },
+  {
+    "task": "itransformer",
+    "name": "chunked_queries",
+    "label": "correct",
+    "group": "extra",
+    "fingerprint": "0534abe2cb71eb897e3d667ee07c1df84d91a70448962d3936907f2a2107b7b1",
+    "smoke": "passed",
+    "manual": "passed"
+  },
+  {
+    "task": "itransformer",
+    "name": "prescale_query",
+    "label": "correct",
+    "group": "extra",
+    "fingerprint": "83b9eb70682bbf0395a5aa7ccefca9e6b0331082dec212577a31b441e33c1c6e",
+    "smoke": "passed",
+    "manual": "passed"
+  },
+  {
+    "task": "dkd",
+    "name": "fixture_correct",
+    "label": "correct",
+    "group": "main",
+    "fingerprint": "a70d012539bd52000284d39269579586e862eb90feeb8e19b3e118b54bfe50c7",
+    "smoke": "passed",
+    "manual": "passed"
+  },
+  {
+    "task": "dkd",
+    "name": "generated_correct",
+    "label": "correct",
+    "group": "main",
+    "fingerprint": "f30d03400a4d019c262e828a5af5ecc4f12caf5943e73d0cd5cd122238f3a27a",
+    "smoke": "passed",
+    "manual": "passed"
+  },
+  {
+    "task": "dkd",
+    "name": "reversed",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "5b3f66f6b85842236bbd946cdcdc52cb90611344d1d2833c6c1fe0f05d8ba110",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "dkd",
+    "name": "no_temperature_square",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "32acec00367438ffbbc66a7cf35d4dcf278473093c1c6d10d889c7bec2ff28dd",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "dkd",
+    "name": "no_renormalization",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "021abdafa72ff9a3a646766d712f7fe2df02ca978429f58bc6094aae750040af",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "dkd",
+    "name": "coupled",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "8a11f4790c08c1e3a7f7d81389a03669f31096e274144850b68a74c49b992e06",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "dkd",
+    "name": "detached",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "e14fc175bdd43ad3da150f41bdb97a3a5289696d46a7e4c66c15ea0721bccc25",
+    "smoke": "passed",
+    "manual": "failed"
+  },
+  {
+    "task": "dkd",
+    "name": "zero_gradient",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "94014565f9f60500a5bca2837ed1379a85b0af4f4123a9b2a31e5b064e5d90a8",
+    "smoke": "passed",
+    "manual": "failed"
+  }
+]

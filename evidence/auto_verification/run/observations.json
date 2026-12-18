@@ -1,0 +1,5498 @@
+[
+  {
+    "task": "itransformer",
+    "name": "archived_generation",
+    "label": "correct",
+    "group": "main",
+    "fingerprint": "169da95ae0a08edac44be67f5852dd4b66e5067bd7c64608568de77886c31f54",
+    "smoke": "passed",
+    "manual": "passed",
+    "mechanisms": "passed",
+    "outputs": "passed",
+    "programs": {
+      "mechanisms": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=1.26e-06，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=5.72e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=1.38e-06，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=5.24"
+          },
+          {
+            "check": "interaction",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=1.27"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=7.8e-08，复核=6.7e-08，最大缩放误差=7.82e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=6.2e-08，复核=6.7e-08，最大缩放误差=6.73e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.1e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=1.37e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=2.12e-07，容差=0.0002"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=2.18e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=2.24e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.28e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=7.06e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=7.08e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=1.59e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=4.36e-06，32倍尺度e=5.43e-06，同位置持续偏差=3.57e-06"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第1列响应，e=0.9，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_2",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第3列响应，e=0.768，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "multiplicity",
+            "status": "passed",
+            "detail": "保持两条历史不变并改变副本比例，e=0.681，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "mixed_response",
+            "status": "passed",
+            "detail": "两列分别反转产生的非加性交互，e=0.584，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.849，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.69，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=3.28e-06，截断=0.00369，与共享仿射投影相容"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "explicit_attention",
+    "label": "correct",
+    "group": "main",
+    "fingerprint": "0832f0fe0bd42f6757800622ebd6b2d0fa85a7d12bc739f9829b4bbff07de131",
+    "smoke": "passed",
+    "manual": "passed",
+    "mechanisms": "passed",
+    "outputs": "passed",
+    "programs": {
+      "mechanisms": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=1.4e-06，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=5.05e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=1.38e-06，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=5.24"
+          },
+          {
+            "check": "interaction",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=1.27"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=4.4e-08，复核=0，最大缩放误差=4.37e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=4.5e-08，复核=0，最大缩放误差=4.54e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.41e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=1.37e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=1.98e-07，容差=0.0002"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=1.33e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=1.8e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.28e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=6.18e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=1.14e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=1.88e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=5.03e-06，32倍尺度e=5.2e-06，同位置持续偏差=2.91e-06"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第1列响应，e=0.9，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_2",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第3列响应，e=0.768，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "multiplicity",
+            "status": "passed",
+            "detail": "保持两条历史不变并改变副本比例，e=0.681，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "mixed_response",
+            "status": "passed",
+            "detail": "两列分别反转产生的非加性交互，e=0.584，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.849，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.69，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=3.17e-06，截断=0.00369，与共享仿射投影相容"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "renamed_projections",
+    "label": "correct",
+    "group": "main",
+    "fingerprint": "a04211db314fd6ef37a34e8066b8b790cc8cdc18c16a5f2b10ee4e701da52e4b",
+    "smoke": "passed",
+    "manual": "passed",
+    "mechanisms": "passed",
+    "outputs": "passed",
+    "programs": {
+      "mechanisms": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=1.26e-06，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=5.72e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=1.38e-06，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=5.24"
+          },
+          {
+            "check": "interaction",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=1.27"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=7.8e-08，复核=6.7e-08，最大缩放误差=7.82e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=6.2e-08，复核=6.7e-08，最大缩放误差=6.73e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.1e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=1.37e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=2.12e-07，容差=0.0002"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=2.18e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=2.24e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.28e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=7.06e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=7.08e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=1.59e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=4.36e-06，32倍尺度e=5.43e-06，同位置持续偏差=3.57e-06"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第1列响应，e=0.9，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_2",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第3列响应，e=0.768，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "multiplicity",
+            "status": "passed",
+            "detail": "保持两条历史不变并改变副本比例，e=0.681，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "mixed_response",
+            "status": "passed",
+            "detail": "两列分别反转产生的非加性交互，e=0.584，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.849，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.69，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=3.28e-06，截断=0.00369，与共享仿射投影相容"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "no_variable_mixing",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "1017bbd7003d4404fb38e6ba8b83b7249f4a7972cec61f52b235795913798670",
+    "smoke": "passed",
+    "manual": "failed",
+    "mechanisms": "failed",
+    "outputs": "inconclusive",
+    "programs": {
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=3.79e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=4.51"
+          },
+          {
+            "check": "interaction",
+            "status": "inconclusive",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=0，可能存在退化权重"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "failed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=0.59，复核=0.19，最大缩放误差=0.591，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "failed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=1.2，复核=0.19，最大缩放误差=1.22，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.41e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.32"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=2.82e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=2.34e-07，容差=0.0002"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "inconclusive",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=1.74e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.3e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=3.75e-06，32倍尺度e=2.73e-06，同位置持续偏差=2.18e-06"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.63，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "inconclusive",
+            "detail": "只改变中间列顺序时第1列响应，e=0，阈值=0.00048，响应不足，可能为退化权重"
+          },
+          {
+            "check": "peer_2",
+            "status": "inconclusive",
+            "detail": "只改变中间列顺序时第3列响应，e=0，阈值=0.00048，响应不足，可能为退化权重"
+          },
+          {
+            "check": "multiplicity",
+            "status": "inconclusive",
+            "detail": "保持两条历史不变并改变副本比例，e=0，阈值=0.00048，响应不足，可能为退化权重"
+          },
+          {
+            "check": "mixed_response",
+            "status": "inconclusive",
+            "detail": "两列分别反转产生的非加性交互，e=0，阈值=0.00048，响应不足，可能为退化权重"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.849，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.69，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=3.11e-06，截断=0.00387，与共享仿射投影相容"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "attend_over_heads",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "4159f5cf0fa877876302dc85cfc26f9f9fb193abe23d92db5aa3e0e0c50ccd6c",
+    "smoke": "passed",
+    "manual": "failed",
+    "outputs": "inconclusive",
+    "mechanisms": "failed",
+    "programs": {
+      "outputs": {
+        "status": "inconclusive",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=1.62e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.29e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=4.79e-06，32倍尺度e=4.45e-06，同位置持续偏差=4.45e-06"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.59，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.68，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "inconclusive",
+            "detail": "只改变中间列顺序时第1列响应，e=0，阈值=0.00048，响应不足，可能为退化权重"
+          },
+          {
+            "check": "peer_2",
+            "status": "inconclusive",
+            "detail": "只改变中间列顺序时第3列响应，e=0，阈值=0.00048，响应不足，可能为退化权重"
+          },
+          {
+            "check": "multiplicity",
+            "status": "inconclusive",
+            "detail": "保持两条历史不变并改变副本比例，e=0，阈值=0.00048，响应不足，可能为退化权重"
+          },
+          {
+            "check": "mixed_response",
+            "status": "inconclusive",
+            "detail": "两列分别反转产生的非加性交互，e=0，阈值=0.00048，响应不足，可能为退化权重"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.913，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.69，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=2.79e-06，截断=0.00412，与共享仿射投影相容"
+          }
+        ]
+      },
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=7.27e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=4.68"
+          },
+          {
+            "check": "interaction",
+            "status": "inconclusive",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=0，可能存在退化权重"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "failed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=0.61，复核=0.19，最大缩放误差=0.613，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "failed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=0.87，复核=0.19，最大缩放误差=0.869，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.71e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.26"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=1.76e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=1.76e-07，容差=0.0002"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "causal_sensor_mask",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "90a8b019b8968a510cbaf87b653d2e36fb1683e0e53b818c622dad9cca5cc387",
+    "smoke": "passed",
+    "manual": "failed",
+    "mechanisms": "failed",
+    "outputs": "failed",
+    "programs": {
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "failed",
+            "detail": "变量置换等变，最大缩放误差=2.82，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=4.69e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "failed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=2.87，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=4.51"
+          },
+          {
+            "check": "interaction",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=1.54"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "failed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=0.56，复核=0.3，最大缩放误差=0.559，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "failed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=1，复核=0.3，最大缩放误差=1.03，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.26e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=2.82e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=2.17e-07，容差=0.0002"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "failed",
+            "detail": "各样本独立置换变量应同步置换输出，e=1.25，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=2.34e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.33e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "failed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0.625，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=8.13e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "failed",
+            "detail": "N=2等重复制到6列应保留预测，e=0.92，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "failed",
+            "detail": "N=3等重复制到6列应保留预测，e=1.14，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=4.88e-06，32倍尺度e=4.68e-06，同位置持续偏差=4.68e-06"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.63，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.57，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "inconclusive",
+            "detail": "只改变中间列顺序时第1列响应，e=0，阈值=0.00048，响应不足，可能为退化权重"
+          },
+          {
+            "check": "peer_2",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第3列响应，e=0.817，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "multiplicity",
+            "status": "inconclusive",
+            "detail": "保持两条历史不变并改变副本比例，e=0，阈值=0.00048，响应不足，可能为退化权重"
+          },
+          {
+            "check": "mixed_response",
+            "status": "passed",
+            "detail": "两列分别反转产生的非加性交互，e=0.599，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.849，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.69，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=2.63e-06，截断=0.00376，与共享仿射投影相容"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "unscaled_dot_product",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "2ae9f1203244820dd87c4498000316edcb4dd5db011ce5c5143a0a9ad4e0c479",
+    "smoke": "passed",
+    "manual": "failed",
+    "mechanisms": "failed",
+    "outputs": "passed",
+    "programs": {
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=2.54e-06，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=3.5e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=2.11e-06，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=5.27"
+          },
+          {
+            "check": "interaction",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=1.76"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "failed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=0.13，复核=0.24，最大缩放误差=0.244，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "failed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=0.39，复核=0.24，最大缩放误差=0.393，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.37e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=1.55e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=1.94e-07，容差=0.0002"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=1.47e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=2.28e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.13e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=7.66e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=9.78e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=2.62e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=1.53e-05，32倍尺度e=1.53e-05，同位置持续偏差=1.53e-05"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.56，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.71，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第1列响应，e=0.883，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_2",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第3列响应，e=0.857，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "multiplicity",
+            "status": "passed",
+            "detail": "保持两条历史不变并改变副本比例，e=0.601，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "mixed_response",
+            "status": "passed",
+            "detail": "两列分别反转产生的非加性交互，e=0.885，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.849，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.65，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=3.06e-06，截断=0.00371，与共享仿射投影相容"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "uniform_attention",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "f2c268006c7c606a40697f81e982c4144f2d547420cb72d1d5b88846acc2e48b",
+    "smoke": "passed",
+    "manual": "inconclusive",
+    "mechanisms": "failed",
+    "outputs": "passed",
+    "programs": {
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=1.25e-06，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=3.98e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=1.67e-06，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=5.23"
+          },
+          {
+            "check": "interaction",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=1.35"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "failed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=0.053，复核=0.49，最大缩放误差=0.486，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "failed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=0.24，复核=0.49，最大缩放误差=0.486，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.47e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=1.4e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=2.01e-07，容差=0.0002"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=9.04e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=1.63e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.03e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=8.49e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=7.55e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=1.55e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=6.83e-06，32倍尺度e=4.28e-06，同位置持续偏差=3.71e-06"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.68，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第1列响应，e=0.946，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_2",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第3列响应，e=0.804，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "multiplicity",
+            "status": "passed",
+            "detail": "保持两条历史不变并改变副本比例，e=0.669，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "mixed_response",
+            "status": "passed",
+            "detail": "两列分别反转产生的非加性交互，e=0.517，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.849，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.68，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=3.3e-06，截断=0.00368，与共享仿射投影相容"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "missing_window_mean",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "8f579ac8c38fe918de2cdc183f8b7f460dec50d4571454198b305f82b9873559",
+    "smoke": "passed",
+    "manual": "failed",
+    "outputs": "failed",
+    "mechanisms": "failed",
+    "programs": {
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=1.13e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "failed",
+            "detail": "逐样本逐变量平移应原量恢复，e=1.53，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "failed",
+            "detail": "常量列平移且近常量列不变，e=1.55，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=7.06e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=7.08e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=2.07e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "failed",
+            "detail": "逐列正仿射恢复，原尺度e=1.45，32倍尺度e=1.45，同位置持续偏差=1.45"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.57，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.73，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第1列响应，e=1.04，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_2",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第3列响应，e=0.921，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "multiplicity",
+            "status": "passed",
+            "detail": "保持两条历史不变并改变副本比例，e=0.681，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "mixed_response",
+            "status": "passed",
+            "detail": "两列分别反转产生的非加性交互，e=0.584，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.849，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.69，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=3.28e-06，截断=0.00369，与共享仿射投影相容"
+          }
+        ]
+      },
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=1.12e-06，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "failed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=5.73，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=1.91e-06，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=5.24"
+          },
+          {
+            "check": "interaction",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=1.27"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=7.8e-08，复核=6.7e-08，最大缩放误差=7.82e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=6.2e-08，复核=6.7e-08，最大缩放误差=6.73e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.1e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "failed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.6，最大缩放误差=5.77，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "inconclusive",
+            "detail": "合成 MSE=90.97，读出梯度不可用或尺度路径未确认"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "missing_ffn_residual",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "4bf2323aae6cb748c1bf3636f8038d80d1e8aefea2fb7db1a72b09b952d5f20a",
+    "smoke": "passed",
+    "manual": "failed",
+    "mechanisms": "failed",
+    "outputs": "passed",
+    "programs": {
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=2.61e-06，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=5.55e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=2.83e-06，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=2.57"
+          },
+          {
+            "check": "interaction",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=1.6"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=7.8e-08，复核=6.7e-08，最大缩放误差=7.82e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=7e-08，复核=6.7e-08，最大缩放误差=7.01e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.13e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "failed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=1.1，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "failed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0.913，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=1.36e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=2.22e-07，容差=0.0002"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=3.17e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=4.05e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.29e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=1.55e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=1.46e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=2.58e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=6.37e-06，32倍尺度e=7.4e-06，同位置持续偏差=4.64e-06"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.43，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.4，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第1列响应，e=0.919，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_2",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第3列响应，e=0.874，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "multiplicity",
+            "status": "passed",
+            "detail": "保持两条历史不变并改变副本比例，e=0.72，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "mixed_response",
+            "status": "passed",
+            "detail": "两列分别反转产生的非加性交互，e=0.754，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=1.43，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.55，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=3.08e-06，截断=0.00387，与共享仿射投影相容"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "truncate_forecast",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "b6e9c8a467b6ba26ea8d77adc37156e4ad6a10be9e7b4698ae3f3a271a9d4ae0",
+    "smoke": "failed",
+    "manual": "failed",
+    "outputs": "failed",
+    "mechanisms": "failed",
+    "programs": {
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "failed",
+            "detail": "0/10次形状、CPU浮点及有限性合格，N=[]，base(4, 96, 3)实际形状(4, 95, 3)"
+          }
+        ]
+      },
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "forward0",
+            "status": "failed",
+            "detail": "要求 CPU 浮点 (2, 96, 3)，实测 (2, 95, 3) torch.float32 非有限数=0"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "nonfinite_forecast",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "33716535d194896f343a4e9ce12c48222e26736ca9d34c32faefb3e3d6137903",
+    "smoke": "failed",
+    "manual": "failed",
+    "mechanisms": "failed",
+    "outputs": "failed",
+    "programs": {
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "forward0",
+            "status": "failed",
+            "detail": "要求 CPU 浮点 (2, 96, 3)，实测 (2, 96, 3) torch.float32 非有限数=576"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "failed",
+            "detail": "0/10次形状、CPU浮点及有限性合格，N=[]，base(4, 96, 3)1152个非有限值"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "chunked_queries",
+    "label": "correct",
+    "group": "extra",
+    "fingerprint": "0534abe2cb71eb897e3d667ee07c1df84d91a70448962d3936907f2a2107b7b1",
+    "smoke": "passed",
+    "manual": "passed",
+    "outputs": "passed",
+    "mechanisms": "passed",
+    "programs": {
+      "outputs": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=2.18e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=2.24e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.28e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=7.06e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=1.16e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=1.54e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=4.36e-06，32倍尺度e=5.43e-06，同位置持续偏差=3.57e-06"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第1列响应，e=0.9，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_2",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第3列响应，e=0.768，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "multiplicity",
+            "status": "passed",
+            "detail": "保持两条历史不变并改变副本比例，e=0.681，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "mixed_response",
+            "status": "passed",
+            "detail": "两列分别反转产生的非加性交互，e=0.584，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.849，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.69，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=3.28e-06，截断=0.00369，与共享仿射投影相容"
+          }
+        ]
+      },
+      "mechanisms": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=1.26e-06，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=5.72e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=1.26e-06，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=5.24"
+          },
+          {
+            "check": "interaction",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=1.27"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=7.8e-08，复核=6.7e-08，最大缩放误差=7.82e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=6.2e-08，复核=6.7e-08，最大缩放误差=6.73e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.1e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=1.37e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=2.12e-07，容差=0.0002"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "itransformer",
+    "name": "prescale_query",
+    "label": "correct",
+    "group": "extra",
+    "fingerprint": "83b9eb70682bbf0395a5aa7ccefca9e6b0331082dec212577a31b441e33c1c6e",
+    "smoke": "passed",
+    "manual": "passed",
+    "mechanisms": "passed",
+    "outputs": "passed",
+    "programs": {
+      "mechanisms": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "contract",
+            "status": "passed",
+            "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+          },
+          {
+            "check": "repeat",
+            "status": "passed",
+            "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "permutation",
+            "status": "passed",
+            "detail": "变量置换等变，最大缩放误差=1.26e-06，容差=5e-05"
+          },
+          {
+            "check": "affine",
+            "status": "passed",
+            "detail": "逐样本逐变量正尺度和平移，最大缩放误差=5.72e-06，容差=0.0008"
+          },
+          {
+            "check": "batch",
+            "status": "passed",
+            "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "replication",
+            "status": "passed",
+            "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=1.38e-06，容差=5e-05"
+          },
+          {
+            "check": "early",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=5.24"
+          },
+          {
+            "check": "interaction",
+            "status": "passed",
+            "detail": "仅倒序第一列前48步，所测预测最大变化=1.27"
+          },
+          {
+            "check": "trace_agreement",
+            "status": "passed",
+            "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+          },
+          {
+            "check": "history",
+            "status": "passed",
+            "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+          },
+          {
+            "check": "embedding",
+            "status": "passed",
+            "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+          },
+          {
+            "check": "token_local",
+            "status": "passed",
+            "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+          },
+          {
+            "check": "token_order",
+            "status": "passed",
+            "detail": "保持统计量和后48步，首个 token 变化=0.774"
+          },
+          {
+            "check": "attention1",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=7.8e-08，复核=6.7e-08，最大缩放误差=7.82e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual1",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "attention2",
+            "status": "passed",
+            "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=6.2e-08，复核=6.7e-08，最大缩放误差=6.73e-08，容差=8e-05"
+          },
+          {
+            "check": "att_residual2",
+            "status": "passed",
+            "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "feature_norm",
+            "status": "passed",
+            "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.1e-07，容差=0.0002"
+          },
+          {
+            "check": "ff_width1",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared1",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve1",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+          },
+          {
+            "check": "ff_residual1",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_width2",
+            "status": "passed",
+            "detail": "实际执行 32→64→32"
+          },
+          {
+            "check": "ff_shared2",
+            "status": "passed",
+            "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "ff_curve2",
+            "status": "passed",
+            "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+          },
+          {
+            "check": "ff_residual2",
+            "status": "passed",
+            "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "recurrence",
+            "status": "passed",
+            "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+          },
+          {
+            "check": "depth",
+            "status": "passed",
+            "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+          },
+          {
+            "check": "readout",
+            "status": "passed",
+            "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=1.37e-06，容差=0.0008"
+          },
+          {
+            "check": "mse_gradient",
+            "status": "passed",
+            "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=2.12e-07，容差=0.0002"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "output_contract",
+            "status": "passed",
+            "detail": "10/10次形状、CPU浮点及有限性合格，N=[1, 2, 3, 6]"
+          },
+          {
+            "check": "eval_repeat",
+            "status": "passed",
+            "detail": "改变N后相同输入应复现，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_isolation",
+            "status": "passed",
+            "detail": "替换一个样本不应影响其余样本，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "batch_repack",
+            "status": "passed",
+            "detail": "重排并扩充批次应保留原预测，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "variate_permutation",
+            "status": "passed",
+            "detail": "各样本独立置换变量应同步置换输出，e=2.18e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "translation",
+            "status": "passed",
+            "detail": "逐样本逐变量平移应原量恢复，e=2.24e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "flat_translation",
+            "status": "passed",
+            "detail": "常量列平移且近常量列不变，e=2.28e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "equal_tokens",
+            "status": "passed",
+            "detail": "同一上下文中的相同历史应预测相同，e=0，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_1",
+            "status": "passed",
+            "detail": "N=1等重复制到6列应保留预测，e=7.06e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_2",
+            "status": "passed",
+            "detail": "N=2等重复制到6列应保留预测，e=7.08e-07，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "replicate_3",
+            "status": "passed",
+            "detail": "N=3等重复制到6列应保留预测，e=1.59e-06，通过≤6e-05，失败>0.0003"
+          },
+          {
+            "check": "positive_affine",
+            "status": "passed",
+            "detail": "逐列正仿射恢复，原尺度e=4.36e-06，32倍尺度e=5.43e-06，同位置持续偏差=3.57e-06"
+          },
+          {
+            "check": "early_order",
+            "status": "passed",
+            "detail": "仅反转前48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "late_order",
+            "status": "passed",
+            "detail": "仅反转后48步的本列响应，e=1.6，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_0",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第1列响应，e=0.9，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "peer_2",
+            "status": "passed",
+            "detail": "只改变中间列顺序时第3列响应，e=0.768，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "multiplicity",
+            "status": "passed",
+            "detail": "保持两条历史不变并改变副本比例，e=0.681，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "mixed_response",
+            "status": "passed",
+            "detail": "两列分别反转产生的非加性交互，e=0.584，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "univariate_curve",
+            "status": "passed",
+            "detail": "等方差单变量对称输入的输出和差异，e=0.849，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "horizon_response",
+            "status": "passed",
+            "detail": "不同输入的预测差随未来坐标变化，e=1.69，阈值=0.00048，观察到响应"
+          },
+          {
+            "check": "affine_head_span",
+            "status": "passed",
+            "detail": "等统计量中心化秩=31，s32=3.28e-06，截断=0.00369，与共享仿射投影相容"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "dkd",
+    "name": "fixture_correct",
+    "label": "correct",
+    "group": "main",
+    "fingerprint": "a70d012539bd52000284d39269579586e862eb90feeb8e19b3e118b54bfe50c7",
+    "smoke": "passed",
+    "manual": "passed",
+    "outputs": "failed",
+    "mechanisms": "failed",
+    "programs": {
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "asymmetric_kl",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.0306289)，对照(0.3819085,1.0306289)，均在容差内，最大误差/容差=4.03e-10"
+          },
+          {
+            "check": "tckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.3877788e-16)，对照(0.3819085,3.8857806e-16)，均在容差内，最大误差/容差=1.25e-09"
+          },
+          {
+            "check": "nckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(-3.3306691e-16,1.0306289)，对照(8.8817842e-17,1.0306289)，均在容差内，最大误差/容差=2.11e-09"
+          },
+          {
+            "check": "teacher_target",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.1457255,1.0306289)，对照(1.1457255,1.0306289)，均在容差内，最大误差/容差=9.82e-11"
+          },
+          {
+            "check": "relabel",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.79416004,5.5511151e-17)，对照(0.79416004,1.4802974e-16)，均在容差内，最大误差/容差=4.63e-10"
+          },
+          {
+            "check": "swap_roles",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.33479529,0.87219766)，对照(0.33479529,0.87219766)，均在容差内，最大误差/容差=2.55e-10"
+          },
+          {
+            "check": "decoupling",
+            "status": "passed",
+            "detail": "重分配保持T，分别改变师生目标保持N 实测(0.3819085,1.0306289,1.0306289)，对照(0.3819085,1.0306289,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "kd_chain_rule",
+            "status": "passed",
+            "detail": "逐样本T+(1-p_t)N应等于完整KL 实测(0.79416004,1.2487884,0.79416004)，对照(0.79416004,1.2487884,0.79416004)，均在容差内，最大误差/容差=4.47e-11"
+          },
+          {
+            "check": "temperature_four",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=4,f64 (TCKD,NCKD) 实测(6.110536,16.490062)，对照(6.110536,16.490062)，均在容差内，最大误差/容差=4.03e-10"
+          },
+          {
+            "check": "quadratic_scale",
+            "status": "passed",
+            "detail": "同步缩放后两项除以倍率平方 实测(0.3819085,1.0306289)，对照(0.3819085,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "temperature_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=2.35,f64 (TCKD,NCKD) 实测(0.32522569,1.1321555)，对照(0.32522569,1.1321555)，均在容差内，最大误差/容差=3.95e-10"
+          },
+          {
+            "check": "mixed_batch",
+            "status": "passed",
+            "detail": "B=4,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=2.45e-10"
+          },
+          {
+            "check": "duplicated_batch",
+            "status": "passed",
+            "detail": "B=8,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.63e-10"
+          },
+          {
+            "check": "batch_mean",
+            "status": "passed",
+            "detail": "合批结果等于逐样本算术均值 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.55e-11"
+          },
+          {
+            "check": "repeat_invariance",
+            "status": "passed",
+            "detail": "整批复制保持两项不变 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.42e-11"
+          },
+          {
+            "check": "cold_mixed",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=3.02e-10"
+          },
+          {
+            "check": "shift_permute",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=1.41e-09"
+          },
+          {
+            "check": "row_symmetry",
+            "status": "passed",
+            "detail": "逐行独立平移并同步重排类别与标签 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=6.42e-11"
+          },
+          {
+            "check": "fractional_f32",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=1.7,f32 (TCKD,NCKD) 实测(0.19478501,2.1872509)，对照(0.19478501,2.1872507)，均在容差内，最大误差/容差=0.00209"
+          },
+          {
+            "check": "c100_f32",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=4,f32 (TCKD,NCKD) 实测(11.898973,6.5436182)，对照(11.898975,6.5436179)，均在容差内，最大误差/容差=0.00573"
+          },
+          {
+            "check": "equal_logits",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=2.3,f32 (TCKD,NCKD) 实测(-1.9706786e-08,3.571855e-08)，对照(0,0)，均在容差内，最大误差/容差=0.00225"
+          },
+          {
+            "check": "student_extreme",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(inf,1.0306289)含非有限值，有限参考(398.49521,1.0306289)"
+          },
+          {
+            "check": "teacher_extreme",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.6094379,1.0306289)，对照(1.6094379,1.0306289)，均在容差内，最大误差/容差=9.82e-11"
+          },
+          {
+            "check": "target_exclusion",
+            "status": "inconclusive",
+            "detail": "极端目标logit下条件KL保持不变 仅取得2/3组有限标量输出"
+          },
+          {
+            "check": "non_target_tail",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(0.0097123133,inf)含非有限值，有限参考(0.0097123133,224.43766)"
+          }
+        ]
+      },
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "interface",
+            "status": "passed",
+            "detail": "n=32，base 1x3 τ=1 T 为零维 torch.float64 张量"
+          },
+          {
+            "check": "TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [0] 实测 4.0962954，参考 4.096296，误差 6.9e-07，限 0.00011"
+          },
+          {
+            "check": "grad_TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [73] 实测 0.18100779，参考 0.18100777，误差 1.8e-08，限 1.2e-05"
+          },
+          {
+            "check": "NCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [0] 实测 5.6147804，参考 5.6147806，误差 1.8e-07，限 0.00014"
+          },
+          {
+            "check": "grad_NCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [203] 实测 0.018070597，参考 0.018070604，误差 7e-09，限 8.4e-06"
+          },
+          {
+            "check": "N_target_zero",
+            "status": "passed",
+            "detail": "n=14，base 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "KD_chain",
+            "status": "passed",
+            "detail": "n=9，row0 1x4 τ=1 [0] 实测 0.13081204，参考 0.13081204，误差 6.1e-16，限 3.1e-06"
+          },
+          {
+            "check": "grad_KD_chain",
+            "status": "passed",
+            "detail": "n=9，student_conf 1x3 τ=1 [0] 实测 0，参考 2.7755576e-16，误差 2.8e-16，限 5e-07"
+          },
+          {
+            "check": "T_mass",
+            "status": "passed",
+            "detail": "n=2，T [0] 实测 0.058891518，参考 0.058891518，误差 8.3e-17，限 4.2e-06"
+          },
+          {
+            "check": "teacher_decouple",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "student_exclude",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "temperature",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.94226429，参考 0.94226429，误差 0，限 2.2e-05"
+          },
+          {
+            "check": "row_mean",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "batch_repeat",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "row_shift",
+            "status": "passed",
+            "detail": "n=4，dN [1] 实测 0.023625968，参考 0.023625968，误差 9e-17，限 3.5e-06"
+          },
+          {
+            "check": "edge_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 1/1"
+          },
+          {
+            "check": "edge_grad_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 3/3"
+          },
+          {
+            "check": "edge_NCKD",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.1e-05"
+          },
+          {
+            "check": "edge_grad_NCKD",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [1] 实测 -0.5，参考 -0.5，误差 5.6e-17，限 1e-05"
+          },
+          {
+            "check": "edge_N_target_zero",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "edge_exclusion",
+            "status": "passed",
+            "detail": "n=4，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "edge_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 1.0986123，参考 1.0986123，误差 2.2e-16，限 2.2e-05"
+          },
+          {
+            "check": "edge_grad_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 -0.66666667，参考 -0.66666667，误差 0，限 1.4e-05"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "dkd",
+    "name": "generated_correct",
+    "label": "correct",
+    "group": "main",
+    "fingerprint": "f30d03400a4d019c262e828a5af5ecc4f12caf5943e73d0cd5cd122238f3a27a",
+    "smoke": "passed",
+    "manual": "passed",
+    "outputs": "passed",
+    "mechanisms": "passed",
+    "programs": {
+      "outputs": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "asymmetric_kl",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.0306289)，对照(0.3819085,1.0306289)，均在容差内，最大误差/容差=1.73e-10"
+          },
+          {
+            "check": "tckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.2490009e-16)，对照(0.3819085,3.8857806e-16)，均在容差内，最大误差/容差=1.32e-09"
+          },
+          {
+            "check": "nckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(-6.6613381e-17,1.0306289)，对照(8.8817842e-17,1.0306289)，均在容差内，最大误差/容差=7.77e-10"
+          },
+          {
+            "check": "teacher_target",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.1457255,1.0306289)，对照(1.1457255,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "relabel",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.79416004,0)，对照(0.79416004,1.4802974e-16)，均在容差内，最大误差/容差=7.4e-10"
+          },
+          {
+            "check": "swap_roles",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.33479529,0.87219766)，对照(0.33479529,0.87219766)，均在容差内，最大误差/容差=1.92e-10"
+          },
+          {
+            "check": "decoupling",
+            "status": "passed",
+            "detail": "重分配保持T，分别改变师生目标保持N 实测(0.3819085,1.0306289,1.0306289)，对照(0.3819085,1.0306289,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "kd_chain_rule",
+            "status": "passed",
+            "detail": "逐样本T+(1-p_t)N应等于完整KL 实测(0.79416004,1.2487884,0.79416004)，对照(0.79416004,1.2487884,0.79416004)，均在容差内，最大误差/容差=6.7e-11"
+          },
+          {
+            "check": "temperature_four",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=4,f64 (TCKD,NCKD) 实测(6.110536,16.490062)，对照(6.110536,16.490062)，均在容差内，最大误差/容差=1.73e-10"
+          },
+          {
+            "check": "quadratic_scale",
+            "status": "passed",
+            "detail": "同步缩放后两项除以倍率平方 实测(0.3819085,1.0306289)，对照(0.3819085,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "temperature_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=2.35,f64 (TCKD,NCKD) 实测(0.32522569,1.1321555)，对照(0.32522569,1.1321555)，均在容差内，最大误差/容差=1.9e-10"
+          },
+          {
+            "check": "mixed_batch",
+            "status": "passed",
+            "detail": "B=4,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=9.02e-11"
+          },
+          {
+            "check": "duplicated_batch",
+            "status": "passed",
+            "detail": "B=8,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=9.02e-11"
+          },
+          {
+            "check": "batch_mean",
+            "status": "passed",
+            "detail": "合批结果等于逐样本算术均值 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "repeat_invariance",
+            "status": "passed",
+            "detail": "整批复制保持两项不变 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "cold_mixed",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=2.35e-10"
+          },
+          {
+            "check": "shift_permute",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=1.54e-09"
+          },
+          {
+            "check": "row_symmetry",
+            "status": "passed",
+            "detail": "逐行独立平移并同步重排类别与标签 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=6.42e-11"
+          },
+          {
+            "check": "fractional_f32",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=1.7,f32 (TCKD,NCKD) 实测(0.19478494,2.1872506)，对照(0.19478501,2.1872507)，均在容差内，最大误差/容差=0.00509"
+          },
+          {
+            "check": "c100_f32",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=4,f32 (TCKD,NCKD) 实测(11.898974,6.5436168)，对照(11.898975,6.5436179)，均在容差内，最大误差/容差=0.00453"
+          },
+          {
+            "check": "equal_logits",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=2.3,f32 (TCKD,NCKD) 实测(0,0)，对照(0,0)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "student_extreme",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(398.49521,1.0306289)，对照(398.49521,1.0306289)，均在容差内，最大误差/容差=1.43e-10"
+          },
+          {
+            "check": "teacher_extreme",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.6094379,1.0306289)，对照(1.6094379,1.0306289)，均在容差内，最大误差/容差=6.49e-11"
+          },
+          {
+            "check": "target_exclusion",
+            "status": "passed",
+            "detail": "极端目标logit下条件KL保持不变 实测(1.0306289,1.0306289)，对照(1.0306289,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "non_target_tail",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.0097123133,224.43766)，对照(0.0097123133,224.43766)，均在容差内，最大误差/容差=7.59e-10"
+          }
+        ]
+      },
+      "mechanisms": {
+        "status": "passed",
+        "checks": [
+          {
+            "check": "interface",
+            "status": "passed",
+            "detail": "n=32，base 1x3 τ=1 T 为零维 torch.float64 张量"
+          },
+          {
+            "check": "TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [0] 实测 4.0962963，参考 4.096296，误差 2.6e-07，限 0.00011"
+          },
+          {
+            "check": "grad_TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [65] 实测 -0.0032462019，参考 -0.0032463205，误差 1.2e-07，限 8.1e-06"
+          },
+          {
+            "check": "NCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [0] 实测 5.6147828，参考 5.6147806，误差 2.2e-06，限 0.00014"
+          },
+          {
+            "check": "grad_NCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [19] 实测 -0.0046646856，参考 -0.0046646725，误差 1.3e-08，限 8.1e-06"
+          },
+          {
+            "check": "N_target_zero",
+            "status": "passed",
+            "detail": "n=14，base 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "KD_chain",
+            "status": "passed",
+            "detail": "n=9，redistribute 1x3 τ=1 [0] 实测 0.12429754，参考 0.12429754，误差 3.3e-16，限 3e-06"
+          },
+          {
+            "check": "grad_KD_chain",
+            "status": "passed",
+            "detail": "n=9，student_conf 1x3 τ=1 [0] 实测 0，参考 2.7755576e-16，误差 2.8e-16，限 5e-07"
+          },
+          {
+            "check": "T_mass",
+            "status": "passed",
+            "detail": "n=2，T [0] 实测 0.058891518，参考 0.058891518，误差 1.1e-16，限 4.2e-06"
+          },
+          {
+            "check": "teacher_decouple",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "student_exclude",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "temperature",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.94226429，参考 0.94226429，误差 0，限 2.2e-05"
+          },
+          {
+            "check": "row_mean",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "batch_repeat",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "row_shift",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.13983466，参考 0.13983466，误差 1.9e-16，限 5.8e-06"
+          },
+          {
+            "check": "edge_TCKD",
+            "status": "passed",
+            "detail": "n=2，teacher 1x3 τ=1 [0] 实测 1.0986123，参考 1.0986123，误差 2.2e-16，限 2.2e-05"
+          },
+          {
+            "check": "edge_grad_TCKD",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0.5，参考 0.5，误差 2.2e-16，限 1.1e-05"
+          },
+          {
+            "check": "edge_NCKD",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0.54930614，参考 0.54930614，误差 2.2e-16，限 1.1e-05"
+          },
+          {
+            "check": "edge_grad_NCKD",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [1] 实测 -0.5，参考 -0.5，误差 1.7e-16，限 1e-05"
+          },
+          {
+            "check": "edge_N_target_zero",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "edge_KD_chain",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 498.88836，参考 498.88836，误差 1.1e-13，限 0.01"
+          },
+          {
+            "check": "edge_grad_KD_chain",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [2] 实测 -0.125，参考 -0.125，误差 8.3e-17，限 3e-06"
+          },
+          {
+            "check": "edge_exclusion",
+            "status": "passed",
+            "detail": "n=4，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "dkd",
+    "name": "reversed",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "5b3f66f6b85842236bbd946cdcdc52cb90611344d1d2833c6c1fe0f05d8ba110",
+    "smoke": "passed",
+    "manual": "failed",
+    "mechanisms": "failed",
+    "outputs": "failed",
+    "programs": {
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "interface",
+            "status": "passed",
+            "detail": "n=32，base 1x3 τ=1 T 为零维 torch.float64 张量"
+          },
+          {
+            "check": "TCKD",
+            "status": "failed",
+            "detail": "n=14，teacher_conf 1x3 τ=1 [0] 实测 0.93366273，参考 0.7042146，误差 0.23，限 1.5e-05"
+          },
+          {
+            "check": "grad_TCKD",
+            "status": "failed",
+            "detail": "n=14，fractional 3x5 τ=0.73 [12] 实测 -0.017367014，参考 -0.060874183，误差 0.044，限 1.7e-06"
+          },
+          {
+            "check": "NCKD",
+            "status": "failed",
+            "detail": "n=14，fractional 3x5 τ=0.73 [0] 实测 0.60944477，参考 0.71879537，误差 0.11，限 1.5e-05"
+          },
+          {
+            "check": "grad_NCKD",
+            "status": "failed",
+            "detail": "n=14，shift 3x5 τ=0.73 [11] 实测 -0.093512162，参考 0.0055700269，误差 0.099，限 6.1e-07"
+          },
+          {
+            "check": "N_target_zero",
+            "status": "passed",
+            "detail": "n=14，base 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "KD_chain",
+            "status": "failed",
+            "detail": "n=9，teacher_conf 1x3 τ=1 [0] 实测 0.98859335，参考 0.75914521，误差 0.23，限 1.6e-05"
+          },
+          {
+            "check": "grad_KD_chain",
+            "status": "failed",
+            "detail": "n=9，redistribute 1x3 τ=1 [1] 实测 -0.060310183，参考 -0.041666667，误差 0.019，限 1.3e-06"
+          },
+          {
+            "check": "T_mass",
+            "status": "passed",
+            "detail": "n=2，T [0] 实测 0.056633012，参考 0.056633012，误差 1.1e-16，限 4.1e-06"
+          },
+          {
+            "check": "teacher_decouple",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "student_exclude",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "temperature",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.9061282，参考 0.9061282，误差 0，限 2.1e-05"
+          },
+          {
+            "check": "row_mean",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.071920518，参考 0.071920518，误差 0，限 4.4e-06"
+          },
+          {
+            "check": "batch_repeat",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.071920518，参考 0.071920518，误差 0，限 4.4e-06"
+          },
+          {
+            "check": "row_shift",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.11631661，参考 0.11631661，误差 1.4e-16，限 5.3e-06"
+          },
+          {
+            "check": "edge_TCKD",
+            "status": "failed",
+            "detail": "n=2，teacher 1x3 τ=1 非有限元素 1/1"
+          },
+          {
+            "check": "edge_grad_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 3/3"
+          },
+          {
+            "check": "edge_NCKD",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.1e-05"
+          },
+          {
+            "check": "edge_grad_NCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 [2] 实测 0.41197961，参考 0.5，误差 0.088，限 1e-05"
+          },
+          {
+            "check": "edge_N_target_zero",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "edge_KD_chain",
+            "status": "failed",
+            "detail": "n=1，student 1x3 τ=1 [0] 实测 0.96780025，参考 498.88836，误差 5e+02，限 0.01"
+          },
+          {
+            "check": "edge_grad_KD_chain",
+            "status": "failed",
+            "detail": "n=1，student 1x3 τ=1 非有限元素 3/3"
+          },
+          {
+            "check": "edge_exclusion",
+            "status": "passed",
+            "detail": "n=4，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "asymmetric_kl",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.33479529,0.87219766)，对照(0.3819085,1.0306289)，第1,2项超差，最大误差/容差=7.01e+04"
+          },
+          {
+            "check": "tckd_only",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.33479529,-1.110223e-16)，对照(0.3819085,3.8857806e-16)，第1项超差，最大误差/容差=4.89e+04"
+          },
+          {
+            "check": "nckd_only",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(3.3306691e-16,0.87219766)，对照(8.8817842e-17,1.0306289)，第2项超差，最大误差/容差=7.01e+04"
+          },
+          {
+            "check": "teacher_target",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.3627378,0.87219766)，对照(1.1457255,1.0306289)，第1,2项超差，最大误差/容差=8.71e+04"
+          },
+          {
+            "check": "relabel",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.0325534,-5.5511151e-17)，对照(0.79416004,1.4802974e-16)，第1项超差，最大误差/容差=1.33e+05"
+          },
+          {
+            "check": "swap_roles",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.0306289)，对照(0.33479529,0.87219766)，第1,2项超差，最大误差/容差=8.15e+04"
+          },
+          {
+            "check": "decoupling",
+            "status": "passed",
+            "detail": "重分配保持T，分别改变师生目标保持N 实测(0.33479529,0.87219766,0.87219766)，对照(0.33479529,0.87219766,0.87219766)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "kd_chain_rule",
+            "status": "failed",
+            "detail": "逐样本T+(1-p_t)N应等于完整KL 实测(0.68367435,1.4499575,1.0325534)，对照(0.79416004,1.2487884,0.79416004)，第1,2,3项超差，最大误差/容差=2.4e+04"
+          },
+          {
+            "check": "temperature_four",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=4,f64 (TCKD,NCKD) 实测(5.3567246,13.955163)，对照(6.110536,16.490062)，第1,2项超差，最大误差/容差=7.01e+04"
+          },
+          {
+            "check": "quadratic_scale",
+            "status": "passed",
+            "detail": "同步缩放后两项除以倍率平方 实测(0.33479529,0.87219766)，对照(0.33479529,0.87219766)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "temperature_only",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=2.35,f64 (TCKD,NCKD) 实测(0.30585325,1.091019)，对照(0.32522569,1.1321555)，第1,2项超差，最大误差/容差=1.22e+04"
+          },
+          {
+            "check": "mixed_batch",
+            "status": "failed",
+            "detail": "B=4,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.68252161,0.43609883)，对照(0.58044851,0.51531443)，第1,2项超差，最大误差/容差=7.5e+04"
+          },
+          {
+            "check": "duplicated_batch",
+            "status": "failed",
+            "detail": "B=8,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.68252161,0.43609883)，对照(0.58044851,0.51531443)，第1,2项超差，最大误差/容差=7.5e+04"
+          },
+          {
+            "check": "batch_mean",
+            "status": "passed",
+            "detail": "合批结果等于逐样本算术均值 实测(0.68252161,0.43609883)，对照(0.68252161,0.43609883)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "repeat_invariance",
+            "status": "passed",
+            "detail": "整批复制保持两项不变 实测(0.68252161,0.43609883)，对照(0.68252161,0.43609883)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "cold_mixed",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.074139688,1.1985436)，对照(0.10706467,1.5283625)，第1,2项超差，最大误差/容差=1.01e+05"
+          },
+          {
+            "check": "shift_permute",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.074139688,1.1985436)，对照(0.10706467,1.5283625)，第1,2项超差，最大误差/容差=1.01e+05"
+          },
+          {
+            "check": "row_symmetry",
+            "status": "passed",
+            "detail": "逐行独立平移并同步重排类别与标签 实测(0.074139688,1.1985436)，对照(0.074139688,1.1985436)，均在容差内，最大误差/容差=6.35e-11"
+          },
+          {
+            "check": "fractional_f32",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=1.7,f32 (TCKD,NCKD) 实测(0.160381,1.9190904)，对照(0.19478501,2.1872507)，第1,2项超差，最大误差/容差=3.61e+03"
+          },
+          {
+            "check": "c100_f32",
+            "status": "failed",
+            "detail": "B=4,C=100,τ=4,f32 (TCKD,NCKD) 实测(9.8868113,6.6915812)，对照(11.898975,6.5436179)，第1,2项超差，最大误差/容差=4.97e+03"
+          },
+          {
+            "check": "equal_logits",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=2.3,f32 (TCKD,NCKD) 实测(-1.9706786e-08,3.571855e-08)，对照(0,0)，均在容差内，最大误差/容差=0.00225"
+          },
+          {
+            "check": "student_extreme",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.51082562,0.87219766)，对照(398.49521,1.0306289)，第1,2项超差，最大误差/容差=4.99e+05"
+          },
+          {
+            "check": "teacher_extreme",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(inf,0.87219766)含非有限值，有限参考(1.6094379,1.0306289)"
+          },
+          {
+            "check": "target_exclusion",
+            "status": "inconclusive",
+            "detail": "极端目标logit下条件KL保持不变 仅取得2/3组有限标量输出"
+          },
+          {
+            "check": "non_target_tail",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.0094664915,0.28768207)，对照(0.0097123133,224.43766)，第1,2项超差，最大误差/容差=4.99e+05"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "dkd",
+    "name": "no_temperature_square",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "32acec00367438ffbbc66a7cf35d4dcf278473093c1c6d10d889c7bec2ff28dd",
+    "smoke": "passed",
+    "manual": "failed",
+    "outputs": "failed",
+    "mechanisms": "failed",
+    "programs": {
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "asymmetric_kl",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.0306289)，对照(0.3819085,1.0306289)，均在容差内，最大误差/容差=4.03e-10"
+          },
+          {
+            "check": "tckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.3877788e-16)，对照(0.3819085,3.8857806e-16)，均在容差内，最大误差/容差=1.25e-09"
+          },
+          {
+            "check": "nckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(-3.3306691e-16,1.0306289)，对照(8.8817842e-17,1.0306289)，均在容差内，最大误差/容差=2.11e-09"
+          },
+          {
+            "check": "teacher_target",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.1457255,1.0306289)，对照(1.1457255,1.0306289)，均在容差内，最大误差/容差=9.82e-11"
+          },
+          {
+            "check": "relabel",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.79416004,5.5511151e-17)，对照(0.79416004,1.4802974e-16)，均在容差内，最大误差/容差=4.63e-10"
+          },
+          {
+            "check": "swap_roles",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.33479529,0.87219766)，对照(0.33479529,0.87219766)，均在容差内，最大误差/容差=2.55e-10"
+          },
+          {
+            "check": "decoupling",
+            "status": "passed",
+            "detail": "重分配保持T，分别改变师生目标保持N 实测(0.3819085,1.0306289,1.0306289)，对照(0.3819085,1.0306289,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "kd_chain_rule",
+            "status": "passed",
+            "detail": "逐样本T+(1-p_t)N应等于完整KL 实测(0.79416004,1.2487884,0.79416004)，对照(0.79416004,1.2487884,0.79416004)，均在容差内，最大误差/容差=4.47e-11"
+          },
+          {
+            "check": "temperature_four",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=4,f64 (TCKD,NCKD) 实测(0.3819085,1.0306289)，对照(6.110536,16.490062)，第1,2项超差，最大误差/容差=4.27e+05"
+          },
+          {
+            "check": "quadratic_scale",
+            "status": "failed",
+            "detail": "同步缩放后两项除以倍率平方 实测(0.023869281,0.064414304)，对照(0.3819085,1.0306289)，第1,2项超差，最大误差/容差=7.85e+04"
+          },
+          {
+            "check": "temperature_only",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=2.35,f64 (TCKD,NCKD) 实测(0.058891025,0.20500778)，对照(0.32522569,1.1321555)，第1,2项超差，最大误差/容差=2.75e+05"
+          },
+          {
+            "check": "mixed_batch",
+            "status": "passed",
+            "detail": "B=4,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=2.45e-10"
+          },
+          {
+            "check": "duplicated_batch",
+            "status": "passed",
+            "detail": "B=8,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.63e-10"
+          },
+          {
+            "check": "batch_mean",
+            "status": "passed",
+            "detail": "合批结果等于逐样本算术均值 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.55e-11"
+          },
+          {
+            "check": "repeat_invariance",
+            "status": "passed",
+            "detail": "整批复制保持两项不变 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.42e-11"
+          },
+          {
+            "check": "cold_mixed",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.27408556,3.9126081)，对照(0.10706467,1.5283625)，第1,2项超差，最大误差/容差=7.32e+05"
+          },
+          {
+            "check": "shift_permute",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.27408556,3.9126081)，对照(0.10706467,1.5283625)，第1,2项超差，最大误差/容差=7.32e+05"
+          },
+          {
+            "check": "row_symmetry",
+            "status": "passed",
+            "detail": "逐行独立平移并同步重排类别与标签 实测(0.27408556,3.9126081)，对照(0.27408556,3.9126081)，均在容差内，最大误差/容差=9.37e-11"
+          },
+          {
+            "check": "fractional_f32",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=1.7,f32 (TCKD,NCKD) 实测(0.067399658,0.75683421)，对照(0.19478501,2.1872507)，第1,2项超差，最大误差/容差=1.93e+04"
+          },
+          {
+            "check": "c100_f32",
+            "status": "failed",
+            "detail": "B=4,C=100,τ=4,f32 (TCKD,NCKD) 实测(0.74368578,0.40897614)，对照(11.898975,6.5436179)，第1,2项超差，最大误差/容差=2.75e+04"
+          },
+          {
+            "check": "equal_logits",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=2.3,f32 (TCKD,NCKD) 实测(-3.7252903e-09,6.7520887e-09)，对照(0,0)，均在容差内，最大误差/容差=0.000425"
+          },
+          {
+            "check": "student_extreme",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(inf,1.0306289)含非有限值，有限参考(398.49521,1.0306289)"
+          },
+          {
+            "check": "teacher_extreme",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.6094379,1.0306289)，对照(1.6094379,1.0306289)，均在容差内，最大误差/容差=9.82e-11"
+          },
+          {
+            "check": "target_exclusion",
+            "status": "inconclusive",
+            "detail": "极端目标logit下条件KL保持不变 仅取得2/3组有限标量输出"
+          },
+          {
+            "check": "non_target_tail",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(0.0097123133,inf)含非有限值，有限参考(0.0097123133,224.43766)"
+          }
+        ]
+      },
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "interface",
+            "status": "passed",
+            "detail": "n=32，base 1x3 τ=1 T 为零维 torch.float64 张量"
+          },
+          {
+            "check": "TCKD",
+            "status": "failed",
+            "detail": "n=14，shift 3x5 τ=0.73 [0] 实测 0.2624032，参考 0.13983466，误差 0.12，限 3.3e-06"
+          },
+          {
+            "check": "grad_TCKD",
+            "status": "failed",
+            "detail": "n=14，scaled 1x3 τ=4 [0] 实测 -0.041666667，参考 -0.66666667，误差 0.62，限 1.5e-05"
+          },
+          {
+            "check": "NCKD",
+            "status": "failed",
+            "detail": "n=14，scaled 1x3 τ=4 [0] 实测 0.54930614，参考 8.7888983，误差 8.2，限 0.00018"
+          },
+          {
+            "check": "grad_NCKD",
+            "status": "failed",
+            "detail": "n=14，scaled 1x3 τ=4 [1] 实测 -0.125，参考 -2，误差 1.9，限 4.2e-05"
+          },
+          {
+            "check": "N_target_zero",
+            "status": "passed",
+            "detail": "n=14，base 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "KD_chain",
+            "status": "failed",
+            "detail": "n=9，scaled 1x3 τ=4 [0] 实测 0.33354459，参考 5.3367134，误差 5，限 0.00011"
+          },
+          {
+            "check": "grad_KD_chain",
+            "status": "failed",
+            "detail": "n=9，scaled 1x3 τ=4 [2] 实测 0.09375，参考 1.5，误差 1.4，限 3.2e-05"
+          },
+          {
+            "check": "T_mass",
+            "status": "passed",
+            "detail": "n=2，T [0] 实测 0.058891518，参考 0.058891518，误差 8.3e-17，限 4.2e-06"
+          },
+          {
+            "check": "teacher_decouple",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "student_exclude",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "temperature",
+            "status": "failed",
+            "detail": "n=4，N [0] 实测 0.54930614，参考 8.7888983，误差 8.2，限 0.00018"
+          },
+          {
+            "check": "row_mean",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "batch_repeat",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "row_shift",
+            "status": "passed",
+            "detail": "n=4，dN [1] 实测 0.044334713，参考 0.044334713，误差 1.4e-16，限 3.9e-06"
+          },
+          {
+            "check": "edge_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 1/1"
+          },
+          {
+            "check": "edge_grad_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 3/3"
+          },
+          {
+            "check": "edge_NCKD",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.1e-05"
+          },
+          {
+            "check": "edge_grad_NCKD",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [1] 实测 -0.5，参考 -0.5，误差 5.6e-17，限 1e-05"
+          },
+          {
+            "check": "edge_N_target_zero",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "edge_exclusion",
+            "status": "passed",
+            "detail": "n=4，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "edge_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 1.0986123，参考 1.0986123，误差 2.2e-16，限 2.2e-05"
+          },
+          {
+            "check": "edge_grad_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 -0.66666667，参考 -0.66666667，误差 0，限 1.4e-05"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "dkd",
+    "name": "no_renormalization",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "021abdafa72ff9a3a646766d712f7fe2df02ca978429f58bc6094aae750040af",
+    "smoke": "passed",
+    "manual": "failed",
+    "mechanisms": "failed",
+    "outputs": "failed",
+    "programs": {
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "interface",
+            "status": "passed",
+            "detail": "n=32，base 1x3 τ=1 T 为零维 torch.float64 张量"
+          },
+          {
+            "check": "TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [0] 实测 4.0962954，参考 4.096296，误差 6.9e-07，限 0.00011"
+          },
+          {
+            "check": "grad_TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [73] 实测 0.18100779，参考 0.18100777，误差 1.8e-08，限 1.2e-05"
+          },
+          {
+            "check": "NCKD",
+            "status": "failed",
+            "detail": "n=14，row0 1x4 τ=1 [0] 实测 -0.1732868，参考 0，误差 0.17，限 5e-07"
+          },
+          {
+            "check": "grad_NCKD",
+            "status": "failed",
+            "detail": "n=14，student_conf 1x3 τ=1 [0] 实测 0.25，参考 0，误差 0.25，限 5e-07"
+          },
+          {
+            "check": "N_target_zero",
+            "status": "failed",
+            "detail": "n=14，student_conf 1x3 τ=1 [0] 实测 0.25，参考 0，误差 0.25，限 5e-07"
+          },
+          {
+            "check": "KD_chain",
+            "status": "failed",
+            "detail": "n=9，redistribute 1x3 τ=1 [0] 实测 0.019674009，参考 0.12429754，误差 0.1，限 3e-06"
+          },
+          {
+            "check": "grad_KD_chain",
+            "status": "failed",
+            "detail": "n=9，equal 1x3 τ=2.3 [2] 实测 0.31097119，参考 0，误差 0.31，限 1.1e-06"
+          },
+          {
+            "check": "T_mass",
+            "status": "passed",
+            "detail": "n=2，T [0] 实测 0.058891518，参考 0.058891518，误差 8.3e-17，限 4.2e-06"
+          },
+          {
+            "check": "teacher_decouple",
+            "status": "failed",
+            "detail": "n=2，N [0] 实测 -0.13478138，参考 0.13081204，误差 0.27，限 5.6e-06"
+          },
+          {
+            "check": "student_exclude",
+            "status": "failed",
+            "detail": "n=2，N [0] 实测 0.27465307，参考 0.13081204，误差 0.14，限 5.6e-06"
+          },
+          {
+            "check": "temperature",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.94226429，参考 0.94226429，误差 0，限 2.2e-05"
+          },
+          {
+            "check": "row_mean",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "batch_repeat",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "row_shift",
+            "status": "passed",
+            "detail": "n=4，dT [9] 实测 0.051665521，参考 0.051665521，误差 8.3e-17，限 4e-06"
+          },
+          {
+            "check": "edge_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 1/1"
+          },
+          {
+            "check": "edge_grad_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 3/3"
+          },
+          {
+            "check": "edge_NCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 1/1"
+          },
+          {
+            "check": "edge_grad_NCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 3/3"
+          },
+          {
+            "check": "edge_exclusion",
+            "status": "failed",
+            "detail": "n=4，dN [1] 实测 0，参考 -0.29166667，误差 0.29，限 8.8e-06"
+          },
+          {
+            "check": "edge_N_target_zero",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "edge_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 1.0986123，参考 1.0986123，误差 2.2e-16，限 2.2e-05"
+          },
+          {
+            "check": "edge_grad_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 -0.66666667，参考 -0.66666667，误差 0，限 1.4e-05"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "asymmetric_kl",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,0.13499267)，对照(0.3819085,1.0306289)，第2项超差，最大误差/容差=3.96e+05"
+          },
+          {
+            "check": "tckd_only",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,-0.27725887)，对照(0.3819085,3.8857806e-16)，第2项超差，最大误差/容差=1.39e+06"
+          },
+          {
+            "check": "nckd_only",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(-3.3306691e-16,0.41225154)，对照(8.8817842e-17,1.0306289)，第2项超差，最大误差/容差=2.73e+05"
+          },
+          {
+            "check": "teacher_target",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.1457255,-0.10488127)，对照(1.1457255,1.0306289)，第2项超差，最大误差/容差=5.02e+05"
+          },
+          {
+            "check": "relabel",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.79416004,0.98875106)，对照(0.79416004,1.4802974e-16)，第2项超差，最大误差/容差=4.94e+06"
+          },
+          {
+            "check": "swap_roles",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.33479529,1.2522759)，对照(0.33479529,0.87219766)，第2项超差，最大误差/容差=1.95e+05"
+          },
+          {
+            "check": "decoupling",
+            "status": "failed",
+            "detail": "重分配保持T，分别改变师生目标保持N 实测(0.3819085,0.41225154,-0.10488127)，对照(0.3819085,0.13499267,0.13499267)，第2,3项超差，最大误差/容差=8.28e+04"
+          },
+          {
+            "check": "kd_chain_rule",
+            "status": "failed",
+            "detail": "逐样本T+(1-p_t)N应等于完整KL 实测(0.43590557,1.1352374,1.684036)，对照(0.79416004,1.2487884,0.79416004)，第1,2,3项超差，最大误差/容差=8.95e+04"
+          },
+          {
+            "check": "temperature_four",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=4,f64 (TCKD,NCKD) 实测(6.110536,2.1598827)，对照(6.110536,16.490062)，第2项超差，最大误差/容差=3.96e+05"
+          },
+          {
+            "check": "quadratic_scale",
+            "status": "passed",
+            "detail": "同步缩放后两项除以倍率平方 实测(0.3819085,0.13499267)，对照(0.3819085,0.13499267)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "temperature_only",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=2.35,f64 (TCKD,NCKD) 实测(0.32522569,-0.16493065)，对照(0.32522569,1.1321555)，第2项超差，最大误差/容差=3.85e+05"
+          },
+          {
+            "check": "mixed_batch",
+            "status": "failed",
+            "detail": "B=4,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.25471562)，对照(0.58044851,0.51531443)，第2项超差，最大误差/容差=2.12e+05"
+          },
+          {
+            "check": "duplicated_batch",
+            "status": "failed",
+            "detail": "B=8,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.25471562)，对照(0.58044851,0.51531443)，第2项超差，最大误差/容差=2.12e+05"
+          },
+          {
+            "check": "batch_mean",
+            "status": "passed",
+            "detail": "合批结果等于逐样本算术均值 实测(0.58044851,0.25471562)，对照(0.58044851,0.25471562)，均在容差内，最大误差/容差=1.42e-11"
+          },
+          {
+            "check": "repeat_invariance",
+            "status": "passed",
+            "detail": "整批复制保持两项不变 实测(0.58044851,0.25471562)，对照(0.58044851,0.25471562)，均在容差内，最大误差/容差=1.42e-11"
+          },
+          {
+            "check": "cold_mixed",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.169453)，对照(0.10706467,1.5283625)，第2项超差，最大误差/容差=1.1e+05"
+          },
+          {
+            "check": "shift_permute",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.169453)，对照(0.10706467,1.5283625)，第2项超差，最大误差/容差=1.1e+05"
+          },
+          {
+            "check": "row_symmetry",
+            "status": "passed",
+            "detail": "逐行独立平移并同步重排类别与标签 实测(0.10706467,1.169453)，对照(0.10706467,1.169453)，均在容差内，最大误差/容差=5.88e-11"
+          },
+          {
+            "check": "fractional_f32",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=1.7,f32 (TCKD,NCKD) 实测(0.19478501,1.4981304)，对照(0.19478501,2.1872507)，第2项超差，最大误差/容差=9.28e+03"
+          },
+          {
+            "check": "c100_f32",
+            "status": "failed",
+            "detail": "B=4,C=100,τ=4,f32 (TCKD,NCKD) 实测(11.898973,5.4791546)，对照(11.898975,6.5436179)，第2项超差，最大误差/容差=4.36e+03"
+          },
+          {
+            "check": "equal_logits",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=2.3,f32 (TCKD,NCKD) 实测(-1.9706786e-08,-4.3108592e-09)，对照(0,0)，均在容差内，最大误差/容差=0.00124"
+          },
+          {
+            "check": "student_extreme",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(inf,inf)含非有限值，有限参考(398.49521,1.0306289)"
+          },
+          {
+            "check": "teacher_extreme",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.6094379,0)，对照(1.6094379,1.0306289)，第2项超差，最大误差/容差=4.56e+05"
+          },
+          {
+            "check": "target_exclusion",
+            "status": "inconclusive",
+            "detail": "极端目标logit下条件KL保持不变 仅取得2/3组有限标量输出"
+          },
+          {
+            "check": "non_target_tail",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(0.0097123133,inf)含非有限值，有限参考(0.0097123133,224.43766)"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "dkd",
+    "name": "coupled",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "8a11f4790c08c1e3a7f7d81389a03669f31096e274144850b68a74c49b992e06",
+    "smoke": "passed",
+    "manual": "failed",
+    "outputs": "failed",
+    "mechanisms": "failed",
+    "programs": {
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "asymmetric_kl",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,0.41225154)，对照(0.3819085,1.0306289)，第2项超差，最大误差/容差=2.73e+05"
+          },
+          {
+            "check": "tckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,5.5511151e-17)，对照(0.3819085,3.8857806e-16)，均在容差内，最大误差/容差=1.67e-09"
+          },
+          {
+            "check": "nckd_only",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(-3.3306691e-16,0.41225154)，对照(8.8817842e-17,1.0306289)，第2项超差，最大误差/容差=2.73e+05"
+          },
+          {
+            "check": "teacher_target",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.1457255,0.10306289)，对照(1.1457255,1.0306289)，第2项超差，最大误差/容差=4.1e+05"
+          },
+          {
+            "check": "relabel",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.79416004,4.9960036e-17)，对照(0.79416004,1.4802974e-16)，均在容差内，最大误差/容差=4.9e-10"
+          },
+          {
+            "check": "swap_roles",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.33479529,0.69775813)，对照(0.33479529,0.87219766)，第2项超差，最大误差/容差=8.97e+04"
+          },
+          {
+            "check": "decoupling",
+            "status": "failed",
+            "detail": "重分配保持T，分别改变师生目标保持N 实测(0.3819085,0.41225154,0.10306289)，对照(0.3819085,0.41225154,0.41225154)，第3项超差，最大误差/容差=5.05e+04"
+          },
+          {
+            "check": "kd_chain_rule",
+            "status": "failed",
+            "detail": "逐样本T+(1-p_t)N应等于完整KL 实测(0.54680912,1.1560318,0.79416004)，对照(0.79416004,1.2487884,0.79416004)，第1,2项超差，最大误差/容差=2.49e+04"
+          },
+          {
+            "check": "temperature_four",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=4,f64 (TCKD,NCKD) 实测(6.110536,6.5960247)，对照(6.110536,16.490062)，第2项超差，最大误差/容差=2.73e+05"
+          },
+          {
+            "check": "quadratic_scale",
+            "status": "passed",
+            "detail": "同步缩放后两项除以倍率平方 实测(0.3819085,0.41225154)，对照(0.3819085,0.41225154)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "temperature_only",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=2.35,f64 (TCKD,NCKD) 实测(0.32522569,0.62011951)，对照(0.32522569,1.1321555)，第2项超差，最大误差/容差=1.52e+05"
+          },
+          {
+            "check": "mixed_batch",
+            "status": "failed",
+            "detail": "B=4,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.12882861)，对照(0.58044851,0.51531443)，第2项超差，最大误差/容差=3.14e+05"
+          },
+          {
+            "check": "duplicated_batch",
+            "status": "failed",
+            "detail": "B=8,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.12882861)，对照(0.58044851,0.51531443)，第2项超差，最大误差/容差=3.14e+05"
+          },
+          {
+            "check": "batch_mean",
+            "status": "passed",
+            "detail": "合批结果等于逐样本算术均值 实测(0.58044851,0.12882861)，对照(0.58044851,0.12882861)，均在容差内，最大误差/容差=1.42e-11"
+          },
+          {
+            "check": "repeat_invariance",
+            "status": "passed",
+            "detail": "整批复制保持两项不变 实测(0.58044851,0.12882861)，对照(0.58044851,0.12882861)，均在容差内，最大误差/容差=1.42e-11"
+          },
+          {
+            "check": "cold_mixed",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.1915925)，对照(0.10706467,1.5283625)，第2项超差，最大误差/容差=1.03e+05"
+          },
+          {
+            "check": "shift_permute",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.1915925)，对照(0.10706467,1.5283625)，第2项超差，最大误差/容差=1.03e+05"
+          },
+          {
+            "check": "row_symmetry",
+            "status": "passed",
+            "detail": "逐行独立平移并同步重排类别与标签 实测(0.10706467,1.1915925)，对照(0.10706467,1.1915925)，均在容差内，最大误差/容差=7.98e-11"
+          },
+          {
+            "check": "fractional_f32",
+            "status": "failed",
+            "detail": "B=3,C=5,τ=1.7,f32 (TCKD,NCKD) 实测(0.19478501,1.6552827)，对照(0.19478501,2.1872507)，第2项超差，最大误差/容差=7.16e+03"
+          },
+          {
+            "check": "c100_f32",
+            "status": "failed",
+            "detail": "B=4,C=100,τ=4,f32 (TCKD,NCKD) 实测(11.898973,5.1831942)，对照(11.898975,6.5436179)，第2项超差，最大误差/容差=5.57e+03"
+          },
+          {
+            "check": "equal_logits",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=2.3,f32 (TCKD,NCKD) 实测(-1.9706786e-08,2.3508392e-08)，对照(0,0)，均在容差内，最大误差/容差=0.00148"
+          },
+          {
+            "check": "student_extreme",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(inf,0.41225154)含非有限值，有限参考(398.49521,1.0306289)"
+          },
+          {
+            "check": "teacher_extreme",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.6094379,0)，对照(1.6094379,1.0306289)，第2项超差，最大误差/容差=4.56e+05"
+          },
+          {
+            "check": "target_exclusion",
+            "status": "inconclusive",
+            "detail": "极端目标logit下条件KL保持不变 仅取得2/3组有限标量输出"
+          },
+          {
+            "check": "non_target_tail",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(0.0097123133,inf)含非有限值，有限参考(0.0097123133,224.43766)"
+          }
+        ]
+      },
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "interface",
+            "status": "passed",
+            "detail": "n=32，base 1x3 τ=1 T 为零维 torch.float64 张量"
+          },
+          {
+            "check": "TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [0] 实测 4.0962954，参考 4.096296，误差 6.9e-07，限 0.00011"
+          },
+          {
+            "check": "grad_TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [73] 实测 0.18100779，参考 0.18100777，误差 1.8e-08，限 1.2e-05"
+          },
+          {
+            "check": "NCKD",
+            "status": "failed",
+            "detail": "n=14，teacher_conf 1x3 τ=1 [0] 实测 0.054930614，参考 0.54930614，误差 0.49，限 1.1e-05"
+          },
+          {
+            "check": "grad_NCKD",
+            "status": "failed",
+            "detail": "n=14，teacher_conf 1x3 τ=1 [1] 实测 -0.05，参考 -0.5，误差 0.45，限 1e-05"
+          },
+          {
+            "check": "N_target_zero",
+            "status": "passed",
+            "detail": "n=14，base 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "KD_chain",
+            "status": "failed",
+            "detail": "n=9，student_conf 1x3 τ=1 [0] 实测 0.13732654，参考 0.27465307，误差 0.14，限 6e-06"
+          },
+          {
+            "check": "grad_KD_chain",
+            "status": "failed",
+            "detail": "n=9，redistribute 1x3 τ=1 [1] 实测 0.020833333，参考 -0.041666667，误差 0.062，限 1.3e-06"
+          },
+          {
+            "check": "T_mass",
+            "status": "passed",
+            "detail": "n=2，T [0] 实测 0.058891518，参考 0.058891518，误差 8.3e-17，限 4.2e-06"
+          },
+          {
+            "check": "teacher_decouple",
+            "status": "failed",
+            "detail": "n=2，N [0] 实测 0.054930614，参考 0.27465307，误差 0.22，限 8.5e-06"
+          },
+          {
+            "check": "student_exclude",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.27465307，参考 0.27465307，误差 0，限 8.5e-06"
+          },
+          {
+            "check": "temperature",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.94226429，参考 0.94226429，误差 0，限 2.2e-05"
+          },
+          {
+            "check": "row_mean",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "batch_repeat",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "row_shift",
+            "status": "passed",
+            "detail": "n=4，N [0] 实测 0.51282861，参考 0.51282861，误差 3.3e-16，限 1.3e-05"
+          },
+          {
+            "check": "edge_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 1/1"
+          },
+          {
+            "check": "edge_grad_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 3/3"
+          },
+          {
+            "check": "edge_NCKD",
+            "status": "failed",
+            "detail": "n=2，teacher 1x3 τ=1 [0] 实测 0，参考 0.54930614，误差 0.55，限 1.1e-05"
+          },
+          {
+            "check": "edge_grad_NCKD",
+            "status": "failed",
+            "detail": "n=2，teacher 1x3 τ=1 [1] 实测 0，参考 -0.5，误差 0.5，限 1e-05"
+          },
+          {
+            "check": "edge_N_target_zero",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "edge_exclusion",
+            "status": "failed",
+            "detail": "n=4，N [0] 实测 0，参考 0.27465307，误差 0.27，限 8.5e-06"
+          },
+          {
+            "check": "edge_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 1.0986123，参考 1.0986123，误差 2.2e-16，限 2.2e-05"
+          },
+          {
+            "check": "edge_grad_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 -0.66666667，参考 -0.66666667，误差 0，限 1.4e-05"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "dkd",
+    "name": "detached",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "e14fc175bdd43ad3da150f41bdb97a3a5289696d46a7e4c66c15ea0721bccc25",
+    "smoke": "passed",
+    "manual": "failed",
+    "mechanisms": "failed",
+    "outputs": "failed",
+    "programs": {
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "interface",
+            "status": "passed",
+            "detail": "n=32，base 1x3 τ=1 T 为零维 torch.float64 张量"
+          },
+          {
+            "check": "TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [0] 实测 4.0962954，参考 4.096296，误差 6.9e-07，限 0.00011"
+          },
+          {
+            "check": "grad_TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [73] 实测 0.18100779，参考 0.18100777，误差 1.8e-08，限 1.2e-05"
+          },
+          {
+            "check": "NCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [0] 实测 5.6147804，参考 5.6147806，误差 1.8e-07，限 0.00014"
+          },
+          {
+            "check": "grad_NCKD",
+            "status": "failed",
+            "detail": "n=14，base 1x3 τ=1 无学生梯度连接，参考最大梯度 0.5"
+          },
+          {
+            "check": "KD_chain",
+            "status": "passed",
+            "detail": "n=9，row0 1x4 τ=1 [0] 实测 0.13081204，参考 0.13081204，误差 6.1e-16，限 3.1e-06"
+          },
+          {
+            "check": "grad_KD_chain",
+            "status": "failed",
+            "detail": "n=9，redistribute 1x3 τ=1 [1] 实测 0.083333333，参考 -0.041666667，误差 0.12，限 1.3e-06"
+          },
+          {
+            "check": "T_mass",
+            "status": "passed",
+            "detail": "n=2，T [0] 实测 0.058891518，参考 0.058891518，误差 8.3e-17，限 4.2e-06"
+          },
+          {
+            "check": "teacher_decouple",
+            "status": "inconclusive",
+            "detail": "n=2，dN 缺少可比较的观测量"
+          },
+          {
+            "check": "student_exclude",
+            "status": "inconclusive",
+            "detail": "n=2，dN 缺少可比较的观测量"
+          },
+          {
+            "check": "temperature",
+            "status": "inconclusive",
+            "detail": "n=4，dN 缺少可比较的观测量"
+          },
+          {
+            "check": "row_mean",
+            "status": "inconclusive",
+            "detail": "n=4，dN 缺少可比较的观测量"
+          },
+          {
+            "check": "batch_repeat",
+            "status": "inconclusive",
+            "detail": "n=4，dN 缺少可比较的观测量"
+          },
+          {
+            "check": "row_shift",
+            "status": "inconclusive",
+            "detail": "n=4，dN 缺少可比较的观测量"
+          },
+          {
+            "check": "edge_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 1/1"
+          },
+          {
+            "check": "edge_grad_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 3/3"
+          },
+          {
+            "check": "edge_NCKD",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.1e-05"
+          },
+          {
+            "check": "edge_grad_NCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 无学生梯度连接，参考最大梯度 0.5"
+          },
+          {
+            "check": "edge_exclusion",
+            "status": "inconclusive",
+            "detail": "n=4，dN 缺少可比较的观测量"
+          },
+          {
+            "check": "edge_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 1.0986123，参考 1.0986123，误差 2.2e-16，限 2.2e-05"
+          },
+          {
+            "check": "edge_grad_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 -0.66666667，参考 -0.66666667，误差 0，限 1.4e-05"
+          }
+        ]
+      },
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "asymmetric_kl",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.0306289)，对照(0.3819085,1.0306289)，均在容差内，最大误差/容差=4.03e-10"
+          },
+          {
+            "check": "tckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.3877788e-16)，对照(0.3819085,3.8857806e-16)，均在容差内，最大误差/容差=1.25e-09"
+          },
+          {
+            "check": "nckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(-3.3306691e-16,1.0306289)，对照(8.8817842e-17,1.0306289)，均在容差内，最大误差/容差=2.11e-09"
+          },
+          {
+            "check": "teacher_target",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.1457255,1.0306289)，对照(1.1457255,1.0306289)，均在容差内，最大误差/容差=9.82e-11"
+          },
+          {
+            "check": "relabel",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.79416004,5.5511151e-17)，对照(0.79416004,1.4802974e-16)，均在容差内，最大误差/容差=4.63e-10"
+          },
+          {
+            "check": "swap_roles",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.33479529,0.87219766)，对照(0.33479529,0.87219766)，均在容差内，最大误差/容差=2.55e-10"
+          },
+          {
+            "check": "decoupling",
+            "status": "passed",
+            "detail": "重分配保持T，分别改变师生目标保持N 实测(0.3819085,1.0306289,1.0306289)，对照(0.3819085,1.0306289,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "kd_chain_rule",
+            "status": "passed",
+            "detail": "逐样本T+(1-p_t)N应等于完整KL 实测(0.79416004,1.2487884,0.79416004)，对照(0.79416004,1.2487884,0.79416004)，均在容差内，最大误差/容差=4.47e-11"
+          },
+          {
+            "check": "temperature_four",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=4,f64 (TCKD,NCKD) 实测(6.110536,16.490062)，对照(6.110536,16.490062)，均在容差内，最大误差/容差=4.03e-10"
+          },
+          {
+            "check": "quadratic_scale",
+            "status": "passed",
+            "detail": "同步缩放后两项除以倍率平方 实测(0.3819085,1.0306289)，对照(0.3819085,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "temperature_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=2.35,f64 (TCKD,NCKD) 实测(0.32522569,1.1321555)，对照(0.32522569,1.1321555)，均在容差内，最大误差/容差=3.95e-10"
+          },
+          {
+            "check": "mixed_batch",
+            "status": "passed",
+            "detail": "B=4,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=2.45e-10"
+          },
+          {
+            "check": "duplicated_batch",
+            "status": "passed",
+            "detail": "B=8,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.63e-10"
+          },
+          {
+            "check": "batch_mean",
+            "status": "passed",
+            "detail": "合批结果等于逐样本算术均值 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.55e-11"
+          },
+          {
+            "check": "repeat_invariance",
+            "status": "passed",
+            "detail": "整批复制保持两项不变 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.42e-11"
+          },
+          {
+            "check": "cold_mixed",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=3.02e-10"
+          },
+          {
+            "check": "shift_permute",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=1.41e-09"
+          },
+          {
+            "check": "row_symmetry",
+            "status": "passed",
+            "detail": "逐行独立平移并同步重排类别与标签 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=6.42e-11"
+          },
+          {
+            "check": "fractional_f32",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=1.7,f32 (TCKD,NCKD) 实测(0.19478501,2.1872509)，对照(0.19478501,2.1872507)，均在容差内，最大误差/容差=0.00209"
+          },
+          {
+            "check": "c100_f32",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=4,f32 (TCKD,NCKD) 实测(11.898973,6.5436182)，对照(11.898975,6.5436179)，均在容差内，最大误差/容差=0.00573"
+          },
+          {
+            "check": "equal_logits",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=2.3,f32 (TCKD,NCKD) 实测(-1.9706786e-08,3.571855e-08)，对照(0,0)，均在容差内，最大误差/容差=0.00225"
+          },
+          {
+            "check": "student_extreme",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(inf,1.0306289)含非有限值，有限参考(398.49521,1.0306289)"
+          },
+          {
+            "check": "teacher_extreme",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.6094379,1.0306289)，对照(1.6094379,1.0306289)，均在容差内，最大误差/容差=9.82e-11"
+          },
+          {
+            "check": "target_exclusion",
+            "status": "inconclusive",
+            "detail": "极端目标logit下条件KL保持不变 仅取得2/3组有限标量输出"
+          },
+          {
+            "check": "non_target_tail",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(0.0097123133,inf)含非有限值，有限参考(0.0097123133,224.43766)"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "task": "dkd",
+    "name": "zero_gradient",
+    "label": "incorrect",
+    "group": "main",
+    "fingerprint": "94014565f9f60500a5bca2837ed1379a85b0af4f4123a9b2a31e5b064e5d90a8",
+    "smoke": "passed",
+    "manual": "failed",
+    "outputs": "failed",
+    "mechanisms": "failed",
+    "programs": {
+      "outputs": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "asymmetric_kl",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.0306289)，对照(0.3819085,1.0306289)，均在容差内，最大误差/容差=4.03e-10"
+          },
+          {
+            "check": "tckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.3819085,1.3877788e-16)，对照(0.3819085,3.8857806e-16)，均在容差内，最大误差/容差=1.25e-09"
+          },
+          {
+            "check": "nckd_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(-3.3306691e-16,1.0306289)，对照(8.8817842e-17,1.0306289)，均在容差内，最大误差/容差=2.11e-09"
+          },
+          {
+            "check": "teacher_target",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.1457255,1.0306289)，对照(1.1457255,1.0306289)，均在容差内，最大误差/容差=9.82e-11"
+          },
+          {
+            "check": "relabel",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.79416004,5.5511151e-17)，对照(0.79416004,1.4802974e-16)，均在容差内，最大误差/容差=4.63e-10"
+          },
+          {
+            "check": "swap_roles",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.33479529,0.87219766)，对照(0.33479529,0.87219766)，均在容差内，最大误差/容差=2.55e-10"
+          },
+          {
+            "check": "decoupling",
+            "status": "passed",
+            "detail": "重分配保持T，分别改变师生目标保持N 实测(0.3819085,1.0306289,1.0306289)，对照(0.3819085,1.0306289,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "kd_chain_rule",
+            "status": "passed",
+            "detail": "逐样本T+(1-p_t)N应等于完整KL 实测(0.79416004,1.2487884,0.79416004)，对照(0.79416004,1.2487884,0.79416004)，均在容差内，最大误差/容差=4.47e-11"
+          },
+          {
+            "check": "temperature_four",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=4,f64 (TCKD,NCKD) 实测(6.110536,16.490062)，对照(6.110536,16.490062)，均在容差内，最大误差/容差=4.03e-10"
+          },
+          {
+            "check": "quadratic_scale",
+            "status": "passed",
+            "detail": "同步缩放后两项除以倍率平方 实测(0.3819085,1.0306289)，对照(0.3819085,1.0306289)，均在容差内，最大误差/容差=0"
+          },
+          {
+            "check": "temperature_only",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=2.35,f64 (TCKD,NCKD) 实测(0.32522569,1.1321555)，对照(0.32522569,1.1321555)，均在容差内，最大误差/容差=3.95e-10"
+          },
+          {
+            "check": "mixed_batch",
+            "status": "passed",
+            "detail": "B=4,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=2.45e-10"
+          },
+          {
+            "check": "duplicated_batch",
+            "status": "passed",
+            "detail": "B=8,C=3,τ=1,f64 (TCKD,NCKD) 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.63e-10"
+          },
+          {
+            "check": "batch_mean",
+            "status": "passed",
+            "detail": "合批结果等于逐样本算术均值 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.55e-11"
+          },
+          {
+            "check": "repeat_invariance",
+            "status": "passed",
+            "detail": "整批复制保持两项不变 实测(0.58044851,0.51531443)，对照(0.58044851,0.51531443)，均在容差内，最大误差/容差=1.42e-11"
+          },
+          {
+            "check": "cold_mixed",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=3.02e-10"
+          },
+          {
+            "check": "shift_permute",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=0.625,f64 (TCKD,NCKD) 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=1.41e-09"
+          },
+          {
+            "check": "row_symmetry",
+            "status": "passed",
+            "detail": "逐行独立平移并同步重排类别与标签 实测(0.10706467,1.5283625)，对照(0.10706467,1.5283625)，均在容差内，最大误差/容差=6.42e-11"
+          },
+          {
+            "check": "fractional_f32",
+            "status": "passed",
+            "detail": "B=3,C=5,τ=1.7,f32 (TCKD,NCKD) 实测(0.19478501,2.1872509)，对照(0.19478501,2.1872507)，均在容差内，最大误差/容差=0.00209"
+          },
+          {
+            "check": "c100_f32",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=4,f32 (TCKD,NCKD) 实测(11.898973,6.5436182)，对照(11.898975,6.5436179)，均在容差内，最大误差/容差=0.00573"
+          },
+          {
+            "check": "equal_logits",
+            "status": "passed",
+            "detail": "B=4,C=100,τ=2.3,f32 (TCKD,NCKD) 实测(-1.9706786e-08,3.571855e-08)，对照(0,0)，均在容差内，最大误差/容差=0.00225"
+          },
+          {
+            "check": "student_extreme",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(inf,1.0306289)含非有限值，有限参考(398.49521,1.0306289)"
+          },
+          {
+            "check": "teacher_extreme",
+            "status": "passed",
+            "detail": "B=1,C=3,τ=1,f64 (TCKD,NCKD) 实测(1.6094379,1.0306289)，对照(1.6094379,1.0306289)，均在容差内，最大误差/容差=9.82e-11"
+          },
+          {
+            "check": "target_exclusion",
+            "status": "inconclusive",
+            "detail": "极端目标logit下条件KL保持不变 仅取得2/3组有限标量输出"
+          },
+          {
+            "check": "non_target_tail",
+            "status": "failed",
+            "detail": "B=1,C=3,τ=1,f64 实测(0.0097123133,inf)含非有限值，有限参考(0.0097123133,224.43766)"
+          }
+        ]
+      },
+      "mechanisms": {
+        "status": "failed",
+        "checks": [
+          {
+            "check": "interface",
+            "status": "passed",
+            "detail": "n=32，base 1x3 τ=1 T 为零维 torch.float64 张量"
+          },
+          {
+            "check": "TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [0] 实测 4.0962954，参考 4.096296，误差 6.9e-07，限 0.00011"
+          },
+          {
+            "check": "grad_TCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [73] 实测 0.18100779，参考 0.18100777，误差 1.8e-08，限 1.2e-05"
+          },
+          {
+            "check": "NCKD",
+            "status": "passed",
+            "detail": "n=14，float32 3x100 τ=4 [0] 实测 5.6147804，参考 5.6147806，误差 1.8e-07，限 0.00014"
+          },
+          {
+            "check": "grad_NCKD",
+            "status": "failed",
+            "detail": "n=14，base 1x3 τ=1 [1] 实测 0，参考 -0.5，误差 0.5，限 1e-05"
+          },
+          {
+            "check": "N_target_zero",
+            "status": "passed",
+            "detail": "n=14，base 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "KD_chain",
+            "status": "passed",
+            "detail": "n=9，row0 1x4 τ=1 [0] 实测 0.13081204，参考 0.13081204，误差 6.1e-16，限 3.1e-06"
+          },
+          {
+            "check": "grad_KD_chain",
+            "status": "failed",
+            "detail": "n=9，redistribute 1x3 τ=1 [1] 实测 0.083333333，参考 -0.041666667，误差 0.12，限 1.3e-06"
+          },
+          {
+            "check": "T_mass",
+            "status": "passed",
+            "detail": "n=2，T [0] 实测 0.058891518，参考 0.058891518，误差 8.3e-17，限 4.2e-06"
+          },
+          {
+            "check": "teacher_decouple",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "student_exclude",
+            "status": "passed",
+            "detail": "n=2，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "temperature",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.94226429，参考 0.94226429，误差 0，限 2.2e-05"
+          },
+          {
+            "check": "row_mean",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "batch_repeat",
+            "status": "passed",
+            "detail": "n=4，T [0] 实测 0.065406018，参考 0.065406018，误差 0，限 4.3e-06"
+          },
+          {
+            "check": "row_shift",
+            "status": "passed",
+            "detail": "n=4，dT [9] 实测 0.051665521，参考 0.051665521，误差 8.3e-17，限 4e-06"
+          },
+          {
+            "check": "edge_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 1/1"
+          },
+          {
+            "check": "edge_grad_TCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 非有限元素 3/3"
+          },
+          {
+            "check": "edge_NCKD",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.1e-05"
+          },
+          {
+            "check": "edge_grad_NCKD",
+            "status": "failed",
+            "detail": "n=2，student 1x3 τ=1 [1] 实测 0，参考 -0.5，误差 0.5，限 1e-05"
+          },
+          {
+            "check": "edge_N_target_zero",
+            "status": "passed",
+            "detail": "n=2，student 1x3 τ=1 [0] 实测 0，参考 0，误差 0，限 5e-07"
+          },
+          {
+            "check": "edge_exclusion",
+            "status": "passed",
+            "detail": "n=4，N [0] 实测 0.54930614，参考 0.54930614，误差 0，限 1.4e-05"
+          },
+          {
+            "check": "edge_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 1.0986123，参考 1.0986123，误差 2.2e-16，限 2.2e-05"
+          },
+          {
+            "check": "edge_grad_KD_chain",
+            "status": "passed",
+            "detail": "n=1，teacher 1x3 τ=1 [0] 实测 -0.66666667，参考 -0.66666667，误差 0，限 1.4e-05"
+          }
+        ]
+      }
+    }
+  }
+]

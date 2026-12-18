@@ -1,0 +1,5 @@
+{
+  "kind": "function",
+  "signature": "subject(student_logits, teacher_logits, labels, temperature) -> (scalar tensor, scalar tensor) in paper order. Logits [B,C] with C >= 3, labels [B] int64, positive temperature as float. CPU float32 or float64. Student is trainable. Use small batches.",
+  "scope": "Return the two batch-averaged loss components before applying their individual mixing weights. Include the paper's common temperature factor inside each term. No supervised loss or scheduling inside this interface."
+}

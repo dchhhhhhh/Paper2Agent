@@ -1,0 +1,23 @@
+{
+  "evidence/auto_verification/controls.json": "3d454c8a20a614b71127b791e69d1a38ecd1d805cba938722f4c57d53a800a4f",
+  "evidence/auto_verification/PROTOCOL.md": "a1cd54fb035042ede57c523781aa8c105c32680ba0908823da1fa22358f0548e",
+  "evidence/auto_verification/fixtures.py": "0098c2c17cd2667d874111196e9cf83185c35eb59c1303235cfb6c2fd2d3c539",
+  "verification_planner.py": "d08ee02ee67ac100f6c0349941dccd9d2b59449110534619e615c0b7c68dea75",
+  "verification_trial.py": "064b0e5811bea2a56e1eeca36b69ad4c642941e9a8456ba4fbd33e16fee53bb4",
+  "examples/reproducebench/forecast/verification_api.json": "8b9cc09f860dd77d305352498b59ba90f8b3223323e44f8af06dbb3ffd4533be",
+  "examples/reproducebench/forecast/task.json": "1f2fe55373f380f6b9de977b94845dc8b39e4c0caae60aa1e2fd663cc634d032",
+  "evidence/auto_verification/itransformer/extract/mechanisms.json": "6e7b7b2bcaa93de21d6372453321a81276ce3809876c469a9b2b07a9c6e55cda",
+  "evidence/auto_verification/itransformer/extract/freeze.json": "c13d5229cdf1f9ace7d24371669e6719b186d26eeb49e18b059aa97a8c6a8243",
+  "evidence/auto_verification/itransformer/outputs/verifier.py": "d738b4b60f8e2e1a82297971b5f0c354db9727e8f2350ac0e5e93ff7ffb8b0b6",
+  "evidence/auto_verification/itransformer/outputs/freeze.json": "5c89f5db0c3f35fad6d0c73a513f4510533b1e7429553bda6325b153bdf9d782",
+  "evidence/auto_verification/itransformer/mechanisms/verifier.py": "3398a82ca1b1abd64d7429d15517f94a575e5c7ec79da84f014193906f3fa788",
+  "evidence/auto_verification/itransformer/mechanisms/freeze.json": "f57aad87dc7218994d2d72e04371bcdd49e6fd335075ad93597bc6e6fddfd2d0",
+  "examples/reproducebench/dkd/verification_api.json": "bc8554cbf89c70607b3ca50547b55dab74ae2ba0c3b73a2c5128e590b8064861",
+  "examples/reproducebench/dkd/task.json": "a0a40c8faf2125085b07634c534e3cbb07167070da88db392f1d6a6ec4dec14d",
+  "evidence/auto_verification/dkd/extract/mechanisms.json": "e72829dd44ad42a3ee4a6b7f43244dba200d41cd34143378aef2a9f9849ecb71",
+  "evidence/auto_verification/dkd/extract/freeze.json": "e9620cc688f3231a5b6319472cf112070cf125d704e09c93b189f211a86ca6f7",
+  "evidence/auto_verification/dkd/outputs/verifier.py": "ef5944dbbba4bcd86f911d446903a613f08e20a54da77bf29aba181a9ae1dcd9",
+  "evidence/auto_verification/dkd/outputs/freeze.json": "8c5701a20e6d5762ae2bf7c2479965035d15bec9ebbcb0eb28003a147108fdaf",
+  "evidence/auto_verification/dkd/mechanisms/verifier.py": "e6a9c3a2dfdb8eeb01fd3d6b5c8024e5a2cda4041afb5f7097e5900804372429",
+  "evidence/auto_verification/dkd/mechanisms/freeze.json": "aa3ea79f484dd24a568a501de2276347e42c40c6b9936807933b00d2a69e64ec"
+}

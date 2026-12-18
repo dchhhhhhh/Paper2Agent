@@ -3,6 +3,10 @@
 /examples/reproducebench/*/task.json -text
 /examples/reproducebench/dkd/step.json -text
 /evidence/dkd_step/** -text
+/examples/reproducebench/*/verification_api.json -text
+/evidence/auto_verification/** -text
+/verification_trial.py -text
+/verification_planner.py -text
 /evidence/generalization/**/*.json text eol=lf
 /examples/itransformer_traffic/cpu_first_run.json -text
 /examples/itransformer_traffic/materials/itransformer_loader/**/*.py -text
