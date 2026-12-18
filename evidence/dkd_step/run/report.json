@@ -1,0 +1,567 @@
+{
+  "phase": "verified",
+  "status": "step_verified",
+  "updates": 1,
+  "test_used": false,
+  "task_id": "reproducebench-dkd",
+  "seed": 20261218,
+  "torch": "2.5.1+cpu",
+  "numpy": "2.1.2",
+  "card_sha256": "a0a40c8faf2125085b07634c534e3cbb07167070da88db392f1d6a6ec4dec14d",
+  "config_sha256": "6d2c3d08a0411ee58413bba15f1aa6604f4952bcd93822a3e471ee933d09fb71",
+  "candidate_sha256": "6d53a498c59b4da8aa895c5b02db9c1429f30c15b18329d8fc51df395ce3d9bb",
+  "train_sha256": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+  "oracle_sha256": "a5fbbc64b81cd247bccd66ca722b080c661fb8776c4e5a378625eaf1345ff302",
+  "batch": {
+    "split": "train",
+    "shape": [
+      64,
+      3,
+      32,
+      32
+    ],
+    "indices": [
+      29316,
+      36643,
+      9564,
+      29844,
+      41138,
+      17500,
+      48550,
+      31371,
+      4304,
+      13658,
+      18948,
+      14899,
+      14297,
+      40677,
+      643,
+      28301,
+      48443,
+      2591,
+      4857,
+      5917,
+      47902,
+      15337,
+      27649,
+      24118,
+      43639,
+      23422,
+      13637,
+      23760,
+      4510,
+      10977,
+      11917,
+      10029,
+      8629,
+      28932,
+      9626,
+      4866,
+      42993,
+      48284,
+      10509,
+      31953,
+      40281,
+      10197,
+      15850,
+      26005,
+      2453,
+      27498,
+      37080,
+      46766,
+      27794,
+      25684,
+      4327,
+      42182,
+      33748,
+      10490,
+      8242,
+      45524,
+      29251,
+      36575,
+      5875,
+      39126,
+      30853,
+      15757,
+      48619,
+      2653
+    ],
+    "crop_yx": [
+      [
+        3,
+        4
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        1,
+        7
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        2,
+        8
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        6,
+        5
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        8,
+        6
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        8
+      ],
+      [
+        8,
+        2
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        3,
+        8
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        5,
+        4
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        8,
+        4
+      ],
+      [
+        1,
+        6
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "flip": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false
+    ],
+    "labels": [
+      12,
+      49,
+      54,
+      91,
+      12,
+      89,
+      68,
+      60,
+      4,
+      37,
+      10,
+      92,
+      58,
+      38,
+      1,
+      1,
+      98,
+      1,
+      56,
+      64,
+      57,
+      31,
+      20,
+      92,
+      28,
+      21,
+      84,
+      91,
+      70,
+      77,
+      83,
+      72,
+      72,
+      15,
+      63,
+      64,
+      30,
+      52,
+      16,
+      68,
+      41,
+      47,
+      95,
+      3,
+      57,
+      98,
+      2,
+      23,
+      72,
+      32,
+      9,
+      19,
+      0,
+      76,
+      98,
+      11,
+      92,
+      71,
+      77,
+      90,
+      4,
+      35,
+      69,
+      20
+    ],
+    "input_sha256": "a05dff10ea185a3d281aa0dfaa29882bd9950fa0a9234d23fa62bfad0ba0e30e"
+  },
+  "checkpoint": {
+    "epoch": 240,
+    "source_tensors": 172,
+    "legacy_bn_counters": 34,
+    "sha256": "22aa12e2b632b19ddde155ccf2388671842ddd304824b3095e0a7fff364beb4f",
+    "strict_load": true
+  },
+  "forward": {
+    "logits_shape": [
+      64,
+      100
+    ],
+    "teacher_train_hits": 64,
+    "student_initial_train_hits": 1
+  },
+  "oracle": {
+    "passed": true,
+    "tckd": {
+      "passed": true,
+      "reference": 8.63343276531478,
+      "actual": 8.633432388305664,
+      "value_abs_error": 3.7700911548199656e-07,
+      "gradient_max_abs_error": 1.0961416816650076e-08,
+      "value_passed": true,
+      "gradient_passed": true
+    },
+    "nckd": {
+      "passed": true,
+      "reference": 1.8908174157898423,
+      "actual": 1.8908175230026245,
+      "value_abs_error": 1.0721278220771069e-07,
+      "gradient_max_abs_error": 8.03671852591531e-10,
+      "value_passed": true,
+      "gradient_passed": true
+    },
+    "tolerances": {
+      "value_atol": 9.6e-06,
+      "gradient_atol": 1.5e-07,
+      "rtol": 3e-05
+    }
+  },
+  "loss": {
+    "cross_entropy": 4.709628105163574,
+    "tckd": 8.633432388305664,
+    "nckd": 1.8908175230026245,
+    "weighted_dkd": 23.759971618652344,
+    "warmup": 0.05,
+    "total": 5.897626876831055
+  },
+  "student_logits_gradient": {
+    "ce_l2": 0.12451249361038208,
+    "warm_dkd_l2": 0.01270123478025198,
+    "joint_l2": 0.13047583401203156
+  },
+  "student": {
+    "before": {
+      "parameters": "3cd40b8bf71cc1eb0904097617d3f8de4db2a45f19fba439414676fa336fd68a",
+      "buffers": "df7d2bebf4ccfa39c815527a2ffb73be18e2d93886a6a01334ae6fc10935c374",
+      "parameter_count": 1233540
+    },
+    "after": {
+      "parameters": "3da37dd405aaf21073e8188c5fb08f362c76c6fed415cbba41fc839ae04f2040",
+      "buffers": "c26a4c69a8c7939ca5d5c81b096db712abd3e32c297eaa108784e801fd097988",
+      "parameter_count": 1233540
+    },
+    "changed_tensors": 32,
+    "parameter_tensors": 32,
+    "update_l2": 0.09936551331038088,
+    "max_sgd_error": 5.955053494766105e-08
+  },
+  "teacher": {
+    "before": {
+      "parameters": "c0b36718817eabb9115730742092a4b8a6f96bcddd71eb58dd600470c037ce43",
+      "buffers": "4a206fa419d84fda863a5a4203da78aa860e0caa881c79ebb7f2ebc535a4a890",
+      "parameter_count": 7433860
+    },
+    "after": {
+      "parameters": "c0b36718817eabb9115730742092a4b8a6f96bcddd71eb58dd600470c037ce43",
+      "buffers": "4a206fa419d84fda863a5a4203da78aa860e0caa881c79ebb7f2ebc535a4a890",
+      "parameter_count": 7433860
+    },
+    "eval": true,
+    "no_grad": true
+  },
+  "student_file_sha256": "f6fa9cd50f8704909ac2a3f4732178c81703aa7294743ce116a798f578ef46b2",
+  "logits_sha256": "d18aed5d5633132fe651a25a13f261f1b06cf1ce2ba3a5fec7ec0c08c2d8953e"
+}

@@ -1,0 +1,18 @@
+{
+  "attempt_id": "generation-2da9ea61bd79",
+  "stage": "generation",
+  "status": "completed",
+  "provider": "codex-cli",
+  "requested_model": "CLI default",
+  "started_utc": "2026-12-18T02:04:57.972043+00:00",
+  "finished_utc": "2026-12-18T02:05:52.094338+00:00",
+  "usage": {
+    "input_tokens": 15224,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2958,
+    "reasoning_output_tokens": 1656
+  },
+  "response_sha256": "ea69810f60bc2a28cba0bfba546fe73e008d35ff70af74d0caa3a96041031f48",
+  "match": true
+}

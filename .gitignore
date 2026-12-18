@@ -5,6 +5,7 @@ __pycache__/
 /examples/itransformer_traffic/materials/traffic.csv
 # Local paper PDFs, datasets, loaders and pretrained weights for v2 cards.
 /examples/reproducebench/*/materials/
+/evidence/dkd_step/run/student_after.pt
 # Bulk artifacts remain available locally beside the tracked metrics and audit.
 /runs/*/fit/predictions*.npy
 /runs/*/fit/test_truth_series.npy

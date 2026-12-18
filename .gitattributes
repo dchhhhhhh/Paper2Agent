@@ -1,6 +1,8 @@
 # These files are inputs to the recorded SHA-256 checks. Preserve their exact bytes.
 /examples/itransformer_traffic/task.json -text
 /examples/reproducebench/*/task.json -text
+/examples/reproducebench/dkd/step.json -text
+/evidence/dkd_step/** -text
 /evidence/generalization/**/*.json text eol=lf
 /examples/itransformer_traffic/cpu_first_run.json -text
 /examples/itransformer_traffic/materials/itransformer_loader/**/*.py -text

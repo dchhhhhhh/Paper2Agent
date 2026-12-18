@@ -1,0 +1,15 @@
+{
+  "candidate_sha256": "6d53a498c59b4da8aa895c5b02db9c1429f30c15b18329d8fc51df395ce3d9bb",
+  "train_sha256": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+  "teacher_sha256": "22aa12e2b632b19ddde155ccf2388671842ddd304824b3095e0a7fff364beb4f",
+  "scope": "One training batch on CPU, epoch-1 warmup. No benchmark scoring.",
+  "train_source": "https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz",
+  "teacher_source": "https://github.com/megvii-research/mdistiller/releases/download/checkpoints/cifar_teachers.tar",
+  "teacher_mirror": "https://shape2prog.csail.mit.edu/repo/resnet32x4_vanilla/ckpt_epoch_240.pth",
+  "notes": [
+    "Checked source before execution. Only torch imports, two residual nets and loss components. No file or network I/O.",
+    "Use teacher checkpoint directly. Verify that all parameter and batch normalization buffers remain frozen.",
+    "DKD loss T² in both components, mean over batch, alpha and beta external. Include supervised CE in the update.",
+    "No verification against the copies distributed inside the ReproduceBench archive."
+  ]
+}

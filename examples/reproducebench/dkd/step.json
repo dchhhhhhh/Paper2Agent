@@ -1,0 +1,59 @@
+{
+  "profile": "cifar_resnet_distillation",
+  "symbols": {
+    "teacher": "build_teacher",
+    "student": "build_student",
+    "components": "dkd_components"
+  },
+  "architecture": {
+    "input_channels": 3,
+    "classes": 100,
+    "stem_width": 32,
+    "stage_widths": [
+      64,
+      128,
+      256
+    ],
+    "stage_strides": [
+      1,
+      2,
+      2
+    ],
+    "teacher_blocks": [
+      5,
+      5,
+      5
+    ],
+    "student_blocks": [
+      1,
+      1,
+      1
+    ],
+    "checkpoint_names": "conv1, bn1, layer1..3.<index>.{conv1,bn1,conv2,bn2,downsample.0,downsample.1}, fc",
+    "shortcut": "Conv1x1 + BatchNorm when dimensions change",
+    "pool": "AvgPool2d(8)"
+  },
+  "batch_size": 64,
+  "seed": 20261218,
+  "mean": [
+    0.5071,
+    0.4867,
+    0.4408
+  ],
+  "std": [
+    0.2675,
+    0.2565,
+    0.2761
+  ],
+  "crop_padding": 4,
+  "horizontal_flip_probability": 0.5,
+  "temperature": 4,
+  "alpha": 1,
+  "beta": 8,
+  "epoch": 1,
+  "warmup_epochs": 20,
+  "learning_rate": 0.05,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "threads": 4
+}

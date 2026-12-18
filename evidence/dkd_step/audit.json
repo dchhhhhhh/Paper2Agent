@@ -1,0 +1,41 @@
+{
+  "verified": true,
+  "split": "train",
+  "batch_size": 64,
+  "updates_in_audit": 0,
+  "float64_total_loss": 5.897626684217618,
+  "training_total_loss_error": 1.9261343631171712e-07,
+  "zero_gradient_control": {
+    "passed": false,
+    "reference": 1.8908174157898423,
+    "actual": 1.8908175230026245,
+    "value_abs_error": 1.0721278220771069e-07,
+    "gradient_max_abs_error": 0.004534812678468383,
+    "value_passed": true,
+    "gradient_passed": false
+  },
+  "confidence_control": {
+    "measured": {
+      "traditional_kd": 10.041541744012909,
+      "target": 8.63343276531478,
+      "conditional_non_target": 1.8908174157898427,
+      "traditional_non_target": 1.4081089786981285,
+      "mean_teacher_target_probability_at_T": 0.22510036705440578,
+      "max_identity_error": 2.2648549702353193e-14
+    },
+    "target_odds_doubled": {
+      "traditional_kd": 17.715680900285097,
+      "target": 16.569545543047916,
+      "conditional_non_target": 1.8908174157898427,
+      "traditional_non_target": 1.1461353572371815,
+      "mean_teacher_target_probability_at_T": 0.357906292017274,
+      "max_identity_error": 1.7541523789077473e-14
+    }
+  },
+  "replay_sha256_identical": {
+    "logits.npz": true,
+    "report.json": true,
+    "student_after.pt": true
+  },
+  "student_reloaded": true
+}

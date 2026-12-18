@@ -2,7 +2,9 @@
 
 ## 跨论文分析与原有基线
 
-新入口支持按任务类型规划、检查材料和从论文提取待复审规格。已在 ReproduceBench 的 DKD、SimVP、TDGNN-w 上实跑论文分析。三篇均未进入训练。实验依据、数值例子、待确认项及后续盲测设计见 [跨论文研究记录](evidence/generalization/README.md)。
+新入口支持按任务类型规划、检查材料和从论文提取待复审规格。已在 ReproduceBench 的 DKD、SimVP、TDGNN-w 上实跑论文分析。初次分析的证据、待确认项及后续盲测设计见 [跨论文研究记录](evidence/generalization/README.md)。
+
+DKD 另有一条经过代码检查的[单批次实验](evidence/dkd_step/README.md)。已在 64 张真实 CIFAR-100 训练图像上跑完一次学生参数更新、损失与梯度核验、教师置信度对照和相同条件重放。SimVP 与 TDGNN-w 仍处于分析阶段。运行 `python -B -X utf8 -m evidence.dkd_step.analyze` 可直接用保存的师生输出复核 DKD，无需下载数据或调用模型。
 
 在仓库根目录运行以下命令。第一条只读卡片并列出待补材料，第二条复核合成小例子，都无需模型和训练数据。
 
