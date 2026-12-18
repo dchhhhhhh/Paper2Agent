@@ -1,0 +1,20 @@
+{
+  "simvp/r1/extract": true,
+  "simvp/r1/outputs": true,
+  "simvp/r1/mechanisms": true,
+  "simvp/r2/extract": true,
+  "simvp/r2/outputs": true,
+  "simvp/r2/mechanisms": true,
+  "simvp/r3/extract": true,
+  "simvp/r3/outputs": true,
+  "simvp/r3/mechanisms": true,
+  "tdgnn/r1/extract": true,
+  "tdgnn/r1/outputs": true,
+  "tdgnn/r1/mechanisms": true,
+  "tdgnn/r2/extract": true,
+  "tdgnn/r2/outputs": true,
+  "tdgnn/r2/mechanisms": true,
+  "tdgnn/r3/extract": true,
+  "tdgnn/r3/outputs": true,
+  "tdgnn/r3/mechanisms": true
+}

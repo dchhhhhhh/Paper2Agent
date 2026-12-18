@@ -1,0 +1,324 @@
+{
+  "seed": 2701,
+  "python": "3.12.5",
+  "torch": "2.5.1+cpu",
+  "numpy": "2.1.2",
+  "reviewed_sha256": "ccf584e1369c53e556089383d8ef656f078692abd139a3c750d145c043163598",
+  "observations_sha256": "17d0e3551eb712d75d30067e1e2c33ba25f687977925d960ef2d4db46a4b9cc9",
+  "pairs_sha256": "8d1db1e7bdd0b7a04da99a1cc6f9cc95d3bad50474bad9878a57a12119191a82",
+  "observations": 132,
+  "trials": {
+    "simvp": {
+      "outputs": {
+        "rounds": {
+          "r1": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 0,
+                "inconclusive": 7
+              }
+            },
+            "parent": "inconclusive",
+            "paired": 1
+          },
+          "r2": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 0,
+                "inconclusive": 7
+              }
+            },
+            "parent": "inconclusive",
+            "paired": 1
+          },
+          "r3": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 7,
+                "inconclusive": 0
+              }
+            },
+            "parent": "passed",
+            "paired": 1
+          }
+        },
+        "errors": {},
+        "paired_total": 3,
+        "paired_3of3": 1,
+        "paired_at_least_2": 1,
+        "paired_any": 1,
+        "paired_never": 7,
+        "stable_pass_correct": 0,
+        "stable_fail_incorrect": 1,
+        "stable_inconclusive": 0,
+        "stable_raw": 1,
+        "majority": {
+          "correct": {
+            "failed": 0,
+            "passed": 0,
+            "inconclusive": 3
+          },
+          "incorrect": {
+            "failed": 1,
+            "passed": 0,
+            "inconclusive": 7
+          }
+        }
+      },
+      "mechanisms": {
+        "rounds": {
+          "r1": {
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 1,
+                "inconclusive": 1
+              },
+              "incorrect": {
+                "failed": 5,
+                "passed": 0,
+                "inconclusive": 3
+              }
+            },
+            "parent": "passed",
+            "paired": 5
+          },
+          "r2": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 1,
+                "inconclusive": 2
+              },
+              "incorrect": {
+                "failed": 6,
+                "passed": 0,
+                "inconclusive": 2
+              }
+            },
+            "parent": "passed",
+            "paired": 6
+          },
+          "r3": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 5,
+                "passed": 0,
+                "inconclusive": 3
+              }
+            },
+            "parent": "inconclusive",
+            "paired": 5
+          }
+        },
+        "errors": {},
+        "paired_total": 16,
+        "paired_3of3": 5,
+        "paired_at_least_2": 5,
+        "paired_any": 6,
+        "paired_never": 2,
+        "stable_pass_correct": 0,
+        "stable_fail_incorrect": 5,
+        "stable_inconclusive": 3,
+        "stable_raw": 8,
+        "majority": {
+          "correct": {
+            "failed": 0,
+            "passed": 1,
+            "inconclusive": 2
+          },
+          "incorrect": {
+            "failed": 5,
+            "passed": 0,
+            "inconclusive": 3
+          }
+        }
+      },
+      "paired_overlap": {
+        "both": 3,
+        "outputs_only": 0,
+        "mechanisms_only": 13,
+        "neither": 8
+      }
+    },
+    "tdgnn": {
+      "outputs": {
+        "rounds": {
+          "r1": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 6,
+                "passed": 2,
+                "inconclusive": 0
+              }
+            },
+            "parent": "passed",
+            "paired": 6
+          },
+          "r2": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 6,
+                "passed": 2,
+                "inconclusive": 0
+              }
+            },
+            "parent": "passed",
+            "paired": 6
+          },
+          "r3": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 6,
+                "passed": 2,
+                "inconclusive": 0
+              }
+            },
+            "parent": "passed",
+            "paired": 6
+          }
+        },
+        "errors": {},
+        "paired_total": 18,
+        "paired_3of3": 6,
+        "paired_at_least_2": 6,
+        "paired_any": 6,
+        "paired_never": 2,
+        "stable_pass_correct": 3,
+        "stable_fail_incorrect": 6,
+        "stable_inconclusive": 0,
+        "stable_raw": 11,
+        "majority": {
+          "correct": {
+            "failed": 0,
+            "passed": 3,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 6,
+            "passed": 2,
+            "inconclusive": 0
+          }
+        }
+      },
+      "mechanisms": {
+        "rounds": {
+          "r1": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "parent": "passed",
+            "paired": 8
+          },
+          "r2": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "parent": "passed",
+            "paired": 8
+          },
+          "r3": {
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 1
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "parent": "passed",
+            "paired": 8
+          }
+        },
+        "errors": {},
+        "paired_total": 24,
+        "paired_3of3": 8,
+        "paired_at_least_2": 8,
+        "paired_any": 8,
+        "paired_never": 0,
+        "stable_pass_correct": 2,
+        "stable_fail_incorrect": 8,
+        "stable_inconclusive": 0,
+        "stable_raw": 10,
+        "majority": {
+          "correct": {
+            "failed": 0,
+            "passed": 3,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 8,
+            "passed": 0,
+            "inconclusive": 0
+          }
+        }
+      },
+      "paired_overlap": {
+        "both": 18,
+        "outputs_only": 0,
+        "mechanisms_only": 6,
+        "neither": 0
+      }
+    }
+  }
+}

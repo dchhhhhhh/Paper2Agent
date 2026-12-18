@@ -1,0 +1,5 @@
+{
+  "kind": "function",
+  "signature": "subject(adj, h0, theta, K) -> z. CPU dense torch tensors, all float32 or all float64. adj is the symmetric binary [N,N] adjacency of an undirected simple graph without self-loops, potentially disconnected or with isolated nodes. h0 [N,D] is the initial representation after the MLP. theta [L+1] contains the effective real layer coefficients. K is a Python int with K >= L >= 1. z [N,D] is the final representation before softmax.",
+  "scope": "TDGNN-w propagation and aggregation only. h0 and theta are trainable inputs. Use small graphs. No external data, classifier training or evaluation split inside the function."
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "factory",
+  "signature": "subject(config: dict) -> torch.nn.Module, forward(x) -> y. Input and prediction both CPU float32 tensors [B,T,C,H,W]. Use the supplied fixed small configuration, in eval mode with small positive batch sizes.",
+  "config": {"T": 10, "C": 1, "H": 16, "W": 24, "C_s": 8, "C_t": 32, "N_s": 4, "N_t": 3, "kernels": [3, 5, 7, 11], "groups": 4},
+  "scope": "Full SimVP video prediction forward for a scaled-down spatial and channel configuration. N_t counts layers per side of the translator as in the appendix. Ordinary PyTorch modules. No private layout or module names specified. No dataset, training or evaluation code inside the API."
+}

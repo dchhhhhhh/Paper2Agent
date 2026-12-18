@@ -1,0 +1,20 @@
+{
+  "source": "9b47249",
+  "inputs": {
+    "verification_planner.py": "d08ee02ee67ac100f6c0349941dccd9d2b59449110534619e615c0b7c68dea75",
+    "model_call.py": "5af2ea84c298b2d0ed6f4b52eb0ab610b2dca93a886b8f57d0290d5438229dc9",
+    "paper_analysis.py": "99e9483f333621653a9d542e3803cfeb865c3af555ec3f13c1258b1608e9d298",
+    "task_input.py": "f6359b53f9a80aed9ad492b1c46b6490c92fa6ca3efb1c86356ce0ab06108dee",
+    "verification_trial.py": "064b0e5811bea2a56e1eeca36b69ad4c642941e9a8456ba4fbd33e16fee53bb4",
+    "evidence/transfer_blind/PROTOCOL.md": "a3212c8679733c1576dc25c46f0a8fc2aded24acbc65a55dbb67684e8180c204",
+    "evidence/transfer_blind/generate.py": "450e3458da7a56940d063172f96b0a2e3f4092e9f6b82d00358c0f4f3644893f",
+    "examples/reproducebench/simvp/task.json": "294afe38452c36ab81127c5beb1f8ac0a75c9f51cd5b35cdd5cd152b8ed09b86",
+    "examples/reproducebench/simvp/verification_api.json": "a6b2295e10da10d9a4d301839094503fa7268936e0d78e0de807abbd86374dd4",
+    "examples/reproducebench/tdgnn/task.json": "1773de5684596aaf68d7b7ee8e3ff75713599ae62a1b44db8ab9c23249707aad",
+    "examples/reproducebench/tdgnn/verification_api.json": "8841838c5afa47dda4735d40321d3b8365eded49ca56d7a77499b11c1e443260"
+  },
+  "papers": {
+    "simvp": "cd87fb4820c0356f40579a130ac313d0de415ac6f40b35ffc37b2a1fb849b1b2",
+    "tdgnn": "3d9fd2d1d55ae7cad358e1b9b2e169c2abf6b228811ab6ed4033ca0524837f0f"
+  }
+}

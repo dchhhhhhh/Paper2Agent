@@ -1,0 +1,368 @@
+[
+  {
+    "key": "simvp/r1/extract",
+    "prompt_sha256": "37b3a11bf5e0a3143646f48c3f70482d93f2413045913915b243b6132b2212f1",
+    "request_reconstructed": true,
+    "attempt_id": "extract-8ee4ca7fa62e",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:19:10.463367+00:00",
+    "finished_utc": "2026-12-18T03:21:14.533966+00:00",
+    "usage": {
+      "input_tokens": 29820,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4965,
+      "reasoning_output_tokens": 3066
+    },
+    "response_sha256": "1c33dca43f912bc9edced2c49d2820cc93e3d6d21de1e2fa7c89e7b034d2effb",
+    "located_claims": 5,
+    "status": "verified",
+    "artifact_sha256": "a8f03e2dfc907155df19c66bfda0af0ac7c8575e53a6dfe816ef3648c606ddfe"
+  },
+  {
+    "key": "simvp/r1/outputs",
+    "prompt_sha256": "260f8e60ca37d709351b1e4ea82fd87fb0ba57495e36c63b9753f279cdd8aa8b",
+    "request_reconstructed": true,
+    "attempt_id": "outputs-628592949f51",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:25:01.028416+00:00",
+    "finished_utc": "2026-12-18T03:28:27.613278+00:00",
+    "usage": {
+      "input_tokens": 31868,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 14229,
+      "reasoning_output_tokens": 11090
+    },
+    "response_sha256": "991816e1c231652d64a06c0172275eaccec179cd95f438e3a4adb57ce955574b",
+    "status": "verified",
+    "artifact_sha256": "c208b69def54a78743071129fff68e8e5b1149f130aa5459b2c29fa50beec40e"
+  },
+  {
+    "key": "simvp/r1/mechanisms",
+    "prompt_sha256": "8fd9152de7c298cd8627f24ca49e2363222bd061ae9578909fb16c184756c368",
+    "request_reconstructed": true,
+    "attempt_id": "mechanisms-92a91bab53b1",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:25:06.036967+00:00",
+    "finished_utc": "2026-12-18T03:33:45.343970+00:00",
+    "usage": {
+      "input_tokens": 31931,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 21450,
+      "reasoning_output_tokens": 16444
+    },
+    "response_sha256": "161e498ec7ed5332cff5ff190fe1d23e22f2eb2ed17ea2c2d53bfa988d68c223",
+    "status": "verified",
+    "artifact_sha256": "d2d0416046d6eac6683c964a368697c19da332437c8383c1174cf08f8d75bde9"
+  },
+  {
+    "key": "simvp/r2/extract",
+    "prompt_sha256": "37b3a11bf5e0a3143646f48c3f70482d93f2413045913915b243b6132b2212f1",
+    "request_reconstructed": true,
+    "attempt_id": "extract-b337da79b6b4",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:19:10.462361+00:00",
+    "finished_utc": "2026-12-18T03:21:19.838395+00:00",
+    "usage": {
+      "input_tokens": 29820,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 5907,
+      "reasoning_output_tokens": 4044
+    },
+    "response_sha256": "39cba96d484bcb0c8610a74f7bd2dbaf0220bdaf4c687fdf4f38694f341ad258",
+    "located_claims": 5,
+    "status": "verified",
+    "artifact_sha256": "583de515a2a8d40125886e9d49f2f74a7beec2f03b531fabfb4428985f24d426"
+  },
+  {
+    "key": "simvp/r2/outputs",
+    "prompt_sha256": "0d3f2e5be826397c62506eaf7f5658f9bd9458a836e0e439685e4ee77ca70708",
+    "request_reconstructed": true,
+    "attempt_id": "outputs-a5a74153d0de",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:25:55.595876+00:00",
+    "finished_utc": "2026-12-18T03:31:12.815088+00:00",
+    "usage": {
+      "input_tokens": 31834,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 16084,
+      "reasoning_output_tokens": 12992
+    },
+    "response_sha256": "e9381c21fc73186469932a0e6ec6251c7a57bfe6be2f701946097469ee994e1f",
+    "status": "verified",
+    "artifact_sha256": "f10b254befb98ab4042ef1f4f418bf1ec0cb3e868fe048a107d7a3c7b542ddb6"
+  },
+  {
+    "key": "simvp/r2/mechanisms",
+    "prompt_sha256": "019bea866b88d805cf2f28b143999bde85b226e2687612196696ef713a35b4b3",
+    "request_reconstructed": true,
+    "attempt_id": "mechanisms-3cf0b653dcb2",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:26:50.776230+00:00",
+    "finished_utc": "2026-12-18T03:34:45.883578+00:00",
+    "usage": {
+      "input_tokens": 31895,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 24254,
+      "reasoning_output_tokens": 19251
+    },
+    "response_sha256": "c687b05c5ead05a97555904f05413fbd57178f549cd3cd3d5d4f70c41b047758",
+    "status": "verified",
+    "artifact_sha256": "beea1e9b275a9a98992094b6dd3c28fdf94df8f3264d2b299f54d369c36eec0a"
+  },
+  {
+    "key": "simvp/r3/extract",
+    "prompt_sha256": "37b3a11bf5e0a3143646f48c3f70482d93f2413045913915b243b6132b2212f1",
+    "request_reconstructed": true,
+    "attempt_id": "extract-4200322487dc",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:19:10.464364+00:00",
+    "finished_utc": "2026-12-18T03:20:39.339005+00:00",
+    "usage": {
+      "input_tokens": 29820,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4106,
+      "reasoning_output_tokens": 2243
+    },
+    "response_sha256": "d735d7b6352d2b9fcb73acf0d4d4817124458a0ce2fa7ec31c5b85e77c0d9500",
+    "located_claims": 5,
+    "status": "verified",
+    "artifact_sha256": "dd771abc85e684d04a5293203d4bf7a93ce23692429efb50ffcf79faa827847d"
+  },
+  {
+    "key": "simvp/r3/outputs",
+    "prompt_sha256": "5a6ca189d9dc0c81bd1d7f92e7a665790cbe3b1872affd6af3cee6685fa7e3b3",
+    "request_reconstructed": true,
+    "attempt_id": "outputs-68ce1ab11c4b",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:21:43.793154+00:00",
+    "finished_utc": "2026-12-18T03:26:49.020540+00:00",
+    "usage": {
+      "input_tokens": 31834,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 14780,
+      "reasoning_output_tokens": 11807
+    },
+    "response_sha256": "928b3b2a2b7deb9da0abc94ba3b02284523bbb166ecce30ce2e79b4449d71269",
+    "status": "verified",
+    "artifact_sha256": "c37a508e5d54091a0a77100d4d781bd01c4415538455e2353e0c3225706a3831"
+  },
+  {
+    "key": "simvp/r3/mechanisms",
+    "prompt_sha256": "c99081ceb77144041a08c06c2536f7ec9dc9411128b73d5426459b09d05198b4",
+    "request_reconstructed": true,
+    "attempt_id": "mechanisms-37641c697dbf",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:24:21.962663+00:00",
+    "finished_utc": "2026-12-18T03:31:18.597343+00:00",
+    "usage": {
+      "input_tokens": 31895,
+      "cached_input_tokens": 31872,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 21712,
+      "reasoning_output_tokens": 16733
+    },
+    "response_sha256": "7b0d9c42ae8f68e2589c2b369a595e5a56ae91d24f0d230cc78a5271cfe8f83b",
+    "status": "verified",
+    "artifact_sha256": "cf801477f0ed65cc25d710f4700afaace902a44b6abb604302964ba530975166"
+  },
+  {
+    "key": "tdgnn/r1/extract",
+    "prompt_sha256": "b036d7cb37d487f68f69dbd2475e977e61c0523f7e0e1127570f0e9f551f7177",
+    "request_reconstructed": true,
+    "attempt_id": "extract-61006d124b7e",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:19:10.452150+00:00",
+    "finished_utc": "2026-12-18T03:20:35.355464+00:00",
+    "usage": {
+      "input_tokens": 31778,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4134,
+      "reasoning_output_tokens": 2495
+    },
+    "response_sha256": "5ad19c0d6db117ae3a588e5ba72f55bdac548fbcc327e5f1f5ed8e743f0516c2",
+    "located_claims": 5,
+    "status": "verified",
+    "artifact_sha256": "1f83ca91f5cbf42d968c5dd6f9a7536a782b7a7f315192125672aa91b575e2aa"
+  },
+  {
+    "key": "tdgnn/r1/outputs",
+    "prompt_sha256": "b95aa487932bb0c794187746a62e647f046b41ca5b21e40f698ca76992200d0c",
+    "request_reconstructed": true,
+    "attempt_id": "outputs-0a602bb919af",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:20:38.193583+00:00",
+    "finished_utc": "2026-12-18T03:24:20.365520+00:00",
+    "usage": {
+      "input_tokens": 33570,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11154,
+      "reasoning_output_tokens": 8262
+    },
+    "response_sha256": "e565e33997b5a9aab250a5e16a857c6c3639bf82e3cfd552577659f47a75da33",
+    "status": "verified",
+    "artifact_sha256": "2a9042637121d624591612e47cca46435452c0d4722f8d1de58593cb55817fa5"
+  },
+  {
+    "key": "tdgnn/r1/mechanisms",
+    "prompt_sha256": "41dd73aefe4734b0502ffb07063f57cca496b17ca0474bdb5ef330fd5f08b2d1",
+    "request_reconstructed": true,
+    "attempt_id": "mechanisms-8170157b2324",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:20:40.710615+00:00",
+    "finished_utc": "2026-12-18T03:25:53.288048+00:00",
+    "usage": {
+      "input_tokens": 33629,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 16110,
+      "reasoning_output_tokens": 13100
+    },
+    "response_sha256": "7c8e5a0af5febad592e67a3e196b8e360943ce86787c09b978049795f7d07d80",
+    "status": "verified",
+    "artifact_sha256": "7dd807523e402b3bb3438776ce11b398279e9933cddbc3b98e1351afcba8ee79"
+  },
+  {
+    "key": "tdgnn/r2/extract",
+    "prompt_sha256": "b036d7cb37d487f68f69dbd2475e977e61c0523f7e0e1127570f0e9f551f7177",
+    "request_reconstructed": true,
+    "attempt_id": "extract-da4a5709eb18",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:19:10.451149+00:00",
+    "finished_utc": "2026-12-18T03:20:36.223305+00:00",
+    "usage": {
+      "input_tokens": 31780,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 4553,
+      "reasoning_output_tokens": 2743
+    },
+    "response_sha256": "adfe2846872da0b04df637047c760ab72e51539e881c052811cad82b8c85ff6a",
+    "located_claims": 5,
+    "status": "verified",
+    "artifact_sha256": "dfb6298ca67f683af9542b19aeabce713be0c373a0c6956556084653a8a3966d"
+  },
+  {
+    "key": "tdgnn/r2/outputs",
+    "prompt_sha256": "e3f5d1f89037ae02e7129b7c7be266b42e7ce8bba42732df22366d46834eea5f",
+    "request_reconstructed": true,
+    "attempt_id": "outputs-4817a1976d13",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:21:15.820663+00:00",
+    "finished_utc": "2026-12-18T03:25:04.226589+00:00",
+    "usage": {
+      "input_tokens": 33743,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 11311,
+      "reasoning_output_tokens": 8976
+    },
+    "response_sha256": "97c90bac5c2b62c75ce966298f569cce46496faefa48e5098103070788eca7f5",
+    "status": "verified",
+    "artifact_sha256": "5dd6d4e68e8da68170216e28b7ae0dea96db80db1ee994a95de7329aeb52c395"
+  },
+  {
+    "key": "tdgnn/r2/mechanisms",
+    "prompt_sha256": "81803322aa5ee9ab230abcc25686e7cf8b00f468325014585a40c52d4623584c",
+    "request_reconstructed": true,
+    "attempt_id": "mechanisms-75741de034b0",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:21:21.015232+00:00",
+    "finished_utc": "2026-12-18T03:24:58.345156+00:00",
+    "usage": {
+      "input_tokens": 33800,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12541,
+      "reasoning_output_tokens": 9664
+    },
+    "response_sha256": "74369e54f2a76575d34644a0711ca46e84f70fb76885eb44944989423dbc3504",
+    "status": "verified",
+    "artifact_sha256": "0bf4d84b6b88ef8ed47d21f396da010b2e2bbfb1b33408cdbbe7b1c21758f3ca"
+  },
+  {
+    "key": "tdgnn/r3/extract",
+    "prompt_sha256": "b036d7cb37d487f68f69dbd2475e977e61c0523f7e0e1127570f0e9f551f7177",
+    "request_reconstructed": true,
+    "attempt_id": "extract-de94f5725f98",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:20:37.014451+00:00",
+    "finished_utc": "2026-12-18T03:21:42.197972+00:00",
+    "usage": {
+      "input_tokens": 31780,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 3764,
+      "reasoning_output_tokens": 1942
+    },
+    "response_sha256": "d5dc9b539c27502bb1199c4a0f1c0ac4c06ca02bbb58fe8c22d1b07208bd07b0",
+    "located_claims": 5,
+    "status": "verified",
+    "artifact_sha256": "f31eb767d20bc685b2ae0908743a86a2146d8e760d2bc14270de1f36687eef04"
+  },
+  {
+    "key": "tdgnn/r3/outputs",
+    "prompt_sha256": "9e6d67ac767a6fdd0421c16d5fb1f0ff95dc87724062bae787a8141afd2f4af2",
+    "request_reconstructed": true,
+    "attempt_id": "outputs-85b9f2f2a48e",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:28:28.732195+00:00",
+    "finished_utc": "2026-12-18T03:31:34.833025+00:00",
+    "usage": {
+      "input_tokens": 33755,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 10509,
+      "reasoning_output_tokens": 7768
+    },
+    "response_sha256": "327721b941f3cdbb13557f720b9394891c733d52b0493a9d6993463a27b1884a",
+    "status": "verified",
+    "artifact_sha256": "6fbbcf82698752e041ad5f86e7f8464daec8528c3dd6e7fe1e3781f67727d1f6"
+  },
+  {
+    "key": "tdgnn/r3/mechanisms",
+    "prompt_sha256": "cd497e7dbb05639523614a9f888cef985e07753d538780c560422a6c3bd9e4e3",
+    "request_reconstructed": true,
+    "attempt_id": "mechanisms-e0777e63f274",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "started_utc": "2026-12-18T03:31:13.990347+00:00",
+    "finished_utc": "2026-12-18T03:36:08.641253+00:00",
+    "usage": {
+      "input_tokens": 33808,
+      "cached_input_tokens": 13440,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 15426,
+      "reasoning_output_tokens": 12279
+    },
+    "response_sha256": "29dd83817eb8168fa23a624ce3707920f71ce30c503aca8bc2afae35c6ce5369",
+    "status": "verified",
+    "artifact_sha256": "142213f531010ad70fc4ba7eedf720cbb74f8dd6bc4b146b8ef7462bc9aa2971"
+  }
+]

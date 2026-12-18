@@ -5,6 +5,10 @@
 /evidence/dkd_step/** -text
 /examples/reproducebench/*/verification_api.json -text
 /evidence/auto_verification/** -text
+/evidence/transfer_blind/** -text
+/model_call.py -text
+/paper_analysis.py -text
+/task_input.py -text
 /verification_trial.py -text
 /verification_planner.py -text
 /evidence/generalization/**/*.json text eol=lf

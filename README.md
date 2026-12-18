@@ -1,5 +1,9 @@
 # Paper2Agent
 
+## SimVP 与 TDGNN-w 的三轮迁移盲测
+
+固定上轮通用提示和生成流程，从两篇论文分别独立生成三轮验证程序。两篇曾做过论文分析，验证器没有见过本轮新实现和隐藏错误。16 种错例中，仅看输出有 7 种连续三轮检出，开放内部计算和梯度后有 13 种。TDGNN-w 的 8 个错例三轮均检出。SimVP 只有 5 个错例稳定检出，且没有一个正确实现能连续三轮通过机制验证。参见[完整实验报告](evidence/transfer_blind/README.md)、[机制提取对照](evidence/transfer_blind/EXTRACTION.md)、[逐例证据](evidence/transfer_blind/MATRIX.md)和[离线重放说明](evidence/transfer_blind/REPLAY.md)。
+
 ## 从论文生成独立验证程序
 
 使用 iTransformer 和 DKD 做了[首轮对照实验](evidence/auto_verification/README.md)。给定论文、任务和调用接口，Agent 提取关键机制，再独立生成两种验证程序。在通过基础运行检查的 13 个历史错例上，只看输出能区分 6 个，允许核对内部计算和梯度能区分 13 个。两组都误拒了 1 个历史正确样本。两篇论文都来自之前的开发任务，陌生论文上的效果有待验证。
