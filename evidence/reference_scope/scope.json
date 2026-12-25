@@ -1,0 +1,19 @@
+{
+  "task": "simvp",
+  "upstream": "https://github.com/A4Bio/SimVP",
+  "commit": "4dcd4451282e014573ca4346ced8223e342f7893",
+  "sha256": {
+    "model.py": "e8babf83826d2ce71a70977635a5cb13ad310598b0c0d43399bf7c56d08d7cc5",
+    "modules.py": "e60b7a79199312bc134b12c1f4649e4ff58ae8fa3ae793f2a55883aff8a67cac"
+  },
+  "questions": {
+    "ownership": "What constraints govern the ownership or sharing of trainable parameters between different stages, as distinct from multiple applications of the same stage?",
+    "extent": "What constraints govern how resolution-changing stages produce their full spatial grid, including the outermost coordinates?",
+    "boundary": "Which extension rule governs accesses outside the finite spatial domain in local operators that mix features in the intermediate computation?"
+  },
+  "evaluation_only": {
+    "correct": ["baseline","s02","s05"],
+    "targets": {"s01":"ownership","s03":"extent","s04":"boundary"},
+    "other": ["s06"]
+  }
+}
