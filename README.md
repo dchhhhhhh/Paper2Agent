@@ -1,10 +1,16 @@
 # Paper2Agent
 
+**[三轮实验汇总](evidence/RESULTS.md) · [最新对照与局限](evidence/matched_controls/README.md) · [原始判定](evidence/matched_controls/MATRIX.md) · [离线重放](evidence/matched_controls/REPLAY.md)**
+
+Paper2Agent 对不同论文采用同一套生成、独立审核和回归流程。每篇论文的具体验证程序由模型生成。最新一次留出中，SimVP 新程序能在 4 个错例中区分 3 个和它们的正确对照，但有两个正确改写仍未完整通过。要求所有相关正确版本都完整通过时，只剩 1/4。TDGNN-w 沿用原程序，严格检出 4/4。两篇均已在开发中使用。这组结果衡量新写法下的判断能力，没有验证陌生论文上的整体效果。
+
+在仓库根目录执行 `python -B -X utf8 -m evidence.research_check` 可从归档重新计算汇总，无需模型连接或训练数据。
+
 ## 用写法相近的正确代码检查验证程序
 
 在[上一轮开发的六组数据](evidence/retained_checks/MATRIX.md)上，三份自动修订都放行了 17/17 份正确 SimVP 实现，检出 27/27 份错误。换一组实现后，三份修订都把其中一个跳连错接问题放行了。另一个错例虽然被拒绝，验证程序却以同一理由拒绝了对应的正确代码。[按实际计算还原两种写法](evidence/retained_checks/PANELS.md)可以看到，单看运算次数和张量大小为什么不够。
 
-因此在[接下来的实验](evidence/matched_controls/PROTOCOL.md)中，同一项检查必须同时认可母版和相近的正确改写，才能凭它拒绝相似的错误实现。再把[检出与定位能力](evidence/matched_controls/INTERPRETATION.md)分开记录。所有实验保留未过关的版本。
+因此在[双对照实验](evidence/matched_controls/PROTOCOL.md)中，同一项检查必须同时认可母版和相近的正确改写，才能凭它拒绝相似的错误实现。再把[检出与定位能力](evidence/matched_controls/INTERPRETATION.md)分开记录。所有实验保留未过关的版本。
 
 ## 验证器能否发现自己选错了观测位置
 
