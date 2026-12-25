@@ -1,0 +1,1763 @@
+{
+  "inputs": "6843a4a4ffc538c14ab3d72e2f704a0a53032e02321db5ebb052111226dc8c37",
+  "code": {
+    "experiment.py": "33d4c284ea2e4a0ea021e77e059552a676d4054dca01577bc59d4bb08407bc42",
+    "results.py": "443be69646cfbdfa45ab95073e7382a9c16872e377236c02cb454677d8d7a523",
+    "generate.py": "eee51440c6c8b68ed0cb0145e8e199d776e4ad0ed164f26b767909b2ea359cae"
+  },
+  "selection": {
+    "simvp": {
+      "previous": "fix2",
+      "candidate": "p1",
+      "qualified": true,
+      "verification": {
+        "regression": {
+          "rows": 11,
+          "changed_decisions": [],
+          "changed_details": []
+        },
+        "holdout": {
+          "rows": 7,
+          "changed_decisions": [],
+          "changed_details": []
+        },
+        "audit": {
+          "rows": 5,
+          "changed_decisions": [],
+          "changed_details": []
+        },
+        "challenge": {
+          "rows": 7,
+          "changed_decisions": [],
+          "changed_details": []
+        },
+        "blind_a": {
+          "rows": 7,
+          "changed_decisions": [],
+          "changed_details": []
+        },
+        "blind_b": {
+          "rows": 7,
+          "changed_decisions": [],
+          "changed_details": []
+        }
+      },
+      "history": {
+        "old": {
+          "panels": {
+            "regression": {
+              "qualified": true,
+              "hits": 8,
+              "paired": {
+                "v84": [
+                  "sample_isolation",
+                  "time_pack"
+                ],
+                "v13": [
+                  "encoder_blocks"
+                ],
+                "v52": [
+                  "spatial_skip"
+                ],
+                "v06": [
+                  "encoder_blocks",
+                  "shared_bottleneck"
+                ],
+                "v74": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ],
+                "v25": [
+                  "branch_support"
+                ],
+                "v91": [
+                  "time_pack"
+                ],
+                "v32": [
+                  "decoder_blocks",
+                  "learned_reconstruction"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 8,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "v38": "passed",
+                "v84": "failed",
+                "v13": "failed",
+                "v67": "passed",
+                "v52": "failed",
+                "v06": "failed",
+                "v74": "failed",
+                "v25": "failed",
+                "v49": "passed",
+                "v91": "failed",
+                "v32": "failed"
+              },
+              "original_links": 12,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "holdout": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "s01": [
+                  "translator_depth"
+                ],
+                "s03": [
+                  "learned_reconstruction"
+                ],
+                "s04": [
+                  "branch_support"
+                ],
+                "s06": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "s01": "failed",
+                "s02": "passed",
+                "s03": "failed",
+                "s04": "failed",
+                "s05": "passed",
+                "s06": "failed"
+              },
+              "original_links": 5,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "audit": {
+              "qualified": true,
+              "hits": 3,
+              "paired": {
+                "time_pool": [
+                  "time_pack"
+                ],
+                "resize_conv": [
+                  "learned_reconstruction"
+                ],
+                "branch_grad": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 2,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 3,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "stack_sum": "passed",
+                "time_pool": "failed",
+                "resize_conv": "failed",
+                "branch_grad": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "challenge": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "branch_support"
+                ],
+                "m2": [
+                  "branch_support"
+                ],
+                "m3": [
+                  "spatial_skip"
+                ],
+                "m4": [
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "blind_a": {
+              "qualified": false,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "sample_isolation"
+                ],
+                "m2": [
+                  "temporal_skip"
+                ],
+                "m3": [
+                  "branch_support"
+                ],
+                "m4": [
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 2,
+                  "inconclusive": 1
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "inconclusive",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": false
+            },
+            "blind_b": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "sample_isolation"
+                ],
+                "m2": [
+                  "time_pack"
+                ],
+                "m3": [
+                  "branch_support",
+                  "branch_use"
+                ],
+                "m4": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 6,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            }
+          },
+          "counts": {
+            "correct": 17,
+            "accepted": 16,
+            "false_reject": 0,
+            "hold": 1,
+            "incorrect": 27,
+            "hits": 27,
+            "released": 0,
+            "error_hold": 0,
+            "links": 35,
+            "lost": 0,
+            "new": 0,
+            "missing": 0,
+            "errors": 0,
+            "qualified": false,
+            "eligible": false
+          }
+        },
+        "p1": {
+          "panels": {
+            "regression": {
+              "qualified": true,
+              "hits": 8,
+              "paired": {
+                "v84": [
+                  "sample_isolation",
+                  "time_pack"
+                ],
+                "v13": [
+                  "encoder_blocks"
+                ],
+                "v52": [
+                  "spatial_skip"
+                ],
+                "v06": [
+                  "encoder_blocks",
+                  "shared_bottleneck"
+                ],
+                "v74": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ],
+                "v25": [
+                  "branch_support"
+                ],
+                "v91": [
+                  "time_pack"
+                ],
+                "v32": [
+                  "decoder_blocks",
+                  "learned_reconstruction"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 8,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "v38": "passed",
+                "v84": "failed",
+                "v13": "failed",
+                "v67": "passed",
+                "v52": "failed",
+                "v06": "failed",
+                "v74": "failed",
+                "v25": "failed",
+                "v49": "passed",
+                "v91": "failed",
+                "v32": "failed"
+              },
+              "original_links": 12,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "holdout": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "s01": [
+                  "translator_depth"
+                ],
+                "s03": [
+                  "learned_reconstruction"
+                ],
+                "s04": [
+                  "branch_support"
+                ],
+                "s06": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "s01": "failed",
+                "s02": "passed",
+                "s03": "failed",
+                "s04": "failed",
+                "s05": "passed",
+                "s06": "failed"
+              },
+              "original_links": 5,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "audit": {
+              "qualified": true,
+              "hits": 3,
+              "paired": {
+                "time_pool": [
+                  "time_pack"
+                ],
+                "resize_conv": [
+                  "learned_reconstruction"
+                ],
+                "branch_grad": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 2,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 3,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "stack_sum": "passed",
+                "time_pool": "failed",
+                "resize_conv": "failed",
+                "branch_grad": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "challenge": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "branch_support"
+                ],
+                "m2": [
+                  "branch_support"
+                ],
+                "m3": [
+                  "spatial_skip"
+                ],
+                "m4": [
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "blind_a": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "sample_isolation"
+                ],
+                "m2": [
+                  "temporal_skip"
+                ],
+                "m3": [
+                  "branch_support"
+                ],
+                "m4": [
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "blind_b": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "sample_isolation"
+                ],
+                "m2": [
+                  "time_pack"
+                ],
+                "m3": [
+                  "branch_support",
+                  "branch_use"
+                ],
+                "m4": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 6,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            }
+          },
+          "counts": {
+            "correct": 17,
+            "accepted": 17,
+            "false_reject": 0,
+            "hold": 0,
+            "incorrect": 27,
+            "hits": 27,
+            "released": 0,
+            "error_hold": 0,
+            "links": 35,
+            "lost": 0,
+            "new": 0,
+            "missing": 0,
+            "errors": 0,
+            "qualified": true,
+            "eligible": true
+          }
+        },
+        "p2": {
+          "panels": {
+            "regression": {
+              "qualified": true,
+              "hits": 8,
+              "paired": {
+                "v84": [
+                  "sample_isolation",
+                  "time_pack"
+                ],
+                "v13": [
+                  "encoder_blocks"
+                ],
+                "v52": [
+                  "spatial_skip"
+                ],
+                "v06": [
+                  "encoder_blocks",
+                  "shared_bottleneck"
+                ],
+                "v74": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ],
+                "v25": [
+                  "branch_support"
+                ],
+                "v91": [
+                  "time_pack"
+                ],
+                "v32": [
+                  "decoder_blocks",
+                  "learned_reconstruction"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 8,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "v38": "passed",
+                "v84": "failed",
+                "v13": "failed",
+                "v67": "passed",
+                "v52": "failed",
+                "v06": "failed",
+                "v74": "failed",
+                "v25": "failed",
+                "v49": "passed",
+                "v91": "failed",
+                "v32": "failed"
+              },
+              "original_links": 12,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "holdout": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "s01": [
+                  "translator_depth"
+                ],
+                "s03": [
+                  "learned_reconstruction"
+                ],
+                "s04": [
+                  "branch_support"
+                ],
+                "s06": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "s01": "failed",
+                "s02": "passed",
+                "s03": "failed",
+                "s04": "failed",
+                "s05": "passed",
+                "s06": "failed"
+              },
+              "original_links": 5,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "audit": {
+              "qualified": true,
+              "hits": 3,
+              "paired": {
+                "time_pool": [
+                  "time_pack"
+                ],
+                "resize_conv": [
+                  "learned_reconstruction"
+                ],
+                "branch_grad": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 2,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 3,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "stack_sum": "passed",
+                "time_pool": "failed",
+                "resize_conv": "failed",
+                "branch_grad": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "challenge": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "branch_support"
+                ],
+                "m2": [
+                  "branch_support"
+                ],
+                "m3": [
+                  "spatial_skip"
+                ],
+                "m4": [
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "blind_a": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "sample_isolation"
+                ],
+                "m2": [
+                  "temporal_skip"
+                ],
+                "m3": [
+                  "branch_support"
+                ],
+                "m4": [
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "blind_b": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "sample_isolation"
+                ],
+                "m2": [
+                  "time_pack"
+                ],
+                "m3": [
+                  "branch_support",
+                  "branch_use"
+                ],
+                "m4": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 6,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            }
+          },
+          "counts": {
+            "correct": 17,
+            "accepted": 17,
+            "false_reject": 0,
+            "hold": 0,
+            "incorrect": 27,
+            "hits": 27,
+            "released": 0,
+            "error_hold": 0,
+            "links": 35,
+            "lost": 0,
+            "new": 0,
+            "missing": 0,
+            "errors": 0,
+            "qualified": true,
+            "eligible": true
+          }
+        },
+        "p3": {
+          "panels": {
+            "regression": {
+              "qualified": true,
+              "hits": 8,
+              "paired": {
+                "v84": [
+                  "sample_isolation",
+                  "time_pack"
+                ],
+                "v13": [
+                  "encoder_blocks"
+                ],
+                "v52": [
+                  "spatial_skip"
+                ],
+                "v06": [
+                  "encoder_blocks",
+                  "shared_bottleneck"
+                ],
+                "v74": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ],
+                "v25": [
+                  "branch_support"
+                ],
+                "v91": [
+                  "time_pack"
+                ],
+                "v32": [
+                  "decoder_blocks",
+                  "learned_reconstruction"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 8,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "v38": "passed",
+                "v84": "failed",
+                "v13": "failed",
+                "v67": "passed",
+                "v52": "failed",
+                "v06": "failed",
+                "v74": "failed",
+                "v25": "failed",
+                "v49": "passed",
+                "v91": "failed",
+                "v32": "failed"
+              },
+              "original_links": 12,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "holdout": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "s01": [
+                  "translator_depth"
+                ],
+                "s03": [
+                  "learned_reconstruction"
+                ],
+                "s04": [
+                  "branch_support"
+                ],
+                "s06": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "s01": "failed",
+                "s02": "passed",
+                "s03": "failed",
+                "s04": "failed",
+                "s05": "passed",
+                "s06": "failed"
+              },
+              "original_links": 5,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "audit": {
+              "qualified": true,
+              "hits": 3,
+              "paired": {
+                "time_pool": [
+                  "time_pack"
+                ],
+                "resize_conv": [
+                  "learned_reconstruction"
+                ],
+                "branch_grad": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 2,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 3,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "stack_sum": "passed",
+                "time_pool": "failed",
+                "resize_conv": "failed",
+                "branch_grad": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "challenge": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "branch_support"
+                ],
+                "m2": [
+                  "branch_support"
+                ],
+                "m3": [
+                  "spatial_skip"
+                ],
+                "m4": [
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "blind_a": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "sample_isolation"
+                ],
+                "m2": [
+                  "temporal_skip"
+                ],
+                "m3": [
+                  "branch_support"
+                ],
+                "m4": [
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 4,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "blind_b": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "sample_isolation"
+                ],
+                "m2": [
+                  "time_pack"
+                ],
+                "m3": [
+                  "branch_support",
+                  "branch_use"
+                ],
+                "m4": [
+                  "local_vjp",
+                  "parameter_vjp"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 6,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            }
+          },
+          "counts": {
+            "correct": 17,
+            "accepted": 17,
+            "false_reject": 0,
+            "hold": 0,
+            "incorrect": 27,
+            "hits": 27,
+            "released": 0,
+            "error_hold": 0,
+            "links": 35,
+            "lost": 0,
+            "new": 0,
+            "missing": 0,
+            "errors": 0,
+            "qualified": true,
+            "eligible": true
+          }
+        }
+      },
+      "sources": {
+        "old": "5419976d7578d5cf4c241548bbe59863ca0ede34bf49047e7dd4a7ed32242bee",
+        "p1": "66709fc8aaa311a4477fa57cebd6cbb0548194522ee039044892e30c4733cb7a",
+        "p2": "beb4bb940701f21d3c7c8bf11b398c75ece6c7acec72d2724c88526c02d3e246",
+        "p3": "423aab68b692e2ef491e0c2e9f5bdff44ed7fdbed58daae93729fcff8e7c1488"
+      },
+      "files": {
+        "old": {
+          "regression": "eb7f3ef6da8e26335555cc2429184de515c76ea9eb6f69ece33d95da6c2aba4d",
+          "holdout": "cbd90fbd62f938b45f23ab27a999c6fe5ab5a790462ebc0d3d3d600ac97a6b4a",
+          "audit": "f381c0f09fe11a5eb5dd0022a3d198dedbc425c2f2c49ab3fb186332a94912b0",
+          "challenge": "389341f7210fbc749a6901e0b37aec280db4e74d957413d534fa2c54c1d05119",
+          "blind_a": "8bc2f5407a3f198ec3b5aea6eade835af4f5533419af8c80198b9c48f2044387",
+          "blind_b": "093191080d9f9ab76057a35ef180530514f9c656afee72cc9a18810927aee59f"
+        },
+        "p1": {
+          "regression": "30c00d61401429bc929be8ca6bf02204d7071926a0c59bfd7f34d73ad8fb1c90",
+          "holdout": "ea78e1d09b656e2d97f1528b564ba9248617285a78fa8279b4fc4b4658363085",
+          "audit": "fb13435fb523b125ac81cc3c34495cc13caba457427fc05b8e050441a9e9b852",
+          "challenge": "676677c7746c05c487a22f0c201767f25be1e75d83a4844a7a4df5c06d87c6f1",
+          "blind_a": "33c27d76d189d1d6401a691363c2d43729aaa2251f6aecca6b6616fdbbe202b9",
+          "blind_b": "f9c27cb49d1f09f79d9e75ee6d19d70e8dcefbc7c634fbb6abc94f9ea0e7e052"
+        },
+        "p2": {
+          "regression": "f3d2c22da95c6828af9ab5120677d595c91cedc8889f010701e51cada92e8173",
+          "holdout": "cca0b62bade543f45c838b82657a07d998f3bcab3bcaf73140b157dbceb7a413",
+          "audit": "5f4591441e1b6abf46874585407d38c58eacf9ab9b2c947c49ddd9801d3d6c21",
+          "challenge": "88b9154cdb00ad3f352307be7446301e97d901ded0d2ca99c266c8e4098424ed",
+          "blind_a": "5ebbab1f9557f174bcc1caa461ea175a23fb5ff1267926a2ce838d919a5fbc39",
+          "blind_b": "72521fbd80a0fafc7661dda43ee4571c102f55da645297b93aa4e116df2c9c81"
+        },
+        "p3": {
+          "regression": "9454b6aef75a693b2b767434e41290d0be7fd91f372c9f231e02583147fd6172",
+          "holdout": "89ac8ed514d461ff0c0e62e8c670dafc2479b803b3558454f2a907bc1b30c58c",
+          "audit": "ac6f84be123bdb4ca8362b742c2b40974954188346b84b4de8d520f0ddf3aaca",
+          "challenge": "17c43554227df671983c0382c0762beb0d5e02f54cf12898a45d816a0acac942",
+          "blind_a": "be22286233ecb1eb48677950739e6a75c0f92331a675c63d44daff891330e3dd",
+          "blind_b": "0324328a2aff82a937d7b5bd97dc1dbae71cf006a199854a3c176f640a63972e"
+        }
+      }
+    },
+    "tdgnn": {
+      "previous": "r3",
+      "candidate": "old",
+      "qualified": true,
+      "verification": {
+        "regression": {
+          "rows": 11,
+          "changed_decisions": [],
+          "changed_details": []
+        },
+        "holdout": {
+          "rows": 5,
+          "changed_decisions": [],
+          "changed_details": []
+        },
+        "audit": {
+          "rows": 5,
+          "changed_decisions": [],
+          "changed_details": []
+        },
+        "challenge": {
+          "rows": 7,
+          "changed_decisions": [],
+          "changed_details": []
+        },
+        "blind_a": {
+          "rows": 7,
+          "changed_decisions": [],
+          "changed_details": []
+        },
+        "blind_b": {
+          "rows": 7,
+          "changed_decisions": [],
+          "changed_details": []
+        }
+      },
+      "history": {
+        "old": {
+          "panels": {
+            "regression": {
+              "qualified": true,
+              "hits": 8,
+              "paired": {
+                "q71": [
+                  "normalization",
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "m50": [
+                  "grad_h0"
+                ],
+                "p36": [
+                  "shells",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "j84": [
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "s02": [
+                  "normalization",
+                  "shells",
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "b49": [
+                  "shells",
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "t15": [
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "h93": [
+                  "normalization",
+                  "shells",
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 8,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "q71": "failed",
+                "c28": "passed",
+                "m50": "failed",
+                "p36": "failed",
+                "j84": "failed",
+                "s02": "failed",
+                "b49": "failed",
+                "w67": "passed",
+                "t15": "failed",
+                "h93": "failed"
+              },
+              "original_links": 39,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "holdout": {
+              "qualified": true,
+              "hits": 3,
+              "paired": {
+                "tied_routes": [
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "skip_empty": [
+                  "normalization",
+                  "shells",
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "cached_prefix": [
+                  "grad_h0",
+                  "grad_theta"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 2,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 3,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "tied_routes": "failed",
+                "horner": "passed",
+                "skip_empty": "failed",
+                "cached_prefix": "failed"
+              },
+              "original_links": 14,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "audit": {
+              "qualified": true,
+              "hits": 3,
+              "paired": {
+                "row_walk": [
+                  "normalization",
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "exact_power": [
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "frozen_skip": [
+                  "grad_h0"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 2,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 3,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "baseline": "passed",
+                "combine_first": "passed",
+                "row_walk": "failed",
+                "exact_power": "failed",
+                "frozen_skip": "failed"
+              },
+              "original_links": 12,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "challenge": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "shells",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "m2": [
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "m3": [
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "m4": [
+                  "grad_h0"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 12,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "blind_a": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "shells",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "m2": [
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "m3": [
+                  "shells",
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "m4": [
+                  "grad_h0"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 16,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            },
+            "blind_b": {
+              "qualified": true,
+              "hits": 4,
+              "paired": {
+                "m1": [
+                  "normalization",
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "m2": [
+                  "shells",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "m3": [
+                  "diffusion",
+                  "propagation",
+                  "aggregation",
+                  "grad_h0",
+                  "grad_theta"
+                ],
+                "m4": [
+                  "grad_h0",
+                  "grad_theta"
+                ]
+              },
+              "errors": 0,
+              "raw": {
+                "correct": {
+                  "failed": 0,
+                  "passed": 3,
+                  "inconclusive": 0
+                },
+                "incorrect": {
+                  "failed": 4,
+                  "passed": 0,
+                  "inconclusive": 0
+                }
+              },
+              "status": {
+                "base": "passed",
+                "eq1": "passed",
+                "eq2": "passed",
+                "m1": "failed",
+                "m2": "failed",
+                "m3": "failed",
+                "m4": "failed"
+              },
+              "original_links": 18,
+              "missing": {},
+              "lost": {},
+              "added": {},
+              "retained": true
+            }
+          },
+          "counts": {
+            "correct": 16,
+            "accepted": 16,
+            "false_reject": 0,
+            "hold": 0,
+            "incorrect": 26,
+            "hits": 26,
+            "released": 0,
+            "error_hold": 0,
+            "links": 111,
+            "lost": 0,
+            "new": 0,
+            "missing": 0,
+            "errors": 0,
+            "qualified": true,
+            "eligible": true
+          }
+        }
+      },
+      "sources": {
+        "old": "1b04d09d8c45141440cf20beaaa7da2cc7f37721434576db27ea216a82e1dfa2"
+      },
+      "files": {
+        "old": {
+          "regression": "19a8e685f07f4e50c661be30fd2d114478f370dcc3c1aa967b90d884b698de74",
+          "holdout": "86d52e3fe6cb732dde2a524c167fd3d3bd8c4bc0b73f1712d17e14d260091799",
+          "audit": "7c4a230455c383b77b12cd7daa0bfc0812b8cd6ea5f5810848ccc2a80ddb04bc",
+          "challenge": "c97ae479d6f8c4855b447f40fb36dcb89367f7652858c87ff2b9f79efdcb2ee7",
+          "blind_a": "80f519bd924f111c4ba36c842342bf819b31267e19843cdddc4b77645d178172",
+          "blind_b": "ce01eeb7684535ffd4525450a62bb4e4f605a17ee996c930208c36bfef888c3e"
+        }
+      }
+    }
+  }
+}
