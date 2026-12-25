@@ -6,6 +6,7 @@ from unittest.mock import patch
 from verification_cycle import (KEYS, LABELS, IMPROVE, PANEL_RULES, STYLES, apply_edits, panel_prompt,
                                  patch_prompt, sha)
 from evidence.verifier_cycle import produce, panels, assess, run
+from evidence.verifier_cycle.diagnostics import undefined_names
 from verifier_quality import evaluate
 
 
@@ -120,6 +121,13 @@ class CycleTests(unittest.TestCase):
                 code=produce.prior(task,r)
                 old=produce.read_json(produce.PREV/"generated"/task/r/"freeze.json")
                 self.assertEqual(sha(code),old["artifact_sha256"])
+
+    def test_static_diagnostic_finds_swallowed_name_error(self):
+        snippet=("def check(x):\n    def inner():\n        return abs(x-var)\n"
+                 "    try:\n        return inner()\n    except Exception:\n        return None\n")
+        self.assertEqual(undefined_names(snippet),[dict(scope="inner",definition=2,unknown="var")])
+        self.assertEqual(undefined_names("var=0\n"+snippet),[])
+        self.assertEqual(undefined_names(snippet.replace("def check(x)", "def check(x, var)")),[])
 
     def test_challengers_qualified_independently(self):
         for task in produce.TASKS:

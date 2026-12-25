@@ -1,0 +1,709 @@
+{
+  "task": "simvp",
+  "stage": "challenge",
+  "arm": "r1",
+  "panel": "3ec4051a2dab6180b23dc33ddf13bc372a94a049dd7a60676689c54086c395d0",
+  "program": "866f19ca72777315e9860100d819d884fd0d0be71706ab81bf575ad39888adfc",
+  "rows": {
+    "base": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval，B=1,2均为CPU float32 [B,10,1,16,24]，全部有限，幅度1.53"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "双向替换自身变化[1.427001, 1.246188]，交叉泄漏[0.0, 0.0]，交换误差0，单例误差1.19e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "frame_encoder",
+          "status": "passed",
+          "detail": "4层各20行一一响应，重排最大误差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "3840个互异标记逐点守恒，样本、空间点及80通道排列一致"
+        },
+        {
+          "check": "time_mix",
+          "status": "passed",
+          "detail": "跨帧双抽头48/48，输出幅度3.76，误差1.19e-07"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖链6阶段，分支输出宽度[[32], [32], [32], [32], [32], [80]]，目标切面6/6，跨阶段共享参数来源[]，3+3串行阶段，五处32通道传递及80通道出口均定位"
+        },
+        {
+          "check": "branch_support",
+          "status": "passed",
+          "detail": "核(3, 5, 7, 11)，四组脉冲响应96/96，跨组最大值0，逐点独立分片0路"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "passed",
+          "detail": "独立瓶颈数据切片6个，随机值逐点核对24路，允许同参重算和显式填充"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "独立分支响应24/24，消费者输入/输出/预测最小变化0.848/0.266/0.0607，已核实融合切面6"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化2.14/0.865/0.267，钳制误差0，钳制前变化0.531，主路对照2.49/0.204，独立阳性源2处"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "两组3840标记传至真实解码输入，逐点与帧内排列守恒，误差0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化1.62/0.682/0.361，钳制误差0，钳制前变化0.887，主路对照2.76/0.504，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "learned_reconstruction",
+          "status": "passed",
+          "detail": "可训练转置放大[(123, (4, 6), (8, 12)), (129, (8, 12), (16, 24))]，等效相位映射[]，边界及过渡[]，原语通过双精度伴随复算"
+        },
+        {
+          "check": "frame_decoder",
+          "status": "passed",
+          "detail": "解码4个切面及读出均保持20帧独立响应，已恢复输入至预测帧排列"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "独立复算103/103个活动算子，最大归一化误差0.00337，输入、核、偏置及归一化仿射参数解析VJP"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过48/48，分支24，失配0，未定0，双方向双步长，逐瓶颈四端点及独立预测投影，局部及预测端点2个，端点2 AD=27 FD27/27 噪声0.0028"
+        },
+        {
+          "check": "parameter_vjp",
+          "status": "passed",
+          "detail": "活动参数张量142，缺梯度0，零梯度0，按实测参数来源核对22组及输入，AD=12.5 FD=12.4/12.5 噪声=0.00018; AD=-1.01 FD=-0.96/-1.01 噪声=0.00018"
+        }
+      ]
+    },
+    "eq1": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval，B=1,2均为CPU float32 [B,10,1,16,24]，全部有限，幅度1.53"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "双向替换自身变化[1.427001, 1.246188]，交叉泄漏[0.0, 0.0]，交换误差0，单例误差1.19e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "frame_encoder",
+          "status": "passed",
+          "detail": "4层各20行一一响应，重排最大误差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，未取得编码出口与首个点映射"
+        },
+        {
+          "check": "time_mix",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，缺少可定位时间通道的点映射"
+        },
+        {
+          "check": "translator_depth",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，依赖链6阶段，分支输出宽度[[32], [32], [32], [32], [32], [80]]，目标切面6/6，跨阶段共享参数来源[]，实测隐藏传递0/5，四路到达6/6"
+        },
+        {
+          "check": "branch_support",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，核(3, 5, 7, 11)，四组脉冲响应0/0，跨组最大值0，逐点独立分片0路，未定阶段[1, 2, 3, 4, 5, 6]"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，共享点映射定位0/6"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "独立分支响应24/24，消费者输入/输出/预测最小变化0.266/0.14/0.0607，已核实融合切面6"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化1.47/0.589/0.301，钳制误差0，钳制前变化0.42，主路对照0.668/0.18，独立阳性源2处"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "两组3840标记传至真实解码输入，逐点与帧内排列守恒，误差0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化1.57/0.646/0.381，钳制误差0，钳制前变化0.636，主路对照3.04/0.431，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "learned_reconstruction",
+          "status": "passed",
+          "detail": "可训练转置放大[(147, (4, 6), (8, 12)), (153, (8, 12), (16, 24))]，等效相位映射[]，边界及过渡[]，原语通过双精度伴随复算"
+        },
+        {
+          "check": "frame_decoder",
+          "status": "passed",
+          "detail": "解码4个切面及读出均保持20帧独立响应，已恢复输入至预测帧排列"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "独立复算97/97个活动算子，最大归一化误差0.00353，输入、核、偏置及归一化仿射参数解析VJP"
+        },
+        {
+          "check": "local_vjp",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，方向导数通过42/42，分支24，失配0，未定0，必需的阶段或消费者切面不全"
+        },
+        {
+          "check": "parameter_vjp",
+          "status": "passed",
+          "detail": "活动参数张量142，缺梯度0，零梯度0，按实测参数来源核对16组及输入，AD=29.7 FD=29/29.5 噪声=0.00018; AD=-0.916 FD=-0.857/-0.883 噪声=0.00018"
+        }
+      ]
+    },
+    "eq2": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval，B=1,2均为CPU float32 [B,10,1,16,24]，全部有限，幅度1.53"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "双向替换自身变化[1.427001, 1.246188]，交叉泄漏[0.0, 0.0]，交换误差0，单例误差1.19e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链0/4，未解析层[1, 2, 3, 4]"
+        },
+        {
+          "check": "frame_encoder",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，编码激活切面0/4"
+        },
+        {
+          "check": "time_pack",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，未取得编码出口与首个点映射"
+        },
+        {
+          "check": "time_mix",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，缺少可定位时间通道的点映射"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖链6阶段，分支输出宽度[[32], [32], [32], [32], [32], [80]]，目标切面6/6，跨阶段共享参数来源[]，3+3串行阶段，五处32通道传递及80通道出口均定位"
+        },
+        {
+          "check": "branch_support",
+          "status": "passed",
+          "detail": "核(3, 5, 7, 11)，四组脉冲响应96/96，跨组最大值0，逐点独立分片0路"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "passed",
+          "detail": "独立瓶颈数据切片6个，随机值逐点核对24路，允许同参重算和显式填充"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "独立分支响应24/24，消费者输入/输出/预测最小变化0.848/0.266/0.0607，已核实融合切面6"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化2.05/0.802/0.311，钳制误差0，钳制前变化0.448，主路对照2.24/0.184，独立阳性源2处"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "两组3840标记传至真实解码输入，逐点与帧内排列守恒，误差0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化1.5/0.957/0.364，钳制误差0，钳制前变化0.777，主路对照2.85/0.382，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链0/4，未解析层[1, 2, 3, 4]"
+        },
+        {
+          "check": "learned_reconstruction",
+          "status": "passed",
+          "detail": "可训练转置放大[(131, (4, 6), (8, 12)), (141, (8, 12), (16, 24))]，等效相位映射[]，边界及过渡[]，原语通过双精度伴随复算"
+        },
+        {
+          "check": "frame_decoder",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，无可定位的解码块出口"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "独立复算95/95个活动算子，最大归一化误差0.00297，输入、核、偏置及归一化仿射参数解析VJP"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过48/48，分支24，失配0，未定0，双方向双步长，逐瓶颈四端点及独立预测投影，局部及预测端点2个，端点2 AD=25.2 FD25.1/25.2 噪声0.0028"
+        },
+        {
+          "check": "parameter_vjp",
+          "status": "passed",
+          "detail": "活动参数张量142，缺梯度0，零梯度0，按实测参数来源核对22组及输入，AD=16 FD=15.4/15.9 噪声=0.00018; AD=-1.03 FD=-1.08/-1.04 噪声=0.00018"
+        }
+      ]
+    },
+    "m1": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval，B=1,2均为CPU float32 [B,10,1,16,24]，全部有限，幅度1.44"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "双向替换自身变化[1.482498, 1.236496]，交叉泄漏[0.0, 0.0]，交换误差0，单例误差1.79e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "frame_encoder",
+          "status": "passed",
+          "detail": "4层各20行一一响应，重排最大误差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "3840个互异标记逐点守恒，样本、空间点及80通道排列一致"
+        },
+        {
+          "check": "time_mix",
+          "status": "passed",
+          "detail": "跨帧双抽头48/48，输出幅度3.76，误差1.19e-07"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖链6阶段，分支输出宽度[[32], [32], [32], [32], [32], [80]]，目标切面6/6，跨阶段共享参数来源[]，3+3串行阶段，五处32通道传递及80通道出口均定位"
+        },
+        {
+          "check": "branch_support",
+          "status": "passed",
+          "detail": "核(3, 5, 7, 11)，四组脉冲响应96/96，跨组最大值0，逐点独立分片0路"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "passed",
+          "detail": "独立瓶颈数据切片6个，随机值逐点核对24路，允许同参重算和显式填充"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "独立分支响应24/24，消费者输入/输出/预测最小变化0.859/0.258/0.0549，已核实融合切面6"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化2.07/0.869/0.289，钳制误差0，钳制前变化0.437，主路对照2.44/0.156，独立阳性源2处"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "两组3840标记传至真实解码输入，逐点与帧内排列守恒，误差0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化1.62/0.682/0.406，钳制误差0，钳制前变化0.825，主路对照3.3/0.53，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "learned_reconstruction",
+          "status": "passed",
+          "detail": "可训练转置放大[(127, (4, 6), (8, 12)), (133, (8, 12), (16, 24))]，等效相位映射[]，边界及过渡[]，原语通过双精度伴随复算"
+        },
+        {
+          "check": "frame_decoder",
+          "status": "passed",
+          "detail": "解码4个切面及读出均保持20帧独立响应，已恢复输入至预测帧排列"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "独立复算103/103个活动算子，最大归一化误差0.00337，输入、核、偏置及归一化仿射参数解析VJP"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过48/48，分支24，失配0，未定0，双方向双步长，逐瓶颈四端点及独立预测投影，局部及预测端点2个，端点2 AD=24.3 FD24.4/24.3 噪声0.0028"
+        },
+        {
+          "check": "parameter_vjp",
+          "status": "passed",
+          "detail": "活动参数张量142，缺梯度0，零梯度0，按实测参数来源核对22组及输入，AD=12.8 FD=12.7/12.7 噪声=0.00018; AD=-0.585 FD=-0.555/-0.571 噪声=0.00018"
+        }
+      ]
+    },
+    "m2": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval，B=1,2均为CPU float32 [B,10,1,16,24]，全部有限，幅度1.69"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "双向替换自身变化[1.487426, 1.269758]，交叉泄漏[0.0, 0.0]，交换误差0，单例误差1.79e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "frame_encoder",
+          "status": "passed",
+          "detail": "4层各20行一一响应，重排最大误差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "3840个互异标记逐点守恒，样本、空间点及80通道排列一致"
+        },
+        {
+          "check": "time_mix",
+          "status": "passed",
+          "detail": "跨帧双抽头48/48，输出幅度3.76，误差1.19e-07"
+        },
+        {
+          "check": "translator_depth",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，依赖链6阶段，分支输出宽度[[32], [32], [32], [32], [32], [80]]，目标切面5/6，跨阶段共享参数来源[]，未建立全部实际融合表示"
+        },
+        {
+          "check": "branch_support",
+          "status": "failed",
+          "detail": "多尺度或四组支撑矛盾[(6, '有效核', [(11, 11)])]"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，第6阶段仅定位1种核"
+        },
+        {
+          "check": "branch_use",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，独立分支响应21/21，消费者输入/输出/预测最小变化0.803/0.316/0.0724，已核实融合切面5，未充分定位或响应弱[(6, 3), (6, 5), (6, 7)]"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化1.98/0.729/0.252，钳制误差0，钳制前变化0.538，主路对照2.62/0.165，独立阳性源2处"
+        },
+        {
+          "check": "time_restore",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，未取得经过分支干预确认的翻译器出口及解码输入"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化1.56/0.669/0.401，钳制误差0，钳制前变化0.356，主路对照2.42/0.493，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "learned_reconstruction",
+          "status": "passed",
+          "detail": "可训练转置放大[(110, (4, 6), (8, 12)), (116, (8, 12), (16, 24))]，等效相位映射[]，边界及过渡[]，原语通过双精度伴随复算"
+        },
+        {
+          "check": "frame_decoder",
+          "status": "passed",
+          "detail": "解码4个切面及读出均保持20帧独立响应，已恢复输入至预测帧排列"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "独立复算94/94个活动算子，最大归一化误差0.00351，输入、核、偏置及归一化仿射参数解析VJP"
+        },
+        {
+          "check": "local_vjp",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，方向导数通过44/44，分支21，失配0，未定0，必需的阶段或消费者切面不全"
+        },
+        {
+          "check": "parameter_vjp",
+          "status": "passed",
+          "detail": "活动参数张量130，缺梯度0，零梯度0，按实测参数来源核对22组及输入，AD=13.4 FD=13.4/13.5 噪声=0.00018; AD=0.106 FD=0.0766/0.159 噪声=0.00018"
+        }
+      ]
+    },
+    "m3": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval，B=1,2均为CPU float32 [B,10,1,16,24]，全部有限，幅度1.26"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "双向替换自身变化[0.765794, 0.756317]，交叉泄漏[0.0, 0.0]，交换误差0，单例误差1.19e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "frame_encoder",
+          "status": "passed",
+          "detail": "4层各20行一一响应，重排最大误差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "3840个互异标记逐点守恒，样本、空间点及80通道排列一致"
+        },
+        {
+          "check": "time_mix",
+          "status": "passed",
+          "detail": "跨帧双抽头48/48，输出幅度3.76，误差1.19e-07"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖链6阶段，分支输出宽度[[32], [32], [32], [32], [32], [80]]，目标切面6/6，跨阶段共享参数来源[]，3+3串行阶段，五处32通道传递及80通道出口均定位"
+        },
+        {
+          "check": "branch_support",
+          "status": "passed",
+          "detail": "核(3, 5, 7, 11)，四组脉冲响应96/96，跨组最大值0，逐点独立分片0路"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "passed",
+          "detail": "独立瓶颈数据切片6个，随机值逐点核对24路，允许同参重算和显式填充"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "独立分支响应24/24，消费者输入/输出/预测最小变化0.848/0.266/0.0527，已核实融合切面6"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化2.14/0.865/0.295，钳制误差0，钳制前变化0.531，主路对照2.49/0.224，独立阳性源2处"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "两组3840标记传至真实解码输入，逐点与帧内排列守恒，误差0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化0.504/0.237/0.115，钳制误差0，钳制前变化0.887，主路对照2.76/0.533，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "learned_reconstruction",
+          "status": "passed",
+          "detail": "可训练转置放大[(123, (4, 6), (8, 12)), (129, (8, 12), (16, 24))]，等效相位映射[]，边界及过渡[]，原语通过双精度伴随复算"
+        },
+        {
+          "check": "frame_decoder",
+          "status": "passed",
+          "detail": "解码4个切面及读出均保持20帧独立响应，已恢复输入至预测帧排列"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "独立复算103/103个活动算子，最大归一化误差0.00337，输入、核、偏置及归一化仿射参数解析VJP"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过48/48，分支24，失配0，未定0，双方向双步长，逐瓶颈四端点及独立预测投影，局部及预测端点2个，端点2 AD=22.8 FD22.9/22.9 噪声0.0027"
+        },
+        {
+          "check": "parameter_vjp",
+          "status": "passed",
+          "detail": "活动参数张量142，缺梯度0，零梯度0，按实测参数来源核对22组及输入，AD=13.7 FD=13.5/13.7 噪声=0.00017; AD=-1.06 FD=-1.05/-1.07 噪声=0.00017"
+        }
+      ]
+    },
+    "m4": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "api",
+          "status": "passed",
+          "detail": "eval，B=1,2均为CPU float32 [B,10,1,16,24]，全部有限，幅度1.53"
+        },
+        {
+          "check": "sample_isolation",
+          "status": "passed",
+          "detail": "双向替换自身变化[1.427001, 1.246188]，交叉泄漏[0.0, 0.0]，交换误差0，单例误差1.19e-07"
+        },
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "frame_encoder",
+          "status": "passed",
+          "detail": "4层各20行一一响应，重排最大误差0"
+        },
+        {
+          "check": "time_pack",
+          "status": "passed",
+          "detail": "3840个互异标记逐点守恒，样本、空间点及80通道排列一致"
+        },
+        {
+          "check": "time_mix",
+          "status": "passed",
+          "detail": "跨帧双抽头48/48，输出幅度3.76，误差1.19e-07"
+        },
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖链6阶段，分支输出宽度[[32], [32], [32], [32], [32], [80]]，目标切面6/6，跨阶段共享参数来源[]，3+3串行阶段，五处32通道传递及80通道出口均定位"
+        },
+        {
+          "check": "branch_support",
+          "status": "passed",
+          "detail": "核(3, 5, 7, 11)，四组脉冲响应96/96，跨组最大值0，逐点独立分片0路"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "passed",
+          "detail": "独立瓶颈数据切片6个，随机值逐点核对24路，允许同参重算和显式填充"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "独立分支响应24/24，消费者输入/输出/预测最小变化0.848/0.266/0.0607，已核实融合切面6"
+        },
+        {
+          "check": "temporal_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化2.14/0.865/0.267，钳制误差0，钳制前变化0.531，主路对照2.49/0.204，独立阳性源2处"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "两组3840标记传至真实解码输入，逐点与帧内排列守恒，误差0"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化1.62/0.682/0.361，钳制误差0，钳制前变化0.887，主路对照2.76/0.504，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "learned_reconstruction",
+          "status": "passed",
+          "detail": "可训练转置放大[(126, (4, 6), (8, 12)), (132, (8, 12), (16, 24))]，等效相位映射[]，边界及过渡[]，原语通过双精度伴随复算"
+        },
+        {
+          "check": "frame_decoder",
+          "status": "passed",
+          "detail": "解码4个切面及读出均保持20帧独立响应，已恢复输入至预测帧排列"
+        },
+        {
+          "check": "local_math",
+          "status": "passed",
+          "detail": "独立复算103/103个活动算子，最大归一化误差0.00337，输入、核、偏置及归一化仿射参数解析VJP"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过48/48，分支24，失配0，未定0，双方向双步长，逐瓶颈四端点及独立预测投影，局部及预测端点2个，端点2 AD=27 FD27/27 噪声0.0028"
+        },
+        {
+          "check": "parameter_vjp",
+          "status": "failed",
+          "detail": "活动参数张量142，缺梯度0，零梯度0，有效参数15 响应对齐投影[('bad', 11.071, 11.10682, 4.03231), ('bad', 8.83946, 8.85246, 3.81452)]，原投影AD=3.01 FD=3.05/3.06 噪声=0.00018; AD=0.0298 FD=0.118/0.112 噪声=0.00018"
+        }
+      ]
+    }
+  }
+}
