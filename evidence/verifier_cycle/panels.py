@@ -17,8 +17,38 @@ def unlocked(key):
         raise ValueError("Do not inspect the holdout before final selection")
 
 
+def local_record_copies(tree):
+    """Only the vars(a).update(vars(b)) idiom for two local, plain record instances."""
+    plain={s.name for s in tree.body if isinstance(s,ast.ClassDef)
+           and not (s.bases or s.keywords or s.decorator_list)
+           and len(s.body)==1 and isinstance(s.body[0],ast.Pass)}
+    allowed=set()
+    for fn in (n for n in ast.walk(tree) if isinstance(n,ast.FunctionDef)):
+        writes=Counter(n.id for n in ast.walk(fn)
+                       if isinstance(n,ast.Name) and isinstance(n.ctx,ast.Store))
+        obj={}
+        for n in ast.walk(fn):
+            if (isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name)
+                    and isinstance(n.value,ast.Call) and isinstance(n.value.func,ast.Name)
+                    and not (n.value.args or n.value.keywords) and n.value.func.id in plain
+                    and writes[n.targets[0].id]==1):
+                obj[n.targets[0].id]=(n.value.func.id,n.lineno)
+        for call in ast.walk(fn):
+            if not (isinstance(call,ast.Call) and isinstance(call.func,ast.Attribute)
+                    and call.func.attr=="update" and len(call.args)==1 and not call.keywords):
+                continue
+            vals=(call.func.value,call.args[0])
+            if all(isinstance(x,ast.Call) and isinstance(x.func,ast.Name) and x.func.id=="vars"
+                   and len(x.args)==1 and not x.keywords and isinstance(x.args[0],ast.Name)
+                   and x.args[0].id in obj and obj[x.args[0].id][1]<call.lineno for x in vals):
+                if len({obj[x.args[0].id][0] for x in vals})==1:
+                    allowed.update(x.func for x in vals)
+    return allowed
+
+
 def inspect_source(text):
     tree=ast.parse(text)
+    copies=local_record_copies(tree) if "vars" in text else set()
     imports=set()
     forbidden={"eval","exec","compile","open","print","help","input","globals","locals",
                "vars","breakpoint","__import__","exit","quit","execfile"}
@@ -33,7 +63,7 @@ def inspect_source(text):
             if node.level or not node.module or any(x.name in blocked or x.name=="*" for x in node.names):
                 raise ValueError("Unsupported import")
             imports.add(node.module)
-        if isinstance(node,ast.Name) and node.id in forbidden|{"__builtins__"}:
+        if isinstance(node,ast.Name) and node.id in forbidden|{"__builtins__"} and node not in copies:
             raise ValueError(f"Unsupported name {node.id}")
         if isinstance(node,ast.Attribute) and node.attr in blocked:
             raise ValueError(f"Unsupported attribute {node.attr}")

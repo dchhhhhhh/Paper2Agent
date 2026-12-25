@@ -1,0 +1,8 @@
+{
+  "sha256": "6fc6b13b1ae764d959b3a9f423bd9e9d18f7536393d3405126e6373ec1158513",
+  "imports": [
+    "torch",
+    "torch.nn",
+    "torch.nn.functional"
+  ]
+}

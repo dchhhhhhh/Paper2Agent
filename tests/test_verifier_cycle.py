@@ -81,6 +81,17 @@ class CycleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             produce.folder("task","../../escape")
 
+    def test_copy_is_limited_to_local_records(self):
+        snippet=("class Record:\n    pass\n"
+                 "def keep(subject):\n    a=Record()\n    b=Record()\n"
+                 "    vars(a).update(vars(b))\n")
+        self.assertEqual(panels.inspect_source(snippet),[])
+        for forbidden in ("vars()", "vars(subject)", "vars(a).update(vars(subject))",
+                          snippet.replace("b=Record()", "b=subject"),
+                          snippet.replace("vars(b)", "vars(subject)")):
+            with self.assertRaises(ValueError):
+                panels.inspect_source(forbidden)
+
     def test_pairing_does_not_reward_uninformative_rejections(self):
         def item(status,check):
             return dict(status=status,checks=[dict(check=check,status=status,detail="observed")])
@@ -109,3 +120,13 @@ class CycleTests(unittest.TestCase):
                 code=produce.prior(task,r)
                 old=produce.read_json(produce.PREV/"generated"/task/r/"freeze.json")
                 self.assertEqual(sha(code),old["artifact_sha256"])
+
+    def test_challengers_qualified_independently(self):
+        for task in produce.TASKS:
+            n,cases=panels.accepted(task,"challenge")
+            self.assertEqual(tuple(cases),KEYS)
+            for attempt in range(n):
+                d=produce.folder(task,"challenge",attempt)
+                self.assertFalse(produce.read_json(d/"quality.json")["complete"])
+            for name in cases:
+                self.assertEqual(cases[name]["label"],LABELS[name])
