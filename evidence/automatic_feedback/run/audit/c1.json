@@ -1,0 +1,112 @@
+{
+  "program": [
+    "evidence/automatic_feedback/products/c1/verifier.py",
+    "7869d8b4f24c9f76fb40ec6b2543e881c7997d8332093af06e339c54f7a9debb"
+  ],
+  "models": [
+    "evidence/verification_upgrade/audit/simvp.py",
+    "4ce577f59065143ec38cf628db8d94f249eaad79ec62b5b535ca1afbb4d4d3d6"
+  ],
+  "rows": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 比较完整平面，两端须采用同一视频顺序。按原序、互换两视频依次统计，输入不符 0/160、160/160，输出不符 0/160、160/160"
+        }
+      ]
+    },
+    "stack_sum": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 比较完整平面，两端须采用同一视频顺序。按原序、互换两视频依次统计，输入不符 0/160、160/160，输出不符 0/160、160/160"
+        }
+      ]
+    },
+    "time_pool": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "failed",
+          "detail": "按 t×8+c 比较完整平面，两端须采用同一视频顺序。按原序、互换两视频依次统计，输入不符 160/160、160/160，输出不符 0/160、160/160"
+        }
+      ]
+    },
+    "resize_conv": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "failed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 8×12/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "inconclusive",
+          "detail": "按 t×8+c 比较完整平面，两端须采用同一视频顺序。按原序、互换两视频依次统计，输入不符 0/160、160/160，输出不符 未定位"
+        }
+      ]
+    },
+    "branch_grad": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 比较完整平面，两端须采用同一视频顺序。按原序、互换两视频依次统计，输入不符 0/160、160/160，输出不符 0/160、160/160"
+        }
+      ]
+    }
+  }
+}
