@@ -1,0 +1,147 @@
+{
+  "mode": "source",
+  "rep": "r2",
+  "sha256": "c15e8af3e7eb12ce9647987c71385e3a7a632e9b13296f202ce0cfb4f5fa6ce9",
+  "rows": {
+    "baseline": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6层共1920张分支特征图符合零延拓，显式扩边0次，最大误差0。"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "8层网格吻合，16×24→8×12→4×6再逐级恢复，4次变尺度的外圈最大残差9e-07，已核对后继输入。"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39个参数角色实际触及208561个可训练坐标，跨角色重叠为0。"
+        }
+      ],
+      "status": "passed"
+    },
+    "s01": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6层共1920张分支特征图符合零延拓，显式扩边0次，最大误差0。"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "8层网格吻合，16×24→8×12→4×6再逐级恢复，4次变尺度的外圈最大残差9e-07，已核对后继输入。"
+        },
+        {
+          "check": "ownership",
+          "status": "failed",
+          "detail": "T3核1等角色与先前角色重复使用528个可训练坐标，已合并同阶段的多次调用。"
+        }
+      ],
+      "status": "failed"
+    },
+    "s02": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6层共1920张分支特征图符合零延拓，显式扩边0次，最大误差0。"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "8层网格吻合，16×24→8×12→4×6再逐级恢复，4次变尺度的外圈最大残差9e-07，已核对后继输入。"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39个参数角色实际触及208561个可训练坐标，跨角色重叠为0。"
+        }
+      ],
+      "status": "passed"
+    },
+    "s03": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6层共1920张分支特征图符合零延拓，显式扩边0次，最大误差0。"
+        },
+        {
+          "check": "extent",
+          "status": "failed",
+          "detail": "D3内部拟合误差2e-07，最外圈误差1.06，共1处矛盾。"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39个参数角色实际触及208561个可训练坐标，跨角色重叠为0。"
+        }
+      ],
+      "status": "failed"
+    },
+    "s04": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "failed",
+          "detail": "T5核5有1792个非零外域值，零延拓误差1.18，共1处矛盾。"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "8层网格吻合，16×24→8×12→4×6再逐级恢复，4次变尺度的外圈最大残差9e-07，已核对后继输入。"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39个参数角色实际触及208561个可训练坐标，跨角色重叠为0。"
+        }
+      ],
+      "status": "failed"
+    },
+    "s05": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6层共1920张分支特征图符合零延拓，显式扩边0次，最大误差0。"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "8层网格吻合，16×24→8×12→4×6再逐级恢复，4次变尺度的外圈最大残差9e-07，已核对后继输入。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "已追踪39个角色、206641次坐标使用，重叠0，参数归属覆盖不足。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s06": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6层共1920张分支特征图符合零延拓，显式扩边0次，最大误差0。"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "8层网格吻合，16×24→8×12→4×6再逐级恢复，4次变尺度的外圈最大残差9e-07，已核对后继输入。"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39个参数角色实际触及208561个可训练坐标，跨角色重叠为0。"
+        }
+      ],
+      "status": "passed"
+    }
+  }
+}

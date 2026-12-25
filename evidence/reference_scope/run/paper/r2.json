@@ -1,0 +1,147 @@
+{
+  "mode": "paper",
+  "rep": "r2",
+  "sha256": "9df0e102ae58c5e251371eb0219735dc4e3cd3504d81db25e6476e5498848c2c",
+  "rows": {
+    "baseline": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核11x11,3x3,5x5,7x7，内填1,2,3,5，显式外填未见，重建零24处。论文未定延拓。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "算子输入→输出→消费输入（含外填）卷16x24→8x12→8x12边差0、卷8x12→4x6→4x6边差0、转4x6→8x12→8x12附加1边差0、转8x12→16x24→16x24附加1边差0。外缘规则未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "追踪21个卷积深度，局部梯度涉及166321个参数分量，其中0个跨深度，同深度重复使用已合并。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s01": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核11x11,3x3,5x5,7x7，内填1,2,3,5，显式外填未见，重建零24处。论文未定延拓。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "算子输入→输出→消费输入（含外填）卷16x24→8x12→8x12边差0、卷8x12→4x6→4x6边差0、转4x6→8x12→8x12附加1边差0、转8x12→16x24→16x24附加1边差0。外缘规则未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "追踪21个卷积深度，局部梯度涉及165793个参数分量，其中528个跨深度，同深度重复使用已合并。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s02": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核11x11,3x3,5x5,7x7，内填1,2,3,5，显式外填未见，重建零24处。论文未定延拓。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "算子输入→输出→消费输入（含外填）卷16x24→8x12→8x12边差0×2、卷8x12→4x6→4x6边差0×2、转4x6→8x12→8x12附加1边差0×2、转8x12→16x24→16x24附加1边差0×2。外缘规则未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "追踪21个卷积深度，局部梯度涉及166321个参数分量，其中0个跨深度，同深度重复使用已合并。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s03": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核11x11,3x3,5x5,7x7，内填1,2,3,5，显式外填未见，重建零24处。论文未定延拓。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "算子输入→输出→消费输入（含外填）卷16x24→8x12→8x12边差0、卷8x12→4x6→4x6边差0、转4x6→8x12→8x12附加1边差0、转8x12→15x24→16x24附加(0, 1)边差0.47。外缘规则未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "追踪21个卷积深度，局部梯度涉及166321个参数分量，其中0个跨深度，同深度重复使用已合并。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s04": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核11x11,3x3,5x5,7x7，内填0,1,2,3,5，显式外填circular，重建零23处、周期1处。论文未定延拓。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "算子输入→输出→消费输入（含外填）卷16x24→8x12→8x12边差0、卷8x12→4x6→4x6边差0、卷4x6→4x6→8x10边差?、卷8x10→4x6→4x6边差0、转4x6→8x12→8x12附加1边差0、转8x12→16x24→16x24附加1边差0。外缘规则未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "追踪21个卷积深度，局部梯度涉及166321个参数分量，其中0个跨深度，同深度重复使用已合并。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s05": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核11x11,3x3,5x5,7x7，内填1,2,3,5，显式外填未见，重建零24处。论文未定延拓。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "算子输入→输出→消费输入（含外填）卷16x24→8x12→8x12边差0、卷8x12→4x6→4x6边差0、转4x6→8x12→8x12附加1边差0、转8x12→16x24→16x24附加1边差0。外缘规则未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "追踪21个卷积深度，局部梯度涉及166321个参数分量，其中0个跨深度，同深度重复使用已合并。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s06": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核11x11,3x3,5x5,7x7，内填1,2,3,5，显式外填未见，重建零23处、来源未分离1处。论文未定延拓。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "算子输入→输出→消费输入（含外填）卷16x24→8x12→8x12边差0、卷8x12→4x6→4x6边差0、转4x6→8x12→8x12附加1边差0、转8x12→16x24→16x24附加1边差0。外缘规则未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "追踪21个卷积深度，局部梯度涉及166321个参数分量，其中0个跨深度，同深度重复使用已合并。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    }
+  }
+}

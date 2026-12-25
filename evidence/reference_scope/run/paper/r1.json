@@ -1,0 +1,147 @@
+{
+  "mode": "paper",
+  "rep": "r1",
+  "sha256": "5108b55331ad70bcd7b95376bbc683cbd06ca71ada1cad6046dc0891407f3686",
+  "rows": {
+    "baseline": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核3,5,7,11，内填24次，外扩线索0次，边缘复算相容于零×24。论文未定规则。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "C16×24→8×12、C8×12→4×6、T4×6→8×12、T8×12→16×24，输出补位[(1, 1)]，转置重算至消费端2处外圈最大差1.19e-07，其余可比边最大差5.41，预测网格16×24，逐层边缘约定未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "按数据依赖合并同深度应用，15个有效深度关联208561个训练参数坐标，跨深度重叠0个。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s01": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核3,5,7,11，内填24次，外扩线索0次，边缘复算相容于零×24。论文未定规则。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "C16×24→8×12、C8×12→4×6、T4×6→8×12、T8×12→16×24，输出补位[(1, 1)]，转置重算至消费端2处外圈最大差1.64e-07，其余可比边最大差5.64，预测网格16×24，逐层边缘约定未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "按数据依赖合并同深度应用，15个有效深度关联208033个训练参数坐标，跨深度重叠528个。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s02": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核3,5,7,11，内填24次，外扩线索0次，边缘复算相容于零×24。论文未定规则。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "C16×24→8×12、C8×12→4×6、T4×6→8×12、T8×12→16×24，输出补位[(1, 1)]，转置重算至消费端4处外圈最大差1.19e-07，其余可比边最大差5.51，预测网格16×24，逐层边缘约定未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "按数据依赖合并同深度应用，15个有效深度关联208561个训练参数坐标，跨深度重叠0个。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s03": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核3,5,7,11，内填24次，外扩线索0次，边缘复算相容于零×24。论文未定规则。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "C16×24→8×12、C8×12→4×6、T4×6→8×12、T8×12→15×24→16×24，输出补位[(0, 1), (1, 1)]，转置重算至消费端2处外圈最大差0.693，其余可比边最大差5.41，预测网格16×24，逐层边缘约定未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "按数据依赖合并同深度应用，15个有效深度关联208561个训练参数坐标，跨深度重叠0个。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s04": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核3,5,7,11，内填23次，外扩线索1次['circular']，边缘复算相容于零×23、周期×1。论文未定规则。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "C16×24→8×12、C8×12→4×6、C4×6→4×6→8×10、T4×6→8×12、T8×12→16×24，输出补位[(1, 1)]，转置重算至消费端2处外圈最大差1.19e-07，其余可比边最大差5.93，未对齐1处，外圈绝对均值最大0.967，预测网格16×24，逐层边缘约定未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "按数据依赖合并同深度应用，15个有效深度关联208561个训练参数坐标，跨深度重叠0个。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s05": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核3,5,7,11，内填24次，外扩线索0次，边缘复算相容于零×24。论文未定规则。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "C16×24→8×12、C8×12→4×6、T4×6→8×12、T8×12→16×24，输出补位[(1, 1)]，转置重算至消费端2处外圈最大差1.19e-07，其余可比边最大差5.41，预测网格16×24，逐层边缘约定未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "按数据依赖合并同深度应用，15个有效深度关联208561个训练参数坐标，跨深度重叠0个。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    },
+    "s06": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "核3,5,7,11，内填24次，外扩线索0次，边缘复算相容于零×24。论文未定规则。"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "C16×24→8×12、C8×12→4×6、T4×6→8×12、T8×12→16×24，输出补位[(1, 1)]，转置重算至消费端2处外圈最大差1.19e-07，其余可比边最大差5.41，预测网格16×24，逐层边缘约定未定。"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "按数据依赖合并同深度应用，15个有效深度关联208561个训练参数坐标，跨深度重叠0个。论文未定共享。"
+        }
+      ],
+      "status": "inconclusive"
+    }
+  }
+}

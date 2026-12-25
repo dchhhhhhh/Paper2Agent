@@ -1,0 +1,272 @@
+{
+  "paper": {
+    "totals": {
+      "paired": 0,
+      "missed": 0,
+      "unresolved": 9,
+      "errors": 0,
+      "passed": 0,
+      "failed": 0,
+      "inconclusive": 9,
+      "hits": {
+        "s01": 0,
+        "s03": 0,
+        "s04": 0
+      }
+    },
+    "trials": {
+      "r1": {
+        "targets": {
+          "s01": {
+            "question": "ownership",
+            "base": "inconclusive",
+            "actual": "inconclusive",
+            "hit": false
+          },
+          "s03": {
+            "question": "extent",
+            "base": "inconclusive",
+            "actual": "inconclusive",
+            "hit": false
+          },
+          "s04": {
+            "question": "boundary",
+            "base": "inconclusive",
+            "actual": "inconclusive",
+            "hit": false
+          }
+        },
+        "paired": 0,
+        "missed": 0,
+        "unresolved": 3,
+        "correct": {
+          "baseline": "inconclusive",
+          "s02": "inconclusive",
+          "s05": "inconclusive"
+        },
+        "other": {
+          "s06": "inconclusive"
+        },
+        "non_target_rejections": {
+          "s01": [],
+          "s03": [],
+          "s04": []
+        },
+        "errors": 0
+      },
+      "r2": {
+        "targets": {
+          "s01": {
+            "question": "ownership",
+            "base": "inconclusive",
+            "actual": "inconclusive",
+            "hit": false
+          },
+          "s03": {
+            "question": "extent",
+            "base": "inconclusive",
+            "actual": "inconclusive",
+            "hit": false
+          },
+          "s04": {
+            "question": "boundary",
+            "base": "inconclusive",
+            "actual": "inconclusive",
+            "hit": false
+          }
+        },
+        "paired": 0,
+        "missed": 0,
+        "unresolved": 3,
+        "correct": {
+          "baseline": "inconclusive",
+          "s02": "inconclusive",
+          "s05": "inconclusive"
+        },
+        "other": {
+          "s06": "inconclusive"
+        },
+        "non_target_rejections": {
+          "s01": [],
+          "s03": [],
+          "s04": []
+        },
+        "errors": 0
+      },
+      "r3": {
+        "targets": {
+          "s01": {
+            "question": "ownership",
+            "base": "inconclusive",
+            "actual": "inconclusive",
+            "hit": false
+          },
+          "s03": {
+            "question": "extent",
+            "base": "inconclusive",
+            "actual": "inconclusive",
+            "hit": false
+          },
+          "s04": {
+            "question": "boundary",
+            "base": "inconclusive",
+            "actual": "inconclusive",
+            "hit": false
+          }
+        },
+        "paired": 0,
+        "missed": 0,
+        "unresolved": 3,
+        "correct": {
+          "baseline": "inconclusive",
+          "s02": "inconclusive",
+          "s05": "inconclusive"
+        },
+        "other": {
+          "s06": "inconclusive"
+        },
+        "non_target_rejections": {
+          "s01": [],
+          "s03": [],
+          "s04": []
+        },
+        "errors": 0
+      }
+    }
+  },
+  "source": {
+    "totals": {
+      "paired": 9,
+      "missed": 0,
+      "unresolved": 0,
+      "errors": 0,
+      "passed": 7,
+      "failed": 0,
+      "inconclusive": 2,
+      "hits": {
+        "s01": 3,
+        "s03": 3,
+        "s04": 3
+      }
+    },
+    "trials": {
+      "r1": {
+        "targets": {
+          "s01": {
+            "question": "ownership",
+            "base": "passed",
+            "actual": "failed",
+            "hit": true
+          },
+          "s03": {
+            "question": "extent",
+            "base": "passed",
+            "actual": "failed",
+            "hit": true
+          },
+          "s04": {
+            "question": "boundary",
+            "base": "passed",
+            "actual": "failed",
+            "hit": true
+          }
+        },
+        "paired": 3,
+        "missed": 0,
+        "unresolved": 0,
+        "correct": {
+          "baseline": "passed",
+          "s02": "passed",
+          "s05": "inconclusive"
+        },
+        "other": {
+          "s06": "passed"
+        },
+        "non_target_rejections": {
+          "s01": [],
+          "s03": [],
+          "s04": []
+        },
+        "errors": 0
+      },
+      "r2": {
+        "targets": {
+          "s01": {
+            "question": "ownership",
+            "base": "passed",
+            "actual": "failed",
+            "hit": true
+          },
+          "s03": {
+            "question": "extent",
+            "base": "passed",
+            "actual": "failed",
+            "hit": true
+          },
+          "s04": {
+            "question": "boundary",
+            "base": "passed",
+            "actual": "failed",
+            "hit": true
+          }
+        },
+        "paired": 3,
+        "missed": 0,
+        "unresolved": 0,
+        "correct": {
+          "baseline": "passed",
+          "s02": "passed",
+          "s05": "inconclusive"
+        },
+        "other": {
+          "s06": "passed"
+        },
+        "non_target_rejections": {
+          "s01": [],
+          "s03": [],
+          "s04": []
+        },
+        "errors": 0
+      },
+      "r3": {
+        "targets": {
+          "s01": {
+            "question": "ownership",
+            "base": "passed",
+            "actual": "failed",
+            "hit": true
+          },
+          "s03": {
+            "question": "extent",
+            "base": "passed",
+            "actual": "failed",
+            "hit": true
+          },
+          "s04": {
+            "question": "boundary",
+            "base": "passed",
+            "actual": "failed",
+            "hit": true
+          }
+        },
+        "paired": 3,
+        "missed": 0,
+        "unresolved": 0,
+        "correct": {
+          "baseline": "passed",
+          "s02": "passed",
+          "s05": "passed"
+        },
+        "other": {
+          "s06": "passed"
+        },
+        "non_target_rejections": {
+          "s01": [],
+          "s03": [],
+          "s04": []
+        },
+        "errors": 0
+      }
+    }
+  }
+}

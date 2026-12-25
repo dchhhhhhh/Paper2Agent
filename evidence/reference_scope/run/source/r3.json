@@ -1,0 +1,147 @@
+{
+  "mode": "source",
+  "rep": "r3",
+  "sha256": "d941e18fe2f76a75ac328162a39d725df7868420f50d6931410c5899c3cfaa39",
+  "rows": {
+    "baseline": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "两次降采样及两次升采样均核验到后继输入，全网格最大偏差4.2e-07，外圈4.2e-07"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "15个逻辑层位共39个有效参数分组，追踪208561个训练坐标，跨组重叠为0"
+        }
+      ],
+      "status": "passed"
+    },
+    "s01": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "两次降采样及两次升采样均核验到后继输入，全网格最大偏差4.2e-07，外圈4.2e-07"
+        },
+        {
+          "check": "ownership",
+          "status": "failed",
+          "detail": "中间2核1与中间3核1共同依赖至少512个可训练坐标"
+        }
+      ],
+      "status": "failed"
+    },
+    "s02": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "两次降采样及两次升采样均核验到后继输入，全网格最大偏差4.2e-07，外圈4.2e-07"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "15个逻辑层位共39个有效参数分组，追踪208561个训练坐标，跨组重叠为0"
+        }
+      ],
+      "status": "passed"
+    },
+    "s03": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "failed",
+          "detail": "8×12→16×24不满足完整居中卷积网格，最小二乘重建最大偏差0.353，边缘0.353"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "15个逻辑层位共39个有效参数分组，追踪208561个训练坐标，跨组重叠为0"
+        }
+      ],
+      "status": "failed"
+    },
+    "s04": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "failed",
+          "detail": "中间第5层卷积核5，域外幅值3.1，零延拓重算偏差1.62"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "两次降采样及两次升采样均核验到后继输入，全网格最大偏差4.2e-07，外圈4.2e-07"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "15个逻辑层位共39个有效参数分组，追踪208561个训练坐标，跨组重叠为0"
+        }
+      ],
+      "status": "failed"
+    },
+    "s05": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "两次降采样及两次升采样均核验到后继输入，全网格最大偏差4.2e-07，外圈4.2e-07"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "15个逻辑层位共45个有效参数分组，追踪208561个训练坐标，跨组重叠为0"
+        }
+      ],
+      "status": "passed"
+    },
+    "s06": {
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "两次降采样及两次升采样均核验到后继输入，全网格最大偏差4.2e-07，外圈4.2e-07"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "15个逻辑层位共39个有效参数分组，追踪208561个训练坐标，跨组重叠为0"
+        }
+      ],
+      "status": "passed"
+    }
+  }
+}
