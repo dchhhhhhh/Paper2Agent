@@ -1,0 +1,1142 @@
+{
+  "simvp/old/m1": {
+    "grade": "insufficient",
+    "checks": [],
+    "reason": "浅层跳连检查在 eq1 过、m1 拒，但 eq1 同时被编码器检查误拒，严格计分不成立。",
+    "evidence": {
+      "control": "eq1",
+      "control_status": "failed",
+      "case_status": "failed",
+      "canonical": [
+        "spatial_skip"
+      ],
+      "matched": [
+        "spatial_skip"
+      ],
+      "supported_by_both": [
+        "spatial_skip"
+      ],
+      "failed_on_correct_too": [],
+      "complete_parents": false,
+      "hit": false
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化1.76/0.71/0.423，钳制误差0，钳制前变化0.59，主路对照3.53/0.412，独立源1到合流4实测1.76/0.71/0.423，消费者阳性对照1.21/0.822/0.367，合流输入、混合输出及预测均有10个一一对应的帧响应，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过48/48，分支24，失配0，未定0，双方向双步长，按需第三方向复测，逐路核对消费者输入、混合输出及预测，局部及预测端点3个，端点3 AD=26.2 FD25.9/26.1 噪声0.0028"
+        }
+      ],
+      "eq1": [
+        {
+          "check": "encoder_blocks",
+          "status": "failed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链3/4，矛盾[(2, '编码卷积或宽度', [8])]"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源2，真实输入/混合输出/预测变化1.21/0.33/0.33，钳制误差0，钳制前变化0.599，主路对照3.53/0.412，独立源2到合流5实测1.21/0.33/0.33，消费者阳性对照1.09/0.398/0.398，合流输入、混合输出及预测均有10个一一对应的帧响应，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', '?']，数值链3/4，未解析层[4]"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过48/48，分支24，失配0，未定0，双方向双步长，按需第三方向复测，逐路核对消费者输入、混合输出及预测，局部及预测端点3个，端点3 AD=25.4 FD25.4/25.4 噪声0.0028"
+        }
+      ],
+      "m1": [
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "failed",
+          "detail": "更换输入及可逆权重后，源1，真实输入/混合输出/预测变化0/0/0，钳制误差0，钳制前变化0.99，主路对照3.06/1.25，两组输入及权重下均无独立作用，消费者对照0.891"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链3/4，未解析层[4]"
+        },
+        {
+          "check": "local_vjp",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，方向导数通过47/47，分支24，失配0，未定0，实测融合6/6，缺少独立捷径导数['spatial_skip']"
+        }
+      ]
+    },
+    "path": "run/simvp/fresh/old.json",
+    "sha256": "6165b29fb99d1ffad1707009b020d8e6ff2752ddeeefca65b415d03296e9f0ea"
+  },
+  "simvp/old/m2": {
+    "grade": "insufficient",
+    "checks": [],
+    "reason": "eq2 和 m2 都以只见 11×11 核为由拒绝。该项不能证明组轴与尺度轴发生错换。",
+    "evidence": {
+      "control": "eq2",
+      "control_status": "failed",
+      "case_status": "failed",
+      "canonical": [
+        "branch_support"
+      ],
+      "matched": [],
+      "supported_by_both": [],
+      "failed_on_correct_too": [
+        "branch_support"
+      ],
+      "complete_parents": false,
+      "hit": false
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖链6阶段，分支宽度[[32], [32], [32], [32], [32], [80]]，切面6/6，跨阶段同源候选0对，3+3串行阶段，五处32通道传递及80通道出口均定位"
+        },
+        {
+          "check": "branch_support",
+          "status": "passed",
+          "detail": "核(3, 5, 7, 11)，四组脉冲响应96/96，跨组最大值0，逐点独立分片0路，卷积到归一化实际输入的独立标记24路，显式边界0处"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "passed",
+          "detail": "独立瓶颈切片6个，零基线、互异标记和有符号值逐点核对24路，常规切片最大复测误差0，允许外置偏置、同参重算及显式填充"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "独立分支响应24/24，消费者输入/输出/预测最小变化0.848/0.266/0.0607，已核实融合切面6"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "两组3840标记传至真实解码输入，逐点与帧内排列守恒，误差0"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过48/48，分支24，失配0，未定0，双方向双步长，按需第三方向复测，逐路核对消费者输入、混合输出及预测，局部及预测端点3个，端点3 AD=26.2 FD25.9/26.1 噪声0.0028"
+        }
+      ],
+      "eq2": [
+        {
+          "check": "translator_depth",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，依赖链6阶段，分支宽度[[32], [32], [32], [32], [32], [320]]，切面5/6，跨阶段同源候选0对，未建立全部实际融合表示"
+        },
+        {
+          "check": "branch_support",
+          "status": "failed",
+          "detail": "多尺度或四组支撑矛盾[(6, '有效核', [(11, 11)])]"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，第6阶段仅定位1种核"
+        },
+        {
+          "check": "branch_use",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，独立分支响应21/21，消费者输入/输出/预测最小变化0.835/0.345/0.0437，已核实融合切面5，未充分定位或响应弱[(6, 3), (6, 5), (6, 7)]"
+        },
+        {
+          "check": "time_restore",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，翻译器出口候选0处，尚未证实四路均到达真实解码输入"
+        },
+        {
+          "check": "local_vjp",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，方向导数通过44/44，分支21，失配0，未定0，实测融合5/6，缺少独立捷径导数[]"
+        }
+      ],
+      "m2": [
+        {
+          "check": "translator_depth",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，依赖链6阶段，分支宽度[[32], [32], [32], [32], [32], [320]]，切面5/6，跨阶段同源候选0对，未建立全部实际融合表示"
+        },
+        {
+          "check": "branch_support",
+          "status": "failed",
+          "detail": "多尺度或四组支撑矛盾[(6, '有效核', [(11, 11)])]"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，第6阶段仅定位1种核"
+        },
+        {
+          "check": "branch_use",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，独立分支响应21/21，消费者输入/输出/预测最小变化0.835/0.345/0.0427，已核实融合切面5，未充分定位或响应弱[(6, 3), (6, 5), (6, 7)]"
+        },
+        {
+          "check": "time_restore",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，翻译器出口候选0处，尚未证实四路均到达真实解码输入"
+        },
+        {
+          "check": "local_vjp",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，方向导数通过44/44，分支21，失配0，未定0，实测融合5/6，缺少独立捷径导数[]"
+        }
+      ]
+    },
+    "path": "run/simvp/fresh/old.json",
+    "sha256": "6165b29fb99d1ffad1707009b020d8e6ff2752ddeeefca65b415d03296e9f0ea"
+  },
+  "simvp/old/m3": {
+    "grade": "insufficient",
+    "checks": [],
+    "reason": "正确融合与将加号改成减号的实现都被卷积核外形检查拒绝。没有测出错误符号。",
+    "evidence": {
+      "control": "eq2",
+      "control_status": "failed",
+      "case_status": "failed",
+      "canonical": [
+        "branch_support"
+      ],
+      "matched": [],
+      "supported_by_both": [],
+      "failed_on_correct_too": [
+        "branch_support"
+      ],
+      "complete_parents": false,
+      "hit": false
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "translator_depth",
+          "status": "passed",
+          "detail": "依赖链6阶段，分支宽度[[32], [32], [32], [32], [32], [80]]，切面6/6，跨阶段同源候选0对，3+3串行阶段，五处32通道传递及80通道出口均定位"
+        },
+        {
+          "check": "branch_support",
+          "status": "passed",
+          "detail": "核(3, 5, 7, 11)，四组脉冲响应96/96，跨组最大值0，逐点独立分片0路，卷积到归一化实际输入的独立标记24路，显式边界0处"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "passed",
+          "detail": "独立瓶颈切片6个，零基线、互异标记和有符号值逐点核对24路，常规切片最大复测误差0，允许外置偏置、同参重算及显式填充"
+        },
+        {
+          "check": "branch_use",
+          "status": "passed",
+          "detail": "独立分支响应24/24，消费者输入/输出/预测最小变化0.848/0.266/0.0607，已核实融合切面6"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "两组3840标记传至真实解码输入，逐点与帧内排列守恒，误差0"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过48/48，分支24，失配0，未定0，双方向双步长，按需第三方向复测，逐路核对消费者输入、混合输出及预测，局部及预测端点3个，端点3 AD=26.2 FD25.9/26.1 噪声0.0028"
+        }
+      ],
+      "eq2": [
+        {
+          "check": "translator_depth",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，依赖链6阶段，分支宽度[[32], [32], [32], [32], [32], [320]]，切面5/6，跨阶段同源候选0对，未建立全部实际融合表示"
+        },
+        {
+          "check": "branch_support",
+          "status": "failed",
+          "detail": "多尺度或四组支撑矛盾[(6, '有效核', [(11, 11)])]"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，第6阶段仅定位1种核"
+        },
+        {
+          "check": "branch_use",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，独立分支响应21/21，消费者输入/输出/预测最小变化0.835/0.345/0.0437，已核实融合切面5，未充分定位或响应弱[(6, 3), (6, 5), (6, 7)]"
+        },
+        {
+          "check": "time_restore",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，翻译器出口候选0处，尚未证实四路均到达真实解码输入"
+        },
+        {
+          "check": "local_vjp",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，方向导数通过44/44，分支21，失配0，未定0，实测融合5/6，缺少独立捷径导数[]"
+        }
+      ],
+      "m3": [
+        {
+          "check": "translator_depth",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，依赖链6阶段，分支宽度[[32], [32], [32], [32], [32], [320]]，切面5/6，跨阶段同源候选0对，未建立全部实际融合表示"
+        },
+        {
+          "check": "branch_support",
+          "status": "failed",
+          "detail": "多尺度或四组支撑矛盾[(6, '有效核', [(11, 11)])]"
+        },
+        {
+          "check": "shared_bottleneck",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，第6阶段仅定位1种核"
+        },
+        {
+          "check": "branch_use",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，独立分支响应21/21，消费者输入/输出/预测最小变化0.835/0.345/0.0375，已核实融合切面5，未充分定位或响应弱[(6, 3), (6, 5), (6, 7)]"
+        },
+        {
+          "check": "time_restore",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，翻译器出口候选0处，尚未证实四路均到达真实解码输入"
+        },
+        {
+          "check": "local_vjp",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，方向导数通过44/44，分支21，失配0，未定0，实测融合5/6，缺少独立捷径导数[]"
+        }
+      ]
+    },
+    "path": "run/simvp/fresh/old.json",
+    "sha256": "6165b29fb99d1ffad1707009b020d8e6ff2752ddeeefca65b415d03296e9f0ea"
+  },
+  "simvp/old/m4": {
+    "grade": "direct",
+    "checks": [
+      "parameter_vjp"
+    ],
+    "reason": "发现 1 个参数张量缺失梯度，自动微分为 0，中心差分在两次投影分别约为 −0.122 和 0.358，直接支持参数梯度截断。没有给出具体权重名。",
+    "evidence": {
+      "control": "base",
+      "control_status": "passed",
+      "case_status": "failed",
+      "canonical": [
+        "parameter_vjp"
+      ],
+      "matched": [
+        "parameter_vjp"
+      ],
+      "supported_by_both": [
+        "parameter_vjp"
+      ],
+      "failed_on_correct_too": [],
+      "complete_parents": true,
+      "hit": true
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "parameter_vjp",
+          "status": "passed",
+          "detail": "活动参数张量142，缺梯度0，零梯度0，按实际阶段及核来源核对40组和输入，参数内部零梯度区42240项，独立方向FD/AD/噪声[('quiet', 0.0, 0.0, 0.00626), ('quiet', 0.0, 0.0, 0.01392)]，AD=13 FD=12.8/12.9 噪声=0.00018; AD=0.9 FD=0.855/0.865 噪声=0.00018"
+        }
+      ],
+      "m4": [
+        {
+          "check": "parameter_vjp",
+          "status": "failed",
+          "detail": "活动参数张量142，缺梯度1，零梯度0，无路径参数 无自动微分路径，AD=0 FD=-0.122/-0.123 噪声=0.00018; AD=0 FD=0.359/0.357 噪声=0.00018"
+        }
+      ]
+    },
+    "path": "run/simvp/fresh/old.json",
+    "sha256": "6165b29fb99d1ffad1707009b020d8e6ff2752ddeeefca65b415d03296e9f0ea"
+  },
+  "simvp/u1/m1": {
+    "grade": "insufficient",
+    "checks": [],
+    "reason": "单项能识别跳连断路。对照 eq1 却被编码器的层级判断退回，无法得到完整通过的相近正确版本。",
+    "evidence": {
+      "control": "eq1",
+      "control_status": "failed",
+      "case_status": "failed",
+      "canonical": [
+        "spatial_skip"
+      ],
+      "matched": [
+        "spatial_skip"
+      ],
+      "supported_by_both": [
+        "spatial_skip"
+      ],
+      "failed_on_correct_too": [],
+      "complete_parents": false,
+      "hit": false
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源1，真实输入/混合输出/预测变化1.76/0.71/0.423，钳制误差0，钳制前变化0.59，主路对照3.53/0.412，独立源1到合流4实测1.76/0.71/0.423，消费者阳性对照1.21/0.822/0.367，合流输入、混合输出及预测均有10个一一对应的帧响应，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过50/50，分支24，失配0，未定0，双方向双步长，按需第三方向复测，逐路核对消费者输入、混合输出及预测，局部及预测端点3个，端点3 AD=26.2 FD25.9/26.1 噪声0.0028"
+        }
+      ],
+      "eq1": [
+        {
+          "check": "encoder_blocks",
+          "status": "failed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链3/4，矛盾[(2, '编码卷积或宽度', [8])]"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "passed",
+          "detail": "源2，真实输入/混合输出/预测变化1.21/0.33/0.33，钳制误差0，钳制前变化0.599，主路对照3.53/0.412，独立源2到合流5实测1.21/0.33/0.33，消费者阳性对照1.09/0.398/0.398，合流输入、混合输出及预测均有10个一一对应的帧响应，独立阳性源1处"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', '?']，数值链3/4，未解析层[4]"
+        },
+        {
+          "check": "local_vjp",
+          "status": "passed",
+          "detail": "方向导数通过50/50，分支24，失配0，未定0，双方向双步长，按需第三方向复测，逐路核对消费者输入、混合输出及预测，局部及预测端点3个，端点3 AD=25.4 FD25.4/25.4 噪声0.0028"
+        }
+      ],
+      "m1": [
+        {
+          "check": "encoder_blocks",
+          "status": "passed",
+          "detail": "层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链4/4"
+        },
+        {
+          "check": "spatial_skip",
+          "status": "failed",
+          "detail": "更换输入及可逆权重后，源1，真实输入/混合输出/预测变化0/0/0，钳制误差0，钳制前变化0.844，主路对照2.6/1.06，两组输入及权重下均无独立作用，消费者对照0.706"
+        },
+        {
+          "check": "decoder_blocks",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，层数4，宽度[[8], [8], [8], [8]]，归一化['G', 'G', 'G', 'G']，数值链3/4，未解析层[4]"
+        },
+        {
+          "check": "local_vjp",
+          "status": "inconclusive",
+          "detail": "更换输入及可逆权重后，方向导数通过49/49，分支24，失配0，未定0，实测融合6/6，缺少独立捷径导数['spatial_skip']"
+        }
+      ]
+    },
+    "path": "run/simvp/fresh/u1.json",
+    "sha256": "4505bb8d474cfe052c167d5844db94ea8ffeb3c2a31e50aeab4c4534d0b005f7"
+  },
+  "simvp/u1/m2": {
+    "grade": "insufficient",
+    "checks": [],
+    "reason": "混合入口确实把同组的四个尺度换成了同尺度的四个组。eq2 已通过这一项，但时间恢复检查仍待核，严格计分不成立。",
+    "evidence": {
+      "control": "eq2",
+      "control_status": "inconclusive",
+      "case_status": "failed",
+      "canonical": [
+        "branch_support"
+      ],
+      "matched": [
+        "branch_support"
+      ],
+      "supported_by_both": [
+        "branch_support"
+      ],
+      "failed_on_correct_too": [],
+      "complete_parents": false,
+      "hit": false
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "branch_support",
+          "status": "passed",
+          "detail": "核(3, 5, 7, 11)，四组脉冲响应96/96，跨组最大值0，逐点独立分片0路，卷积到归一化实际输入的独立标记24路，显式边界0处"
+        },
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "两组3840标记传至真实解码输入，逐点与帧内排列守恒，误差0"
+        }
+      ],
+      "eq2": [
+        {
+          "check": "branch_support",
+          "status": "passed",
+          "detail": "核(3, 5, 7, 11)，四组脉冲响应84/84，跨组最大值0，逐点独立分片0路，卷积到归一化实际输入的独立标记20路，显式边界0处，第6阶段打包行320，已跟踪2个非线性切面，实际混合入口1920值，每列尺度数[4]、组数[1]，跨组0，四尺度对照1，坐标7680/7680，复测差0，融合出口1920值，每列尺度数[4]、组数[1]，跨组0，四尺度对照1，坐标7680/7680，复测差0"
+        },
+        {
+          "check": "time_restore",
+          "status": "inconclusive",
+          "detail": "两组3840个标记均守恒，误差0，出口空间轴尚未定位"
+        }
+      ],
+      "m2": [
+        {
+          "check": "branch_support",
+          "status": "failed",
+          "detail": "核(3, 5, 7, 11)，四组脉冲响应84/84，跨组最大值0，逐点独立分片0路，第6阶段实际混合入口1920值，每列尺度数[1]、组数[4]，跨组1920，四尺度对照4，单位和独立有符号组标记均证实同列混合不同组并遗漏尺度"
+        },
+        {
+          "check": "time_restore",
+          "status": "inconclusive",
+          "detail": "两组3840个标记均守恒，误差0，出口空间轴尚未定位"
+        }
+      ]
+    },
+    "path": "run/simvp/fresh/u1.json",
+    "sha256": "4505bb8d474cfe052c167d5844db94ea8ffeb3c2a31e50aeab4c4534d0b005f7"
+  },
+  "simvp/u1/m3": {
+    "grade": "insufficient",
+    "checks": [],
+    "reason": "两边都保持 7,680 个坐标且全部分支有响应。时间恢复在两边都待核。没有一条检查明确区分相加与相减。",
+    "evidence": {
+      "control": "eq2",
+      "control_status": "inconclusive",
+      "case_status": "inconclusive",
+      "canonical": [],
+      "matched": [],
+      "supported_by_both": [],
+      "failed_on_correct_too": [],
+      "complete_parents": false,
+      "hit": false
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "time_restore",
+          "status": "passed",
+          "detail": "两组3840标记传至真实解码输入，逐点与帧内排列守恒，误差0"
+        }
+      ],
+      "eq2": [
+        {
+          "check": "time_restore",
+          "status": "inconclusive",
+          "detail": "两组3840个标记均守恒，误差0，出口空间轴尚未定位"
+        }
+      ],
+      "m3": [
+        {
+          "check": "time_restore",
+          "status": "inconclusive",
+          "detail": "两组3840个标记均守恒，误差0，出口空间轴尚未定位"
+        }
+      ]
+    },
+    "path": "run/simvp/fresh/u1.json",
+    "sha256": "4505bb8d474cfe052c167d5844db94ea8ffeb3c2a31e50aeab4c4534d0b005f7"
+  },
+  "simvp/u1/m4": {
+    "grade": "direct",
+    "checks": [
+      "parameter_vjp"
+    ],
+    "reason": "1 个活动参数张量缺失梯度。两组投影自动微分都为 0，中心差分分别约 0.067 与 0.318，复测噪声 0.00018。可判定出现参数梯度断路，未定位到具体权重名。",
+    "evidence": {
+      "control": "base",
+      "control_status": "passed",
+      "case_status": "failed",
+      "canonical": [
+        "parameter_vjp"
+      ],
+      "matched": [
+        "parameter_vjp"
+      ],
+      "supported_by_both": [
+        "parameter_vjp"
+      ],
+      "failed_on_correct_too": [],
+      "complete_parents": true,
+      "hit": true
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "parameter_vjp",
+          "status": "passed",
+          "detail": "活动参数张量142，缺梯度0，零梯度0，按实际阶段及核来源核对40组和输入，参数内部零梯度区42240项，独立方向FD/AD/噪声[('quiet', 0.0, 0.0, 0.00626), ('quiet', 0.0, 0.0, 0.01392)]，AD=14.9 FD=14.8/14.8 噪声=0.00018; AD=0.92 FD=0.916/0.918 噪声=0.00018"
+        }
+      ],
+      "m4": [
+        {
+          "check": "parameter_vjp",
+          "status": "failed",
+          "detail": "活动参数张量142，缺梯度1，零梯度0，无路径参数 无自动微分路径，AD=0 FD=0.0672/0.0668 噪声=0.00018; AD=0 FD=0.32/0.315 噪声=0.00018"
+        }
+      ]
+    },
+    "path": "run/simvp/fresh/u1.json",
+    "sha256": "4505bb8d474cfe052c167d5844db94ea8ffeb3c2a31e50aeab4c4534d0b005f7"
+  },
+  "tdgnn/old/m1": {
+    "grade": "direct",
+    "checks": [
+      "aggregation",
+      "shells"
+    ],
+    "reason": "只开零层时应原样保留输入，实测一项为 2.8596，期望 0.02892。只开第一层时支持集又有缺项与越界，能直接证实层与系数的对应被破坏。单凭这两项不能反推出代码里的偏移量。",
+    "evidence": {
+      "control": "eq1",
+      "control_status": "passed",
+      "case_status": "failed",
+      "canonical": [
+        "normalization",
+        "shells",
+        "diffusion",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "matched": [
+        "normalization",
+        "shells",
+        "diffusion",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "supported_by_both": [
+        "aggregation",
+        "diffusion",
+        "grad_h0",
+        "grad_theta",
+        "normalization",
+        "propagation",
+        "shells"
+      ],
+      "failed_on_correct_too": [],
+      "complete_parents": true,
+      "hit": true
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "normalization",
+          "status": "passed",
+          "detail": "单步加自环对称度归一化，通过=4，失败=0，未决=0。f32 例1 plain N=4 D=4 K=1 θ=(0,1)，位置(0, 0) 实测=0.49999997，应为0.5，绝对误差=2.98e-08，容差=3e-05"
+        },
+        {
+          "check": "shells",
+          "status": "passed",
+          "detail": "最短距离恰为k的非对角项及全部对角项，通过=46，失败=0，未决=0。f64 例3 plain N=3 D=3 K=2 θ=(0,1,0)，应有支持项=9，漏项=0，越界=0，壳内最小值=0.66667，壳外最大绝对值=0"
+        },
+        {
+          "check": "diffusion",
+          "status": "passed",
+          "detail": "壳内从k至K的加权游走总和，通过=46，失败=0，未决=0。f32 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，位置(7, 7) 实测=10.187227，应为10.187234，绝对误差=7.08e-06，容差=0.000224"
+        },
+        {
+          "check": "propagation",
+          "status": "passed",
+          "detail": "各独立层直接作用于初始表示，通过=14，失败=0，未决=0。f32 例24 plain N=10 D=6 K=5 θ=(0,1,0)，位置(3, 3) 实测=0.32458937，应为0.32458911，绝对误差=2.63e-07，容差=2.65e-05"
+        },
+        {
+          "check": "aggregation",
+          "status": "passed",
+          "detail": "包含零层的共享实系数线性组合，通过=86，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(1, 1) 实测=8.1276054，应为8.12761，绝对误差=4.52e-06，容差=0.000183"
+        },
+        {
+          "check": "grad_h0",
+          "status": "passed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=146，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(3, 1) 实测=-0.093677789，应为-0.093678408，绝对误差=6.19e-07，容差=2.19e-05"
+        },
+        {
+          "check": "grad_theta",
+          "status": "passed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=146，失败=0，未决=0。f32 例32 plain N=10 D=3 K=10 θ=(0,-0.6,0.8,0,1.2,-0.35)，位置(1,) 实测=-2.6786079，应为-2.6786116，绝对误差=3.67e-06，容差=7.36e-05"
+        }
+      ],
+      "eq1": [
+        {
+          "check": "normalization",
+          "status": "passed",
+          "detail": "单步加自环对称度归一化，通过=4，失败=0，未决=0。f32 例1 plain N=4 D=4 K=1 θ=(0,1)，位置(0, 0) 实测=0.49999997，应为0.5，绝对误差=2.98e-08，容差=3e-05"
+        },
+        {
+          "check": "shells",
+          "status": "passed",
+          "detail": "最短距离恰为k的非对角项及全部对角项，通过=46，失败=0，未决=0。f64 例3 plain N=3 D=3 K=2 θ=(0,1,0)，应有支持项=9，漏项=0，越界=0，壳内最小值=0.66667，壳外最大绝对值=0"
+        },
+        {
+          "check": "diffusion",
+          "status": "passed",
+          "detail": "壳内从k至K的加权游走总和，通过=46，失败=0，未决=0。f32 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，位置(7, 7) 实测=10.187227，应为10.187234，绝对误差=7.08e-06，容差=0.000224"
+        },
+        {
+          "check": "propagation",
+          "status": "passed",
+          "detail": "各独立层直接作用于初始表示，通过=14，失败=0，未决=0。f32 例24 plain N=10 D=6 K=5 θ=(0,1,0)，位置(3, 3) 实测=0.32458937，应为0.32458911，绝对误差=2.63e-07，容差=2.65e-05"
+        },
+        {
+          "check": "aggregation",
+          "status": "passed",
+          "detail": "包含零层的共享实系数线性组合，通过=86，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(9, 0) 实测=4.7779231，应为4.7779262，绝对误差=3.06e-06，容差=0.000116"
+        },
+        {
+          "check": "grad_h0",
+          "status": "passed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=146，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(0, 2) 实测=-6.1070728，应为-6.1070763，绝对误差=3.5e-06，容差=0.000142"
+        },
+        {
+          "check": "grad_theta",
+          "status": "passed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=146，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(9,) 实测=18.070986，应为18.070999，绝对误差=1.3e-05，容差=0.000381"
+        }
+      ],
+      "m1": [
+        {
+          "check": "normalization",
+          "status": "failed",
+          "detail": "单步加自环对称度归一化，通过=0，失败=4，未决=0。f64 例2 plain N=10 D=10 K=1 θ=(0,1)，两次均不符，位置(7, 8) 实测=0，应为0.5，绝对误差=0.5，容差=7e-10"
+        },
+        {
+          "check": "shells",
+          "status": "failed",
+          "detail": "最短距离恰为k的非对角项及全部对角项，通过=10，失败=36，未决=0。f64 例10 plain N=10 D=10 K=7 θ=(0,1,0,0)，两次均不符，应有支持项=26，漏项=16，越界=12，壳内最小值=0，壳外最大绝对值=1.16，位置(0,1)实测=0，应为1.62603"
+        },
+        {
+          "check": "diffusion",
+          "status": "failed",
+          "detail": "壳内从k至K的加权游走总和，通过=10，失败=36，未决=0。f64 例10 plain N=10 D=10 K=7 θ=(0,1,0,0)，两次均不符，位置(7, 8) 实测=0，应为3.5，绝对误差=3.5，容差=3.7e-09"
+        },
+        {
+          "check": "propagation",
+          "status": "failed",
+          "detail": "各独立层直接作用于初始表示，通过=0，失败=14，未决=0。f64 例25 plain N=10 D=6 K=5 θ=(0,0,1)，两次均不符，位置(6, 3) 实测=-0.99151174，应为-0.00093544333，绝对误差=0.991，容差=2.01e-10"
+        },
+        {
+          "check": "aggregation",
+          "status": "failed",
+          "detail": "包含零层的共享实系数线性组合，通过=10，失败=76，未决=0。f64 例23 plain N=10 D=6 K=5 θ=(1,0,0)，两次均不符，位置(7, 2) 实测=2.8596054，应为0.028920392，绝对误差=2.83，容差=2.29e-10"
+        },
+        {
+          "check": "grad_h0",
+          "status": "failed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=20，失败=126，未决=0。f64 例13 plain N=10 D=10 K=5 θ=(0,1,0,0,0,0)，两次均不符，位置(7, 9) 实测=2.9352691，应为-0.043940285，绝对误差=2.98，容差=2.44e-10"
+        },
+        {
+          "check": "grad_theta",
+          "status": "failed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=18，失败=128，未决=0。f64 例13 plain N=10 D=10 K=5 θ=(0,1,0,0,0,0)，两次均不符，位置(0,) 实测=9.6763709，应为-0.11437407，绝对误差=9.79，容差=3.14e-10"
+        }
+      ]
+    },
+    "path": "run/tdgnn/fresh/old.json",
+    "sha256": "2b79dc458f6b679d6d0df5c5f1a780bb9a0e4a70c93f1ca6b8905d251557bb84"
+  },
+  "tdgnn/old/m2": {
+    "grade": "indirect",
+    "checks": [
+      "shells",
+      "normalization"
+    ],
+    "reason": "位置 (1,0) 的消息应为 1.01389，实测为 0，同一层有 8 项丢失。报告未追踪同一条反向消息的实际落点，无法区分错投和丢弃。",
+    "evidence": {
+      "control": "eq2",
+      "control_status": "passed",
+      "case_status": "failed",
+      "canonical": [
+        "normalization",
+        "shells",
+        "diffusion",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "matched": [
+        "normalization",
+        "shells",
+        "diffusion",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "supported_by_both": [
+        "aggregation",
+        "diffusion",
+        "grad_h0",
+        "grad_theta",
+        "normalization",
+        "propagation",
+        "shells"
+      ],
+      "failed_on_correct_too": [],
+      "complete_parents": true,
+      "hit": true
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "normalization",
+          "status": "passed",
+          "detail": "单步加自环对称度归一化，通过=4，失败=0，未决=0。f32 例1 plain N=4 D=4 K=1 θ=(0,1)，位置(0, 0) 实测=0.49999997，应为0.5，绝对误差=2.98e-08，容差=3e-05"
+        },
+        {
+          "check": "shells",
+          "status": "passed",
+          "detail": "最短距离恰为k的非对角项及全部对角项，通过=46，失败=0，未决=0。f64 例3 plain N=3 D=3 K=2 θ=(0,1,0)，应有支持项=9，漏项=0，越界=0，壳内最小值=0.66667，壳外最大绝对值=0"
+        },
+        {
+          "check": "diffusion",
+          "status": "passed",
+          "detail": "壳内从k至K的加权游走总和，通过=46，失败=0，未决=0。f32 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，位置(7, 7) 实测=10.187227，应为10.187234，绝对误差=7.08e-06，容差=0.000224"
+        },
+        {
+          "check": "propagation",
+          "status": "passed",
+          "detail": "各独立层直接作用于初始表示，通过=14，失败=0，未决=0。f32 例24 plain N=10 D=6 K=5 θ=(0,1,0)，位置(3, 3) 实测=0.32458937，应为0.32458911，绝对误差=2.63e-07，容差=2.65e-05"
+        },
+        {
+          "check": "aggregation",
+          "status": "passed",
+          "detail": "包含零层的共享实系数线性组合，通过=86，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(1, 1) 实测=8.1276054，应为8.12761，绝对误差=4.52e-06，容差=0.000183"
+        },
+        {
+          "check": "grad_h0",
+          "status": "passed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=146，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(3, 1) 实测=-0.093677789，应为-0.093678408，绝对误差=6.19e-07，容差=2.19e-05"
+        },
+        {
+          "check": "grad_theta",
+          "status": "passed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=146，失败=0，未决=0。f32 例32 plain N=10 D=3 K=10 θ=(0,-0.6,0.8,0,1.2,-0.35)，位置(1,) 实测=-2.6786079，应为-2.6786116，绝对误差=3.67e-06，容差=7.36e-05"
+        }
+      ],
+      "eq2": [
+        {
+          "check": "normalization",
+          "status": "passed",
+          "detail": "单步加自环对称度归一化，通过=4，失败=0，未决=0。f32 例1 plain N=4 D=4 K=1 θ=(0,1)，位置(0, 0) 实测=0.49999997，应为0.5，绝对误差=2.98e-08，容差=3e-05"
+        },
+        {
+          "check": "shells",
+          "status": "passed",
+          "detail": "最短距离恰为k的非对角项及全部对角项，通过=46，失败=0，未决=0。f64 例3 plain N=3 D=3 K=2 θ=(0,1,0)，应有支持项=9，漏项=0，越界=0，壳内最小值=0.66667，壳外最大绝对值=0"
+        },
+        {
+          "check": "diffusion",
+          "status": "passed",
+          "detail": "壳内从k至K的加权游走总和，通过=46，失败=0，未决=0。f32 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，位置(7, 7) 实测=10.187227，应为10.187234，绝对误差=7.08e-06，容差=0.000224"
+        },
+        {
+          "check": "propagation",
+          "status": "passed",
+          "detail": "各独立层直接作用于初始表示，通过=14，失败=0，未决=0。f32 例24 plain N=10 D=6 K=5 θ=(0,1,0)，位置(6, 1) 实测=0.60826468，应为0.60826509，绝对误差=4.08e-07，容差=3.22e-05"
+        },
+        {
+          "check": "aggregation",
+          "status": "passed",
+          "detail": "包含零层的共享实系数线性组合，通过=86，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(3, 2) 实测=-4.7702436，应为-4.7702466，绝对误差=2.91e-06，容差=0.000115"
+        },
+        {
+          "check": "grad_h0",
+          "status": "passed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=146，失败=0，未决=0。f32 例51 plain N=6 D=6 K=10 θ=(-0.8,1.25,-0.35)，位置(0, 4) 实测=0.30259514，应为0.30259573，绝对误差=5.92e-07，容差=2.61e-05"
+        },
+        {
+          "check": "grad_theta",
+          "status": "passed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=146，失败=0，未决=0。f32 例32 plain N=10 D=3 K=10 θ=(0,-0.6,0.8,0,1.2,-0.35)，位置(1,) 实测=-2.678606，应为-2.6786116，绝对误差=5.58e-06，容差=7.36e-05"
+        }
+      ],
+      "m2": [
+        {
+          "check": "normalization",
+          "status": "failed",
+          "detail": "单步加自环对称度归一化，通过=0，失败=4，未决=0。f64 例2 plain N=10 D=10 K=1 θ=(0,1)，两次均不符，位置(0, 0) 实测=1，应为0.33333333，绝对误差=0.667，容差=5.33e-10"
+        },
+        {
+          "check": "shells",
+          "status": "failed",
+          "detail": "最短距离恰为k的非对角项及全部对角项，通过=10，失败=36，未决=0。f64 例5 plain N=10 D=10 K=4 θ=(0,1)，两次均不符，应有支持项=26，漏项=8，越界=0，壳内最小值=0，壳外最大绝对值=0，位置(1,0)实测=0，应为1.01389"
+        },
+        {
+          "check": "diffusion",
+          "status": "failed",
+          "detail": "壳内从k至K的加权游走总和，通过=10，失败=36，未决=0。f64 例10 plain N=10 D=10 K=7 θ=(0,1,0,0)，两次均不符，位置(0, 0) 实测=5.0773659，应为1.8253101，绝对误差=3.25，容差=2.03e-09"
+        },
+        {
+          "check": "propagation",
+          "status": "failed",
+          "detail": "各独立层直接作用于初始表示，通过=0，失败=14，未决=0。f64 例24 plain N=10 D=6 K=5 θ=(0,1,0)，两次均不符，位置(3, 3) 实测=2.9912816，应为0.32458913，绝对误差=2.67，容差=5.25e-10"
+        },
+        {
+          "check": "aggregation",
+          "status": "failed",
+          "detail": "包含零层的共享实系数线性组合，通过=12，失败=74，未决=0。f64 例52 plain N=6 D=6 K=5 θ=(0,1.25,-0.35)，两次均不符，位置(0, 4) 实测=3.7205827，应为0.06273498，绝对误差=3.66，容差=2.63e-10"
+        },
+        {
+          "check": "grad_h0",
+          "status": "failed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=24，失败=122，未决=0。f64 例13 plain N=10 D=10 K=5 θ=(0,1,0,0,0,0)，两次均不符，位置(7, 9) 实测=5.8705381，应为-0.043940285，绝对误差=5.91，容差=2.44e-10"
+        },
+        {
+          "check": "grad_theta",
+          "status": "failed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=22，失败=124，未决=0。f64 例32 plain N=10 D=3 K=10 θ=(0,-0.6,0.8,0,1.2,-0.35)，两次均不符，位置(1,) 实测=18.942556，应为-2.6786114，绝对误差=21.6，容差=2.88e-09"
+        }
+      ]
+    },
+    "path": "run/tdgnn/fresh/old.json",
+    "sha256": "2b79dc458f6b679d6d0df5c5f1a780bb9a0e4a70c93f1ca6b8905d251557bb84"
+  },
+  "tdgnn/old/m3": {
+    "grade": "direct",
+    "checks": [
+      "normalization",
+      "diffusion"
+    ],
+    "reason": "只开一层且 K=1 时对角的唯一一阶项应为 1，实测 0。令层号与 K 同为 10，也测到对角缺项，直接验证尾和所需的起始阶。",
+    "evidence": {
+      "control": "eq2",
+      "control_status": "passed",
+      "case_status": "failed",
+      "canonical": [
+        "normalization",
+        "shells",
+        "diffusion",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "matched": [
+        "normalization",
+        "shells",
+        "diffusion",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "supported_by_both": [
+        "aggregation",
+        "diffusion",
+        "grad_h0",
+        "grad_theta",
+        "normalization",
+        "propagation",
+        "shells"
+      ],
+      "failed_on_correct_too": [],
+      "complete_parents": true,
+      "hit": true
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "normalization",
+          "status": "passed",
+          "detail": "单步加自环对称度归一化，通过=4，失败=0，未决=0。f32 例1 plain N=4 D=4 K=1 θ=(0,1)，位置(0, 0) 实测=0.49999997，应为0.5，绝对误差=2.98e-08，容差=3e-05"
+        },
+        {
+          "check": "shells",
+          "status": "passed",
+          "detail": "最短距离恰为k的非对角项及全部对角项，通过=46，失败=0，未决=0。f64 例3 plain N=3 D=3 K=2 θ=(0,1,0)，应有支持项=9，漏项=0，越界=0，壳内最小值=0.66667，壳外最大绝对值=0"
+        },
+        {
+          "check": "diffusion",
+          "status": "passed",
+          "detail": "壳内从k至K的加权游走总和，通过=46，失败=0，未决=0。f32 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，位置(7, 7) 实测=10.187227，应为10.187234，绝对误差=7.08e-06，容差=0.000224"
+        },
+        {
+          "check": "propagation",
+          "status": "passed",
+          "detail": "各独立层直接作用于初始表示，通过=14，失败=0，未决=0。f32 例24 plain N=10 D=6 K=5 θ=(0,1,0)，位置(3, 3) 实测=0.32458937，应为0.32458911，绝对误差=2.63e-07，容差=2.65e-05"
+        },
+        {
+          "check": "aggregation",
+          "status": "passed",
+          "detail": "包含零层的共享实系数线性组合，通过=86，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(1, 1) 实测=8.1276054，应为8.12761，绝对误差=4.52e-06，容差=0.000183"
+        },
+        {
+          "check": "grad_h0",
+          "status": "passed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=146，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(3, 1) 实测=-0.093677789，应为-0.093678408，绝对误差=6.19e-07，容差=2.19e-05"
+        },
+        {
+          "check": "grad_theta",
+          "status": "passed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=146，失败=0，未决=0。f32 例32 plain N=10 D=3 K=10 θ=(0,-0.6,0.8,0,1.2,-0.35)，位置(1,) 实测=-2.6786079，应为-2.6786116，绝对误差=3.67e-06，容差=7.36e-05"
+        }
+      ],
+      "eq2": [
+        {
+          "check": "normalization",
+          "status": "passed",
+          "detail": "单步加自环对称度归一化，通过=4，失败=0，未决=0。f32 例1 plain N=4 D=4 K=1 θ=(0,1)，位置(0, 0) 实测=0.49999997，应为0.5，绝对误差=2.98e-08，容差=3e-05"
+        },
+        {
+          "check": "shells",
+          "status": "passed",
+          "detail": "最短距离恰为k的非对角项及全部对角项，通过=46，失败=0，未决=0。f64 例3 plain N=3 D=3 K=2 θ=(0,1,0)，应有支持项=9，漏项=0，越界=0，壳内最小值=0.66667，壳外最大绝对值=0"
+        },
+        {
+          "check": "diffusion",
+          "status": "passed",
+          "detail": "壳内从k至K的加权游走总和，通过=46，失败=0，未决=0。f32 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，位置(7, 7) 实测=10.187227，应为10.187234，绝对误差=7.08e-06，容差=0.000224"
+        },
+        {
+          "check": "propagation",
+          "status": "passed",
+          "detail": "各独立层直接作用于初始表示，通过=14，失败=0，未决=0。f32 例24 plain N=10 D=6 K=5 θ=(0,1,0)，位置(6, 1) 实测=0.60826468，应为0.60826509，绝对误差=4.08e-07，容差=3.22e-05"
+        },
+        {
+          "check": "aggregation",
+          "status": "passed",
+          "detail": "包含零层的共享实系数线性组合，通过=86，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(3, 2) 实测=-4.7702436，应为-4.7702466，绝对误差=2.91e-06，容差=0.000115"
+        },
+        {
+          "check": "grad_h0",
+          "status": "passed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=146，失败=0，未决=0。f32 例51 plain N=6 D=6 K=10 θ=(-0.8,1.25,-0.35)，位置(0, 4) 实测=0.30259514，应为0.30259573，绝对误差=5.92e-07，容差=2.61e-05"
+        },
+        {
+          "check": "grad_theta",
+          "status": "passed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=146，失败=0，未决=0。f32 例32 plain N=10 D=3 K=10 θ=(0,-0.6,0.8,0,1.2,-0.35)，位置(1,) 实测=-2.678606，应为-2.6786116，绝对误差=5.58e-06，容差=7.36e-05"
+        }
+      ],
+      "m3": [
+        {
+          "check": "normalization",
+          "status": "failed",
+          "detail": "单步加自环对称度归一化，通过=0，失败=4，未决=0。f64 例1 plain N=4 D=4 K=1 θ=(0,1)，两次均不符，位置(3, 3) 实测=0，应为1，绝对误差=1，容差=1.2e-09"
+        },
+        {
+          "check": "shells",
+          "status": "failed",
+          "detail": "最短距离恰为k的非对角项及全部对角项，通过=38，失败=8，未决=0。f64 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，两次均不符，应有支持项=13，漏项=11，越界=0，壳内最小值=0，壳外最大绝对值=0，位置(0,0)实测=0，应为12.8851"
+        },
+        {
+          "check": "diffusion",
+          "status": "failed",
+          "detail": "壳内从k至K的加权游走总和，通过=0，失败=46，未决=0。f64 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，两次均不符，位置(1, 1) 实测=0，应为16.306468，绝对误差=16.3，容差=1.65e-08"
+        },
+        {
+          "check": "propagation",
+          "status": "failed",
+          "detail": "各独立层直接作用于初始表示，通过=0，失败=14，未决=0。f64 例25 plain N=10 D=6 K=5 θ=(0,0,1)，两次均不符，位置(6, 3) 实测=0.30510419，应为-0.00093544333，绝对误差=0.306，容差=2.01e-10"
+        },
+        {
+          "check": "aggregation",
+          "status": "failed",
+          "detail": "包含零层的共享实系数线性组合，通过=6，失败=80，未决=0。f64 例29 plain N=10 D=6 K=2 θ=(-0.8,0.4,1.2)，两次均不符，位置(6, 0) 实测=-1.0542655，应为0.065391562，绝对误差=1.12，容差=2.65e-10"
+        },
+        {
+          "check": "grad_h0",
+          "status": "failed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=6，失败=140，未决=0。f64 例29 plain N=10 D=6 K=2 θ=(-0.8,0.4,1.2)，两次均不符，位置(6, 2) 实测=-0.92342423，应为0.078161066，绝对误差=1，容差=2.78e-10"
+        },
+        {
+          "check": "grad_theta",
+          "status": "failed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=10，失败=136，未决=0。f64 例4 plain N=3 D=3 K=2 θ=(0,0,1)，两次均不符，位置(1,) 实测=-0.48051666，应为0.32542964，绝对误差=0.806，容差=5.25e-10"
+        }
+      ]
+    },
+    "path": "run/tdgnn/fresh/old.json",
+    "sha256": "2b79dc458f6b679d6d0df5c5f1a780bb9a0e4a70c93f1ca6b8905d251557bb84"
+  },
+  "tdgnn/old/m4": {
+    "grade": "direct",
+    "checks": [
+      "grad_theta"
+    ],
+    "reason": "零层系数的导数应为输入特征与上游梯度的内积。两次实测均为 0，对照约为 −40.35。该项直接检查被切断的导数。",
+    "evidence": {
+      "control": "base",
+      "control_status": "passed",
+      "case_status": "failed",
+      "canonical": [
+        "grad_h0",
+        "grad_theta"
+      ],
+      "matched": [
+        "grad_h0",
+        "grad_theta"
+      ],
+      "supported_by_both": [
+        "grad_h0",
+        "grad_theta"
+      ],
+      "failed_on_correct_too": [],
+      "complete_parents": true,
+      "hit": true
+    },
+    "raw": {
+      "base": [
+        {
+          "check": "grad_h0",
+          "status": "passed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=146，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(3, 1) 实测=-0.093677789，应为-0.093678408，绝对误差=6.19e-07，容差=2.19e-05"
+        },
+        {
+          "check": "grad_theta",
+          "status": "passed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=146，失败=0，未决=0。f32 例32 plain N=10 D=3 K=10 θ=(0,-0.6,0.8,0,1.2,-0.35)，位置(1,) 实测=-2.6786079，应为-2.6786116，绝对误差=3.67e-06，容差=7.36e-05"
+        }
+      ],
+      "m4": [
+        {
+          "check": "grad_h0",
+          "status": "failed",
+          "detail": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=144，失败=2，未决=0。f64 例73 linked N=6 D=7 K=5 θ=(0.192302,-0.326556,-1.6168)，两次均不符，位置(0, 1) 实测=-0.58695806，应为1.0057707，绝对误差=1.59，容差=1.21e-09"
+        },
+        {
+          "check": "grad_theta",
+          "status": "failed",
+          "detail": "全部系数与各层表示的解析内积梯度，通过=10，失败=136，未决=0。f64 例23 plain N=10 D=6 K=5 θ=(1,0,0)，两次均不符，位置(0,) 实测=0，应为-40.35313，绝对误差=40.4，容差=4.06e-08"
+        }
+      ]
+    },
+    "path": "run/tdgnn/fresh/old.json",
+    "sha256": "2b79dc458f6b679d6d0df5c5f1a780bb9a0e4a70c93f1ca6b8905d251557bb84"
+  }
+}
