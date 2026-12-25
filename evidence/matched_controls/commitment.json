@@ -1,0 +1,16 @@
+{
+  "panels": {
+    "simvp": {
+      "source": "4e6affa60dd8b2d060bafc3d501e58db131f774a34cf4fd8d3efa6b650ef6944",
+      "response": "e8666ba9e3589552b51354bb497c993d69bc90f2a4b8ba048b797f70f622d069"
+    },
+    "tdgnn": {
+      "source": "a97cb4ad0ee74eed18b3b4604f631f2b08bdee4c0a3a30c1c0860fc1e4decc11",
+      "response": "c7281f06b7ffc238d455995f83825641e67fd30f50659abc69be2ed33485fd3a"
+    }
+  },
+  "protocol": "b816bd2eb466fc9926d1696e5b62249b1743202b121f0d8f059b52d8da6b18e7",
+  "generator": "d53f45ca8cc2c30888a61f0432f5408cced36fb9e1bcb8c7d9da32b36dc3f901",
+  "scoring": "51148c26fe0a5ca37b9ec055459ede50c585233ec6914978cbd70feda672bb20",
+  "previous": "312225c71c38767b5600d532b9e841022997cf562444ddc0eef0109448febd8a"
+}
