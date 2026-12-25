@@ -1,0 +1,379 @@
+{
+  "limits": {
+    "max_events": 384,
+    "max_records": 12288,
+    "max_elements": 33554432
+  },
+  "trials": {
+    "questions-holdout-original/s02": {
+      "changed": false,
+      "prior": {
+        "statistics": {
+          "pairs": 46,
+          "limit": 59,
+          "no_bank": 28,
+          "unmatched_columns": 6
+        },
+        "errors": {},
+        "matches": 22,
+        "ambiguous": 10,
+        "partial": 0
+      },
+      "expanded": {
+        "statistics": {
+          "pairs": 46,
+          "unmatched_columns": 10
+        },
+        "errors": {},
+        "matches": 77,
+        "ambiguous": 30,
+        "partial": 0
+      },
+      "prior_contrast": {
+        "changes": [],
+        "unavailable": 3,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "expanded_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-a1/s02": {
+      "changed": false,
+      "prior": {
+        "statistics": {
+          "pairs": 47,
+          "limit": 61,
+          "no_bank": 29,
+          "unmatched_columns": 6
+        },
+        "errors": {},
+        "matches": 22,
+        "ambiguous": 10,
+        "partial": 0
+      },
+      "expanded": {
+        "statistics": {
+          "pairs": 47,
+          "unmatched_columns": 10
+        },
+        "errors": {},
+        "matches": 79,
+        "ambiguous": 30,
+        "partial": 0
+      },
+      "prior_contrast": {
+        "changes": [],
+        "unavailable": 3,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "expanded_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-b1/s02": {
+      "changed": false,
+      "prior": {
+        "statistics": {
+          "pairs": 46,
+          "limit": 59,
+          "no_bank": 28,
+          "unmatched_columns": 6
+        },
+        "errors": {},
+        "matches": 22,
+        "ambiguous": 10,
+        "partial": 0
+      },
+      "expanded": {
+        "statistics": {
+          "pairs": 46,
+          "unmatched_columns": 10
+        },
+        "errors": {},
+        "matches": 77,
+        "ambiguous": 30,
+        "partial": 0
+      },
+      "prior_contrast": {
+        "changes": [],
+        "unavailable": 3,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "expanded_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-a2/s02": {
+      "changed": false,
+      "prior": {
+        "statistics": {
+          "pairs": 48,
+          "limit": 89,
+          "no_bank": 30,
+          "unmatched_columns": 7
+        },
+        "errors": {},
+        "matches": 22,
+        "ambiguous": 10,
+        "partial": 0
+      },
+      "expanded": {
+        "statistics": {
+          "pairs": 54,
+          "unmatched_columns": 53
+        },
+        "errors": {},
+        "matches": 83,
+        "ambiguous": 36,
+        "partial": 35
+      },
+      "prior_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "expanded_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-b2/s02": {
+      "changed": false,
+      "prior": {
+        "statistics": {
+          "pairs": 46,
+          "limit": 59,
+          "no_bank": 28,
+          "unmatched_columns": 6
+        },
+        "errors": {},
+        "matches": 22,
+        "ambiguous": 10,
+        "partial": 0
+      },
+      "expanded": {
+        "statistics": {
+          "pairs": 46,
+          "unmatched_columns": 10
+        },
+        "errors": {},
+        "matches": 77,
+        "ambiguous": 30,
+        "partial": 0
+      },
+      "prior_contrast": {
+        "changes": [],
+        "unavailable": 3,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "expanded_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-a3/s02": {
+      "changed": false,
+      "prior": {
+        "statistics": {
+          "pairs": 48,
+          "limit": 75,
+          "no_bank": 30,
+          "unmatched_columns": 6
+        },
+        "errors": {},
+        "matches": 22,
+        "ambiguous": 10,
+        "partial": 0
+      },
+      "expanded": {
+        "statistics": {
+          "pairs": 63,
+          "unmatched_columns": 17
+        },
+        "errors": {},
+        "matches": 94,
+        "ambiguous": 42,
+        "partial": 0
+      },
+      "prior_contrast": {
+        "changes": [],
+        "unavailable": 2,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "expanded_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-b3/s02": {
+      "changed": false,
+      "prior": {
+        "statistics": {
+          "pairs": 46,
+          "limit": 59,
+          "no_bank": 28,
+          "unmatched_columns": 6
+        },
+        "errors": {},
+        "matches": 22,
+        "ambiguous": 10,
+        "partial": 0
+      },
+      "expanded": {
+        "statistics": {
+          "pairs": 46,
+          "unmatched_columns": 10
+        },
+        "errors": {},
+        "matches": 77,
+        "ambiguous": 30,
+        "partial": 0
+      },
+      "prior_contrast": {
+        "changes": [],
+        "unavailable": 3,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "expanded_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "simvp-holdout-r2/s02": {
+      "changed": false,
+      "prior": {
+        "statistics": {
+          "pairs": 48,
+          "no_bank": 48,
+          "limit": 5196
+        },
+        "errors": {},
+        "matches": 0,
+        "ambiguous": 0,
+        "partial": 0
+      },
+      "expanded": {
+        "statistics": {
+          "pairs": 384,
+          "no_bank": 384,
+          "limit": 4860
+        },
+        "errors": {},
+        "matches": 0,
+        "ambiguous": 0,
+        "partial": 0
+      },
+      "prior_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "expanded_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      }
+    },
+    "simvp-holdout-fix1/s02": {
+      "changed": false,
+      "prior": {
+        "statistics": {
+          "pairs": 48,
+          "no_bank": 48,
+          "limit": 5942
+        },
+        "errors": {},
+        "matches": 0,
+        "ambiguous": 0,
+        "partial": 0
+      },
+      "expanded": {
+        "statistics": {
+          "pairs": 384,
+          "no_bank": 384,
+          "limit": 5606
+        },
+        "errors": {},
+        "matches": 0,
+        "ambiguous": 0,
+        "partial": 0
+      },
+      "prior_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "expanded_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      }
+    },
+    "simvp-holdout-fix2/s02": {
+      "changed": false,
+      "prior": {
+        "statistics": {
+          "pairs": 48,
+          "no_bank": 48,
+          "limit": 6029
+        },
+        "errors": {},
+        "matches": 0,
+        "ambiguous": 0,
+        "partial": 0
+      },
+      "expanded": {
+        "statistics": {
+          "pairs": 384,
+          "no_bank": 384,
+          "limit": 5693
+        },
+        "errors": {},
+        "matches": 0,
+        "ambiguous": 0,
+        "partial": 0
+      },
+      "prior_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "expanded_contrast": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      }
+    }
+  }
+}

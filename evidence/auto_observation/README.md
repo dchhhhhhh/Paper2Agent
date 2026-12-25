@@ -39,3 +39,13 @@
 130 次执行全部保留了检查名、状态和说明文字。记录到的 14 次未定义变量异常来自 [r2](run/simvp-holdout-r2.json) 和 [fix1](run/simvp-holdout-fix1.json)，各七次。可以追到 [r2 的解码函数](../verifier_cycle/products/simvp/r2/0/verifier.py#L1442) 与 [fix1 的标记函数](../verifier_cycle/products/simvp/fix1/0/verifier.py#L1215)。两个版本在已捕获异常后继续返回其他判断。[fix2](run/simvp-holdout-fix2.json) 没再触发相同问题。未暴露成对张量记录时，工具仍可记录异常位置。[图模型程序](run/tdgnn-regression-r3.json)下两种线索都没有出现。
 
 83 次有匹配只能说明存在可以检查的列。它不是定位准确率。即使有匹配，也可能同时有多个值完全相等的候选。问题已知后设计和复查的工具，仍需在其他代码结构上测试。
+
+## 如果增加跟踪上限
+
+10 次达到记录上限的执行都来自同一个分批计算的等价写法 s02。把张量对、记录数及累计保留元素上限提高八倍后[再次执行这十项](expanded.json)，全部返回值仍一致。d3 和六份修订在原上限下各得到 22 组匹配，扩大后分别得到 77 至 94 组，不再截断。每份记录中仍有 30 至 42 组存在多重匹配。比较程序没有把这些重复值判为错误。
+
+另三次来自完整 SimVP 程序。扩大上限后仍会截断，依然没有同时匹配的张量记录。这个结果说明，增加预算不能保证获得所需的中间表示。复核命令只重跑原来有截断计数的执行。
+
+```powershell
+python -B -X utf8 -m evidence.auto_observation.expand --out ../observer-expanded.json
+```

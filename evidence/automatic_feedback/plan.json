@@ -1,0 +1,10 @@
+{
+  "evidence/auto_observation/run/questions-holdout-original.json": "5d48b988ed0ac274aec67648dcafb1a3d019d12a560b593d1ab46aafb4939b63",
+  "evidence/automatic_feedback/PROTOCOL.md": "56c947a9570ac4b9bf317d5cd76fbbb785a32a182a86c1965bd5397fd1252bb0",
+  "evidence/automatic_feedback/generate.py": "4e5e1b76ac9cdf3a6492dbb41820d55f599356908895de6b8488ad0ffcea3718",
+  "evidence/automatic_feedback/feedback.json": "2f35bdc44c08d27a7c2db3d0ce31150d45af6af0863d1b6bbaa00a52c536f90e",
+  "verification_observer.py": "1355e78df015e35be7130fa4df6ce0ac781c699fe0fa55d3b3a2d2e5466c9479",
+  "observation_feedback.py": "a1b57bbfd7ae1bd8ef5e3a0445b510ec32661430f305439573c136e705336610",
+  "evidence/observation_repair/records.json": "c269474eda69c7485638cfb61c3715c07c3d22340273d5d2dd57488d98567189",
+  "evidence/observation_repair/sealed.json": "fa876da629f72f1411f8094e3549cbdffa4e26ab9d956947e0aa1f86a8bb99a5"
+}
