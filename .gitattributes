@@ -9,6 +9,8 @@
 /evidence/verification_upgrade/** -text
 /verifier_design.py -text
 /verifier_quality.py -text
+/verification_cycle.py -text
+/evidence/verifier_cycle/** -text
 /model_call.py -text
 /paper_analysis.py -text
 /task_input.py -text
