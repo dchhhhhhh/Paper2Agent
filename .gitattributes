@@ -14,6 +14,9 @@
 /evidence/reference_scope/** -text
 /evidence/auto_scope/** -text
 /evidence/observation_repair/** -text
+/evidence/auto_observation/** -text
+/evidence/retained_checks/** -text
+/verification_observer.py -text
 /model_call.py -text
 /paper_analysis.py -text
 /task_input.py -text
