@@ -18,6 +18,8 @@ def replay(output,jobs=2,full=False):
     for phase in phases:
         target=root/("confirm" if phase=="confirm" else "run")
         prior=HERE/"confirm" if phase=="confirm" else RUN
+        if phase=="history" and schedule(phase,TASKS,target)!=schedule(phase,TASKS,prior):
+            raise ValueError("Different ranking. Inspect the repeated development observations.")
         collect(target,phase,jobs,TASKS)
         for t,s,k in schedule(phase,TASKS,prior):
             old=location(prior,t,s,k)
