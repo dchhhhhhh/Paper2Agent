@@ -15,11 +15,12 @@ python -B -X utf8 -m evidence.matched_controls.results rank
 python -B -X utf8 -m evidence.matched_controls.results check
 python -B -X utf8 -m evidence.matched_controls.audit
 python -B -X utf8 -m evidence.matched_controls.compatibility
+python -B -X utf8 -m evidence.matched_controls.conditions
 python -B -X utf8 -m evidence.matched_controls.matrix
 python -B -X utf8 -m evidence.matched_controls.support
 ```
 
-前两条只从保存的检查记录还原开发排序、历史退回条件和新组成绩。第三条还核对程序指纹、补丁和模型回执。后三条复查旧程序兼容性、逐例表、证据分级与原始观测的对应关系。解释等级由报告撰写者判读，自动核对只保证引用存在且符合预先规定的计分前提。
+前两条只从保存的检查记录还原开发排序、历史退回条件和新组成绩。第三条还核对程序指纹、补丁和模型回执。后四条复查旧程序兼容性、补充种子、逐例表、证据分级与原始观测的对应关系。解释等级由报告撰写者判读，自动核对只保证引用存在且符合预先规定的计分前提。
 
 从仓库可复算成绩并核对留存材料的相互关系。服务器日志、原始论文和完整请求保存在生成机器上。公开的指纹不能单独证明模型供应商的调用过程。实际重建新一轮生成需要独立的材料路径、模型连接和新输出目录。
 
@@ -36,10 +37,11 @@ python -B -X utf8 -m evidence.matched_controls.replay ../matched-full-repeat --j
 
 每次重放选一个新路径。输出子目录 `run` 和 `confirm` 存原始结果，`comparison.json` 分开记录字节一致性、状态和明细。历史调用记录与训练模型不参与执行。每个进程内只用一个 PyTorch 线程，资源紧张时可以将并发数降到 1。不同平台的浮点数或文字可能略有差异，若历史记录指纹发生改变，完整模式会停止并要求核查差异。
 
-## 复查旧程序是否受运行方式影响
+## 复查旧程序兼容性和新样本的数值自检
 
 ```powershell
 python -B -X utf8 -m evidence.matched_controls.compatibility --record ../matched-compat-check
+python -B -X utf8 -m evidence.matched_controls.conditions --record ../matched-seeds.json
 ```
 
-该命令将使用记录复制的旧程序在同一组七例上运行，并与原有状态及完整明细逐条对比。它不会影响候选排序。
+第一条将使用记录复制的旧程序在同一组七例上运行，并与原有状态及完整明细逐条对比。第二条将调用样本生成者提供的数值探针，使用八个补充种子。两项都不会影响候选排序。
