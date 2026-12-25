@@ -1,0 +1,8 @@
+{
+  "evidence/verifier_cycle/assess.py": "4351dbd0e0598a10207ef568cbd8c46d547910590f1beb3c34d94951e3064303",
+  "evidence/verifier_cycle/panels.py": "8f9c61dcf616c45eefaac375cb3c15b21758ac9873c2adde1b7ab298ea557381",
+  "evidence/verifier_cycle/run.py": "7282ac3ca54551301ab57dd8c549ac7bc8db6c6528b39af494860708b234400d",
+  "verifier_quality.py": "8b5784583a4edd95daa949468a35bfdbc194692abf47974a5f9964d9c7927686",
+  "verification_trial.py": "064b0e5811bea2a56e1eeca36b69ad4c642941e9a8456ba4fbd33e16fee53bb4",
+  "evidence/transfer_blind/score.py": "183878e30ae74a560feec1277f40741eba347539888943faaf255b34c14d7249"
+}
