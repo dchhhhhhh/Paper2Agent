@@ -18,6 +18,7 @@
 /evidence/retained_checks/** -text
 /matched_evidence.py -text
 /verification_returns.py -text
+/verification_links.py -text
 /evidence/decision_trace/** -text
 /evidence/matched_controls/** -text
 /evidence/automatic_feedback/** -text
