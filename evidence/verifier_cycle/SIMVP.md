@@ -36,3 +36,11 @@ python -B -X utf8 -m evidence.verifier_cycle.assess --task simvp
 上轮留出中的 s01、s03、s04 分别涉及阶段间参数共享、上采样边界和周期填充。三轮均未明确区分。三份初稿对这组四种错例的误放从上轮的 2/12 增加到 5/12。由于论文与公开小配置的证据范围可能不足，另设[证据来源对照](../reference_scope/PROTOCOL.md)。本表仍保留原始标签和分母。
 
 [新挑战](products/simvp/challenge/1/subjects.py)进一步加入张量收缩与分段激活等价写法，以及分支混组、只保留一个尺度、跳连跨帧平均和部分权重梯度截断。这些样本参与选择和修订，不能用于证明盲测效果。
+
+## 第一次自动修订揭示了一个共同失效点
+
+[修订程序](products/simvp/fix1/0/verifier.py)从第一份初稿和匿名开发记录出发，能读到开发变体的改动描述。它看不到被测源码与后续留出样本。四组依次检出 [7/8](run/simvp/regression/fix1.json)、[4/4](run/simvp/holdout/fix1.json)、[2/3](run/simvp/audit/fix1.json)、[4/4](run/simvp/challenge/fix1.json)。其中跳连错例 m3 在只替换一帧后，连续两次引起十帧响应。m4 有 42,752 个参数坐标的自动梯度为零，两个独立方向的数值响应约 8.15 和 8.62。
+
+19 个错例都触发了失败，17 个有同名配对证据。与初稿相比误放由 4 个降到 0 个，完整通过的正确实现也从 9 个降到 0 个。11 个正确实现全部卡在 `time_pack` 和 `time_mix`。另两个未配对的错例 v91 和 time_pool 正好涉及这些检查。把测量失败称作“发现错误”会高估成效。
+
+既定排序先比较误拒、误放，再比较正确放行。因此此次修订进入下一轮。以全部正确实现通过为必要条件的自动采用门槛仍未达到。可用 `python -B -X utf8 -m evidence.verifier_cycle.assess --task simvp --attempts 1` 复算。
