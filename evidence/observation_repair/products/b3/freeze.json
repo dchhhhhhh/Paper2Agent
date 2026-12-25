@@ -1,0 +1,34 @@
+{
+  "id": "b3",
+  "stage": "refine",
+  "prompt_sha256": "09b53f97bd740ed6e1c1026b5c56cb6f1a16ae07eebe8be28f18d628bbd1d16b",
+  "response_sha256": "a3e30d818a8316bb12bb73d40193f172014d3d6ba4cce99ab7f0935a724f4569",
+  "artifact_sha256": "1140b6bff448247ebb304130d8513819b8d83c93366b74ff918ddeb75be59dcf",
+  "prior_sha256": "021f2167be5a3e38ad126960378f7cadf813bcd8c639682a5ee9b2afa1cd31ce",
+  "reply": {
+    "edits": [
+      {
+        "first": 298,
+        "last": 298,
+        "replacement": "        kernels = {graph[j]['k'] for j in ids}\n        hw = grid(vals(last, 'v'))\n\n        def reachable_without(blocked=None):\n            # 从解码器第一阶段反向追踪，求绕过指定节点仍能到达的末层卷积。\n            todo = list(layers[dec[0]])\n            seen = set()\n            while todo:\n                i = todo.pop()\n                if i == blocked or i in seen:\n                    continue\n                seen.add(i)\n                if i not in ids:\n                    todo.extend(p for p in graph[i]['par'] if graph[p]['heads'] & ids)\n            return seen & ids\n\n        need(reachable_without() == ids)"
+      },
+      {
+        "first": 306,
+        "last": 306,
+        "replacement": "            if (v.ndim != 4 or not 0 < v.shape[0] <= B or\n                    tuple(v.shape[1:]) != (T*C, *hw)):"
+      },
+      {
+        "first": 311,
+        "last": 311,
+        "replacement": "                continue\n            # 联合处理后拆出的各支可能继承相同的来源集合。\n            # 按执行顺序取首个截断所覆盖来源全部路径的节点，保留后续重排供检验。\n            if h & reachable_without(j):\n                continue"
+      },
+      {
+        "first": 355,
+        "last": 361,
+        "replacement": "    compatible = set(range(B))\n    for r in counts:\n        if r is not None:\n            compatible &= {i for i, n in enumerate(r) if n == 0}\n    status = 'failed' if not compatible else ('inconclusive' if None in counts else 'passed')\n    def describe(r):\n        if r is None:\n            return '未定位'\n        return '原序 %d/%d、互换视频 %d/%d' % (r[0], B*T*C, r[1], B*T*C)\n    put(3, status, '按 t×'+str(C)+'+c 比较完整平面，两端须采用同一视频顺序。输入不符（'\n        +describe(counts[0])+'），输出不符（'+describe(counts[1])+'）')"
+      }
+    ],
+    "rationale": "第二次观测中，联合处理后拆出的四个分支都携带全部卷积来源标签。旧逻辑因此将首个分支误认成完整聚合结果，导致输出端全部 160 个平面误判。修复后从首个空间解码阶段反向追踪，要求候选张量截断其所覆盖来源通往解码器的全部路径，并按执行顺序选择最早满足条件的张量。这能排除单支和部分和，同时保留聚合后的错误通道重排供检测。两种整批视频顺序分别报告，只有两端存在共同的零误差顺序才通过。原有数值容差、q1 和 q2 均保持不变。",
+    "limitations": "按要求仅依据所给程序和观测进行静态推演，未执行验证。修复依赖 TorchFunctionMode 可见的张量依赖关系。对于无法定位完整聚合节点且无法按独立分支重建的实现，输出端仍可能无法测量，不能据此判定通过。"
+  }
+}

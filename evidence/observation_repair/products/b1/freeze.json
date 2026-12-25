@@ -1,0 +1,34 @@
+{
+  "id": "b1",
+  "stage": "refine",
+  "prompt_sha256": "09b53f97bd740ed6e1c1026b5c56cb6f1a16ae07eebe8be28f18d628bbd1d16b",
+  "response_sha256": "079618b806c488a5fa7a677a1d69afe8aeb1b8a81ddaeec27c6ea5d4ca751427",
+  "artifact_sha256": "d38e565522b0072465cec6470937d8d07a36e8154182bb8946ad69b847f3fe19",
+  "prior_sha256": "021f2167be5a3e38ad126960378f7cadf813bcd8c639682a5ee9b2afa1cd31ce",
+  "reply": {
+    "edits": [
+      {
+        "first": 299,
+        "last": 299,
+        "replacement": "        used, merged = set(), []\n        hw = grid(vals(last, 'v'))\n        # 逆拓扑遍历，对各活跃后继的必经节点集合取交集。\n        # 只沿末块卷积来源仍然有效的边传播，到下一次卷积或投影为止。\n        must = {}\n        for j in reversed(live):\n            via = must.get(j, set()) | {j}\n            for p in graph[j]['par']:\n                if graph[p]['heads'] & ids:\n                    must[p] = via if p not in must else must[p] & via"
+      },
+      {
+        "first": 306,
+        "last": 307,
+        "replacement": "            if v.ndim != 4 or not (0 < v.shape[0] <= B) or tuple(v.shape[1:]) != (T*C, *hw):\n                continue\n            # 同一批处理结果拆出的各分支可能继承全部来源标签。\n            # 只有每个来源的所有活跃路径均经过此处，才算完成汇合。\n            if any(j not in must.get(i, ()) for i in h):\n                continue"
+      },
+      {
+        "first": 323,
+        "last": 324,
+        "replacement": "            branch = [i for i in acts.get(last, [])\n                      if graph[i]['heads'] and graph[i]['heads'] <= js]\n            need(set().union(*(graph[i]['heads'] for i in branch)) == js)\n            parts.append(join([graph[i]['v'] for i in branch], B, T*C))"
+      },
+      {
+        "first": 354,
+        "last": 361,
+        "replacement": "    # 两端必须采用同一视频排列，分别检验原序和整段互换，不按误差择优。\n    possible = [all(r is None or r[p] == 0 for r in counts) for p in (0, 1)]\n    if not any(possible):\n        status = 'failed'\n    elif any(r is None for r in counts):\n        status = 'inconclusive'\n    else:\n        status = 'passed'\n    def describe(p):\n        a, b = ['未定位' if r is None else str(r[p])+'/'+str(B*T*C) for r in counts]\n        return '输入不符 '+a+'，输出不符 '+b\n    put(3, status, '按 t×'+str(C)+'+c 比较完整平面，视频原序下'+describe(0)\n        +'，两端同时互换视频后'+describe(1))"
+      }
+    ],
+    "rationale": "第二次观测中，四个同父分支都继承了全部卷积来源标签，旧程序因此误取首个分支，产生约 6.87 的最大绝对差。完整分支和与解码端的最大绝对差为 0。修复后依据活跃计算图的必经节点关系，按拓扑顺序选取满足形状和来源覆盖条件的首个完整汇合结果，排除拆分分支和部分和，同时保留对汇合后通道错排的检测能力。分核重建也须覆盖全部对应来源。两种视频排列分别检验并报告，只有两端均取得正面测量且存在一致的排列时才通过。q1、q2 和原有数值容差保持不变。",
+    "limitations": "仅依据所给程序和数值轨迹进行静态核对，未执行代码。修复依赖 PyTorch 可追踪的张量依赖关系。若无法定位完整汇合边界且缺少可独立重建的分支激活，输出端保持未定位。视频排列检验限定于给定的双视频批次，验证范围仅覆盖固定配置的三项前向行为。"
+  }
+}

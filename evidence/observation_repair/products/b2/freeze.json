@@ -1,0 +1,29 @@
+{
+  "id": "b2",
+  "stage": "refine",
+  "prompt_sha256": "09b53f97bd740ed6e1c1026b5c56cb6f1a16ae07eebe8be28f18d628bbd1d16b",
+  "response_sha256": "b151cabf522b26f47ef4dcada34d8b2e168f5f16e49f67975e488b5cb9ea814c",
+  "artifact_sha256": "93fc7fda2d9fe092190757628a308a30bca770262765086c99c6849d79d20ffb",
+  "prior_sha256": "021f2167be5a3e38ad126960378f7cadf813bcd8c639682a5ee9b2afa1cd31ce",
+  "reply": {
+    "edits": [
+      {
+        "first": 299,
+        "last": 306,
+        "replacement": "        hw = grid(vals(last, 'v'))\n        # 从首个空间解码层反向展开，跟踪尚未汇合的计算路径。\n        frontier = {p for i in layers[dec[0]] for p in graph[i]['par']\n                    if graph[p]['heads'] & ids}\n        need(ids <= set().union(*(graph[p]['heads'] for p in frontier)))\n        required = []\n        for j in reversed(live):\n            if j not in frontier:\n                continue\n            frontier.remove(j)\n            if j in ids:\n                continue\n            h = graph[j]['heads']\n            # 同一来源若仍有绕过当前节点的路径，当前值可能只是分支或部分和。\n            if all(h.isdisjoint(graph[p]['heads']) for p in frontier):\n                required.append(j)\n            frontier.update(p for p in graph[j]['par'] if graph[p]['heads'] & ids)\n        # 按正向计算顺序取最早的完整汇合结果，保留随后可能发生的错误重排。\n        used, merged = set(), []\n        for j in reversed(required):\n            n = graph[j]\n            h = n['heads']\n            if n['k'] or not h or not h <= ids or h & used:\n                continue\n            v = n['v']\n            if (v.ndim != 4 or not 0 < v.shape[0] <= B\n                    or tuple(v.shape[1:]) != (T*C, *hw)):"
+      },
+      {
+        "first": 323,
+        "last": 324,
+        "replacement": "            js_act = [i for i in acts.get(last, [])\n                      if graph[i]['heads'] and graph[i]['heads'] <= js]\n            need(set().union(*(graph[i]['heads'] for i in js_act)) == js)\n            parts.append(join([graph[i]['v'] for i in js_act], B, T*C))"
+      },
+      {
+        "first": 354,
+        "last": 361,
+        "replacement": "    # 两端必须采用同一种整段视频配对，分别检验并报告两种可能。\n    valid = [i for i in range(B) if all(r is None or r[i] == 0 for r in counts)]\n    if not valid:\n        status = 'failed'\n    elif None in counts or len(valid) != 1:\n        status = 'inconclusive'\n    else:\n        status = 'passed'\n\n    def describe(i):\n        def count(r):\n            return '未定位' if r is None else str(r[i])+'/'+str(B*T*C)\n        return '输入不符 '+count(counts[0])+'，输出不符 '+count(counts[1])\n\n    put(3, status, '按 t×'+str(C)+'+c 比较完整平面，批次原序（'+describe(0)\n        +'），两端同时交换视频配对（'+describe(1)+'）')"
+      }
+    ],
+    "rationale": "故障在 q3 的翻译器输出取样。联合处理后再拆分的各分支会继承全部卷积来源标签，旧逻辑因此把第一个分支误认为完整聚合结果。第二份轨迹中，该分支与解码器实际接收值的最大绝对差为 6.87067，而最终累加结果的差为零。修复后从解码器反向检查计算路径，排除存在同源绕行路径的分支和部分和，再按正向顺序取得最早的完整汇合张量。取样依据仅为计算图结构及张量尺寸，保留对汇合后错误通道重排的检测。批次配对也改为同时报告两种可能，要求两端具有唯一一致的完整匹配。q1、q2、逐平面比较及数值容差均保持不变。",
+    "limitations": "依照要求仅进行了静态推演，未执行程序。测量依赖 TorchFunctionMode 能记录相关计算路径。无法定位完整汇合结果且无法独立重建各分支时，输出端测量保持未定位。固定配置只能验证当前尺度下的实际行为，不能证明其他配置下的泛化规律。"
+  }
+}
