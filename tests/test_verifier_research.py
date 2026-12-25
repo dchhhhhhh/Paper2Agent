@@ -24,3 +24,10 @@ class ResearchBundle(TestCase):
                 for flag in record["signals"]:
                     self.assertNotIn("verdict",flag)
                     self.assertLessEqual(flag["ordinal"],min(flag["calls"]))
+
+    def test_full_replay_covered_both_strategies(self):
+        receipt=research_check.confirmation.verify()
+        self.assertTrue(receipt["same_summary"])
+        self.assertEqual(receipt["changed_status"],0)
+        self.assertEqual(receipt["changed_details"],0)
+        self.assertEqual(receipt["files"],receipt["identical_files"])

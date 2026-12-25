@@ -6,6 +6,8 @@ Paper2Agent 对不同论文采用同一套生成、独立审核和回归流程�
 
 在仓库根目录执行 `python -B -X utf8 -m evidence.research_check` 可从归档重新计算汇总，无需模型连接或训练数据。
 
+若只想复核最新一轮，可用 Python 标准库运行 `python -B -X utf8 -m evidence.matched_controls.sensitivity`。[按正确改写分组复算](evidence/matched_controls/SENSITIVITY.md)显示，去掉共用同一份融合改写的两个错例后，SimVP 两个版本的各项检出数都相同。[完整重放](evidence/matched_controls/REPLAY.md)另行执行了 107 条记录，15 份文件与原结果逐字节一致。
+
 [冻结后的诊断](evidence/decision_trace/README.md)给出一个关键例子。最后一条分支的 1,920 个单位响应都从 +1 变成了 −1，程序却仍报告坐标误差为零。位置解码时用实测响应消去了增益，因而没有独立检验加减号。诊断记录与正式成绩分开保存。
 
 ## 用写法相近的正确代码检查验证程序

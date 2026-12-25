@@ -6,6 +6,8 @@ from pathlib import Path
 from .verifier_cycle import localization, produce
 from .retained_checks import audit as latest, matrix
 from .matched_controls import audit as matched, matrix as listing, compatibility, conditions, support
+from .matched_controls import confirmation, sensitivity
+from .decision_trace import summary as diagnostic
 from .automatic_feedback import run as contrast
 from .auto_observation import report as observer, expand
 from verification_planner import read_json
@@ -127,6 +129,16 @@ def build():
         raise ValueError("Evidence classification changed")
     repeated,control=check_replays()
     traced,expanded=traces()
+    if sensitivity.render()!=(matched.HERE/"SENSITIVITY.md").read_text(encoding="utf8"):
+        raise ValueError("Grouped sensitivity changed")
+    final=confirmation.verify()
+    extra=diagnostic.verify()["measurements"]
+    seen=sum(g["coverage"]["events"] for g in extra.values())
+    runs=sum(g["coverage"]["total"] for g in extra.values())
+    altered=sum(g["coverage"]["changes"] for g in extra.values())
+    suffixes=Counter()
+    for g in extra.values():
+        suffixes.update(g.get("backlinks",{}))
     candidates=read_json(latest.HERE/"sealed.json")["selection"]
     test=read_json(latest.HERE/"summary.json")
     arms=read_json(contrast.HERE/"summary.json")["totals"]
@@ -207,7 +219,25 @@ def build():
     doc+=table(["反馈","修好误拒","保留原检出","目标配对检出","目标待核","新增历史误放","综合达标"],comparisons)
     doc+=["[原实验与控制样本](observation_repair/README.md) · [自动观测的覆盖范围](auto_observation/README.md) · "
           "[自动反馈方案](automatic_feedback/PROTOCOL.md) · [原始统计](automatic_feedback/summary.json)","",
+          "自动选点的三份修订虽然都修好了这个误拒，但各自仍放行 9/15 个历史错误。"
+          "“新增历史误放”只数原程序未放行、本次才放行的错误。"
+          "三项前向检查的覆盖范围见[自动反馈报告](automatic_feedback/README.md)。","",
+          "## 一种改写同时改变了两项分数","",
+          "去掉从同一份融合改写派生的两个错例，SimVP 新旧程序在剩余两例上均为普通 2/2、双对照 2/2、严格 1/2。"
+          "双对照增加的一例来自对求和轴的区分，普通检出少的一例与加减号有关。"
+          "[按对照分组的敏感性分析](matched_controls/SENSITIVITY.md)是事后分析，只用标准库从原始记录复算。","",
+          "## 验证程序已经量到了负号，为什么还会放过这项检查","",
+          "融合后的四路响应中，第四路 1,920 个位置的单位响应从 +1 变成 −1。程序用实测增益除掉了标记中的符号，"
+          "仍能正确还原坐标。坐标验证通过，符号没有单独核查。错误版本最后在其他检查上待核。","",
+          f'冻结后另对 {runs} 条运行记录做[事后追踪](decision_trace/README.md)，得到 {seen} 次状态返回，'
+          f'完整结果改变 {altered} 条。对没有这种返回形式的程序，另从 {suffixes["reported"]} 条报告说明中找回 '
+          f'{suffixes["linked"]} 条的候选测量，{suffixes["ambiguous"]} 条有多种候选。'
+          "这些观察用于解释，未增加检出计数。","",
           "## 复查记录","",
+          f'- 双对照[完整重放](matched_controls/repetition.json)共 {final["observations"]} 条，'
+          f'{final["identical_files"]}/{final["files"]} 份文件逐字节一致，'
+          f'状态变化 {final["changed_status"]} 条，明细变化 {final["changed_details"]} 条。'
+          "[组员复跑方法](matched_controls/REPLAY.md)",
           f'- 主实验重放 {repeated["observations"]} 次，判定差异 {len(repeated["differences"])} 次，'
           f'明细差异 {len(repeated["detail_differences"])} 次，样本数值自检差异 {len(repeated["witness_differences"])} 组。',
           f'- 跟踪反馈实验重放 {control["rows"]} 次，原始记录差异 {len(control["changed_details"])} 次。',
