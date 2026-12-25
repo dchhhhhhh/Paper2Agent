@@ -1,0 +1,109 @@
+{
+  "arm": "a3",
+  "sha256": "482988a31fbe39a834924edb7d476c91bf83f5adf7985c074d0dc8d1069e1fba",
+  "stage": "audit",
+  "panel": null,
+  "panel_sha256": null,
+  "rows": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 核对，输入平面索引不符 0/160，输出坐标逐点核对，平面不符 0/160"
+        }
+      ]
+    },
+    "stack_sum": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 核对，输入平面索引不符 0/160，输出坐标逐点核对，平面不符 0/160"
+        }
+      ]
+    },
+    "time_pool": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "inconclusive",
+          "detail": "按 t×8+c 核对，输入平面无匹配 160，多重匹配 0，输出坐标逐点核对，平面不符 0/160"
+        }
+      ]
+    },
+    "resize_conv": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "failed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 8×12/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "inconclusive",
+          "detail": "按 t×8+c 核对，输入平面索引不符 0/160，输出端未能确认视频来源、分支坐标一致性或完整解码路径"
+        }
+      ]
+    },
+    "branch_grad": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 核对，输入平面索引不符 0/160，输出坐标逐点核对，平面不符 0/160"
+        }
+      ]
+    }
+  }
+}

@@ -8,6 +8,8 @@
 
 另有两项独立的 SimVP 对照。给定三个查询方向，[补充作者实现](evidence/reference_scope/README.md)能识别论文未充分规定的三个选择。[让模型自主选择问题](evidence/auto_scope/README.md)后，重复提问集中在同三类性质，错过这三个已知差异。提供已问清单可以在其他历史样本上扩大覆盖，也可能增加误放。
 
+[修订反馈对照](evidence/observation_repair/README.md)从上述一次误拒出发。只给检查结果时，三份修订中两份修好误拒，并在三个新错例上检出 5/9 次。再给中间值的记录，三份都修好，保留原有四项检出，新组检出 9/9 次。原程序在新组也能检出 3/3，这次验证的是修订时保住原有能力。
+
 ## 生成验证程序后，先用独立样本审核
 
 两篇论文沿用同一套[生成规则](verifier_design.py)，每篇独立生成三次。SimVP 已知错例中，连续三轮检出的从 5/8 增至 7/8，时序梯度截断和首次上采样替换均被稳定检出。换成四个新错例后，只有部分梯度截断被其中两轮发现，入选程序还误拒了一种等价归一化写法。TDGNN-w 的八个原错例和三个新错例均连续三轮检出。详见[实验报告](evidence/verification_upgrade/README.md)、[逐例对照](evidence/verification_upgrade/MATRIX.md)、[误拒原因](evidence/verification_upgrade/DIAGNOSTICS.md)和[离线重放](evidence/verification_upgrade/REPLAY.md)。

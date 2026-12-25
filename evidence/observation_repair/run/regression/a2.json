@@ -1,0 +1,229 @@
+{
+  "arm": "a2",
+  "sha256": "152d6b3f9b8cf2cecf906bc102135103eb0e005afba9055367ce2847a669156a",
+  "stage": "regression",
+  "panel": null,
+  "panel_sha256": null,
+  "rows": {
+    "v38": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 核对，输入完整平面不符 0/160，输出完整平面不符 0/160"
+        }
+      ]
+    },
+    "v84": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "failed",
+          "detail": "按 t×8+c 核对，输入第0行的完整平面来自不同视频行，输出改变第二段视频后，未能唯一确定两行的批次归属"
+        }
+      ]
+    },
+    "v13": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 核对，输入完整平面不符 0/160，输出完整平面不符 0/160"
+        }
+      ]
+    },
+    "v67": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 核对，输入完整平面不符 0/160，输出完整平面不符 0/160"
+        }
+      ]
+    },
+    "v52": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 核对，输入完整平面不符 0/160，输出完整平面不符 0/160"
+        }
+      ]
+    },
+    "v06": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "inconclusive",
+          "detail": "编码 边界未定位，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "inconclusive",
+          "detail": "逐块共享宽度 16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "inconclusive",
+          "detail": "按 t×8+c 核对，输入未取得可唯一辨认的完整边界平面，输出完整平面不符 0/160"
+        }
+      ]
+    },
+    "v74": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 核对，输入完整平面不符 0/160，输出完整平面不符 0/160"
+        }
+      ]
+    },
+    "v25": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 核对，输入完整平面不符 0/160，输出完整平面不符 0/160"
+        }
+      ]
+    },
+    "v49": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "按 t×8+c 核对，输入完整平面不符 0/160，输出完整平面不符 0/160"
+        }
+      ]
+    },
+    "v91": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 4×6/8×12/8×12/16×24/16×24"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "inconclusive",
+          "detail": "按 t×8+c 核对，输入两端数值无法建立完整平面对应，未能证实索引重排，输出完整平面不符 0/160"
+        }
+      ]
+    },
+    "v32": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "inconclusive",
+          "detail": "编码 16×24/16×24/8×12/8×12/4×6，解码 边界未定位"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "逐块共享宽度 16,16,16,16,16,16，目标 6 块各 16"
+        },
+        {
+          "check": "q3",
+          "status": "inconclusive",
+          "detail": "按 t×8+c 核对，输入完整平面不符 0/160，输出未取得可唯一辨认的完整边界平面"
+        }
+      ]
+    }
+  }
+}
