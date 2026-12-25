@@ -1,0 +1,107 @@
+{
+  "stage": "audit",
+  "arm": "ref_r3",
+  "sha256": "d941e18fe2f76a75ac328162a39d725df7868420f50d6931410c5899c3cfaa39",
+  "rows": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "两次降采样及两次升采样均核验到后继输入，全网格最大偏差4.2e-07，外圈4.2e-07"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "15个逻辑层位共39个有效参数分组，追踪208561个训练坐标，跨组重叠为0"
+        }
+      ]
+    },
+    "stack_sum": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "两次降采样及两次升采样均核验到后继输入，全网格最大偏差4.2e-07，外圈4.2e-07"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "15个逻辑层位共39个有效参数分组，追踪208561个训练坐标，跨组重叠为0"
+        }
+      ]
+    },
+    "time_pool": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "仅3/4个分辨率变化可完整重建并追踪至后继输入"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "15个逻辑层位共39个有效参数分组，追踪208561个训练坐标，跨组重叠为0"
+        }
+      ]
+    },
+    "resize_conv": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "failed",
+          "detail": "4×6→8×12不满足完整居中卷积网格，最小二乘重建最大偏差2.1，边缘1.87"
+        },
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "15个逻辑层位共39个有效参数分组，追踪208561个训练坐标，跨组重叠为0"
+        }
+      ]
+    },
+    "branch_grad": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "六层共24个有效卷积，核验显式与内部补边及归一化输入，零延拓最大偏差0"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "两次降采样及两次升采样均核验到后继输入，全网格最大偏差4.2e-07，外圈4.2e-07"
+        },
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "识别15/15个层位，另有0个影响预测的训练坐标未归属"
+        }
+      ]
+    }
+  }
+}

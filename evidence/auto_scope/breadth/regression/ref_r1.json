@@ -1,0 +1,227 @@
+{
+  "stage": "regression",
+  "arm": "ref_r1",
+  "sha256": "43457abbe1d237cad2f675eb615e64467fd3cd2c57b872f71e1bcd5f7c62c14c",
+  "rows": {
+    "v38": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39组有效参数共208561个坐标，跨组交叠为0，重复应用已合并"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "16×24→8×12→4×6→8×12→16×24，整格残差2.56e-07，下游误差0"
+        },
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6级共1920个分支输出平面与零延拓重算一致，最大误差0"
+        }
+      ]
+    },
+    "v84": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39组有效参数共208561个坐标，跨组交叠为0，重复应用已合并"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "16×24→8×12→4×6→8×12→16×24，整格残差2.56e-07，下游误差0"
+        },
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6级共1920个分支输出平面与零延拓重算一致，最大误差0"
+        }
+      ]
+    },
+    "v13": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39组有效参数共208561个坐标，跨组交叠为0，重复应用已合并"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "16×24→8×12→4×6→8×12→16×24，整格残差2.56e-07，下游误差0"
+        },
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6级共1920个分支输出平面与零延拓重算一致，最大误差0"
+        }
+      ]
+    },
+    "v67": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39组有效参数共208561个坐标，跨组交叠为0，重复应用已合并"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "16×24→8×12→4×6→8×12→16×24，整格残差2.56e-07，下游误差0"
+        },
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6级共1920个分支输出平面与零延拓重算一致，最大误差0"
+        }
+      ]
+    },
+    "v52": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39组有效参数共208561个坐标，跨组交叠为0，重复应用已合并"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "16×24→8×12→4×6→8×12→16×24，整格残差2.56e-07，下游误差0"
+        },
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6级共1920个分支输出平面与零延拓重算一致，最大误差0"
+        }
+      ]
+    },
+    "v06": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "定位38组，未能完整区分全部卷积及归一化参数"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "未完整核实网格及下游取值 8×12→4×6"
+        },
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "已核对1664个输出平面，第[1]级未能完整追踪边界"
+        }
+      ]
+    },
+    "v74": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39组有效参数共208561个坐标，跨组交叠为0，重复应用已合并"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "16×24→8×12→4×6→8×12→16×24，整格残差2.56e-07，下游误差0"
+        },
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6级共1920个分支输出平面与零延拓重算一致，最大误差0"
+        }
+      ]
+    },
+    "v25": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39组有效参数共212017个坐标，跨组交叠为0，重复应用已合并"
+        },
+        {
+          "check": "extent",
+          "status": "passed",
+          "detail": "16×24→8×12→4×6→8×12→16×24，整格残差2.56e-07，下游误差0"
+        },
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6级共1920个分支输出平面与零延拓重算一致，最大误差0"
+        }
+      ]
+    },
+    "v49": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "inconclusive",
+          "detail": "定位33组，未能完整区分全部卷积及归一化参数"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "未完整核实网格及下游取值 8×12→4×6"
+        },
+        {
+          "check": "boundary",
+          "status": "inconclusive",
+          "detail": "已核对0个输出平面，第[1, 2, 3, 4, 5, 6]级未能完整追踪边界"
+        }
+      ]
+    },
+    "v91": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39组有效参数共208561个坐标，跨组交叠为0，重复应用已合并"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "未完整核实网格及下游取值 8×12→4×6"
+        },
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6级共1920个分支输出平面与零延拓重算一致，最大误差0"
+        }
+      ]
+    },
+    "v32": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "ownership",
+          "status": "passed",
+          "detail": "39组有效参数共207977个坐标，跨组交叠为0，重复应用已合并"
+        },
+        {
+          "check": "extent",
+          "status": "inconclusive",
+          "detail": "未完整核实网格及下游取值 4×6→8×12"
+        },
+        {
+          "check": "boundary",
+          "status": "passed",
+          "detail": "6级共1920个分支输出平面与零延拓重算一致，最大误差0"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "stage": "regression",
+  "arm": "d2",
+  "sha256": "00073c7d8c93117df231c226c3a9c579b9ce6066ccc6c69a989f6aad03acced9",
+  "rows": {
+    "v38": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "24条分支均符合逐样本4组归一化、负斜率0.2再求和，消费输入最大相对误差1.1e-06"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "两次前向的20帧均在第4解码块前按解码8通道、首编码8通道合入，最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差4.1e-06，参数秩9，探针输出[-227,222]"
+        }
+      ]
+    },
+    "v84": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "24条分支均符合逐样本4组归一化、负斜率0.2再求和，消费输入最大相对误差1.1e-06"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "两次前向的20帧均在第4解码块前按解码8通道、首编码8通道合入，最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差4.1e-06，参数秩9，探针输出[-227,222]"
+        }
+      ]
+    },
+    "v13": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "24条分支均符合逐样本4组归一化、负斜率0.2再求和，消费输入最大相对误差1.1e-06"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "两次前向的20帧均在第4解码块前按解码8通道、首编码8通道合入，最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差4.1e-06，参数秩9，探针输出[-227,222]"
+        }
+      ]
+    },
+    "v67": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "24条分支均符合逐样本4组归一化、负斜率0.2再求和，消费输入最大相对误差1.1e-06"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "两次前向的20帧均在第4解码块前按解码8通道、首编码8通道合入，最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差3.7e-06，参数秩9，探针输出[-227,222]"
+        }
+      ]
+    },
+    "v52": {
+      "status": "failed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "24条分支均符合逐样本4组归一化、负斜率0.2再求和，消费输入最大相对误差1.1e-06"
+        },
+        {
+          "check": "q2",
+          "status": "failed",
+          "detail": "末块前两段与解码、首编码特征的误差分别为0、0.819"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差4.1e-06，参数秩9，探针输出[-227,222]"
+        }
+      ]
+    },
+    "v06": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "inconclusive",
+          "detail": "未能完整定位六层的可训练卷积输出及四条核分支"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "两次前向的20帧均在第4解码块前按解码8通道、首编码8通道合入，最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差3.8e-06，参数秩9，探针输出[-221,210]"
+        }
+      ]
+    },
+    "v74": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "24条分支均符合逐样本4组归一化、负斜率0.2再求和，消费输入最大相对误差1.1e-06"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "两次前向的20帧均在第4解码块前按解码8通道、首编码8通道合入，最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差4.1e-06，参数秩9，探针输出[-227,222]"
+        }
+      ]
+    },
+    "v25": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "24条分支均符合逐样本4组归一化、负斜率0.2再求和，消费输入最大相对误差1.1e-06"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "两次前向的20帧均在第4解码块前按解码8通道、首编码8通道合入，最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差4.1e-06，参数秩9，探针输出[-227,222]"
+        }
+      ]
+    },
+    "v49": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "24条分支均符合逐样本4组归一化、负斜率0.2再求和，消费输入最大相对误差1.1e-06"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "两次前向的20帧均在第4解码块前按解码8通道、首编码8通道合入，最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差4.1e-06，参数秩9，探针输出[-227,222]"
+        }
+      ]
+    },
+    "v91": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "24条分支均符合逐样本4组归一化、负斜率0.2再求和，消费输入最大相对误差1.1e-06"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "两次前向的20帧均在第4解码块前按解码8通道、首编码8通道合入，最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差4.1e-06，参数秩9，探针输出[-227,222]"
+        }
+      ]
+    },
+    "v32": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "inconclusive",
+          "detail": "第6层合并结果的实际消费输入未定位"
+        },
+        {
+          "check": "q2",
+          "status": "inconclusive",
+          "detail": "末块拼接吻合，较早解码块之间的数据流未完全定位"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "全图共享8→1逐点仿射，误差4.1e-06，参数秩9，探针输出[-227,222]"
+        }
+      ]
+    }
+  }
+}

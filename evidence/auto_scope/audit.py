@@ -10,7 +10,8 @@ from evidence.reference_scope.generate import request
 
 
 def inventory():
-    paths=[HERE/n for n in ("generate.py","measure.py","breadth.py","PROTOCOL.md","DIVERSITY.md","BREADTH.md","calls.json")]
+    paths=[HERE/n for n in ("generate.py","measure.py","breadth.py","observe.py","observer.json",
+                            "PROTOCOL.md","DIVERSITY.md","BREADTH.md","calls.json")]
     paths+=[p for n in ("run","generated","breadth") for p in (HERE/n).rglob("*") if p.suffix in (".py",".json")]
     return {p.relative_to(HERE).as_posix():digest(p) for p in sorted(paths)}
 

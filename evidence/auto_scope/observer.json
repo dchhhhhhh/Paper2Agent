@@ -1,0 +1,395 @@
+[
+  {
+    "program": "021f2167be5a3e38ad126960378f7cadf813bcd8c639682a5ee9b2afa1cd31ce",
+    "case": "baseline",
+    "rep": "d3",
+    "operation": "unpacked_output",
+    "fields": [
+      "graph",
+      "v",
+      "par",
+      "heads"
+    ],
+    "same_observation": true,
+    "comparison": [
+      {
+        "shape": [
+          2,
+          80,
+          4,
+          6
+        ],
+        "difference": 0.0,
+        "records": [
+          {
+            "index": 15,
+            "parents": [
+              14
+            ],
+            "origins": [
+              11
+            ],
+            "to_first": 7.307040214538574,
+            "to_second": 7.307040214538574
+          },
+          {
+            "index": 99,
+            "parents": [
+              98
+            ],
+            "origins": [
+              99
+            ],
+            "to_first": 7.0162177085876465,
+            "to_second": 7.0162177085876465
+          },
+          {
+            "index": 100,
+            "parents": [
+              99
+            ],
+            "origins": [
+              99
+            ],
+            "to_first": 6.960203170776367,
+            "to_second": 6.960203170776367
+          },
+          {
+            "index": 101,
+            "parents": [
+              100
+            ],
+            "origins": [
+              99
+            ],
+            "to_first": 6.870673656463623,
+            "to_second": 6.870673656463623
+          },
+          {
+            "index": 102,
+            "parents": [
+              98
+            ],
+            "origins": [
+              102
+            ],
+            "to_first": 6.157558441162109,
+            "to_second": 6.157558441162109
+          },
+          {
+            "index": 103,
+            "parents": [
+              102
+            ],
+            "origins": [
+              102
+            ],
+            "to_first": 6.817533493041992,
+            "to_second": 6.817533493041992
+          },
+          {
+            "index": 104,
+            "parents": [
+              103
+            ],
+            "origins": [
+              102
+            ],
+            "to_first": 5.8738579750061035,
+            "to_second": 5.8738579750061035
+          },
+          {
+            "index": 105,
+            "parents": [
+              98
+            ],
+            "origins": [
+              105
+            ],
+            "to_first": 6.504618167877197,
+            "to_second": 6.504618167877197
+          },
+          {
+            "index": 106,
+            "parents": [
+              105
+            ],
+            "origins": [
+              105
+            ],
+            "to_first": 6.097057819366455,
+            "to_second": 6.097057819366455
+          },
+          {
+            "index": 107,
+            "parents": [
+              106
+            ],
+            "origins": [
+              105
+            ],
+            "to_first": 6.097057819366455,
+            "to_second": 6.097057819366455
+          },
+          {
+            "index": 108,
+            "parents": [
+              98
+            ],
+            "origins": [
+              108
+            ],
+            "to_first": 6.991596221923828,
+            "to_second": 6.991596221923828
+          },
+          {
+            "index": 109,
+            "parents": [
+              108
+            ],
+            "origins": [
+              108
+            ],
+            "to_first": 6.6394429206848145,
+            "to_second": 6.6394429206848145
+          },
+          {
+            "index": 110,
+            "parents": [
+              109
+            ],
+            "origins": [
+              108
+            ],
+            "to_first": 6.6394429206848145,
+            "to_second": 6.6394429206848145
+          },
+          {
+            "index": 111,
+            "parents": [
+              101,
+              104
+            ],
+            "origins": [
+              99,
+              102
+            ],
+            "to_first": 4.837269306182861,
+            "to_second": 4.837269306182861
+          },
+          {
+            "index": 112,
+            "parents": [
+              111,
+              107
+            ],
+            "origins": [
+              99,
+              102,
+              105
+            ],
+            "to_first": 3.4972996711730957,
+            "to_second": 3.4972996711730957
+          },
+          {
+            "index": 113,
+            "parents": [
+              112,
+              110
+            ],
+            "origins": [
+              99,
+              102,
+              105,
+              108
+            ],
+            "to_first": 0.0,
+            "to_second": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "program": "021f2167be5a3e38ad126960378f7cadf813bcd8c639682a5ee9b2afa1cd31ce",
+    "case": "s05",
+    "rep": "d3",
+    "operation": "unpacked_output",
+    "fields": [
+      "graph",
+      "v",
+      "par",
+      "heads"
+    ],
+    "same_observation": true,
+    "comparison": [
+      {
+        "shape": [
+          2,
+          80,
+          4,
+          6
+        ],
+        "difference": 6.870673656463623,
+        "records": [
+          {
+            "index": 15,
+            "parents": [
+              14
+            ],
+            "origins": [
+              11
+            ],
+            "to_first": 3.730769634246826,
+            "to_second": 7.307040214538574
+          },
+          {
+            "index": 94,
+            "parents": [
+              93
+            ],
+            "origins": [
+              94
+            ],
+            "to_first": 1.7175772190093994,
+            "to_second": 7.0162177085876465
+          },
+          {
+            "index": 95,
+            "parents": [
+              93
+            ],
+            "origins": [
+              95
+            ],
+            "to_first": 4.005593776702881,
+            "to_second": 6.157558441162109
+          },
+          {
+            "index": 96,
+            "parents": [
+              93
+            ],
+            "origins": [
+              96
+            ],
+            "to_first": 4.26517391204834,
+            "to_second": 6.504618167877197
+          },
+          {
+            "index": 97,
+            "parents": [
+              93
+            ],
+            "origins": [
+              97
+            ],
+            "to_first": 3.4827444553375244,
+            "to_second": 6.991596221923828
+          },
+          {
+            "index": 101,
+            "parents": [
+              100
+            ],
+            "origins": [
+              94,
+              95,
+              96,
+              97
+            ],
+            "to_first": 0.0,
+            "to_second": 6.870673656463623
+          },
+          {
+            "index": 102,
+            "parents": [
+              100
+            ],
+            "origins": [
+              94,
+              95,
+              96,
+              97
+            ],
+            "to_first": 3.767078399658203,
+            "to_second": 5.8738579750061035
+          },
+          {
+            "index": 103,
+            "parents": [
+              100
+            ],
+            "origins": [
+              94,
+              95,
+              96,
+              97
+            ],
+            "to_first": 3.350118637084961,
+            "to_second": 6.097057819366455
+          },
+          {
+            "index": 104,
+            "parents": [
+              100
+            ],
+            "origins": [
+              94,
+              95,
+              96,
+              97
+            ],
+            "to_first": 3.7077724933624268,
+            "to_second": 6.6394429206848145
+          },
+          {
+            "index": 105,
+            "parents": [
+              101,
+              102
+            ],
+            "origins": [
+              94,
+              95,
+              96,
+              97
+            ],
+            "to_first": 3.708643913269043,
+            "to_second": 4.837269306182861
+          },
+          {
+            "index": 106,
+            "parents": [
+              105,
+              103
+            ],
+            "origins": [
+              94,
+              95,
+              96,
+              97
+            ],
+            "to_first": 6.1749444007873535,
+            "to_second": 3.4972996711730957
+          },
+          {
+            "index": 107,
+            "parents": [
+              106,
+              104
+            ],
+            "origins": [
+              94,
+              95,
+              96,
+              97
+            ],
+            "to_first": 6.870673656463623,
+            "to_second": 0.0
+          }
+        ]
+      }
+    ]
+  }
+]

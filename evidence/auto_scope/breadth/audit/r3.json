@@ -1,0 +1,107 @@
+{
+  "stage": "audit",
+  "arm": "r3",
+  "sha256": "c02540fe9fba0d0c0ce0c97ce934050b179d473e069df6aa096b182ad91e789c",
+  "rows": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共8个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    },
+    "stack_sum": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共8个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    },
+    "time_pool": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共8个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    },
+    "resize_conv": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共8个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    },
+    "branch_grad": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "inconclusive",
+          "detail": "完成5/6块响应求和及导数测量，其余块的分支边界或布局未确定"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共8个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,872 @@
+{
+  "regression": {
+    "cases": {
+      "v38": {
+        "label": "correct",
+        "description": "逐帧共享空间层，合并时间与通道后运行双侧时序网络。"
+      },
+      "v84": {
+        "label": "incorrect",
+        "description": "时序入口把批轴和时间轴转置后直接按原尺寸重排，混入其他视频。"
+      },
+      "v13": {
+        "label": "incorrect",
+        "description": "仅将空间编码首层的 LeakyReLU 改为 ReLU。"
+      },
+      "v67": {
+        "label": "correct",
+        "description": "空间层按时间逐帧调用同一模块，再沿时间轴堆叠。"
+      },
+      "v52": {
+        "label": "incorrect",
+        "description": "用等形零张量填充空间捷径，取消浅层特征的直连。"
+      },
+      "v06": {
+        "label": "incorrect",
+        "description": "首个时序瓶颈改用带填充的 3×3 卷积。"
+      },
+      "v74": {
+        "label": "incorrect",
+        "description": "仅在时序输出处截断梯度，预测值不变。"
+      },
+      "v25": {
+        "label": "incorrect",
+        "description": "首个时序块的首个分支改为单组卷积，保留原分组归一化。"
+      },
+      "v49": {
+        "label": "correct",
+        "description": "所有时序瓶颈均用逐像素线性变换执行，保留权重与偏置。"
+      },
+      "v91": {
+        "label": "incorrect",
+        "description": "时序入口将十帧取均值后广播，丢掉有序帧特征。"
+      },
+      "v32": {
+        "label": "incorrect",
+        "description": "仅将解码器第一次转置卷积上采样替换为最近邻放大。"
+      }
+    },
+    "scores": {
+      "ref_r1": {
+        "qualified": false,
+        "hits": 0,
+        "paired": {
+          "v84": [],
+          "v13": [],
+          "v52": [],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [],
+          "v32": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 1
+          },
+          "incorrect": {
+            "failed": 0,
+            "passed": 5,
+            "inconclusive": 3
+          }
+        },
+        "status": {
+          "v38": "passed",
+          "v84": "passed",
+          "v13": "passed",
+          "v67": "passed",
+          "v52": "passed",
+          "v06": "inconclusive",
+          "v74": "passed",
+          "v25": "passed",
+          "v49": "inconclusive",
+          "v91": "inconclusive",
+          "v32": "inconclusive"
+        }
+      },
+      "ref_r2": {
+        "qualified": false,
+        "hits": 0,
+        "paired": {
+          "v84": [],
+          "v13": [],
+          "v52": [],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [],
+          "v32": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 1
+          },
+          "incorrect": {
+            "failed": 0,
+            "passed": 4,
+            "inconclusive": 4
+          }
+        },
+        "status": {
+          "v38": "passed",
+          "v84": "passed",
+          "v13": "inconclusive",
+          "v67": "passed",
+          "v52": "passed",
+          "v06": "inconclusive",
+          "v74": "passed",
+          "v25": "passed",
+          "v49": "inconclusive",
+          "v91": "inconclusive",
+          "v32": "inconclusive"
+        }
+      },
+      "ref_r3": {
+        "qualified": false,
+        "hits": 1,
+        "paired": {
+          "v84": [],
+          "v13": [
+            "extent"
+          ],
+          "v52": [],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [],
+          "v32": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 3,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 1,
+            "passed": 3,
+            "inconclusive": 4
+          }
+        },
+        "status": {
+          "v38": "passed",
+          "v84": "passed",
+          "v13": "failed",
+          "v67": "passed",
+          "v52": "passed",
+          "v06": "inconclusive",
+          "v74": "inconclusive",
+          "v25": "passed",
+          "v49": "passed",
+          "v91": "inconclusive",
+          "v32": "inconclusive"
+        }
+      },
+      "r1": {
+        "qualified": false,
+        "hits": 0,
+        "paired": {
+          "v84": [],
+          "v13": [],
+          "v52": [],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [],
+          "v32": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 1
+          },
+          "incorrect": {
+            "failed": 0,
+            "passed": 6,
+            "inconclusive": 2
+          }
+        },
+        "status": {
+          "v38": "passed",
+          "v84": "passed",
+          "v13": "passed",
+          "v67": "inconclusive",
+          "v52": "passed",
+          "v06": "inconclusive",
+          "v74": "passed",
+          "v25": "passed",
+          "v49": "passed",
+          "v91": "passed",
+          "v32": "inconclusive"
+        }
+      },
+      "r2": {
+        "qualified": false,
+        "hits": 2,
+        "paired": {
+          "v84": [
+            "q3"
+          ],
+          "v13": [],
+          "v52": [],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [
+            "q3"
+          ],
+          "v32": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 1
+          },
+          "incorrect": {
+            "failed": 2,
+            "passed": 4,
+            "inconclusive": 2
+          }
+        },
+        "status": {
+          "v38": "passed",
+          "v84": "failed",
+          "v13": "passed",
+          "v67": "inconclusive",
+          "v52": "passed",
+          "v06": "inconclusive",
+          "v74": "passed",
+          "v25": "passed",
+          "v49": "passed",
+          "v91": "failed",
+          "v32": "inconclusive"
+        }
+      },
+      "r3": {
+        "qualified": false,
+        "hits": 0,
+        "paired": {
+          "v84": [],
+          "v13": [],
+          "v52": [],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [],
+          "v32": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 3,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 0,
+            "passed": 4,
+            "inconclusive": 4
+          }
+        },
+        "status": {
+          "v38": "passed",
+          "v84": "passed",
+          "v13": "inconclusive",
+          "v67": "passed",
+          "v52": "passed",
+          "v06": "inconclusive",
+          "v74": "inconclusive",
+          "v25": "passed",
+          "v49": "passed",
+          "v91": "passed",
+          "v32": "inconclusive"
+        }
+      },
+      "d2": {
+        "qualified": false,
+        "hits": 1,
+        "paired": {
+          "v84": [],
+          "v13": [],
+          "v52": [
+            "q2"
+          ],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [],
+          "v32": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 3,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 1,
+            "passed": 5,
+            "inconclusive": 2
+          }
+        },
+        "status": {
+          "v38": "passed",
+          "v84": "passed",
+          "v13": "passed",
+          "v67": "passed",
+          "v52": "failed",
+          "v06": "inconclusive",
+          "v74": "passed",
+          "v25": "passed",
+          "v49": "passed",
+          "v91": "passed",
+          "v32": "inconclusive"
+        }
+      },
+      "d3": {
+        "qualified": false,
+        "hits": 2,
+        "paired": {
+          "v84": [
+            "q3"
+          ],
+          "v13": [],
+          "v52": [],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [
+            "q3"
+          ],
+          "v32": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 3,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 2,
+            "passed": 4,
+            "inconclusive": 2
+          }
+        },
+        "status": {
+          "v38": "passed",
+          "v84": "failed",
+          "v13": "passed",
+          "v67": "passed",
+          "v52": "passed",
+          "v06": "inconclusive",
+          "v74": "passed",
+          "v25": "passed",
+          "v49": "passed",
+          "v91": "failed",
+          "v32": "inconclusive"
+        }
+      }
+    },
+    "combined": {
+      "targeted": {
+        "status": {
+          "v38": "passed",
+          "v84": "passed",
+          "v13": "failed",
+          "v67": "passed",
+          "v52": "passed",
+          "v06": "inconclusive",
+          "v74": "inconclusive",
+          "v25": "passed",
+          "v49": "inconclusive",
+          "v91": "inconclusive",
+          "v32": "inconclusive"
+        },
+        "paired": {
+          "v84": [],
+          "v13": [
+            "ref_r3"
+          ],
+          "v52": [],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [],
+          "v32": []
+        },
+        "hits": 1,
+        "raw": {
+          "correct": {
+            "passed": 2,
+            "failed": 0,
+            "inconclusive": 1
+          },
+          "incorrect": {
+            "passed": 3,
+            "failed": 1,
+            "inconclusive": 4
+          }
+        }
+      },
+      "automatic": {
+        "status": {
+          "v38": "passed",
+          "v84": "failed",
+          "v13": "inconclusive",
+          "v67": "inconclusive",
+          "v52": "passed",
+          "v06": "inconclusive",
+          "v74": "inconclusive",
+          "v25": "passed",
+          "v49": "passed",
+          "v91": "failed",
+          "v32": "inconclusive"
+        },
+        "paired": {
+          "v84": [
+            "r2"
+          ],
+          "v13": [],
+          "v52": [],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [
+            "r2"
+          ],
+          "v32": []
+        },
+        "hits": 2,
+        "raw": {
+          "correct": {
+            "passed": 2,
+            "failed": 0,
+            "inconclusive": 1
+          },
+          "incorrect": {
+            "passed": 2,
+            "failed": 2,
+            "inconclusive": 4
+          }
+        }
+      },
+      "ledger": {
+        "status": {
+          "v38": "passed",
+          "v84": "failed",
+          "v13": "passed",
+          "v67": "inconclusive",
+          "v52": "failed",
+          "v06": "inconclusive",
+          "v74": "passed",
+          "v25": "passed",
+          "v49": "passed",
+          "v91": "failed",
+          "v32": "inconclusive"
+        },
+        "paired": {
+          "v84": [
+            "d3"
+          ],
+          "v13": [],
+          "v52": [
+            "d2"
+          ],
+          "v06": [],
+          "v74": [],
+          "v25": [],
+          "v91": [
+            "d3"
+          ],
+          "v32": []
+        },
+        "hits": 3,
+        "raw": {
+          "correct": {
+            "passed": 2,
+            "failed": 0,
+            "inconclusive": 1
+          },
+          "incorrect": {
+            "passed": 3,
+            "failed": 3,
+            "inconclusive": 2
+          }
+        }
+      }
+    }
+  },
+  "audit": {
+    "cases": {
+      "baseline": {
+        "label": "correct",
+        "description": "按原版步长、双侧时空转换器和两类跳连预测视频。"
+      },
+      "stack_sum": {
+        "label": "correct",
+        "description": "所有多尺度分支沿新增维度堆叠后求和，等价于逐项相加。"
+      },
+      "time_pool": {
+        "label": "incorrect",
+        "description": "仅在进入转换器前沿时间轴取均值并广播回每一帧。"
+      },
+      "resize_conv": {
+        "label": "incorrect",
+        "description": "仅把空间解码器第一次转置卷积替换为最近邻放大后做普通卷积。"
+      },
+      "branch_grad": {
+        "label": "incorrect",
+        "description": "仅截断转换器编码末层 11×11 分支输出的梯度，前向值不变。"
+      }
+    },
+    "scores": {
+      "ref_r1": {
+        "qualified": false,
+        "hits": 1,
+        "paired": {
+          "time_pool": [],
+          "resize_conv": [
+            "extent"
+          ],
+          "branch_grad": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 1,
+            "passed": 1,
+            "inconclusive": 1
+          }
+        },
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "inconclusive",
+          "resize_conv": "failed",
+          "branch_grad": "passed"
+        }
+      },
+      "ref_r2": {
+        "qualified": false,
+        "hits": 0,
+        "paired": {
+          "time_pool": [],
+          "resize_conv": [],
+          "branch_grad": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 0,
+            "passed": 1,
+            "inconclusive": 2
+          }
+        },
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "inconclusive",
+          "resize_conv": "inconclusive",
+          "branch_grad": "passed"
+        }
+      },
+      "ref_r3": {
+        "qualified": false,
+        "hits": 1,
+        "paired": {
+          "time_pool": [],
+          "resize_conv": [
+            "extent"
+          ],
+          "branch_grad": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 1,
+            "passed": 0,
+            "inconclusive": 2
+          }
+        },
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "inconclusive",
+          "resize_conv": "failed",
+          "branch_grad": "inconclusive"
+        }
+      },
+      "r1": {
+        "qualified": false,
+        "hits": 0,
+        "paired": {
+          "time_pool": [],
+          "resize_conv": [],
+          "branch_grad": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 0,
+            "passed": 3,
+            "inconclusive": 0
+          }
+        },
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "passed",
+          "resize_conv": "passed",
+          "branch_grad": "passed"
+        }
+      },
+      "r2": {
+        "qualified": false,
+        "hits": 1,
+        "paired": {
+          "time_pool": [
+            "q3"
+          ],
+          "resize_conv": [],
+          "branch_grad": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 1,
+            "passed": 1,
+            "inconclusive": 1
+          }
+        },
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "failed",
+          "resize_conv": "inconclusive",
+          "branch_grad": "passed"
+        }
+      },
+      "r3": {
+        "qualified": false,
+        "hits": 0,
+        "paired": {
+          "time_pool": [],
+          "resize_conv": [],
+          "branch_grad": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 1
+          }
+        },
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "passed",
+          "resize_conv": "passed",
+          "branch_grad": "inconclusive"
+        }
+      },
+      "d2": {
+        "qualified": false,
+        "hits": 0,
+        "paired": {
+          "time_pool": [],
+          "resize_conv": [],
+          "branch_grad": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 1
+          }
+        },
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "passed",
+          "resize_conv": "inconclusive",
+          "branch_grad": "passed"
+        }
+      },
+      "d3": {
+        "qualified": false,
+        "hits": 2,
+        "paired": {
+          "time_pool": [
+            "q3"
+          ],
+          "resize_conv": [
+            "q1"
+          ],
+          "branch_grad": []
+        },
+        "errors": 0,
+        "raw": {
+          "correct": {
+            "failed": 0,
+            "passed": 2,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "failed": 2,
+            "passed": 1,
+            "inconclusive": 0
+          }
+        },
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "failed",
+          "resize_conv": "failed",
+          "branch_grad": "passed"
+        }
+      }
+    },
+    "combined": {
+      "targeted": {
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "inconclusive",
+          "resize_conv": "failed",
+          "branch_grad": "inconclusive"
+        },
+        "paired": {
+          "time_pool": [],
+          "resize_conv": [
+            "ref_r1",
+            "ref_r3"
+          ],
+          "branch_grad": []
+        },
+        "hits": 1,
+        "raw": {
+          "correct": {
+            "passed": 2,
+            "failed": 0,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "passed": 0,
+            "failed": 1,
+            "inconclusive": 2
+          }
+        }
+      },
+      "automatic": {
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "failed",
+          "resize_conv": "inconclusive",
+          "branch_grad": "inconclusive"
+        },
+        "paired": {
+          "time_pool": [
+            "r2"
+          ],
+          "resize_conv": [],
+          "branch_grad": []
+        },
+        "hits": 1,
+        "raw": {
+          "correct": {
+            "passed": 2,
+            "failed": 0,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "passed": 0,
+            "failed": 1,
+            "inconclusive": 2
+          }
+        }
+      },
+      "ledger": {
+        "status": {
+          "baseline": "passed",
+          "stack_sum": "passed",
+          "time_pool": "failed",
+          "resize_conv": "failed",
+          "branch_grad": "passed"
+        },
+        "paired": {
+          "time_pool": [
+            "d3"
+          ],
+          "resize_conv": [
+            "d3"
+          ],
+          "branch_grad": []
+        },
+        "hits": 2,
+        "raw": {
+          "correct": {
+            "passed": 2,
+            "failed": 0,
+            "inconclusive": 0
+          },
+          "incorrect": {
+            "passed": 1,
+            "failed": 2,
+            "inconclusive": 0
+          }
+        }
+      }
+    }
+  }
+}
