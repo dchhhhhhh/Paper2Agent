@@ -1,0 +1,6 @@
+{
+  "sha256": "a97cb4ad0ee74eed18b3b4604f631f2b08bdee4c0a3a30c1c0860fc1e4decc11",
+  "imports": [
+    "torch"
+  ]
+}
