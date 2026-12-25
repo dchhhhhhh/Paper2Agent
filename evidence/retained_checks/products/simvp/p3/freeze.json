@@ -1,0 +1,265 @@
+{
+  "task": "simvp",
+  "id": "p3",
+  "stage": "refine",
+  "prompt_sha256": "bfa99375d10db129b758c26fb817ce1f2dcdd8fe36c19053a3bbc8fe337bb2c0",
+  "response_sha256": "b9f078a2d9615812411a7034b1e98ddfb46f7502f1696f758a8a8b6ba83ee388",
+  "artifact_sha256": "423aab68b692e2ef491e0c2e9f5bdff44ed7fdbed58daae93729fcff8e7c1488",
+  "prior_sha256": "5419976d7578d5cf4c241548bbe59863ca0ede34bf49047e7dd4a7ed32242bee",
+  "reply": {
+    "edits": [
+      {
+        "first": 552,
+        "last": 552,
+        "replacement": "def consumer_control(m, x, ns, gen, fix=None, merged=()):"
+      },
+      {
+        "first": 555,
+        "last": 555,
+        "replacement": "    ends = list(dict.fromkeys(list(ns) + list(merged)))\n    base, a = run(m, x, fix=fix, before=ends, grab=ids(ns))"
+      },
+      {
+        "first": 557,
+        "last": 557,
+        "replacement": "    y, b = run(m, x, fix=fix, edit={n.j: input_edit(ds[n.j], n) for n in ns}, before=ends, grab=ids(ns))"
+      },
+      {
+        "first": 559,
+        "last": 559,
+        "replacement": "    dv = (difference(actual_inputs(a, merged), actual_inputs(b, merged)) if merged else\n          difference([a.values[n.j] for n in ns], [b.values[n.j] for n in ns]))"
+      },
+      {
+        "first": 668,
+        "last": 668,
+        "replacement": "def fusion_cut(t, branch, width, batch, consumers):"
+      },
+      {
+        "first": 680,
+        "last": 680,
+        "replacement": "        if n.j not in path or n.j in data_parents_without_cut:\n            continue"
+      },
+      {
+        "first": 681,
+        "last": 681,
+        "replacement": ""
+      },
+      {
+        "first": 674,
+        "last": 674,
+        "replacement": "    path = t.between(origin, data_parents(consumers))\n    data_parents_without_cut = set(ids(consumers))"
+      },
+      {
+        "first": 771,
+        "last": 771,
+        "replacement": "    s.meters, s.junctions, s.assembly_vjp = {}, {}, {}"
+      },
+      {
+        "first": 808,
+        "last": 808,
+        "replacement": "    for ps, bank in zip(s.points, s.banks):\n        if len(ps) > 1:\n            s.junctions[tuple(ids(ps))] = bank\n    for i, bank in enumerate(s.banks):"
+      },
+      {
+        "first": 813,
+        "last": 815,
+        "replacement": "        # A separately projected shortcut can have a much earlier weighted depth.\n        # Only ports reachable from this bank delimit its outgoing representation.\n        downstream = t.reach(ids(bank))\n        routed = [n for n in dest if primary(n) in downstream]\n        if routed:\n            dest = routed\n        width = 80 if i + 1 == len(s.banks) else 32\n        cut, candidates = fusion_cut(t, bank, width, batch, dest)"
+      },
+      {
+        "first": 841,
+        "last": 841,
+        "replacement": "        merged = (s.banks[i+1] if i+1 < len(s.banks) and len(s.points[i+1]) > 1 else [])\n        meters = list(dict.fromkeys(dest + merged + [n for k in K for n in s.meters[i, k]]))"
+      },
+      {
+        "first": 871,
+        "last": 871,
+        "replacement": "                dv = min(difference([rr.values[n.j] for n in g], [r0.values[n.j] for n in g]) for g in endpoints)\n                if merged:\n                    dv = difference(actual_inputs(rr, merged), actual_inputs(r0, merged))"
+      },
+      {
+        "first": 884,
+        "last": 884,
+        "replacement": "            output_scale = amplitude(actual_inputs(r0, merged)) if merged else amplitude([n.v for n in dest])\n            if observable(lo[0], amplitude(actual_inputs(r0, dest))) and observable(lo[1], output_scale) and lo[2] > max(8 * noise, 2e-7 + 8e-7 * maximum(y0)):"
+      },
+      {
+        "first": 905,
+        "last": 905,
+        "replacement": "                    controls[key0] = consumer_control(m, x, actual, gen, merged=merged)"
+      },
+      {
+        "first": 910,
+        "last": 910,
+        "replacement": "                quiet = hi[2] <= max(2e-7, 4*noise) or (bool(merged) and hi[1] <= 2e-7)"
+      },
+      {
+        "first": 1233,
+        "last": 1233,
+        "replacement": "    split = widths != [80]\n    s.packpieces = {}\n    if split and sum(n.x.numel() for n in points) != sum(n.v.numel() for n in src):"
+      },
+      {
+        "first": 1268,
+        "last": 1268,
+        "replacement": "    if split:\n        parts = [rows(n, r.inputs[n.j]) for n in points]\n        raw = flat(parts)\n        labels = raw.round().long()-1\n        if (maximum(raw-labels.to(raw.dtype)-1) > 1e-4 or\n                not torch.equal(labels.sort().values, torch.arange(total))):\n            distinct = int(labels.unique().numel())\n            path = t.between(ids(src), data_parents(points))\n            reduced = any(n.j in path and n.tag == 'M' and n.x is not None and n.v.numel() < n.x.numel() for n in t.seq)\n            status = 'failed' if reduced or distinct < total else 'inconclusive'\n            return (status, '分片入口%d/%d个互异整数标记，实际归约%s' % (distinct, total, reduced)), None\n        for n, part in zip(points, parts):\n            code = part.long()-1\n            sites = code//80\n            if not bool((sites == sites[:, :1]).all()):\n                return ('failed' if known else 'inconclusive', '点映射输入分片%d的同一行混入多个样本空间点' % n.j), None\n            cols = code % 80\n            if not bool((cols == cols[:1]).all()):\n                return ('inconclusive', '输入分片%d的通道顺序随空间位置变化' % n.j), None\n            s.packpieces[n.j] = cols[0]\n        s.pack_index = torch.argsort(labels//80, stable=True)\n        s.pack_trace = t\n        a = raw[s.pack_index].reshape(-1, 80)\n    else:\n        a = canonical(points, r.inputs)"
+      },
+      {
+        "first": 1285,
+        "last": 1285,
+        "replacement": "    actual = (flat([rows(n, rr.inputs[n.j]) for n in points])[s.pack_index].reshape(-1, 80)\n              if split else canonical(points, rr.inputs))"
+      },
+      {
+        "first": 1307,
+        "last": 1307,
+        "replacement": "def point_core(t, ns, replay=None):\n    values = []\n    for n in ns:\n        v = n.x if replay is None else replay.inputs[n.j]\n        values.append(rows(n, unpad_input(t, n, v)).reshape(-1).double())\n    return torch.cat(values)\n\n\ndef distributed_mix(m, x, s, points, channels):\n    t = s.pack_trace\n    bank = s.banks[0]\n    peers = [[n for n in bank if n.kernel == (k, k)] for k in K]\n    if not all(peers) or any(n.g != 1 for n in points):\n        return 'inconclusive', '分片点映射尚未对齐至四个分支输入'\n    ref = s.pack_rows.double()\n    left = ref[channels == 0]\n    right = -2*ref[channels == 79]\n    if left.numel() != len(ref) or right.numel() != len(ref):\n        return 'inconclusive', '两个跨帧抽头的逐点标记数为%d和%d' % (left.numel(), right.numel())\n    observed, replay_error = [], 0.0\n    for a, b in ((0., 0.), (1., 0.), (0., -2.), (1., -2.)):\n        edits = {}\n        for n in points:\n            cols = s.packpieces[n.j]\n            mat = torch.zeros((n.co, n.ci), dtype=n.w.dtype)\n            mat[:, cols == 0] = a\n            mat[:, cols == 79] = b\n            w = point_weight(n, mat)\n            def edit(args, kw, n=n, w=w):\n                args, kw = slot_args(args, kw, {n.weight_slot: w})\n                if n.b is not None:\n                    args, kw = list(args), dict(kw)\n                    replace_arg(args, kw, 2, 'bias', torch.zeros_like(n.b))\n                return args, kw\n            edits[n.j] = edit\n        _, r = run(m, x, fix=s.packfix, edit=edits, before=points+bank)\n        actual = flat([rows(n, r.inputs[n.j]) for n in points])[s.pack_index].reshape_as(ref)\n        replay_error = max(replay_error, maximum(actual.double()-ref))\n        observed.append([point_core(t, g, r) for g in peers])\n    if replay_error > 4e-5:\n        return 'inconclusive', '分片输入重放差%.3g' % replay_error\n    worst, superposition, minimum = 0.0, 0.0, float('inf')\n    for k, z, a, b, c in zip(K, *observed):\n        if z.numel() % len(ref):\n            return 'inconclusive', '核%d收到%d个值，无法与%d个空间点对齐' % (k, z.numel(), len(ref))\n        copies = z.numel()//len(ref)\n        a, b, c = a-z, b-z, c-z\n        lo, ro = left.repeat_interleave(copies), right.repeat_interleave(copies)\n        ix = (a+0.371*b).argsort()\n        iy = (lo+0.371*ro).argsort()\n        worst = max(worst, maximum(a[ix]-lo[iy]), maximum(b[ix]-ro[iy]), maximum(c[ix]-lo[iy]-ro[iy]))\n        superposition = max(superposition, maximum(c-a-b))\n        minimum = min(minimum, maximum(a), maximum(b))\n    detail = '分片%d项，四个实际消费者共用跨帧抽头，单项最小幅度%.3g，逐点误差%.3g，叠加误差%.3g，重放差%.3g' % (len(points), minimum, worst, superposition, replay_error)\n    if max(worst, superposition) > 5e-5+5e-5*maximum(ref):\n        return 'failed', detail\n    return ('passed' if minimum > 1e-5 else 'inconclusive'), detail\n\n\ndef mixing(m, x, s, channels):"
+      },
+      {
+        "first": 1311,
+        "last": 1311,
+        "replacement": "    if s.packpieces:\n        return distributed_mix(m, x, s, points, channels)\n    if any(n.g != 1 or n.ci != 80 for n in points):"
+      },
+      {
+        "first": 1400,
+        "last": 1417,
+        "replacement": "        if known:\n            src_rows = torch.cat(ordered)\n            rank = ((src_rows-0.5)*total).round().long()\n            lookup = torch.empty(total, dtype=torch.long)\n            lookup[rank.flatten()] = torch.arange(total)\n            visits = torch.zeros(total, dtype=torch.long)\n            active_rows = 0\n            for n in dest:\n                dr = rows(n, received[n.j])\n                active = dr.abs() > 1e-5\n                # A consumer can take a disjoint slice or an independent shortcut.\n                # Preserve its physical row boundaries before combining evidence.\n                use = active.any(1)\n                if not bool(use.any()):\n                    continue\n                active_rows += int(use.sum())\n                a = dr[use]\n                mask = active[use]\n                ij = lookup[((a-0.5)*total).round().long().clamp(0, total-1)]\n                first = (ij//32).masked_fill(~mask, total).amin(1)\n                last = (ij//32).masked_fill(~mask, -1).amax(1)\n                if not torch.equal(first, last):\n                    return 'failed', '第%d阶段分片%d同一实际输入行混入多个空间点' % (i+1, n.j)\n                visits += torch.bincount(ij[mask], minlength=total)\n                if bool((mask.sum(1) == 32).all()):\n                    channels = (ij[mask] % 32).reshape(-1, 32)\n                    if not bool((channels.sort(1).values == torch.arange(32)).all()):\n                        return 'failed', '第%d阶段逐点通道有复制或遗漏' % (i+1)\n            if not active_rows or not bool((visits == copies).all()):\n                return 'failed', '第%d阶段逐点标记出现次数%s，预期%d次' % (i+1, visits.unique().tolist()[:6], copies)\n        else:\n            return 'inconclusive', '%d标记守恒，有符号误差%.3g，尚未辨认逐点通道轴' % (total, err)"
+      },
+      {
+        "first": 1434,
+        "last": 1434,
+        "replacement": "            if i >= j or a.j == b.j or role != other or a.w.numel() != b.w.numel() or not a.wroots.intersection(b.wroots):"
+      },
+      {
+        "first": 1507,
+        "last": 1507,
+        "replacement": "        missing = [(i+1, v[1]) for i, v in enumerate(measurements) if v[0] != 'passed']\n        return 'inconclusive', detail + '，实测隐藏传递%d/5，四路到达%d/6，未对齐%s' % (good, len(s.confirmed), missing[:2])"
+      },
+      {
+        "first": 1533,
+        "last": 1538,
+        "replacement": "    roots = ancestors_at(t, ns)\n    points = [n for n in points if n.j in roots]\n    need = sum(unpad_input(t, n, n.x).numel() for n in ns)\n    marks, offset = {}, 0\n    full = [n for n in points if n.v.numel() == need and n.co == width]\n    selected = full[:1] if sum(n.v.numel() for n in points) > need and full else points\n    for n in points:\n        if n not in selected:\n            marks[n.j] = torch.zeros_like(n.v)\n            continue\n        nr = n.v.numel() // width\n        z = torch.arange(1 + offset, 1 + offset + nr * width, dtype=n.v.dtype).reshape(nr, width)\n        marks[n.j] = from_rows(n, z, True)\n        offset += nr * width\n    if offset != need:\n        return None"
+      },
+      {
+        "first": 1775,
+        "last": 1775,
+        "replacement": "\ndef assembled_point(m, x, t, s, stage, reps, aliases, peers, width):\n    # Decode contributions in the coordinate system actually consumed by each\n    # grouped convolution. Recomputed aliases share a marker and a leaf.\n    gen = torch.Generator().manual_seed(87137 + stage)\n    bank = [n for g in peers for n in g]\n    sizes = [point_core(t, g).numel() for g in peers]\n    if len(set(sizes)) != 1 or not sizes[0]:\n        return 'inconclusive', '第%d阶段分支核心输入大小%s未对齐' % (stage+1, sizes)\n    size = sizes[0]\n    if any(n.co != width or n.v.numel() % width for n in reps):\n        return 'inconclusive', '第%d阶段%d项的输出通道尚未对齐' % (stage+1, len(reps))\n    def observe(values, track=False):\n        fixed = {j: values[key] for j, key in aliases.items()}\n        y, r = run(m, x, fix=fixed, before=bank, track=track)\n        return y, [point_core(t, g, r) for g in peers]\n    zero = {n.j: torch.zeros_like(n.v) for n in reps}\n    _, offsets = observe(zero)\n    original = [point_core(t, g) for g in peers]\n    base, clean = observe({n.j: n.v for n in reps})\n    plain, _ = run(m, x)\n    replay_error = max(maximum(base-plain), difference(clean, original))\n    if replay_error > 4e-6+5e-6*max(maximum(plain), amplitude(original)):\n        return 'inconclusive', '第%d阶段原值重放误差%.3g' % (stage+1, replay_error)\n    maps = [torch.zeros((size, len(reps)), dtype=torch.long) for g in peers]\n    gains = [torch.zeros((size, len(reps)), dtype=torch.double) for g in peers]\n    links = [[] for g in peers]\n    refs, first_id, minimum = {}, 1, float('inf')\n    for j, n in enumerate(reps):\n        count = n.v.numel()\n        tags = torch.arange(1, count+1, dtype=n.v.dtype).reshape(-1, width)\n        one, marked = dict(zero), dict(zero)\n        one[n.j] = torch.ones_like(n.v)\n        marked[n.j] = from_rows(n, tags, True)\n        _, unit = observe(one)\n        _, coded = observe(marked)\n        ref = conv_reference(n, n.x, n.w, n.b, torch.zeros_like(n.v))[0]\n        refs[n.j] = rows(n, ref, True).reshape(-1)\n        for h, (k, g) in enumerate(zip(K, peers)):\n            gain = unit[h]-offsets[h]\n            code = coded[h]-offsets[h]\n            mask = gain.abs() > 1e-5\n            amount = int(mask.sum())\n            if amount != count:\n                detail = '第%d阶段核%d，第%d项独立标记到达%d/%d，单位及编码响应%.3g/%.3g' % (stage+1, k, j+1, amount, count, maximum(gain), maximum(code))\n                if amount == 0 and maximum(code) < 1e-6:\n                    ctrl = consumer_control(m, x, g, gen)\n                    key = ('point_term', stage, k, j)\n                    detail += '，直接消费者对照%.3g/%.3g/%.3g' % ctrl\n                    if min(ctrl) > 1e-6:\n                        if key in t.previous:\n                            return 'failed', detail + '，两组输入和权重下均无该项作用'\n                        t.pending.add(key)\n                        t.retry = True\n                return 'inconclusive', detail\n            decoded = code[mask]/gain[mask]\n            order = decoded.argsort()\n            err = maximum(decoded[order]-torch.arange(1, count+1, dtype=torch.double))\n            if err > 0.015 or maximum(code[~mask]) > 1e-4:\n                return 'inconclusive', '第%d阶段核%d，第%d项系数归一后的标记误差%.3g，未解析重组' % (stage+1, k, j+1, err)\n            where = mask.nonzero().flatten()[order]\n            factors = gain[where]\n            minimum = min(minimum, float(factors.abs().min()))\n            maps[h][where, j] = torch.arange(first_id, first_id+count)\n            gains[h][where, j] = factors\n            links[h].append((where, factors))\n            # Each physical consumer row may be a channel subset. Its markers\n            # must still come from one spatial position of this term.\n            start = 0\n            for b in g:\n                length = unpad_input(t, b, b.x).numel()\n                local = maps[h][start:start+length, j].reshape(-1, b.ci)\n                start += length\n                used = local != 0\n                selected = used.any(1)\n                if not bool(selected.any()):\n                    continue\n                sites = (local-first_id)//width\n                low = sites.masked_fill(~used, count).amin(1)\n                high = sites.masked_fill(~used, -1).amax(1)\n                if not torch.equal(low[selected], high[selected]):\n                    return 'failed', '第%d阶段核%d第%d项，实际消费行中有%d行跨空间点取值' % (stage+1, k, j+1, int(((low != high) & selected).sum()))\n            for label, v in (('外置偏置', offsets[h][where]), ('项系数', factors)):\n                a = v.reshape(-1, width)\n                spread = maximum(a-a[:1])\n                if spread > 4e-5+4e-5*maximum(a):\n                    return 'inconclusive', '第%d阶段核%d第%d项%s随位置变化%.3g' % (stage+1, k, j+1, label, spread)\n        first_id += count\n    aligned = []\n    for h, k in enumerate(K):\n        table = maps[h]\n        first = table.masked_fill(table == 0, first_id).amin(1)\n        missing = int((first == first_id).sum())\n        if missing:\n            return 'inconclusive', '第%d阶段核%d有%d个消费者坐标未解析来源' % (stage+1, k, missing)\n        order = first.argsort()\n        aligned.append((table[order], gains[h][order], offsets[h][order]))\n        if h:\n            a, b, c = aligned[0]\n            u, v, w = aligned[h]\n            if not torch.equal(a, u):\n                return 'failed', '第%d阶段核%d与核%d的独立项配对有%d个坐标不同' % (stage+1, k, K[0], int((a != u).any(1).sum()))\n            if not close(v, b, 4e-5, 4e-5) or not close(w, c, 4e-5, 4e-5):\n                return 'failed', '第%d阶段核%d共享映射的系数差%.3g，偏置差%.3g' % (stage+1, k, maximum(v-b), maximum(w-c))\n    def predict(h, terms):\n        y = offsets[h].clone()\n        for n, (where, factors) in zip(reps, links[h]):\n            y[where] += terms[n.j].double()*factors\n        return y\n    natural = [predict(h, refs) for h in range(len(K))]\n    natural_error = difference(natural, original)\n    if natural_error > 5e-5+5e-4*amplitude(original):\n        return 'inconclusive', '第%d阶段完整点映射双精度复算误差%.3g，可能还有独立输入项' % (stage+1, natural_error)\n    value_errors, derivative_errors = [], {}\n    worst_grad = 0.0\n    for trial in range(2):\n        values = {}\n        for n in reps:\n            v = torch.randn(n.v.shape, generator=gen, dtype=n.v.dtype)\n            v.reshape(-1)[trial::11] = 0\n            values[n.j] = v.requires_grad_(True)\n        _, actual = observe(values, True)\n        terms = {n.j: rows(n, values[n.j].detach(), True).reshape(-1) for n in reps}\n        expected = [predict(h, terms) for h in range(len(K))]\n        err = difference(actual, expected)\n        value_errors.append((err, 5e-5+5e-5*amplitude(expected)))\n        if err > value_errors[-1][1]:\n            continue\n        leaves = list(values.values())\n        for h, k in enumerate(K):\n            q = torch.randn(size, generator=gen, dtype=torch.double)\n            q[trial::13] = 0\n            loss = (actual[h]*q).sum()\n            grads = (torch.autograd.grad(loss, leaves, allow_unused=True, retain_graph=True)\n                     if loss.requires_grad else [None]*len(leaves))\n            for j, (n, g, link) in enumerate(zip(reps, grads, links[h])):\n                where, factors = link\n                target = q[where]*factors\n                measured = None if g is None else rows(n, g, True).reshape(-1).double()\n                e = float('inf') if measured is None else maximum(measured-target)\n                worst_grad = max(worst_grad, e)\n                if not math.isfinite(e) or e > 5e-5+8e-5*maximum(target):\n                    derivative_errors.setdefault((k, j+1), []).append((g is None, e, maximum(target), 0.0 if g is None else maximum(g)))\n    bad_values = sum(e > tol for e, tol in value_errors)\n    detail = '第%d阶段%d项合成%d值，最小项系数%.3g，原值/有符号/重放误差%.3g/%.3g/%.3g' % (stage+1, len(reps), size, minimum, natural_error, max(e for e, tol in value_errors), replay_error)\n    if bad_values:\n        return ('failed' if bad_values == 2 else 'inconclusive'), detail + '，组合不能由逐项响应复原'\n    key = 'U%d' % (stage+1)\n    if derivative_errors:\n        (k, j), errors = max(derivative_errors.items(), key=lambda pair: len(pair[1]))\n        evidence = '第%d阶段第%d项到核%d实际输入，双组解析VJP失配%d次，缺路径/最大误差/参考幅度/实测幅度%s' % (stage+1, j, k, len(errors), errors)\n        s.assembly_vjp[key] = ('failed' if len(errors) == 2 else 'inconclusive', evidence, True)\n    else:\n        s.assembly_vjp[key] = ('passed', '第%d阶段%d项至四路消费者解析VJP最大误差%.3g' % (stage+1, len(reps), worst_grad), True)\n    return 'passed', detail\n\n"
+      },
+      {
+        "first": 1791,
+        "last": 1791,
+        "replacement": "    fixes, signed, watch, plans = {}, {}, [], []\n    assembled, assembled_terms = [], 0"
+      },
+      {
+        "first": 1804,
+        "last": 1804,
+        "replacement": "        representatives, aliases = [], {}"
+      },
+      {
+        "first": 1815,
+        "last": 1815,
+        "replacement": "                shared_consumer = any(n.j in ss and old.j in ss for ss in sources)\n                if same_w and same_b and n.wroots == old.wroots and n.v.shape == old.v.shape and not shared_consumer:"
+      },
+      {
+        "first": 1819,
+        "last": 1819,
+        "replacement": "                representatives.append(n)\n                aliases[n.j] = n.j"
+      },
+      {
+        "first": 1824,
+        "last": 1824,
+        "replacement": "                aliases[n.j] = tied.j\n                fixes[n.j] = fixes[tied.j]"
+      },
+      {
+        "first": 1832,
+        "last": 1832,
+        "replacement": "        received = sum(unpad_input(t, n, n.x).numel() for n in peers[0])\n        if len(representatives) > 1 and offset > received:\n            status, info = assembled_point(m, x, t, s, i, representatives, aliases, peers, width)\n            if status != 'passed':\n                return status, info\n            assembled.append(info)\n            assembled_terms += len(representatives)\n            continue\n        plans.append((i, representatives, peers, width))"
+      },
+      {
+        "first": 1838,
+        "last": 1838,
+        "replacement": "    count, unknown, signed_error = len(K)*len(assembled), [], 0.0"
+      },
+      {
+        "first": 1887,
+        "last": 1887,
+        "replacement": "    detail = '独立瓶颈项%d个，零基线、互异标记和有符号值逐点核对%d路，直接传递最大误差%.3g，合成映射%d处' % (sum(len(v[1]) for v in plans)+assembled_terms, count, signed_error, len(assembled))\n    if assembled:\n        detail += '，' + '，'.join(assembled[:3])"
+      },
+      {
+        "first": 2295,
+        "last": 2295,
+        "replacement": "    def merge_inputs(g):\n        return s.junctions.get(tuple(ids(g)), []) if temporal else []\n    targets = list(dict.fromkeys(n for g in levels for n in g + merge_inputs(g)))"
+      },
+      {
+        "first": 2300,
+        "last": 2300,
+        "replacement": "    # A factor with its own shallow input need not descend from the main path.\n    # Retain all its input slots when the assembled map also takes the main path.\n    levels = [g if merge_inputs(g) and any(primary(n) in reach_main for n in g)\n              else [n for n in g if primary(n) in reach_main] for g in levels]"
+      },
+      {
+        "first": 2338,
+        "last": 2338,
+        "replacement": "            after = [(difference(actual_inputs(rr, merge_inputs(g)), actual_inputs(a, merge_inputs(g)))\n                      if merge_inputs(g) else difference([rr.values[n.j] for n in g], [a.values[n.j] for n in g]))\n                     for g in levels]"
+      },
+      {
+        "first": 2345,
+        "last": 2346,
+        "replacement": "        hits = [j for j, g in enumerate(levels) if observable(dx[j], amplitude(actual_inputs(a, g))) and\n                observable(dv[j], amplitude(actual_inputs(a, merge_inputs(g))) if merge_inputs(g) else amplitude([n.v for n in g]))]\n        main = []\n        for g in levels:\n            change = difference(actual_inputs(main_r, g), actual_inputs(a, g))\n            if merge_inputs(g):\n                change = min(change, difference(actual_inputs(main_r, merge_inputs(g)), actual_inputs(a, merge_inputs(g))))\n            main.append(change)\n        hits = [j for j in hits if main[j] > 1e-7]"
+      },
+      {
+        "first": 2350,
+        "last": 2350,
+        "replacement": "            control = consumer_control(m, x, levels[j], gen, pinned, merge_inputs(levels[j]))"
+      },
+      {
+        "first": 2539,
+        "last": 2539,
+        "replacement": "            groups.append(('P%d' % (i+1), ps, [g for g in peers if g]))\n        merged = s.banks[i+1] if i+1 < len(s.banks) and len(s.points[i+1]) > 1 else []"
+      },
+      {
+        "first": 2546,
+        "last": 2546,
+        "replacement": "                if merged:\n                    endpoints.append(merged)\n                groups.append(('B%d.%d' % (i+1, k), ns, endpoints))"
+      },
+      {
+        "first": 2548,
+        "last": 2548,
+        "replacement": "            endpoints = [dest] if dest else []\n            if merged:\n                endpoints.append(merged)\n            groups.append(('T%d' % (i+1), fused, endpoints))"
+      },
+      {
+        "first": 2580,
+        "last": 2580,
+        "replacement": "def gradient_test(m, x, t, s, shortcuts, gen, previous=None, assembly=None):"
+      },
+      {
+        "first": 2584,
+        "last": 2585,
+        "replacement": "            ends = [dest]\n            if name == 'temporal_skip':\n                merged = s.junctions.get(tuple(ids(dest)), [])\n                if merged:\n                    ends.append(merged)\n            groups.append(('%s.%d' % (name, index), ns, ends, fixed))\n    results = {} if previous is None else dict(previous)\n    for key, value in (assembly or {}).items():\n        if key not in results or results[key][0] == 'inconclusive' or value[0] == 'failed':\n            results[key] = value"
+      },
+      {
+        "first": 2593,
+        "last": 2593,
+        "replacement": "    failures = [(name, v) for name, v in results.items() if v[0] == 'failed']\n    failures.sort(key=lambda item: not item[0].startswith('U'))"
+      },
+      {
+        "first": 2597,
+        "last": 2597,
+        "replacement": "    joined = sum(name.startswith('U') for name in results)\n    detail = '导数通过%d/%d，分支%d，合成点映射解析VJP%d处，失配%d，未定%d' % (good, len(results), branch_count, joined, len(failures), len(uncertain))"
+      },
+      {
+        "first": 2897,
+        "last": 2897,
+        "replacement": "                    t1.previous = previous\n                    t2.previous = previous\n                    t2.conditions = 2 if second else 1"
+      },
+      {
+        "first": 2927,
+        "last": 2927,
+        "replacement": "                if needed('shared_bottleneck') or needed('local_vjp'):\n                    try:\n                        result = bottleneck_test(m, x2, t2, s2, gen)\n                        report('shared_bottleneck', result)\n                    except Exception:\n                        report('shared_bottleneck', ('inconclusive', '定位%d个瓶颈阶段，逐项标记或实际消费者重放未完成' % len(s2.points)))"
+      },
+      {
+        "first": 2975,
+        "last": 2975,
+        "replacement": "                        result, gradient_results = gradient_test(m, x1, t1, s1, shortcuts, gen, prior_grad, s2.assembly_vjp)"
+      },
+      {
+        "first": 2987,
+        "last": 2988,
+        "replacement": "                pending = t1.pending | t2.pending\n                retry = t1.retry or t2.retry or bool(pending) or any(records[k]['status'] == 'inconclusive' for k in ('sample_isolation', 'time_pack', 'time_mix', 'shared_bottleneck', 'branch_support', 'translator_depth', 'learned_reconstruction', 'spatial_skip', 'temporal_skip'))\n                return pending, gradient_results, retry, '实际执行图未提供充分测量'"
+      }
+    ],
+    "rationale": "保留原有19项检查及其名称。修正时间跳连分解后，较浅的独立点映射错误截断主路融合切面的问题。按实际数据依赖定位主路入口，并在下一组卷积真正消费的输入处测量合成特征。对多项点映射分别施加零基线、单位值和互异标记，恢复每项的坐标对应、系数及外置偏置，再用双精度独立复算和两组有符号输入核对完整映射。逐项检查到四个真实消费者的解析VJP，保留沿分支、阶段、跳连及参数到预测端的有限差分检查。隐藏表示按真实输入行核对空间位置及通道覆盖，允许独立来源、分片、顺序调整和同参重算。首层时间通道分解也可通过独立跨帧抽头及组合响应验证。零响应须结合消费者阳性对照及另一组输入和可恢复权重复测。",
+    "limitations": "仅依据所给程序和公开材料进行静态审查，遵照要求未执行代码，无法确认实际运行时间或回归结果。合成映射的标记解码覆盖可按位置追溯的加性分解、通道排列、常系数及偏置；若存在无法通过受控标记分离的稠密基变换、复杂重参数化或依赖输入的动态布局，仍可能返回inconclusive。论文未唯一规定瓶颈宽度、偏置参数化、跳连配对及融合方式，因此不把这些选择本身判为错误。验证范围仍限固定配置下CPU float32、eval模式的完整前向及可训练路径，不涉及数据集指标或训练效果。"
+  }
+}
