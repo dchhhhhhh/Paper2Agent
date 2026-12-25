@@ -12,6 +12,8 @@ from evidence.verifier_cycle.produce import WORK, ROUNDS, public_text
 
 HERE=Path(__file__).resolve().parent
 LOGS=WORK/"discovery_calls"
+EXTRA=("d2","d3")
+LEDGER=(ROUNDS[0],*EXTRA)
 KEYS=("q1","q2","q3")
 FIELDS=obj(question=TEXT,filename=TEXT,first={"type":"integer"},last={"type":"integer"},
            rationale=TEXT)
@@ -55,7 +57,7 @@ def materials(questions=None):
 
 
 def folder(rep):
-    if rep not in ROUNDS:
+    if rep not in (*ROUNDS,*EXTRA):
         raise ValueError("Unknown replication")
     return HERE/"generated"/rep
 
@@ -66,7 +68,15 @@ def pick(rep):
 
 def prompt(rep,stage):
     if stage=="discover":
-        return DISCOVER+materials(),PICK
+        delta=""
+        if rep in EXTRA:
+            prior=[pick(r) for r in LEDGER[:LEDGER.index(rep)]]
+            asked=[record[k]["question"] for record in prior for k in KEYS]
+            delta=("The following questions have already been assigned. Seek consequential "
+                   "uncovered properties. Avoid allocating another question to the same "
+                   "obligation if there is a justified distinct choice. Do not invent requirements.\n"
+                   +encode(asked)+"\n")
+        return DISCOVER+delta+materials(),PICK
     if stage!="scope":
         raise ValueError(stage)
     chosen=pick(rep)
@@ -87,10 +97,10 @@ def normalize(stage,raw):
     return data,code
 
 
-def create(rep):
+def create(rep,stages=("discover","scope")):
     d=folder(rep)
     d.mkdir(exist_ok=True,parents=True)
-    for stage in ("discover","scope"):
+    for stage in stages:
         result=d/(stage+".json")
         if result.exists():
             continue
@@ -120,6 +130,13 @@ def create(rep):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--jobs",type=int,choices=(1,2,3),default=3)
+    p.add_argument("--extend",action="store_true")
     opt=p.parse_args()
-    with ThreadPoolExecutor(max_workers=opt.jobs) as pool:
-        list(pool.map(create,ROUNDS))
+    if opt.extend:
+        for name in EXTRA:
+            create(name,("discover",))
+        with ThreadPoolExecutor(max_workers=opt.jobs) as pool:
+            list(pool.map(create,EXTRA))
+    else:
+        with ThreadPoolExecutor(max_workers=opt.jobs) as pool:
+            list(pool.map(create,ROUNDS))

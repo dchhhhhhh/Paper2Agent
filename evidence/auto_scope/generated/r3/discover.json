@@ -1,0 +1,29 @@
+{
+  "rep": "r3",
+  "stage": "discover",
+  "prompt_sha256": "4f13a1f33b8bb9fbea42d149f7e020d832961a82e3e18fc75e4ce35c14dfc1ad",
+  "response_sha256": "46fcc9440bf431691d170c009866bae38c0108c970c28b128171d0c006d6ba80",
+  "reply": {
+    "q1": {
+      "question": "How is the input to each translator decoder stage formed from the current representation and any saved encoder outputs, including the correspondence between stages and the ordering of merged features?",
+      "filename": "model.py",
+      "first": 69,
+      "last": 77,
+      "rationale": "论文只说明存在时间维度的 U-Net 跳跃连接，未明确各层的配对与融合方式。官方实现首个解码阶段直接处理最深层特征，后续阶段按逆序取出编码特征，沿通道维将当前特征拼接在前。配对或融合方式错误会改变时序信息流和梯度传播路径。"
+    },
+    "q2": {
+      "question": "How are the parallel kernel branch responses combined to produce the output of each translator Inception block, including the relative weighting and overall scaling of the responses?",
+      "filename": "modules.py",
+      "first": 62,
+      "last": 66,
+      "rationale": "论文描述了共享瓶颈后的多尺度并行分组卷积，但未定义分支聚合规则。官方实现对各分支输出直接逐元素求和，不做平均或额外加权。其他聚合方式即使保持输出形状一致，也会改变特征幅度和梯度尺度。"
+    },
+    "q3": {
+      "question": "How are channels and spatial positions grouped within each frame when computing normalization statistics before activation in the spatial encoder and decoder blocks?",
+      "filename": "modules.py",
+      "first": 12,
+      "last": 18,
+      "rationale": "论文编码器公式采用层归一化，结构图却标注组归一化，且未明确空间模块的分组规则。官方实现在空间编码器和解码器中均采用固定两组的组归一化，独立于时序模块的分组配置。统计范围选错会在评估模式下持续改变特征分布和预测结果。"
+    }
+  }
+}

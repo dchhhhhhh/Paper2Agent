@@ -12,6 +12,7 @@
 /verification_cycle.py -text
 /evidence/verifier_cycle/** -text
 /evidence/reference_scope/** -text
+/evidence/auto_scope/** -text
 /model_call.py -text
 /paper_analysis.py -text
 /task_input.py -text
