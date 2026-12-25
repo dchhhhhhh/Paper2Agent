@@ -1,5 +1,7 @@
 # Paper2Agent
 
+**课程项目**　[按老师要求核对现状、剩余工作和两人分工](evidence/course_bridge/COURSE.md) · [演示如何发现能运行的注意力错误](evidence/course_bridge/README.md)
+
 **[三轮实验汇总](evidence/RESULTS.md) · [最新对照与局限](evidence/matched_controls/README.md) · [原始判定](evidence/matched_controls/MATRIX.md) · [离线重放](evidence/matched_controls/REPLAY.md)**
 
 Paper2Agent 对不同论文采用同一套生成、独立审核和回归流程。每篇论文的具体验证程序由模型生成。最新一次留出中，SimVP 新程序能在 4 个错例中区分 3 个和它们的正确对照，但有两个正确改写仍未完整通过。要求所有相关正确版本都完整通过时，只剩 1/4。TDGNN-w 沿用原程序，严格检出 4/4。两篇均已在开发中使用。这组结果衡量新写法下的判断能力，没有验证陌生论文上的整体效果。
