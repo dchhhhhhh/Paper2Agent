@@ -7,7 +7,9 @@ from pathlib import Path
 from .generate import (HERE, TASKS, BASE, PANELS, HISTORY, FRESH, DEVELOPMENT, PARENTS,
     ARMS, folder, code, programs, origin, run, read_json, save, digest, prior)
 from evidence.verifier_cycle.panels import inspect_source, quality, SEEDS, ROUNDING, CONTRADICTION
-from evidence.retained_checks.experiment import isolated, source_record
+from evidence.retained_checks.experiment import source_record
+from .record_guard import guarded_inspection
+from .worker import isolated
 
 RUN=HERE/"run"
 
@@ -18,7 +20,9 @@ def review(task,key,expected=None):
     if key in PANELS and not (HERE/"sealed.json").is_file():
         raise ValueError("Review after selection")
     path=code(task,key)
-    note={"sha256":digest(path),"imports":inspect_source(path.read_text(encoding="utf8"))}
+    text=path.read_text(encoding="utf8")
+    policy=guarded_inspection(text) if key in ARMS else dict(imports=inspect_source(text))
+    note={"sha256":digest(path),**policy}
     if read_json(path.parent/"freeze.json")["artifact_sha256"]!=note["sha256"]:
         raise ValueError("Generation mismatch")
     dest=path.parent/"review.json"
@@ -107,7 +111,11 @@ def panel(task,stage):
 
 def assignment(task,stage,key):
     source,cases=panel(task,stage)
-    return dict(program=source_record(approved(task,key)), models=source_record(source), cases=list(cases))
+    program=approved(task,key)
+    plan=dict(program=source_record(program),models=source_record(source),cases=list(cases))
+    if key in ARMS:
+        plan["policy"]=guarded_inspection(program.read_bytes())
+    return plan
 
 
 def location(root,task,stage,key):

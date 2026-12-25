@@ -67,7 +67,8 @@ def seal(root=RUN):
     if read_json(HERE/"commitment.json")!=commitment():
         raise ValueError("Initial commitment mismatch")
     return dict(inputs=digest(HERE/"commitment.json"),
-                code={f:digest(HERE/f) for f in ("experiment.py","results.py","generate.py")},
+                code={f:digest(HERE/f) for f in ("experiment.py","results.py","generate.py",
+                        "record_guard.py","worker.py","EXECUTION.md","INTERPRETATION.md")},
                 selection={t:select(t,root) for t in TASKS})
 
 
