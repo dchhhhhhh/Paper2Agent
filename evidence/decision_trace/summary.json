@@ -1,0 +1,1033 @@
+{
+  "sources": {
+    "verification_returns.py": "273b8a9889710250fcc7ead23fffc9d9c782b2057fcff5ea33cc284c611a03cb",
+    "verification_links.py": "636c839f6faecd7d3925d5f09f27094ff9b1b07af53fb1ab423b19ddad51eed8",
+    "verification_differences.py": "b1fdbae690e127277232681a935811211442289d25f2896868297de0e9aa1c08",
+    "evidence/decision_trace/run.py": "423ad03318e64659bdb35915d7cea7a598b516f7edd7731c0f539ced2189674c",
+    "evidence/decision_trace/links.py": "175ae63b31e83bc31bf261911ccee9631e2414e1f0643f612e52b2a491d543d9",
+    "evidence/decision_trace/summary.py": "b594a7c3ef69ba74daac607317dc8c8482882fa5b655bda98cb630430c353f5e",
+    "evidence/decision_trace/SCOPE.md": "14969291495be2037bbf3f9a15343bd544750388e5a54df21eba1ab2a11b72b4"
+  },
+  "measurements": {
+    "simvp": {
+      "coverage": {
+        "total": 7,
+        "changes": 0,
+        "events": 225,
+        "omitted": 0,
+        "errors": 0
+      },
+      "diagnostic": "b049af101bbffba8397426b751b5b21e5f43bab068c4e1a02cad64c081c82db7",
+      "pairs": {
+        "eq1": {
+          "control": "base",
+          "aligned": 29,
+          "only_left": 2,
+          "only_right": 1,
+          "signals": [
+            {
+              "function": "block_test",
+              "line": 1264,
+              "ordinal": 1,
+              "calls": [
+                2,
+                3
+              ],
+              "events": [
+                2,
+                1
+              ],
+              "kind": "cardinality",
+              "path": [
+                "groups",
+                1
+              ],
+              "before": 1,
+              "after": 2
+            },
+            {
+              "function": "block_test",
+              "line": 1264,
+              "ordinal": 2,
+              "calls": [
+                2,
+                3
+              ],
+              "events": [
+                4,
+                2
+              ],
+              "kind": "cardinality",
+              "path": [
+                "part"
+              ],
+              "before": 3,
+              "after": 1
+            },
+            {
+              "function": "decoder_frames",
+              "line": 2729,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                17,
+                15
+              ],
+              "kind": "cardinality",
+              "path": [
+                "watch"
+              ],
+              "before": 4,
+              "after": 3
+            },
+            {
+              "function": "bypass_test",
+              "line": 3189,
+              "ordinal": 2,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                24,
+                22
+              ],
+              "kind": "cardinality",
+              "path": [
+                "sources",
+                1
+              ],
+              "before": 1,
+              "after": 2
+            },
+            {
+              "function": "gradient_test",
+              "line": 3506,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                28,
+                26
+              ],
+              "kind": "cardinality",
+              "path": [
+                "ns"
+              ],
+              "before": 1,
+              "after": 2
+            }
+          ]
+        },
+        "eq2": {
+          "control": "base",
+          "aligned": 31,
+          "only_left": 0,
+          "only_right": 1,
+          "signals": [
+            {
+              "function": "survey",
+              "line": 986,
+              "ordinal": 1,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                5,
+                5
+              ],
+              "kind": "cardinality",
+              "path": [
+                "candidates"
+              ],
+              "before": 2,
+              "after": 9
+            },
+            {
+              "function": "survey",
+              "line": 986,
+              "ordinal": 1,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                5,
+                5
+              ],
+              "kind": "cardinality",
+              "path": [
+                "choices"
+              ],
+              "before": 2,
+              "after": 3
+            },
+            {
+              "function": "survey",
+              "line": 986,
+              "ordinal": 1,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                5,
+                5
+              ],
+              "kind": "refactor",
+              "path": [
+                "cut",
+                0,
+                "v"
+              ],
+              "before": [
+                1,
+                80,
+                4,
+                6
+              ],
+              "after": [
+                1,
+                4,
+                20,
+                4,
+                6
+              ],
+              "axes": [
+                1
+              ]
+            },
+            {
+              "function": "survey",
+              "line": 986,
+              "ordinal": 1,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                5,
+                5
+              ],
+              "kind": "refactor",
+              "path": [
+                "cut",
+                0,
+                "x"
+              ],
+              "before": [
+                1,
+                80,
+                4,
+                6
+              ],
+              "after": [
+                1,
+                4,
+                20,
+                4,
+                6
+              ],
+              "axes": [
+                1
+              ]
+            },
+            {
+              "function": "survey",
+              "line": 986,
+              "ordinal": 2,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                18,
+                19
+              ],
+              "kind": "cardinality",
+              "path": [
+                "candidates"
+              ],
+              "before": 2,
+              "after": 9
+            },
+            {
+              "function": "survey",
+              "line": 986,
+              "ordinal": 2,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                18,
+                19
+              ],
+              "kind": "cardinality",
+              "path": [
+                "choices"
+              ],
+              "before": 2,
+              "after": 3
+            },
+            {
+              "function": "survey",
+              "line": 986,
+              "ordinal": 2,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                18,
+                19
+              ],
+              "kind": "refactor",
+              "path": [
+                "cut",
+                0,
+                "v"
+              ],
+              "before": [
+                2,
+                80,
+                4,
+                6
+              ],
+              "after": [
+                2,
+                4,
+                20,
+                4,
+                6
+              ],
+              "axes": [
+                1
+              ]
+            },
+            {
+              "function": "survey",
+              "line": 986,
+              "ordinal": 2,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                18,
+                19
+              ],
+              "kind": "refactor",
+              "path": [
+                "cut",
+                0,
+                "x"
+              ],
+              "before": [
+                2,
+                80,
+                4,
+                6
+              ],
+              "after": [
+                2,
+                4,
+                20,
+                4,
+                6
+              ],
+              "axes": [
+                1
+              ]
+            },
+            {
+              "function": "restore_test",
+              "line": 2635,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                19,
+                20
+              ],
+              "kind": "refactor",
+              "path": [
+                "src",
+                0,
+                "v"
+              ],
+              "before": [
+                2,
+                80,
+                4,
+                6
+              ],
+              "after": [
+                2,
+                4,
+                20,
+                4,
+                6
+              ],
+              "axes": [
+                1
+              ]
+            },
+            {
+              "function": "restore_test",
+              "line": 2635,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                19,
+                20
+              ],
+              "kind": "refactor",
+              "path": [
+                "src",
+                0,
+                "x"
+              ],
+              "before": [
+                2,
+                80,
+                4,
+                6
+              ],
+              "after": [
+                2,
+                4,
+                20,
+                4,
+                6
+              ],
+              "axes": [
+                1
+              ]
+            },
+            {
+              "function": "temporal_ports",
+              "line": 3023,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                21,
+                22
+              ],
+              "kind": "cardinality",
+              "path": [
+                "bank"
+              ],
+              "before": 4,
+              "after": 1
+            },
+            {
+              "function": "temporal_ports",
+              "line": 3023,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                21,
+                22
+              ],
+              "kind": "cardinality",
+              "path": [
+                "ends",
+                1
+              ],
+              "before": 4,
+              "after": 1
+            },
+            {
+              "function": "temporal_ports",
+              "line": 3023,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                21,
+                22
+              ],
+              "kind": "cardinality",
+              "path": [
+                "targets"
+              ],
+              "before": 5,
+              "after": 2
+            },
+            {
+              "function": "spatial_skip_frames",
+              "line": 2975,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                23,
+                24
+              ],
+              "kind": "cardinality",
+              "path": [
+                "block"
+              ],
+              "before": 4,
+              "after": 1
+            },
+            {
+              "function": "bypass_test",
+              "line": 3189,
+              "ordinal": 2,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                24,
+                25
+              ],
+              "kind": "cardinality",
+              "path": [
+                "block"
+              ],
+              "before": 4,
+              "after": 1
+            },
+            {
+              "function": "bypass_test",
+              "line": 3189,
+              "ordinal": 2,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                24,
+                25
+              ],
+              "kind": "cardinality",
+              "path": [
+                "blocked"
+              ],
+              "before": 4,
+              "after": 1
+            },
+            {
+              "function": "reconstruction",
+              "line": 2908,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                27,
+                28
+              ],
+              "kind": "refactor",
+              "path": [
+                "sources",
+                0,
+                0,
+                "v"
+              ],
+              "before": [
+                1,
+                80,
+                4,
+                6
+              ],
+              "after": [
+                1,
+                4,
+                20,
+                4,
+                6
+              ],
+              "axes": [
+                1
+              ]
+            },
+            {
+              "function": "reconstruction",
+              "line": 2908,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                27,
+                28
+              ],
+              "kind": "refactor",
+              "path": [
+                "sources",
+                0,
+                0,
+                "x"
+              ],
+              "before": [
+                1,
+                80,
+                4,
+                6
+              ],
+              "after": [
+                1,
+                4,
+                20,
+                4,
+                6
+              ],
+              "axes": [
+                1
+              ]
+            }
+          ]
+        },
+        "m1": {
+          "control": "eq1",
+          "aligned": 29,
+          "only_left": 1,
+          "only_right": 8,
+          "signals": [
+            {
+              "function": "block_test",
+              "line": 1264,
+              "ordinal": 1,
+              "calls": [
+                3,
+                3
+              ],
+              "events": [
+                1,
+                2
+              ],
+              "kind": "cardinality",
+              "path": [
+                "groups",
+                1
+              ],
+              "before": 2,
+              "after": 1
+            },
+            {
+              "function": "block_test",
+              "line": 1264,
+              "ordinal": 2,
+              "calls": [
+                3,
+                3
+              ],
+              "events": [
+                2,
+                3
+              ],
+              "kind": "cardinality",
+              "path": [
+                "group"
+              ],
+              "before": 1,
+              "after": 2
+            },
+            {
+              "function": "block_test",
+              "line": 1264,
+              "ordinal": 2,
+              "calls": [
+                3,
+                3
+              ],
+              "events": [
+                2,
+                3
+              ],
+              "kind": "cardinality",
+              "path": [
+                "groups",
+                3
+              ],
+              "before": 1,
+              "after": 2
+            },
+            {
+              "function": "block_test",
+              "line": 1264,
+              "ordinal": 2,
+              "calls": [
+                3,
+                3
+              ],
+              "events": [
+                2,
+                3
+              ],
+              "kind": "cardinality",
+              "path": [
+                "part"
+              ],
+              "before": 1,
+              "after": 5
+            },
+            {
+              "function": "decoder_frames",
+              "line": 2729,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                15,
+                16
+              ],
+              "kind": "cardinality",
+              "path": [
+                "watch"
+              ],
+              "before": 3,
+              "after": 4
+            },
+            {
+              "function": "bypass_test",
+              "line": 3189,
+              "ordinal": 2,
+              "calls": [
+                2,
+                4
+              ],
+              "events": [
+                22,
+                22
+              ],
+              "kind": "cardinality",
+              "path": [
+                "levels",
+                3
+              ],
+              "before": 1,
+              "after": 2
+            },
+            {
+              "function": "bypass_test",
+              "line": 3189,
+              "ordinal": 2,
+              "calls": [
+                2,
+                4
+              ],
+              "events": [
+                22,
+                22
+              ],
+              "kind": "cardinality",
+              "path": [
+                "sources",
+                1
+              ],
+              "before": 2,
+              "after": 1
+            },
+            {
+              "function": "bypass_test",
+              "line": 3189,
+              "ordinal": 2,
+              "calls": [
+                2,
+                4
+              ],
+              "events": [
+                22,
+                22
+              ],
+              "kind": "cardinality",
+              "path": [
+                "targets"
+              ],
+              "before": 5,
+              "after": 6
+            },
+            {
+              "function": "reconstruction_edges",
+              "line": 2848,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                24,
+                24
+              ],
+              "kind": "cardinality",
+              "path": [
+                "group"
+              ],
+              "before": 1,
+              "after": 2
+            },
+            {
+              "function": "reconstruction_edges",
+              "line": 2848,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                24,
+                24
+              ],
+              "kind": "cardinality",
+              "path": [
+                "parents"
+              ],
+              "before": 1,
+              "after": 2
+            },
+            {
+              "function": "reconstruction",
+              "line": 2908,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                25,
+                25
+              ],
+              "kind": "cardinality",
+              "path": [
+                "ends",
+                3
+              ],
+              "before": 1,
+              "after": 2
+            },
+            {
+              "function": "gradient_test",
+              "line": 3506,
+              "ordinal": 1,
+              "calls": [
+                1,
+                2
+              ],
+              "events": [
+                26,
+                26
+              ],
+              "kind": "cardinality",
+              "path": [
+                "ns"
+              ],
+              "before": 2,
+              "after": 4
+            },
+            {
+              "function": "block_test",
+              "line": 1264,
+              "ordinal": 3,
+              "calls": [
+                3,
+                3
+              ],
+              "events": [
+                29,
+                29
+              ],
+              "kind": "cardinality",
+              "path": [
+                "group"
+              ],
+              "before": 1,
+              "after": 2
+            },
+            {
+              "function": "block_test",
+              "line": 1264,
+              "ordinal": 3,
+              "calls": [
+                3,
+                3
+              ],
+              "events": [
+                29,
+                29
+              ],
+              "kind": "cardinality",
+              "path": [
+                "groups",
+                3
+              ],
+              "before": 1,
+              "after": 2
+            },
+            {
+              "function": "block_test",
+              "line": 1264,
+              "ordinal": 3,
+              "calls": [
+                3,
+                3
+              ],
+              "events": [
+                29,
+                29
+              ],
+              "kind": "cardinality",
+              "path": [
+                "part"
+              ],
+              "before": 1,
+              "after": 5
+            }
+          ]
+        },
+        "m2": {
+          "control": "eq2",
+          "aligned": 32,
+          "only_left": 0,
+          "only_right": 0,
+          "signals": [
+            {
+              "function": "survey",
+              "line": 986,
+              "ordinal": 1,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                5,
+                5
+              ],
+              "kind": "cardinality",
+              "path": [
+                "choices"
+              ],
+              "before": 3,
+              "after": 9
+            },
+            {
+              "function": "survey",
+              "line": 986,
+              "ordinal": 2,
+              "calls": [
+                2,
+                2
+              ],
+              "events": [
+                19,
+                19
+              ],
+              "kind": "cardinality",
+              "path": [
+                "choices"
+              ],
+              "before": 3,
+              "after": 9
+            }
+          ]
+        },
+        "m3": {
+          "control": "eq2",
+          "aligned": 32,
+          "only_left": 0,
+          "only_right": 0,
+          "signals": [
+            {
+              "function": "packed_transport",
+              "line": 2059,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                14,
+                14
+              ],
+              "kind": "sign",
+              "path": [
+                "safe"
+              ],
+              "leading": 3,
+              "before": 1.0,
+              "after": -1.0,
+              "elements": 1920
+            },
+            {
+              "function": "packed_transport",
+              "line": 2059,
+              "ordinal": 1,
+              "calls": [
+                1,
+                1
+              ],
+              "events": [
+                14,
+                14
+              ],
+              "kind": "sign",
+              "path": [
+                "u"
+              ],
+              "leading": 3,
+              "before": 1.0,
+              "after": -1.0,
+              "elements": 1920
+            }
+          ]
+        },
+        "m4": {
+          "control": "base",
+          "aligned": 31,
+          "only_left": 0,
+          "only_right": 0,
+          "signals": []
+        }
+      }
+    },
+    "tdgnn": {
+      "coverage": {
+        "total": 7,
+        "changes": 0,
+        "events": 0,
+        "omitted": 0,
+        "errors": 0
+      },
+      "diagnostic": "cc0c4429c872f52bd3d10ce72d5c78fb5270125ecbcf3c42e11c740c339b8faf",
+      "backlinks": {
+        "rows": 7,
+        "changed": 0,
+        "reported": 63,
+        "linked": 63,
+        "ambiguous": 16,
+        "errors": 0,
+        "limited": 2
+      },
+      "fallback": "17cc35ada8d3ac404ce05df505d7df69c5e138c07286fd830a57e0dcc0d33bf2"
+    }
+  }
+}
