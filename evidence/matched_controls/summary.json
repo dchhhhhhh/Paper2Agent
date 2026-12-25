@@ -1,0 +1,445 @@
+{
+  "simvp": {
+    "candidate": "u1",
+    "development_pass": true,
+    "trials": {
+      "old": {
+        "ordinary": {
+          "qualified": false,
+          "hits": 4,
+          "paired": {
+            "m1": [
+              "spatial_skip"
+            ],
+            "m2": [
+              "branch_support"
+            ],
+            "m3": [
+              "branch_support"
+            ],
+            "m4": [
+              "parameter_vjp"
+            ]
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 2,
+              "passed": 1,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 4,
+              "passed": 0,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "failed",
+            "eq2": "failed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "failed",
+            "m4": "failed"
+          }
+        },
+        "details": {
+          "m1": {
+            "control": "eq1",
+            "control_status": "failed",
+            "case_status": "failed",
+            "canonical": [
+              "spatial_skip"
+            ],
+            "matched": [
+              "spatial_skip"
+            ],
+            "supported_by_both": [
+              "spatial_skip"
+            ],
+            "failed_on_correct_too": [],
+            "complete_parents": false,
+            "hit": false
+          },
+          "m2": {
+            "control": "eq2",
+            "control_status": "failed",
+            "case_status": "failed",
+            "canonical": [
+              "branch_support"
+            ],
+            "matched": [],
+            "supported_by_both": [],
+            "failed_on_correct_too": [
+              "branch_support"
+            ],
+            "complete_parents": false,
+            "hit": false
+          },
+          "m3": {
+            "control": "eq2",
+            "control_status": "failed",
+            "case_status": "failed",
+            "canonical": [
+              "branch_support"
+            ],
+            "matched": [],
+            "supported_by_both": [],
+            "failed_on_correct_too": [
+              "branch_support"
+            ],
+            "complete_parents": false,
+            "hit": false
+          },
+          "m4": {
+            "control": "base",
+            "control_status": "passed",
+            "case_status": "failed",
+            "canonical": [
+              "parameter_vjp"
+            ],
+            "matched": [
+              "parameter_vjp"
+            ],
+            "supported_by_both": [
+              "parameter_vjp"
+            ],
+            "failed_on_correct_too": [],
+            "complete_parents": true,
+            "hit": true
+          }
+        },
+        "dual_hits": 2,
+        "full_hits": 1,
+        "qualified": false,
+        "missing": {}
+      },
+      "u1": {
+        "ordinary": {
+          "qualified": false,
+          "hits": 3,
+          "paired": {
+            "m1": [
+              "spatial_skip"
+            ],
+            "m2": [
+              "branch_support"
+            ],
+            "m3": [],
+            "m4": [
+              "parameter_vjp"
+            ]
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 1,
+              "passed": 1,
+              "inconclusive": 1
+            },
+            "incorrect": {
+              "failed": 3,
+              "passed": 0,
+              "inconclusive": 1
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "failed",
+            "eq2": "inconclusive",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "inconclusive",
+            "m4": "failed"
+          }
+        },
+        "details": {
+          "m1": {
+            "control": "eq1",
+            "control_status": "failed",
+            "case_status": "failed",
+            "canonical": [
+              "spatial_skip"
+            ],
+            "matched": [
+              "spatial_skip"
+            ],
+            "supported_by_both": [
+              "spatial_skip"
+            ],
+            "failed_on_correct_too": [],
+            "complete_parents": false,
+            "hit": false
+          },
+          "m2": {
+            "control": "eq2",
+            "control_status": "inconclusive",
+            "case_status": "failed",
+            "canonical": [
+              "branch_support"
+            ],
+            "matched": [
+              "branch_support"
+            ],
+            "supported_by_both": [
+              "branch_support"
+            ],
+            "failed_on_correct_too": [],
+            "complete_parents": false,
+            "hit": false
+          },
+          "m3": {
+            "control": "eq2",
+            "control_status": "inconclusive",
+            "case_status": "inconclusive",
+            "canonical": [],
+            "matched": [],
+            "supported_by_both": [],
+            "failed_on_correct_too": [],
+            "complete_parents": false,
+            "hit": false
+          },
+          "m4": {
+            "control": "base",
+            "control_status": "passed",
+            "case_status": "failed",
+            "canonical": [
+              "parameter_vjp"
+            ],
+            "matched": [
+              "parameter_vjp"
+            ],
+            "supported_by_both": [
+              "parameter_vjp"
+            ],
+            "failed_on_correct_too": [],
+            "complete_parents": true,
+            "hit": true
+          }
+        },
+        "dual_hits": 3,
+        "full_hits": 1,
+        "qualified": false,
+        "missing": {}
+      }
+    },
+    "confirmation": {
+      "old": {
+        "rows": 7,
+        "changed_decisions": [],
+        "changed_details": []
+      },
+      "u1": {
+        "rows": 7,
+        "changed_decisions": [],
+        "changed_details": []
+      }
+    }
+  },
+  "tdgnn": {
+    "candidate": "old",
+    "development_pass": true,
+    "trials": {
+      "old": {
+        "ordinary": {
+          "qualified": true,
+          "hits": 4,
+          "paired": {
+            "m1": [
+              "normalization",
+              "shells",
+              "diffusion",
+              "propagation",
+              "aggregation",
+              "grad_h0",
+              "grad_theta"
+            ],
+            "m2": [
+              "normalization",
+              "shells",
+              "diffusion",
+              "propagation",
+              "aggregation",
+              "grad_h0",
+              "grad_theta"
+            ],
+            "m3": [
+              "normalization",
+              "shells",
+              "diffusion",
+              "propagation",
+              "aggregation",
+              "grad_h0",
+              "grad_theta"
+            ],
+            "m4": [
+              "grad_h0",
+              "grad_theta"
+            ]
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 4,
+              "passed": 0,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "failed",
+            "m4": "failed"
+          }
+        },
+        "details": {
+          "m1": {
+            "control": "eq1",
+            "control_status": "passed",
+            "case_status": "failed",
+            "canonical": [
+              "normalization",
+              "shells",
+              "diffusion",
+              "propagation",
+              "aggregation",
+              "grad_h0",
+              "grad_theta"
+            ],
+            "matched": [
+              "normalization",
+              "shells",
+              "diffusion",
+              "propagation",
+              "aggregation",
+              "grad_h0",
+              "grad_theta"
+            ],
+            "supported_by_both": [
+              "aggregation",
+              "diffusion",
+              "grad_h0",
+              "grad_theta",
+              "normalization",
+              "propagation",
+              "shells"
+            ],
+            "failed_on_correct_too": [],
+            "complete_parents": true,
+            "hit": true
+          },
+          "m2": {
+            "control": "eq2",
+            "control_status": "passed",
+            "case_status": "failed",
+            "canonical": [
+              "normalization",
+              "shells",
+              "diffusion",
+              "propagation",
+              "aggregation",
+              "grad_h0",
+              "grad_theta"
+            ],
+            "matched": [
+              "normalization",
+              "shells",
+              "diffusion",
+              "propagation",
+              "aggregation",
+              "grad_h0",
+              "grad_theta"
+            ],
+            "supported_by_both": [
+              "aggregation",
+              "diffusion",
+              "grad_h0",
+              "grad_theta",
+              "normalization",
+              "propagation",
+              "shells"
+            ],
+            "failed_on_correct_too": [],
+            "complete_parents": true,
+            "hit": true
+          },
+          "m3": {
+            "control": "eq2",
+            "control_status": "passed",
+            "case_status": "failed",
+            "canonical": [
+              "normalization",
+              "shells",
+              "diffusion",
+              "propagation",
+              "aggregation",
+              "grad_h0",
+              "grad_theta"
+            ],
+            "matched": [
+              "normalization",
+              "shells",
+              "diffusion",
+              "propagation",
+              "aggregation",
+              "grad_h0",
+              "grad_theta"
+            ],
+            "supported_by_both": [
+              "aggregation",
+              "diffusion",
+              "grad_h0",
+              "grad_theta",
+              "normalization",
+              "propagation",
+              "shells"
+            ],
+            "failed_on_correct_too": [],
+            "complete_parents": true,
+            "hit": true
+          },
+          "m4": {
+            "control": "base",
+            "control_status": "passed",
+            "case_status": "failed",
+            "canonical": [
+              "grad_h0",
+              "grad_theta"
+            ],
+            "matched": [
+              "grad_h0",
+              "grad_theta"
+            ],
+            "supported_by_both": [
+              "grad_h0",
+              "grad_theta"
+            ],
+            "failed_on_correct_too": [],
+            "complete_parents": true,
+            "hit": true
+          }
+        },
+        "dual_hits": 4,
+        "full_hits": 4,
+        "qualified": true,
+        "missing": {}
+      }
+    },
+    "confirmation": {
+      "old": {
+        "rows": 7,
+        "changed_decisions": [],
+        "changed_details": []
+      }
+    }
+  }
+}

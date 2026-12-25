@@ -17,6 +17,8 @@
 /evidence/auto_observation/** -text
 /evidence/retained_checks/** -text
 /matched_evidence.py -text
+/verification_returns.py -text
+/evidence/decision_trace/** -text
 /evidence/matched_controls/** -text
 /evidence/automatic_feedback/** -text
 /observation_feedback.py -text
