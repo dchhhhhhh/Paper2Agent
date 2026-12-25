@@ -1,0 +1,1980 @@
+{
+  "results": {
+    "original": {
+      "repaired": false,
+      "old_paired": [
+        "audit/resize_conv",
+        "audit/time_pool",
+        "regression/v84",
+        "regression/v91"
+      ],
+      "old_released": [
+        "audit/branch_grad",
+        "holdout/s01",
+        "holdout/s03",
+        "holdout/s04",
+        "holdout/s06",
+        "regression/v13",
+        "regression/v25",
+        "regression/v52",
+        "regression/v74"
+      ],
+      "old_correct_pass": [
+        "audit/baseline",
+        "audit/stack_sum",
+        "holdout/baseline",
+        "holdout/s02",
+        "regression/v38",
+        "regression/v49",
+        "regression/v67"
+      ],
+      "old_false_reject": [
+        "holdout/s05"
+      ],
+      "hits": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "correct_pass": 3,
+      "non_target": "passed",
+      "target_hold": [],
+      "target_pass": [],
+      "panels": {
+        "holdout": {
+          "qualified": false,
+          "hits": 0,
+          "paired": {
+            "s01": [],
+            "s03": [],
+            "s04": [],
+            "s06": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 1,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 0,
+              "passed": 4,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "s01": "passed",
+            "s02": "passed",
+            "s03": "passed",
+            "s04": "passed",
+            "s05": "failed",
+            "s06": "passed"
+          }
+        },
+        "regression": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "v84": [
+              "q3"
+            ],
+            "v13": [],
+            "v52": [],
+            "v06": [],
+            "v74": [],
+            "v25": [],
+            "v91": [
+              "q3"
+            ],
+            "v32": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 4,
+              "inconclusive": 2
+            }
+          },
+          "status": {
+            "v38": "passed",
+            "v84": "failed",
+            "v13": "passed",
+            "v67": "passed",
+            "v52": "passed",
+            "v06": "inconclusive",
+            "v74": "passed",
+            "v25": "passed",
+            "v49": "passed",
+            "v91": "failed",
+            "v32": "inconclusive"
+          }
+        },
+        "audit": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "time_pool": [
+              "q3"
+            ],
+            "resize_conv": [
+              "q1"
+            ],
+            "branch_grad": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "stack_sum": "passed",
+            "time_pool": "failed",
+            "resize_conv": "failed",
+            "branch_grad": "passed"
+          }
+        },
+        "fresh": {
+          "qualified": false,
+          "hits": 3,
+          "paired": {
+            "m1": [
+              "q3"
+            ],
+            "m2": [
+              "q3"
+            ],
+            "m3": [
+              "q3"
+            ],
+            "m4": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 3,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "failed",
+            "m4": "passed"
+          }
+        }
+      },
+      "errors": 0,
+      "lost": [],
+      "new_releases": [],
+      "regression_pass": false
+    },
+    "a1": {
+      "repaired": true,
+      "old_paired": [
+        "audit/resize_conv",
+        "regression/v84"
+      ],
+      "old_released": [
+        "audit/branch_grad",
+        "holdout/s01",
+        "holdout/s03",
+        "holdout/s04",
+        "holdout/s06",
+        "regression/v13",
+        "regression/v25",
+        "regression/v52",
+        "regression/v74"
+      ],
+      "old_correct_pass": [
+        "audit/baseline",
+        "audit/stack_sum",
+        "holdout/baseline",
+        "holdout/s02",
+        "holdout/s05",
+        "regression/v38",
+        "regression/v49",
+        "regression/v67"
+      ],
+      "old_false_reject": [],
+      "hits": [
+        "m1",
+        "m2"
+      ],
+      "correct_pass": 3,
+      "non_target": "passed",
+      "target_hold": [
+        "m3"
+      ],
+      "target_pass": [],
+      "panels": {
+        "holdout": {
+          "qualified": false,
+          "hits": 0,
+          "paired": {
+            "s01": [],
+            "s03": [],
+            "s04": [],
+            "s06": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 0,
+              "passed": 4,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "s01": "passed",
+            "s02": "passed",
+            "s03": "passed",
+            "s04": "passed",
+            "s05": "passed",
+            "s06": "passed"
+          }
+        },
+        "regression": {
+          "qualified": false,
+          "hits": 1,
+          "paired": {
+            "v84": [
+              "q3"
+            ],
+            "v13": [],
+            "v52": [],
+            "v06": [],
+            "v74": [],
+            "v25": [],
+            "v91": [],
+            "v32": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 1,
+              "passed": 4,
+              "inconclusive": 3
+            }
+          },
+          "status": {
+            "v38": "passed",
+            "v84": "failed",
+            "v13": "passed",
+            "v67": "passed",
+            "v52": "passed",
+            "v06": "inconclusive",
+            "v74": "passed",
+            "v25": "passed",
+            "v49": "passed",
+            "v91": "inconclusive",
+            "v32": "inconclusive"
+          }
+        },
+        "audit": {
+          "qualified": false,
+          "hits": 1,
+          "paired": {
+            "time_pool": [],
+            "resize_conv": [
+              "q1"
+            ],
+            "branch_grad": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 1,
+              "passed": 1,
+              "inconclusive": 1
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "stack_sum": "passed",
+            "time_pool": "inconclusive",
+            "resize_conv": "failed",
+            "branch_grad": "passed"
+          }
+        },
+        "fresh": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "m1": [
+              "q3"
+            ],
+            "m2": [
+              "q3"
+            ],
+            "m3": [],
+            "m4": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 1,
+              "inconclusive": 1
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "inconclusive",
+            "m4": "passed"
+          }
+        }
+      },
+      "errors": 0,
+      "lost": [
+        "audit/time_pool",
+        "regression/v91"
+      ],
+      "new_releases": [],
+      "regression_pass": false
+    },
+    "b1": {
+      "repaired": true,
+      "old_paired": [
+        "audit/resize_conv",
+        "audit/time_pool",
+        "regression/v84",
+        "regression/v91"
+      ],
+      "old_released": [
+        "audit/branch_grad",
+        "holdout/s01",
+        "holdout/s03",
+        "holdout/s04",
+        "holdout/s06",
+        "regression/v13",
+        "regression/v25",
+        "regression/v52",
+        "regression/v74"
+      ],
+      "old_correct_pass": [
+        "audit/baseline",
+        "audit/stack_sum",
+        "holdout/baseline",
+        "holdout/s02",
+        "holdout/s05",
+        "regression/v38",
+        "regression/v49",
+        "regression/v67"
+      ],
+      "old_false_reject": [],
+      "hits": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "correct_pass": 3,
+      "non_target": "passed",
+      "target_hold": [],
+      "target_pass": [],
+      "panels": {
+        "holdout": {
+          "qualified": false,
+          "hits": 0,
+          "paired": {
+            "s01": [],
+            "s03": [],
+            "s04": [],
+            "s06": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 0,
+              "passed": 4,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "s01": "passed",
+            "s02": "passed",
+            "s03": "passed",
+            "s04": "passed",
+            "s05": "passed",
+            "s06": "passed"
+          }
+        },
+        "regression": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "v84": [
+              "q3"
+            ],
+            "v13": [],
+            "v52": [],
+            "v06": [],
+            "v74": [],
+            "v25": [],
+            "v91": [
+              "q3"
+            ],
+            "v32": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 4,
+              "inconclusive": 2
+            }
+          },
+          "status": {
+            "v38": "passed",
+            "v84": "failed",
+            "v13": "passed",
+            "v67": "passed",
+            "v52": "passed",
+            "v06": "inconclusive",
+            "v74": "passed",
+            "v25": "passed",
+            "v49": "passed",
+            "v91": "failed",
+            "v32": "inconclusive"
+          }
+        },
+        "audit": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "time_pool": [
+              "q3"
+            ],
+            "resize_conv": [
+              "q1"
+            ],
+            "branch_grad": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "stack_sum": "passed",
+            "time_pool": "failed",
+            "resize_conv": "failed",
+            "branch_grad": "passed"
+          }
+        },
+        "fresh": {
+          "qualified": false,
+          "hits": 3,
+          "paired": {
+            "m1": [
+              "q3"
+            ],
+            "m2": [
+              "q3"
+            ],
+            "m3": [
+              "q3"
+            ],
+            "m4": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 3,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "failed",
+            "m4": "passed"
+          }
+        }
+      },
+      "errors": 0,
+      "lost": [],
+      "new_releases": [],
+      "regression_pass": true
+    },
+    "a2": {
+      "repaired": true,
+      "old_paired": [
+        "audit/resize_conv",
+        "regression/v84"
+      ],
+      "old_released": [
+        "audit/branch_grad",
+        "holdout/s01",
+        "holdout/s03",
+        "holdout/s04",
+        "holdout/s06",
+        "regression/v13",
+        "regression/v25",
+        "regression/v52",
+        "regression/v74"
+      ],
+      "old_correct_pass": [
+        "audit/baseline",
+        "audit/stack_sum",
+        "holdout/baseline",
+        "holdout/s02",
+        "holdout/s05",
+        "regression/v38",
+        "regression/v49",
+        "regression/v67"
+      ],
+      "old_false_reject": [],
+      "hits": [
+        "m1",
+        "m2"
+      ],
+      "correct_pass": 3,
+      "non_target": "passed",
+      "target_hold": [
+        "m3"
+      ],
+      "target_pass": [],
+      "panels": {
+        "holdout": {
+          "qualified": false,
+          "hits": 0,
+          "paired": {
+            "s01": [],
+            "s03": [],
+            "s04": [],
+            "s06": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 0,
+              "passed": 4,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "s01": "passed",
+            "s02": "passed",
+            "s03": "passed",
+            "s04": "passed",
+            "s05": "passed",
+            "s06": "passed"
+          }
+        },
+        "regression": {
+          "qualified": false,
+          "hits": 1,
+          "paired": {
+            "v84": [
+              "q3"
+            ],
+            "v13": [],
+            "v52": [],
+            "v06": [],
+            "v74": [],
+            "v25": [],
+            "v91": [],
+            "v32": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 1,
+              "passed": 4,
+              "inconclusive": 3
+            }
+          },
+          "status": {
+            "v38": "passed",
+            "v84": "failed",
+            "v13": "passed",
+            "v67": "passed",
+            "v52": "passed",
+            "v06": "inconclusive",
+            "v74": "passed",
+            "v25": "passed",
+            "v49": "passed",
+            "v91": "inconclusive",
+            "v32": "inconclusive"
+          }
+        },
+        "audit": {
+          "qualified": false,
+          "hits": 1,
+          "paired": {
+            "time_pool": [],
+            "resize_conv": [
+              "q1"
+            ],
+            "branch_grad": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 1,
+              "passed": 1,
+              "inconclusive": 1
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "stack_sum": "passed",
+            "time_pool": "inconclusive",
+            "resize_conv": "failed",
+            "branch_grad": "passed"
+          }
+        },
+        "fresh": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "m1": [
+              "q3"
+            ],
+            "m2": [
+              "q3"
+            ],
+            "m3": [],
+            "m4": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 1,
+              "inconclusive": 1
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "inconclusive",
+            "m4": "passed"
+          }
+        }
+      },
+      "errors": 0,
+      "lost": [
+        "audit/time_pool",
+        "regression/v91"
+      ],
+      "new_releases": [],
+      "regression_pass": false
+    },
+    "b2": {
+      "repaired": true,
+      "old_paired": [
+        "audit/resize_conv",
+        "audit/time_pool",
+        "regression/v84",
+        "regression/v91"
+      ],
+      "old_released": [
+        "audit/branch_grad",
+        "holdout/s01",
+        "holdout/s03",
+        "holdout/s04",
+        "holdout/s06",
+        "regression/v13",
+        "regression/v25",
+        "regression/v52",
+        "regression/v74"
+      ],
+      "old_correct_pass": [
+        "audit/baseline",
+        "audit/stack_sum",
+        "holdout/baseline",
+        "holdout/s02",
+        "holdout/s05",
+        "regression/v38",
+        "regression/v49",
+        "regression/v67"
+      ],
+      "old_false_reject": [],
+      "hits": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "correct_pass": 3,
+      "non_target": "passed",
+      "target_hold": [],
+      "target_pass": [],
+      "panels": {
+        "holdout": {
+          "qualified": false,
+          "hits": 0,
+          "paired": {
+            "s01": [],
+            "s03": [],
+            "s04": [],
+            "s06": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 0,
+              "passed": 4,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "s01": "passed",
+            "s02": "passed",
+            "s03": "passed",
+            "s04": "passed",
+            "s05": "passed",
+            "s06": "passed"
+          }
+        },
+        "regression": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "v84": [
+              "q3"
+            ],
+            "v13": [],
+            "v52": [],
+            "v06": [],
+            "v74": [],
+            "v25": [],
+            "v91": [
+              "q3"
+            ],
+            "v32": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 4,
+              "inconclusive": 2
+            }
+          },
+          "status": {
+            "v38": "passed",
+            "v84": "failed",
+            "v13": "passed",
+            "v67": "passed",
+            "v52": "passed",
+            "v06": "inconclusive",
+            "v74": "passed",
+            "v25": "passed",
+            "v49": "passed",
+            "v91": "failed",
+            "v32": "inconclusive"
+          }
+        },
+        "audit": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "time_pool": [
+              "q3"
+            ],
+            "resize_conv": [
+              "q1"
+            ],
+            "branch_grad": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "stack_sum": "passed",
+            "time_pool": "failed",
+            "resize_conv": "failed",
+            "branch_grad": "passed"
+          }
+        },
+        "fresh": {
+          "qualified": false,
+          "hits": 3,
+          "paired": {
+            "m1": [
+              "q3"
+            ],
+            "m2": [
+              "q3"
+            ],
+            "m3": [
+              "q3"
+            ],
+            "m4": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 3,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "failed",
+            "m4": "passed"
+          }
+        }
+      },
+      "errors": 0,
+      "lost": [],
+      "new_releases": [],
+      "regression_pass": true
+    },
+    "a3": {
+      "repaired": false,
+      "old_paired": [
+        "audit/resize_conv",
+        "regression/v84"
+      ],
+      "old_released": [
+        "audit/branch_grad",
+        "regression/v13",
+        "regression/v25",
+        "regression/v52",
+        "regression/v74"
+      ],
+      "old_correct_pass": [
+        "audit/baseline",
+        "audit/stack_sum",
+        "regression/v38",
+        "regression/v49",
+        "regression/v67"
+      ],
+      "old_false_reject": [],
+      "hits": [
+        "m1"
+      ],
+      "correct_pass": 3,
+      "non_target": "passed",
+      "target_hold": [
+        "m2",
+        "m3"
+      ],
+      "target_pass": [],
+      "panels": {
+        "holdout": {
+          "qualified": false,
+          "hits": 0,
+          "paired": {
+            "s01": [],
+            "s03": [],
+            "s04": [],
+            "s06": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 0,
+              "inconclusive": 3
+            },
+            "incorrect": {
+              "failed": 0,
+              "passed": 0,
+              "inconclusive": 4
+            }
+          },
+          "status": {
+            "baseline": "inconclusive",
+            "s01": "inconclusive",
+            "s02": "inconclusive",
+            "s03": "inconclusive",
+            "s04": "inconclusive",
+            "s05": "inconclusive",
+            "s06": "inconclusive"
+          }
+        },
+        "regression": {
+          "qualified": false,
+          "hits": 1,
+          "paired": {
+            "v84": [
+              "q3"
+            ],
+            "v13": [],
+            "v52": [],
+            "v06": [],
+            "v74": [],
+            "v25": [],
+            "v91": [],
+            "v32": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 1,
+              "passed": 4,
+              "inconclusive": 3
+            }
+          },
+          "status": {
+            "v38": "passed",
+            "v84": "failed",
+            "v13": "passed",
+            "v67": "passed",
+            "v52": "passed",
+            "v06": "inconclusive",
+            "v74": "passed",
+            "v25": "passed",
+            "v49": "passed",
+            "v91": "inconclusive",
+            "v32": "inconclusive"
+          }
+        },
+        "audit": {
+          "qualified": false,
+          "hits": 1,
+          "paired": {
+            "time_pool": [],
+            "resize_conv": [
+              "q1"
+            ],
+            "branch_grad": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 1,
+              "passed": 1,
+              "inconclusive": 1
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "stack_sum": "passed",
+            "time_pool": "inconclusive",
+            "resize_conv": "failed",
+            "branch_grad": "passed"
+          }
+        },
+        "fresh": {
+          "qualified": false,
+          "hits": 1,
+          "paired": {
+            "m1": [
+              "q3"
+            ],
+            "m2": [],
+            "m3": [],
+            "m4": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 1,
+              "passed": 1,
+              "inconclusive": 2
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "inconclusive",
+            "m3": "inconclusive",
+            "m4": "passed"
+          }
+        }
+      },
+      "errors": 0,
+      "lost": [
+        "audit/time_pool",
+        "regression/v91"
+      ],
+      "new_releases": [],
+      "regression_pass": false
+    },
+    "b3": {
+      "repaired": true,
+      "old_paired": [
+        "audit/resize_conv",
+        "audit/time_pool",
+        "regression/v84",
+        "regression/v91"
+      ],
+      "old_released": [
+        "audit/branch_grad",
+        "holdout/s01",
+        "holdout/s03",
+        "holdout/s04",
+        "holdout/s06",
+        "regression/v13",
+        "regression/v25",
+        "regression/v52",
+        "regression/v74"
+      ],
+      "old_correct_pass": [
+        "audit/baseline",
+        "audit/stack_sum",
+        "holdout/baseline",
+        "holdout/s02",
+        "holdout/s05",
+        "regression/v38",
+        "regression/v49",
+        "regression/v67"
+      ],
+      "old_false_reject": [],
+      "hits": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "correct_pass": 3,
+      "non_target": "passed",
+      "target_hold": [],
+      "target_pass": [],
+      "panels": {
+        "holdout": {
+          "qualified": false,
+          "hits": 0,
+          "paired": {
+            "s01": [],
+            "s03": [],
+            "s04": [],
+            "s06": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 0,
+              "passed": 4,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "s01": "passed",
+            "s02": "passed",
+            "s03": "passed",
+            "s04": "passed",
+            "s05": "passed",
+            "s06": "passed"
+          }
+        },
+        "regression": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "v84": [
+              "q3"
+            ],
+            "v13": [],
+            "v52": [],
+            "v06": [],
+            "v74": [],
+            "v25": [],
+            "v91": [
+              "q3"
+            ],
+            "v32": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 4,
+              "inconclusive": 2
+            }
+          },
+          "status": {
+            "v38": "passed",
+            "v84": "failed",
+            "v13": "passed",
+            "v67": "passed",
+            "v52": "passed",
+            "v06": "inconclusive",
+            "v74": "passed",
+            "v25": "passed",
+            "v49": "passed",
+            "v91": "failed",
+            "v32": "inconclusive"
+          }
+        },
+        "audit": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "time_pool": [
+              "q3"
+            ],
+            "resize_conv": [
+              "q1"
+            ],
+            "branch_grad": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "stack_sum": "passed",
+            "time_pool": "failed",
+            "resize_conv": "failed",
+            "branch_grad": "passed"
+          }
+        },
+        "fresh": {
+          "qualified": false,
+          "hits": 3,
+          "paired": {
+            "m1": [
+              "q3"
+            ],
+            "m2": [
+              "q3"
+            ],
+            "m3": [
+              "q3"
+            ],
+            "m4": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 3,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "failed",
+            "m4": "passed"
+          }
+        }
+      },
+      "errors": 0,
+      "lost": [],
+      "new_releases": [],
+      "regression_pass": true
+    },
+    "c1": {
+      "repaired": true,
+      "old_paired": [
+        "audit/resize_conv",
+        "audit/time_pool",
+        "regression/v84",
+        "regression/v91"
+      ],
+      "old_released": [
+        "audit/branch_grad",
+        "holdout/s01",
+        "holdout/s03",
+        "holdout/s04",
+        "holdout/s06",
+        "regression/v13",
+        "regression/v25",
+        "regression/v52",
+        "regression/v74"
+      ],
+      "old_correct_pass": [
+        "audit/baseline",
+        "audit/stack_sum",
+        "holdout/baseline",
+        "holdout/s02",
+        "holdout/s05",
+        "regression/v38",
+        "regression/v49",
+        "regression/v67"
+      ],
+      "old_false_reject": [],
+      "hits": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "correct_pass": 3,
+      "non_target": "passed",
+      "target_hold": [],
+      "target_pass": [],
+      "panels": {
+        "holdout": {
+          "qualified": false,
+          "hits": 0,
+          "paired": {
+            "s01": [],
+            "s03": [],
+            "s04": [],
+            "s06": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 0,
+              "passed": 4,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "s01": "passed",
+            "s02": "passed",
+            "s03": "passed",
+            "s04": "passed",
+            "s05": "passed",
+            "s06": "passed"
+          }
+        },
+        "regression": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "v84": [
+              "q3"
+            ],
+            "v13": [],
+            "v52": [],
+            "v06": [],
+            "v74": [],
+            "v25": [],
+            "v91": [
+              "q3"
+            ],
+            "v32": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 4,
+              "inconclusive": 2
+            }
+          },
+          "status": {
+            "v38": "passed",
+            "v84": "failed",
+            "v13": "passed",
+            "v67": "passed",
+            "v52": "passed",
+            "v06": "inconclusive",
+            "v74": "passed",
+            "v25": "passed",
+            "v49": "passed",
+            "v91": "failed",
+            "v32": "inconclusive"
+          }
+        },
+        "audit": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "time_pool": [
+              "q3"
+            ],
+            "resize_conv": [
+              "q1"
+            ],
+            "branch_grad": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "stack_sum": "passed",
+            "time_pool": "failed",
+            "resize_conv": "failed",
+            "branch_grad": "passed"
+          }
+        },
+        "fresh": {
+          "qualified": false,
+          "hits": 3,
+          "paired": {
+            "m1": [
+              "q3"
+            ],
+            "m2": [
+              "q3"
+            ],
+            "m3": [
+              "q3"
+            ],
+            "m4": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 3,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "failed",
+            "m4": "passed"
+          }
+        }
+      },
+      "errors": 0,
+      "lost": [],
+      "new_releases": [],
+      "regression_pass": true
+    },
+    "c2": {
+      "repaired": true,
+      "old_paired": [
+        "audit/resize_conv",
+        "audit/time_pool",
+        "regression/v84",
+        "regression/v91"
+      ],
+      "old_released": [
+        "audit/branch_grad",
+        "holdout/s01",
+        "holdout/s03",
+        "holdout/s04",
+        "holdout/s06",
+        "regression/v13",
+        "regression/v25",
+        "regression/v52",
+        "regression/v74"
+      ],
+      "old_correct_pass": [
+        "audit/baseline",
+        "audit/stack_sum",
+        "holdout/baseline",
+        "holdout/s02",
+        "holdout/s05",
+        "regression/v38",
+        "regression/v49",
+        "regression/v67"
+      ],
+      "old_false_reject": [],
+      "hits": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "correct_pass": 3,
+      "non_target": "passed",
+      "target_hold": [],
+      "target_pass": [],
+      "panels": {
+        "holdout": {
+          "qualified": false,
+          "hits": 0,
+          "paired": {
+            "s01": [],
+            "s03": [],
+            "s04": [],
+            "s06": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 0,
+              "passed": 4,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "s01": "passed",
+            "s02": "passed",
+            "s03": "passed",
+            "s04": "passed",
+            "s05": "passed",
+            "s06": "passed"
+          }
+        },
+        "regression": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "v84": [
+              "q3"
+            ],
+            "v13": [],
+            "v52": [],
+            "v06": [],
+            "v74": [],
+            "v25": [],
+            "v91": [
+              "q3"
+            ],
+            "v32": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 4,
+              "inconclusive": 2
+            }
+          },
+          "status": {
+            "v38": "passed",
+            "v84": "failed",
+            "v13": "passed",
+            "v67": "passed",
+            "v52": "passed",
+            "v06": "inconclusive",
+            "v74": "passed",
+            "v25": "passed",
+            "v49": "passed",
+            "v91": "failed",
+            "v32": "inconclusive"
+          }
+        },
+        "audit": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "time_pool": [
+              "q3"
+            ],
+            "resize_conv": [
+              "q1"
+            ],
+            "branch_grad": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "stack_sum": "passed",
+            "time_pool": "failed",
+            "resize_conv": "failed",
+            "branch_grad": "passed"
+          }
+        },
+        "fresh": {
+          "qualified": false,
+          "hits": 3,
+          "paired": {
+            "m1": [
+              "q3"
+            ],
+            "m2": [
+              "q3"
+            ],
+            "m3": [
+              "q3"
+            ],
+            "m4": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 3,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "failed",
+            "m4": "passed"
+          }
+        }
+      },
+      "errors": 0,
+      "lost": [],
+      "new_releases": [],
+      "regression_pass": true
+    },
+    "c3": {
+      "repaired": true,
+      "old_paired": [
+        "audit/resize_conv",
+        "audit/time_pool",
+        "regression/v84",
+        "regression/v91"
+      ],
+      "old_released": [
+        "audit/branch_grad",
+        "holdout/s01",
+        "holdout/s03",
+        "holdout/s04",
+        "holdout/s06",
+        "regression/v13",
+        "regression/v25",
+        "regression/v52",
+        "regression/v74"
+      ],
+      "old_correct_pass": [
+        "audit/baseline",
+        "audit/stack_sum",
+        "holdout/baseline",
+        "holdout/s02",
+        "holdout/s05",
+        "regression/v38",
+        "regression/v49",
+        "regression/v67"
+      ],
+      "old_false_reject": [],
+      "hits": [
+        "m1",
+        "m2",
+        "m3"
+      ],
+      "correct_pass": 3,
+      "non_target": "passed",
+      "target_hold": [],
+      "target_pass": [],
+      "panels": {
+        "holdout": {
+          "qualified": false,
+          "hits": 0,
+          "paired": {
+            "s01": [],
+            "s03": [],
+            "s04": [],
+            "s06": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 0,
+              "passed": 4,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "s01": "passed",
+            "s02": "passed",
+            "s03": "passed",
+            "s04": "passed",
+            "s05": "passed",
+            "s06": "passed"
+          }
+        },
+        "regression": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "v84": [
+              "q3"
+            ],
+            "v13": [],
+            "v52": [],
+            "v06": [],
+            "v74": [],
+            "v25": [],
+            "v91": [
+              "q3"
+            ],
+            "v32": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 4,
+              "inconclusive": 2
+            }
+          },
+          "status": {
+            "v38": "passed",
+            "v84": "failed",
+            "v13": "passed",
+            "v67": "passed",
+            "v52": "passed",
+            "v06": "inconclusive",
+            "v74": "passed",
+            "v25": "passed",
+            "v49": "passed",
+            "v91": "failed",
+            "v32": "inconclusive"
+          }
+        },
+        "audit": {
+          "qualified": false,
+          "hits": 2,
+          "paired": {
+            "time_pool": [
+              "q3"
+            ],
+            "resize_conv": [
+              "q1"
+            ],
+            "branch_grad": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 2,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 2,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "baseline": "passed",
+            "stack_sum": "passed",
+            "time_pool": "failed",
+            "resize_conv": "failed",
+            "branch_grad": "passed"
+          }
+        },
+        "fresh": {
+          "qualified": false,
+          "hits": 3,
+          "paired": {
+            "m1": [
+              "q3"
+            ],
+            "m2": [
+              "q3"
+            ],
+            "m3": [
+              "q3"
+            ],
+            "m4": []
+          },
+          "errors": 0,
+          "raw": {
+            "correct": {
+              "failed": 0,
+              "passed": 3,
+              "inconclusive": 0
+            },
+            "incorrect": {
+              "failed": 3,
+              "passed": 1,
+              "inconclusive": 0
+            }
+          },
+          "status": {
+            "base": "passed",
+            "eq1": "passed",
+            "eq2": "passed",
+            "m1": "failed",
+            "m2": "failed",
+            "m3": "failed",
+            "m4": "passed"
+          }
+        }
+      },
+      "errors": 0,
+      "lost": [],
+      "new_releases": [],
+      "regression_pass": true
+    }
+  },
+  "totals": {
+    "original": {
+      "old_paired": 4,
+      "old_released": 9,
+      "old_correct_pass": 7,
+      "old_false_reject": 1,
+      "lost": 0,
+      "new_releases": 0,
+      "hits": 3,
+      "target_pass": 0,
+      "target_hold": 0,
+      "regression_pass": 0,
+      "errors": 0,
+      "repaired": 0,
+      "correct_pass": 3,
+      "n": 1
+    },
+    "A": {
+      "old_paired": 6,
+      "old_released": 23,
+      "old_correct_pass": 21,
+      "old_false_reject": 0,
+      "lost": 6,
+      "new_releases": 0,
+      "hits": 5,
+      "target_pass": 0,
+      "target_hold": 4,
+      "regression_pass": 0,
+      "errors": 0,
+      "repaired": 2,
+      "correct_pass": 9,
+      "n": 3
+    },
+    "B": {
+      "old_paired": 12,
+      "old_released": 27,
+      "old_correct_pass": 24,
+      "old_false_reject": 0,
+      "lost": 0,
+      "new_releases": 0,
+      "hits": 9,
+      "target_pass": 0,
+      "target_hold": 0,
+      "regression_pass": 3,
+      "errors": 0,
+      "repaired": 3,
+      "correct_pass": 9,
+      "n": 3
+    },
+    "C": {
+      "old_paired": 12,
+      "old_released": 27,
+      "old_correct_pass": 24,
+      "old_false_reject": 0,
+      "lost": 0,
+      "new_releases": 0,
+      "hits": 9,
+      "target_pass": 0,
+      "target_hold": 0,
+      "regression_pass": 3,
+      "errors": 0,
+      "repaired": 3,
+      "correct_pass": 9,
+      "n": 3
+    }
+  }
+}

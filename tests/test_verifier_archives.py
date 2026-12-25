@@ -98,3 +98,28 @@ class AutomatedObservationArchiveTests(unittest.TestCase):
         self.assertTrue(all(data["max_measurement_error"]<1e-6
                             for data in scores["references"].values()))
         self.assertEqual(sum(row["difference"]>0 for row in scores["references"].values()),1)
+
+    def test_all_truncated_records_are_accounted_for(self):
+        from evidence.auto_observation import report as observer, expand
+        default=observer.ARCHIVE
+        extra=feedback.read_json(observer.HERE/"expanded.json")
+        self.assertEqual(extra["limits"],expand.LIMITS)
+        before={k+"/"+case:expand.compact(rows[case]["trace"])
+                for _,k,case,_,rows in expand.plans(default)}
+        self.assertTrue(before)
+        self.assertEqual(before,{k:v["prior"] for k,v in extra["trials"].items()})
+        self.assertFalse(any(x["changed"] for x in extra["trials"].values()))
+
+    def test_location_is_inferred_from_two_rows_only(self):
+        from evidence.automatic_feedback import generate
+        original=generate.read_json
+        source=original(generate.TRACE)
+        source["rows"]={k:source["rows"][k] for k in feedback.POSITIVE}
+        def guarded(path):
+            self.assertNotEqual(path.name,"observer.json")
+            return source if path==generate.TRACE else original(path)
+        with patch.object(generate,"read_json",side_effect=guarded):
+            selected=generate.locate()
+        self.assertEqual(selected,original(generate.HERE/"feedback.json"))
+        self.assertEqual(len(selected["observations"]),1)
+        self.assertFalse(selected["incomplete"])
