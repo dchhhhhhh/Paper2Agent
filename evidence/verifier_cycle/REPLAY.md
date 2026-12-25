@@ -30,6 +30,14 @@ python -B -X utf8 -m evidence.verifier_cycle.diagnostics
 
 ## 重新执行程序
 
+已在同一台机器上复跑全部本轮程序。SimVP 283 次、TDGNN-w 189 次，合计 472 次。重新生成的 66 份原始结果文件与原文件逐字节一致。新旧程序的各项判定、测量文字与数值均相同。两个任务各三组样本自检也分别与归档一致。参见[比较记录](repetition.json)。本次使用全量重放命令。
+
+```powershell
+python -B -X utf8 -m evidence.verifier_cycle.replay --all-programs --out ../cycle-all-repeat --jobs 3
+```
+
+重放执行已固定的验证程序，没有重新请求模型生成程序。测量可重复不代表换一份生成代码也能通过，三次生成的表现应另看[主实验](README.md)。
+
 运行会执行仓库中已经审查过的生成代码。请先核对来源并使用合适的隔离环境。代码过滤和进程隔离都有局限。每条命令选择不同的空闲路径，避免覆盖上次实验。资源紧张时可将 `--jobs` 调低。
 
 ```powershell

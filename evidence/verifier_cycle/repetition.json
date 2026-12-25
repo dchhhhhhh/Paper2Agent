@@ -1,0 +1,18 @@
+{
+  "recorded_calls": 26,
+  "all_programs": true,
+  "observations": 472,
+  "by_task": {
+    "simvp": {
+      "observations": 283,
+      "witness_panels": 3
+    },
+    "tdgnn": {
+      "observations": 189,
+      "witness_panels": 3
+    }
+  },
+  "differences": [],
+  "detail_differences": [],
+  "witness_differences": []
+}
