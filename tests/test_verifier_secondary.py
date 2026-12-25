@@ -3,6 +3,9 @@ import itertools
 import unittest
 from evidence.reference_scope import audit, measure
 from evidence.verifier_cycle.consensus import vote, score, decide
+from evidence.verifier_cycle.report import aggregate
+from evidence.verifier_cycle.localization import get_check
+from evidence.auto_scope.measure import combine
 
 
 class ScopeTests(unittest.TestCase):
@@ -27,6 +30,27 @@ class ScopeTests(unittest.TestCase):
 
 
 class ConsensusTests(unittest.TestCase):
+    def test_disjoint_questions_require_all_clear_for_a_pass(self):
+        cases=dict(a={"label":"correct"},b={"label":"incorrect"})
+        data={"p1":dict(status=dict(a="passed",b="failed"),paired=dict(b=["q1"])),
+              "p2":dict(status=dict(a="inconclusive",b="passed"),paired=dict(b=[]))}
+        scores=combine(data,cases)
+        self.assertEqual(scores["status"],{"a":"inconclusive","b":"failed"})
+        self.assertEqual(scores["hits"],1)
+        self.assertEqual(scores["paired"]["b"],["p1"])
+
+    def test_stable_hits_and_full_control_are_different(self):
+        cases=dict(a={"label":"correct"},b={"label":"incorrect"})
+        data=[dict(status=dict(a=s,b="failed"),paired=dict(b=["q1"]),hits=1,errors=0)
+              for s in ("passed","inconclusive","passed")]
+        scores=aggregate(cases,data)
+        self.assertEqual((scores["stable_hits"],scores["hits"],scores["with_passing_parent"]),(1,3,2))
+        self.assertEqual((scores["accepted"],scores["stable_pass"],scores["unclear_correct"]),(2,0,1))
+        row=dict(checks=[dict(check="q1",status="passed",detail="positive")])
+        self.assertEqual(get_check(row,"q1","passed"),"positive")
+        with self.assertRaises(ValueError):
+            get_check(row,"q1","failed")
+
     def test_all_permutations(self):
         for seq in itertools.product(["passed","failed","inconclusive"],repeat=3):
             for rule in ("majority","conflict_hold"):

@@ -1,0 +1,29 @@
+{
+  "rep": "d3",
+  "stage": "discover",
+  "prompt_sha256": "94776e5956f7714d973ed8b9527e76ffbf7b4c4b50a49faffa563c2d33022dbb",
+  "response_sha256": "4eb1ae6525be2a84dd71fdccfd0711680c0aff2d32f8de605a6f577dc8e72f6c",
+  "reply": {
+    "q1": {
+      "question": "Which spatial encoder and decoder stages should change resolution, and how should the stride sequence of the decoder relate to that of the encoder?",
+      "filename": "model.py",
+      "first": 5,
+      "last": 8,
+      "rationale": "论文给出了空间网络的层数，却未明确各层的采样步幅。参考实现从保持分辨率开始交替安排保持与下采样，解码端逆序采用相应步幅。改变采样位置仍可得到正确的输出尺寸，却会改变中间特征的分辨率和有效感受野。"
+    },
+    "q2": {
+      "question": "How should the width of the shared pointwise bottleneck in each translator block be determined from the configured dimensions, including when shortcut connections widen the input or the final block restores the per-frame features?",
+      "filename": "model.py",
+      "first": 49,
+      "last": 57,
+      "rationale": "论文说明了瓶颈卷积和时序隐藏维度，却未给出两者的宽度关系。参考实现将所有瓶颈的宽度固定为时序隐藏维度的一半，即使输入因跳连而加宽或输出恢复为逐帧特征也保持不变。采用其他比例会改变特征压缩程度、分组卷积容量和参数量。"
+    },
+    "q3": {
+      "question": "Within each video, how should frame indices and per-frame feature indices map to the translator’s input channels, and how should its output channels map back to those indices before spatial decoding?",
+      "filename": "model.py",
+      "first": 63,
+      "last": 79,
+      "rationale": "论文仅说明合并时间维与特征通道维，未明确索引排列顺序。参考实现按时间顺序连续排列每帧的特征通道，并按相同规则恢复逐帧表示。交错排列同样满足张量形状要求，却会改变时序特征的对应关系以及末层各卷积分组负责的输出帧与特征。"
+    }
+  }
+}

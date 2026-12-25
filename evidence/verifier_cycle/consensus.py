@@ -1,6 +1,6 @@
 """Secondary only. Decisions depend on tri-state observations and never on labels."""
 from collections import Counter
-from .produce import HERE, BLIND, BASELINE, ROUNDS, read_json, save
+from .produce import HERE, BLIND, BASELINE, ROUNDS, read_json
 
 POLICIES=("majority","conflict_hold")
 
@@ -67,7 +67,8 @@ def compute(main):
 
 if __name__=="__main__":
     data=compute(read_json(HERE/"summary.json"))
-    save(HERE/"votes.json",data)
+    if data!=read_json(HERE/"votes.json"):
+        raise ValueError("Disagreement tally does not match the observations")
     for task,groups in data.items():
         for version,v in groups.items():
             for rule,z in v.items():
