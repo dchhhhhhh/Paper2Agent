@@ -1,0 +1,81 @@
+{
+  "stage": "improve",
+  "task": "tdgnn",
+  "key": "r1",
+  "version": 0,
+  "prompt_sha256": "77c958dbc88232c62abf31d36ae6b6eb3de7857632999986e189442eeb256b56",
+  "response_sha256": "6bcc11a01457949722efafe36ef1fc9691bbaa1409d1b4807e1036c739e03969",
+  "artifact_sha256": "fc2ca755dee98dd1bfa835acf910cc67b2389d131e3c6b0f895e5f14a9c56e03",
+  "prior_sha256": "665eb87dc813de0e01ec23fcbe17b5a0d59a20029579fac3732f9f824b84a0eb",
+  "reply": {
+    "edits": [
+      {
+        "first": 92,
+        "last": 92,
+        "replacement": "\n    # 连通、非正则、编号与距离次序不同，端点 0 和 3 相距六跳。\n    chain = _graph(8, [(0, 4), (4, 1), (1, 6), (6, 2), (2, 7),\n                       (7, 3), (4, 5), (5, 1)])\n    rng = np.random.default_rng(7219)\n    v = rng.uniform(-1.6, 1.6, (8, 3))\n    v[0] = [-0.625, 1.25, -0.875]\n    yield 'norm', chain, np.eye(8), [0, 1], 1\n    yield 'aggregate', chain, v, [0.85, -0.55], 1\n    yield 'aggregate', _graph(1, []), [[-1.75]], [1, -1], 1\n    yield 'shell', _graph(3, []), np.eye(3), [0, 0, 1], 4\n\n    # 固定 L=2，分别控制扩散上界、各层系数和单个源特征。\n    for K in (2, 5):\n        for k in (1, 2):\n            yield 'shell', chain, np.eye(8), np.eye(3)[k], K\n        t = v[0].copy()\n        yield 'aggregate', chain, v, t, K\n        for k in range(3):\n            reduced = t.copy()\n            reduced[k] = 0.0\n            yield 'aggregate', chain, v, reduced, K\n        altered = v.copy()\n        altered[3, 1] -= 2.375\n        for features in (v, altered):\n            yield 'propagate', chain, features, [0, 0, 1], K\n\n    for k, K in ((5, 6), (6, 6), (6, 10)):\n        yield 'shell', chain, np.eye(8), np.eye(7)[k], K\n    yield 'aggregate', chain, rng.normal(size=(8, 5)), [0, -0.7, 0.4, 0, 1.1, -0.3, 0.9], 10\n\n    # 共享存储的约定仅用于构造探针。共享的特征为整张邻接矩阵，系数为首行。\n    yield 'aggregate', chain, v, v[0], 5\n    yield 'propagate', path, path, [0, 0, 1], 3\n    yield 'aggregate', triangle, triangle, triangle[0], 4\n    wide = rng.uniform(-1.3, 1.3, (7, 3)).T\n    yield 'aggregate', path, wide, path[0], 4\n    yield 'aggregate', path, wide, [-0.35, 0.8, -1.2], 4\n"
+      },
+      {
+        "first": 100,
+        "last": 101,
+        "replacement": "def _contradiction(score):\n    return score is not None and score > 1.0"
+      },
+      {
+        "first": 108,
+        "last": 111,
+        "replacement": "    cache = {}\n    anchors = {}\n    effects = {'aggregate': {}, 'propagate': {}}\n    recovered = {key: 0 for key in _GRADS}\n\n    def run(number, kind, a, h, theta, K, fp, trial, retry):\n        x0 = np.array(h, dtype=fp, copy=True, order='K')"
+      },
+      {
+        "first": 118,
+        "last": 118,
+        "replacement": "        label = f'#{number} f{x0.itemsize * 8} N{n} D{d} L{L} K{K}'\n        share_ax = np.shares_memory(a, h)\n        share_xt = np.shares_memory(h, theta)\n        share_at = np.shares_memory(a, theta)\n        if share_ax or share_xt or share_at:\n            label += ' 共享' + '/'.join(s for s, active in (\n                ('A-H', share_ax), ('H-θ', share_xt), ('A-θ', share_at)) if active)"
+      },
+      {
+        "first": 122,
+        "last": 122,
+        "replacement": "            trial[key].append((score, label + ' ' + message))"
+      },
+      {
+        "first": 130,
+        "last": 132,
+        "replacement": "            # 每次重放使用新存储。两个可训练参数即使重叠也分别是叶张量，\n            # 因此解析参考仍是对两个实参的独立偏导。\n            x = torch.from_numpy(x0.copy(order='K')).requires_grad_(True)\n            adj = x.detach() if share_ax else torch.from_numpy(a.astype(fp, copy=True))\n            if share_xt:\n                w = x[0].detach()\n            elif share_at:\n                w = adj[0].detach()\n            else:\n                w = torch.from_numpy(t0.copy())\n            w.requires_grad_(True)\n            z = subject(adj, x, w, K)"
+      },
+      {
+        "first": 137,
+        "last": 138,
+        "replacement": "        except Exception:\n            return reject('合法输入调用发生异常，未返回 Z')"
+      },
+      {
+        "first": 160,
+        "last": 165,
+        "replacement": "            if got is None:\n                if not retry:\n                    absent[key] += 1\n                peak = float(np.max(np.abs(ref)))\n                nonzero = np.any(np.abs(ref) > eps * (1.0 + scale))\n                score = np.inf if nonzero else 0.0\n                reason = '缺失非零导数' if nonzero else '参考在零容差内，单独记录缺失'\n                log(key, score, f'{context} 无梯度路径，解析峰值 {peak:.7g}，{reason}')\n                return"
+      },
+      {
+        "first": 177,
+        "last": 177,
+        "replacement": "            index = np.argmax(ratio) if ratio.any() else np.argmax(np.abs(ref))\n            ix = tuple(map(int, np.unravel_index(index, ratio.shape)))"
+      },
+      {
+        "first": 192,
+        "last": 199,
+        "replacement": "        # 记录真实输出端的单项干预。各端点已分别与完整解析值比较，\n        # 此处的差值用于解释测量，不增加依赖某种内部表示的判据。\n        if not retry and kind in effects:\n            by_h = kind == 'propagate'\n            fixed, varying = (t, X) if by_h else (X, t)\n            tag = (kind, token, fp, d, fixed.tobytes())\n            before, previous_y = anchors.setdefault(tag, (varying, y))\n            change = varying - before\n            positions = np.flatnonzero(change)\n            if positions.size == 1:\n                j = int(positions[0])\n                expected = A @ change if by_h else change[j] * layers[j]\n                ix = tuple(map(int, np.unravel_index(np.argmax(np.abs(expected)), expected.shape)))\n                if abs(expected[ix]) > 10 * eps:\n                    observed = y - previous_y\n                    name = 'H0' if by_h else f'θ{j}'\n                    msg = f'{name}→ΔZ{ix} {observed[ix]:.4g}/{expected[ix]:.4g}'\n                    if by_h:\n                        outside = expected == 0\n                        leakage = np.max(np.abs(observed[outside])) if outside.any() else 0.0\n                        msg += f'，零响应区峰值 {leakage:.2g}'\n                    effects[kind].setdefault(name, msg)\n\n        # 小输出覆盖完整输出基。较大输出使用独立有符号上游和两端坐标。\n        rng = np.random.default_rng(9863 + number)\n        upstreams = [rng.uniform(-1.4, 1.4, (n, d))]\n        if n * d <= 9:\n            indices = range(n * d)\n        else:\n            upstreams.append(rng.normal(size=(n, d)))\n            indices = (0, n * d - 1)\n        for j in indices:\n            u = np.zeros((n, d), dtype=np.float64)\n            u.flat[j] = 1.0\n            upstreams.append(u)"
+      },
+      {
+        "first": 206,
+        "last": 233,
+        "replacement": "            def replay_loss():\n                zr, xr, wr = call()\n                if (not isinstance(zr, torch.Tensor) or tuple(zr.shape) != (n, d)\n                        or zr.dtype != z.dtype or zr.device.type != 'cpu'\n                        or zr.layout != torch.strided):\n                    return None\n                yr = _read(zr)\n                if not np.allclose(yr, y, atol=eps, rtol=eps):\n                    return None\n                return (zr * torch.from_numpy(u0.copy())).sum(), xr, wr\n\n            route = '联合VJP'\n            scalar_failed = False\n            try:\n                pair = (torch.autograd.grad(z, (x, w), grad_outputs=gu,\n                                             retain_graph=q + 1 < len(upstreams),\n                                             allow_unused=True)\n                        if z.requires_grad else (None, None))\n            except Exception:\n                # 支持不能重复使用计算图或只支持普通 backward 的等价实现。\n                pair = None\n                route = '标量重放'\n                try:\n                    data = replay_loss()\n                except Exception:\n                    data = None\n                if data is not None:\n                    loss, xr, wr = data\n                    try:\n                        if loss.requires_grad:\n                            loss.backward()\n                        pair = (xr.grad, wr.grad)\n                    except Exception:\n                        scalar_failed = True\n            for j, key in enumerate(_GRADS):\n                context = f'上游{q} {route}'\n                try:\n                    if pair is not None:\n                        grad = pair[j]\n                    else:\n                        context = f'上游{q} 独立标量重放'\n                        data = replay_loss()\n                        if data is None:\n                            log(key, None, f'{context} 未复现原输出，无法核对导数')\n                            continue\n                        loss, xr, wr = data\n                        try:\n                            grad = (torch.autograd.grad(loss, (xr, wr)[j], allow_unused=True)[0]\n                                    if loss.requires_grad else None)\n                        except Exception:\n                            peak = float(np.max(np.abs(refs[j])))\n                            nonzero = np.any(np.abs(refs[j]) > eps * (1.0 + scales[j]))\n                            score = np.inf if scalar_failed and nonzero else None\n                            log(key, score, f'{context} 无法反传，普通反传异常={scalar_failed}，解析峰值 {peak:.6g}')\n                            continue\n                    value = None if grad is None else _read(grad)\n                    if not retry and route != '联合VJP' and value is not None:\n                        recovered[key] += 1\n                    compare(key, value, refs[j], scales[j], context)\n                except Exception:\n                    log(key, None, f'{context} 未取得可比较的梯度，解析峰值 {np.max(np.abs(refs[j])):.6g}')"
+      },
+      {
+        "first": 235,
+        "last": 243,
+        "replacement": "    with torch.inference_mode(False), torch.enable_grad(), torch.autocast('cpu', enabled=False):\n        for number, (kind, a, h, t, K) in enumerate(_inputs(), 1):\n            for fp in (np.float64, np.float32):\n                keys = ('api',) + (('shell', 'diffusion') if kind == 'shell' else (kind,)) + _GRADS\n\n                def sample(retry):\n                    trial = {key: [] for key in keys}\n                    try:\n                        run(number, kind, a, h, t, K, fp, trial, retry)\n                    except Exception:\n                        for key in keys:\n                            if not trial[key] or key in _GRADS:\n                                trial[key].append((None, f'#{number} {np.dtype(fp)} 测量中断，证据不足'))\n                    return trial\n\n                first = sample(False)\n                suspect = any(_contradiction(v) for rows in first.values() for v, _ in rows)\n                second = sample(True) if suspect else None\n                for key in keys:\n                    for i, (score, detail) in enumerate(first[key]):\n                        if second is not None:\n                            other = second[key][i][0] if i < len(second[key]) else None\n                            if _contradiction(score) and _contradiction(other):\n                                detail += '，相同输入及上游复测仍矛盾'\n                            elif _contradiction(score) or _contradiction(other):\n                                score = None\n                                detail += '，两次测量未形成可重复矛盾'\n                        records[key].append((score, detail))"
+      },
+      {
+        "first": 261,
+        "last": 262,
+        "replacement": "        if key in _GRADS:\n            summary += f'，无路径 {absent[key]} 次，重放取得梯度 {recovered[key]} 次'\n        if key in effects and effects[key]:\n            summary += '。单项干预实测/解析 ' + '，'.join(effects[key].values())"
+      }
+    ],
+    "rationale": "保留原有八个检查名及独立的双精度最短路、随机游走参考。新增非正则六跳连通图、固定 L=2 改变 K、逐个置零系数、单源特征干预、全孤立图和共享存储输入，覆盖宽特征与非连续稠密布局。直接测量输出及其单项响应，允许分层计算、融合矩阵和等价收缩。梯度按 ∇H0=AᵀU、∇θ_k=⟨U,M_kH0⟩ 独立核对，增加小输出完整坐标基、任意有符号上游及标量反传回退。共享存储的训练实参分别构造为叶张量，避免混淆偏导和共享变量的总导数。矛盾必须由相同输入及上游复测确认，异常消息不参与判定。",
+    "limitations": "按式（6）采用包含自环和重复访问的加权游走，并保留式（4）的中心项。验证范围限于公开的 TDGNN-w 传播与聚合函数，不涉及 MLP、分类训练、CiteSeer 划分或准确率。有限探针不能证明任意图、任意阶数上的正确性。按要求未执行代码，实际运行时间及兼容性尚未实测。"
+  }
+}

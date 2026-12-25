@@ -1,0 +1,7 @@
+{
+  "sha256": "fc2ca755dee98dd1bfa835acf910cc67b2389d131e3c6b0f895e5f14a9c56e03",
+  "imports": [
+    "numpy",
+    "torch"
+  ]
+}

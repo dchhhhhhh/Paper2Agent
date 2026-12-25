@@ -1,0 +1,66 @@
+{
+  "stage": "improve",
+  "task": "tdgnn",
+  "key": "r3",
+  "version": 0,
+  "prompt_sha256": "da05ba6188167a01bdd1fbf0b6b0a920ff949da921b402fd161b0937b64f8580",
+  "response_sha256": "b4a2ff75583c725b52c72cdc683634b19b040d21e018809a2359deddd1f9a3eb",
+  "artifact_sha256": "1b04d09d8c45141440cf20beaaa7da2cc7f37721434576db27ea216a82e1dfa2",
+  "prior_sha256": "354790b0c3597daa3a9ca0eb7ba66aba82e0518317c5391f86b08d81c42e8c1d",
+  "reply": {
+    "edits": [
+      {
+        "first": 91,
+        "last": 91,
+        "replacement": "    yield 'aggregation', np.zeros((1, 1)), np.array([[-1.25]]), [0.3, -0.8], 4, None\n\n    # Two shortest walks from 0 to 3 have different intermediate degrees.\n    mesh = _graph(6, [(0, 1), (0, 2), (1, 3), (2, 3), (1, 4), (3, 4), (4, 5)])\n    empty = _graph(4, [])\n    for b, L, K in ((mesh, 3, 5), (empty, 4, 6)):\n        for k in range(1, L + 1):\n            yield 'matrix', b, np.eye(len(b)), np.eye(L + 1)[k], K, None\n    yield 'aggregation', empty, _signal((4, 3), 1.12), [-0.6, 0.4, 0, -1.1, 0.8], 6, None\n    yield 'aggregation', _graph(1, []), _signal((1, 3), 0.51), [0.75, -0.75], 1, None\n\n    # Amplify the outermost shell so its nonzero entries exceed the float32 floor.\n    line = _graph(11, [(j, j + 1) for j in range(10)])\n    far = np.zeros_like(line)\n    far[0, -1] = 1.0\n    yield 'matrix', line, 64.0 * np.eye(11), np.eye(11)[10], 10, far\n    yield 'aggregation', line, _signal((11, 3), 0.81), [0.2, 0.8, 0, -0.4, 0.65, -0.2, 0.55, 0, -0.8, 0.3, 1.2], 12, None\n\n    # Keep H0 and the upstream fixed across horizon and coefficient interventions.\n    rng = np.random.default_rng(914)\n    f = _signal((6, 6), 0.81)\n    u = rng.uniform(-1.5, 1.5, size=f.shape)\n    coeff = np.array([-0.8, 1.25, -0.35])\n    for K in (2, 3, 5, 10):\n        yield 'aggregation', mesh, f, coeff, K, u\n    for k in range(3):\n        off = coeff.copy()\n        off[k] = 0.0\n        yield 'aggregation', mesh, f, off, 5, u\n    for K in (1, 5):\n        yield 'aggregation', mesh, f, [-0.35, -0.8], K, u\n    for mode in ('h_only', 't_only', 'inference'):\n        yield 'aggregation', mesh, f, coeff, 5, u, mode\n\n    # A complete output basis measures both Jacobians at the same input.\n    h = _signal((3, 2), -0.32)\n    directions = list(np.eye(h.size).reshape(h.size, *h.shape))\n    directions.extend((np.ones_like(h), np.zeros_like(h), rng.standard_normal(h.shape)))\n    for g in directions:\n        yield 'aggregation', path, h, [-0.45, 0.8, -1.3], 3, g\n\n    # Interleaved components, with a localized upstream in the untouched one.\n    split = _graph(5, [(0, 2), (2, 4), (1, 3)])\n    h = _signal((5, 4), 0.11)\n    g = np.zeros_like(h)\n    g[4, 3] = -1.2\n    for change in (0.0, 3.75):\n        v = h.copy()\n        v[1, 3] += change\n        yield 'aggregation', split, v, [0.6, -0.4, 0.9, -0.25], 4, g\n\n    # Equal numerical inputs with independent, overlapping or linked arguments.\n    h = _signal((6, 7), -0.25)\n    g = rng.uniform(-1.0, 1.0, size=h.shape)\n    for mode in ('plain', 'overlap', 'linked'):\n        yield 'aggregation', mesh, h, h[:3, 1], 5, g, mode\n    for mode in ('plain', 'adj_view'):\n        yield 'aggregation', mesh, mesh, coeff, 3, u, mode"
+      },
+      {
+        "first": 107,
+        "last": 107,
+        "replacement": "        if peak > 0.0:\n            return 1, peak / atol, f'无反向路径，解析梯度峰值={peak:.5g}低于判别阈值{atol:.3g}'\n        return 0, -1.0, '本方向解析梯度恰为零，未返回梯度张量'"
+      },
+      {
+        "first": 125,
+        "last": 125,
+        "replacement": "def _trial(subject, dtype, sample, number, obs, mode, grad_keys):"
+      },
+      {
+        "first": 141,
+        "last": 150,
+        "replacement": "    if mode == 'linked':\n        # theta = h0[:L+1, 1] adds the coefficient derivative to its source.\n        dh[:L + 1, 1] += dt\n\n    def tensor(v, trainable=False):\n        return torch.tensor(v, dtype=dtype, device='cpu', requires_grad=trainable)\n\n    def inputs():\n        adj = tensor(a)\n        x = tensor(h, 'grad_h0' in grad_keys)\n        t = tensor(theta, 'grad_theta' in grad_keys)\n        if mode == 'overlap':\n            t = x[:L + 1, 1].detach().requires_grad_(True)\n        elif mode == 'linked':\n            x = tensor(h.T.copy(), True).T\n            t = x[:L + 1, 1]\n        elif mode == 'adj_view':\n            adj = x.detach()\n        return adj, x, t\n\n    adj, x, t = inputs()\n    try:\n        with torch.set_grad_enabled(bool(grad_keys)):\n            z = subject(adj, x, t, int(K))\n    except Exception:\n        obs['api'] = (2, np.inf, '合法输入前向调用抛出异常，未取得z')\n        return"
+      },
+      {
+        "first": 155,
+        "last": 156,
+        "replacement": "    def valid_output(value):\n        return (torch.is_tensor(value) and tuple(value.shape) == h.shape\n                and value.device.type == 'cpu' and value.dtype == dtype\n                and value.layout == torch.strided)\n\n    valid = valid_output(z)"
+      },
+      {
+        "first": 172,
+        "last": 172,
+        "replacement": "        unresolved = support & (expected <= 2.0 * atol) & (np.abs(y) <= atol)\n        missing = support & (y <= atol) & ~unresolved"
+      },
+      {
+        "first": 182,
+        "last": 182,
+        "replacement": "        uncertain = int(unresolved.sum())\n        if uncertain:\n            detail += f'，噪声阈值内无法区分的支持项={uncertain}'\n        obs['shells'] = (2 if count else int(uncertain > 0), float(count) + outside, detail)"
+      },
+      {
+        "first": 187,
+        "last": 197,
+        "replacement": "    if not grad_keys:\n        return\n\n    def pull(out, xx, tt, keys):\n        if not out.requires_grad:\n            return (None,) * len(keys)\n        args = tuple(xx if key == 'grad_h0' else tt for key in keys)\n        return torch.autograd.grad(out, args, grad_outputs=tensor(g), allow_unused=True)\n\n    try:\n        grads = pull(z, x, t, grad_keys)\n    except Exception:\n        grads = None\n\n    for j, key in enumerate(grad_keys):\n        reference = dh if key == 'grad_h0' else dt\n        prefix = ''\n        if grads is None:\n            # A joint backward error need not implicate both inputs. Use fresh graphs.\n            a2, x2, t2 = inputs()\n            try:\n                z2 = subject(a2, x2, t2, int(K))\n                same = valid_output(z2) and np.allclose(_array(z2), y, atol=atol, rtol=rtol)\n            except Exception:\n                same = False\n            if not same:\n                obs[key] = (1, 0.0, '反向调用异常，独立重放未能复现同一输出')\n                continue\n            try:\n                actual, = pull(z2, x2, t2, (key,))\n            except Exception:\n                peak = float(np.max(np.abs(reference)))\n                obs[key] = (2, np.inf, f'重放输出一致，单独反向仍抛出异常，解析峰值={peak:.6g}')\n                continue\n            prefix = '重放输出一致，单独求导，'\n        else:\n            actual = grads[j]\n        try:\n            value = None if actual is None else _array(actual)\n            rank, score, detail = _compare(value, reference, atol, rtol)\n        except Exception:\n            obs[key] = (1, 0.0, '已调用反向，未能取得可比较的梯度值')\n            continue\n        obs[key] = (rank, score, prefix + detail)"
+      },
+      {
+        "first": 209,
+        "last": 209,
+        "replacement": "        'grad_h0': '初始表示的解析转置传播梯度，关联系数视图时含链式项',"
+      },
+      {
+        "first": 216,
+        "last": 245,
+        "replacement": "                kind, a, h, theta, K, _ = sample[:6]\n                mode = sample[6] if len(sample) > 6 else 'plain'\n                grad_keys = {'h_only': ('grad_h0',), 't_only': ('grad_theta',),\n                             'inference': ()}.get(mode, ('grad_h0', 'grad_theta'))\n                forward = ('shells', 'diffusion') if kind == 'matrix' else (kind,)\n                required = ('api', 'finite') + forward + grad_keys\n                coeffs = ','.join(f'{v:g}' for v in theta)\n                tag = f'f{bits} 例{number} {mode} N={len(a)} D={h.shape[1]} K={K} θ=({coeffs})'\n                trials = []\n                for attempt in range(2):\n                    obs = {}\n                    try:\n                        _trial(subject, dtype, sample[:6], number, obs, mode, grad_keys)\n                    except Exception:\n                        reason = '观测过程未完成'\n                    else:\n                        reason = next((v[2] for v in obs.values() if v[0] != 0), '未取得可比较值')\n                    trial = {key: obs.get(key, (1, 0.0, '无法核对，' + reason))\n                             for key in required}\n                    trials.append(trial)\n                    if all(v[0] == 0 for v in trial.values()):\n                        break\n                for key in required:\n                    outcomes = [trial[key] for trial in trials]\n                    rank, score, msg = max(outcomes, key=lambda row: row[:2])\n                    if rank == 2:\n                        if sum(row[0] == 2 for row in outcomes) == 2:\n                            msg = '两次均不符，' + msg\n                        else:\n                            rank = 1\n                            msg = '两次观测未能确认同一性质的矛盾，' + msg\n                    elif rank == 1 and any(row[0] == 0 for row in outcomes):\n                        rank, score, msg = next(row for row in outcomes if row[0] == 0)\n                        msg = '一次取得有效观测，' + msg\n                    records[key].append((rank, score, tag + '，' + msg))"
+      }
+    ],
+    "rationale": "保留原有九个检查名及双精度独立参考。BFS 确定最短距离壳层，随机游走的相似变换计算对称归一化扩散，按式（6）保留自环、回退和重复访问贡献。新增不等度多路径、无边图、交错连通分量、十跳边界及固定输入下的 K 和系数消融。对同一非退化输入用完整输出基及多种上游梯度核对两个解析雅可比矩阵，并覆盖独立存储、共享存储、关联视图的链式梯度及单输入求导。等价的矩阵收缩、分层计算和融合实现均可通过。修复反向异常误判前向 API、读取异常文本及单次矛盾直接判失败的问题。联合求导异常时独立重放并核对输出，证据不足时保留未决。",
+    "limitations": "按要求仅依据所给材料静态审查，未执行代码，实际运行时间和候选实现表现尚未验证。有限小图与梯度探针能够证伪具体错误，无法证明任意规模下均正确。论文关于简单路径的文字与矩阵幂公式存在差异，采用式（6）的加权游走定义。CiteSeer 全监督配置重点覆盖 L=2，K 按公开接口独立变化。MLP、训练、数据划分、分类准确率及过平滑效果均超出验证范围。"
+  }
+}
