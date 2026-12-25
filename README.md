@@ -10,6 +10,8 @@
 
 [修订反馈对照](evidence/observation_repair/README.md)从上述一次误拒出发。只给检查结果时，三份修订中两份修好误拒，并在三个新错例上检出 5/9 次。再给中间值的记录，三份都修好，保留原有四项检出，新组检出 9/9 次。原程序在新组也能检出 3/3，这次验证的是修订时保住原有能力。
 
+随后用[自动观测工具](evidence/auto_observation/README.md)复查 130 次运行。不预填函数和变量名，工具也能找回等价实现被误拒时的两个张量，并定位曾经被捕获的异常。它只能提供诊断线索。130 次返回的检查结果和原说明均未改变。
+
 ## 生成验证程序后，先用独立样本审核
 
 两篇论文沿用同一套[生成规则](verifier_design.py)，每篇独立生成三次。SimVP 已知错例中，连续三轮检出的从 5/8 增至 7/8，时序梯度截断和首次上采样替换均被稳定检出。换成四个新错例后，只有部分梯度截断被其中两轮发现，入选程序还误拒了一种等价归一化写法。TDGNN-w 的八个原错例和三个新错例均连续三轮检出。详见[实验报告](evidence/verification_upgrade/README.md)、[逐例对照](evidence/verification_upgrade/MATRIX.md)、[误拒原因](evidence/verification_upgrade/DIAGNOSTICS.md)和[离线重放](evidence/verification_upgrade/REPLAY.md)。

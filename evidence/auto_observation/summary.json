@@ -1,0 +1,1650 @@
+{
+  "references": {
+    "baseline": {
+      "matches": [
+        [
+          113
+        ],
+        [
+          113
+        ]
+      ],
+      "rows": 16,
+      "difference": 0.0,
+      "difference_reference": 0.0,
+      "max_measurement_error": 2.384185791015625e-07
+    },
+    "s05": {
+      "matches": [
+        [
+          101
+        ],
+        [
+          107
+        ]
+      ],
+      "rows": 12,
+      "difference": 6.870673757046461,
+      "difference_reference": 6.870673656463623,
+      "max_measurement_error": 2.2724270820617676e-07
+    }
+  },
+  "blocks": {
+    "questions-holdout-original": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "5d48b988ed0ac274aec67648dcafb1a3d019d12a560b593d1ab46aafb4939b63",
+      "matched": 7,
+      "ambiguous": 1,
+      "divergent": 2,
+      "limited": 1,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-holdout-a1": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "05a37814bd318bd98e5e1b838bad33624e97b963582d0e8ed265f3b215f1847f",
+      "matched": 7,
+      "ambiguous": 1,
+      "divergent": 1,
+      "limited": 1,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-holdout-b1": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "b51ffbca17b9229229816e3248420d42fea58ca3a5a85dd98af31587b7896dfe",
+      "matched": 7,
+      "ambiguous": 1,
+      "divergent": 1,
+      "limited": 1,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-holdout-a2": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "2a052092826ce5c37e71ca46d6158be9525bd6ca5ef828786d409025b2d80422",
+      "matched": 1,
+      "ambiguous": 1,
+      "divergent": 1,
+      "limited": 1,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-holdout-b2": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "500b0b0ea9c90bd9642d8d9d9e19b8e0005578cf2439a168c6c8d935a97319a7",
+      "matched": 7,
+      "ambiguous": 1,
+      "divergent": 1,
+      "limited": 1,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-holdout-a3": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "6b2a3597bc5a5ff19777fa39f5022fc89f1e5e92b55436b943685324c440f295",
+      "matched": 7,
+      "ambiguous": 1,
+      "divergent": 1,
+      "limited": 1,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-holdout-b3": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "350c69d3f9fa23c02538ea1c325c145493026820721003e2bb210d1cb8a13774",
+      "matched": 7,
+      "ambiguous": 1,
+      "divergent": 1,
+      "limited": 1,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-fresh-original": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "470905713d4789047c74df4d5bd919c13ba8a552004fc58d75a47b47c065a348",
+      "matched": 7,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 0,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-fresh-a1": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "fc35947195bd34570dc1e872e4e392f35ec78609c62f5bd11220bca639a752f3",
+      "matched": 7,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 0,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-fresh-b1": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "36ae19dd9bbabed0ffed797929fc583e3d0be33e8210f2a867b6e9137db31c70",
+      "matched": 7,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 0,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-fresh-a2": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "00014157ee9e4194f77aadf282821d7c8031d77cbc1b98bc2ebae370e30594b9",
+      "matched": 0,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 0,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-fresh-b2": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "528390112ad81814de2a916a1ca9f4c5add60b64123cd931ffdc991ce4f93ab0",
+      "matched": 7,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 0,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-fresh-a3": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "ba92597ad16ebdba468035ec4c81a6318c4f2a46e1517d6aa168f3e675815722",
+      "matched": 5,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 0,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "questions-fresh-b3": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "20ea530fb7c79807eb4ab4204526dd9e9128e7c4f13302832f30a736902e143d",
+      "matched": 7,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 0,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "simvp-holdout-r2": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "794b8ef8cc421b9d923e6d2a4aaa551106f22a1978b40b58d2035f25ac747215",
+      "matched": 0,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 1,
+      "name_errors": 7,
+      "instrumentation_errors": 0
+    },
+    "simvp-holdout-fix1": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "989caae21ba1fd0ba520387e0b6a01884e8f302e52735a628fca9e07601bb649",
+      "matched": 0,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 1,
+      "name_errors": 7,
+      "instrumentation_errors": 0
+    },
+    "simvp-holdout-fix2": {
+      "rows": 7,
+      "changed": [],
+      "record_sha256": "a7c44c6cd4963340e69ccdb1f614a6ff33bf92bf119d06d1df2dc3c39b552bb6",
+      "matched": 0,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 1,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    },
+    "tdgnn-regression-r3": {
+      "rows": 11,
+      "changed": [],
+      "record_sha256": "474778826fda4f8421bdcbc597b5133611a5fc7758051ac0b45d9a35ebd41644",
+      "matched": 0,
+      "ambiguous": 0,
+      "divergent": 0,
+      "limited": 0,
+      "name_errors": 0,
+      "instrumentation_errors": 0
+    }
+  },
+  "differences": {
+    "questions-holdout-original": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s01": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 3,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "s03": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s04": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s05": {
+        "changes": [
+          {
+            "function": "unpacked_output",
+            "line": 339,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 6.870673757046461,
+            "matches": [
+              [
+                101
+              ],
+              [
+                107
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s06": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-a1": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s01": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 3,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "s03": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s04": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s05": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s06": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-b1": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s01": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 3,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "s03": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s04": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s05": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s06": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-a2": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s01": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "s03": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s04": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s05": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s06": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-b2": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s01": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 3,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "s03": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s04": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s05": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s06": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-a3": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s01": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 2,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "s03": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s04": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s05": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s06": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-holdout-b3": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s01": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 3,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "s03": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s04": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s05": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s06": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-fresh-original": {
+      "base": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq1": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq2": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m1": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m2": {
+        "changes": [
+          {
+            "function": "unpacked_output",
+            "line": 339,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 6.682481423020363,
+            "matches": [
+              [
+                119
+              ],
+              []
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m3": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m4": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-fresh-a1": {
+      "base": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq1": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq2": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m1": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 296,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 296,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m2": {
+        "changes": [
+          {
+            "function": "unpacked_output",
+            "line": 414,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 6.682481423020363,
+            "matches": [
+              [
+                119
+              ],
+              []
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m3": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 296,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 296,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m4": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-fresh-b1": {
+      "base": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq1": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq2": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m1": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m2": {
+        "changes": [
+          {
+            "function": "unpacked_output",
+            "line": 354,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 6.682481423020363,
+            "matches": [
+              [
+                119
+              ],
+              []
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m3": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m4": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-fresh-a2": {
+      "base": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq1": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq2": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m1": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m2": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m3": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m4": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-fresh-b2": {
+      "base": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq1": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq2": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m1": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m2": {
+        "changes": [
+          {
+            "function": "unpacked_output",
+            "line": 360,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 6.682481423020363,
+            "matches": [
+              [
+                119
+              ],
+              []
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m3": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m4": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-fresh-a3": {
+      "base": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq1": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq2": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m1": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 304,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 304,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m2": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m3": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 304,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 304,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m4": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "questions-fresh-b3": {
+      "base": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq1": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "eq2": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m1": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 3.8053566068410873,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m2": {
+        "changes": [
+          {
+            "function": "unpacked_output",
+            "line": 360,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 6.682481423020363,
+            "matches": [
+              [
+                119
+              ],
+              []
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m3": {
+        "changes": [
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "v",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "function": "packed_input",
+            "line": 294,
+            "collection": "graph",
+            "field": "u",
+            "shape": [
+              2,
+              80,
+              4,
+              6
+            ],
+            "difference": 1.910493016242981,
+            "matches": [
+              [],
+              [
+                19
+              ]
+            ]
+          }
+        ],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m4": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "simvp-holdout-r2": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s01": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "s03": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s04": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s05": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s06": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "simvp-holdout-fix1": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s01": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "s03": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s04": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s05": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s06": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "simvp-holdout-fix2": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s01": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": true
+      },
+      "s03": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s04": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s05": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s06": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    },
+    "tdgnn-regression-r3": {
+      "baseline": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "q71": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "c28": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "m50": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "p36": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "j84": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "s02": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "b49": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "w67": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "t15": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      },
+      "h93": {
+        "changes": [],
+        "unavailable": 0,
+        "ambiguous": 0,
+        "incomplete": false
+      }
+    }
+  },
+  "total": {
+    "rows": 130,
+    "matched": 83,
+    "ambiguous": 7,
+    "divergent": 8,
+    "limited": 10,
+    "name_errors": 14,
+    "instrumentation_errors": 0
+  },
+  "changed": 0
+}

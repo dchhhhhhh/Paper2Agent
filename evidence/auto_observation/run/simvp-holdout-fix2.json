@@ -1,0 +1,9 @@
+{"program": "5419976d7578d5cf4c241548bbe59863ca0ede34bf49047e7dd4a7ed32242bee", "observer": "1355e78df015e35be7130fa4df6ce0ac781c699fe0fa55d3b3a2d2e5466c9479", "rows": {
+"baseline":{"trace":{"pairs":[],"partial":[],"statistics":{"pairs":6,"no_bank":6},"instrumentation_errors":{},"exceptions":[]},"same_result":true},
+"s01":{"trace":{"pairs":[],"partial":[],"statistics":{"pairs":6,"no_bank":6},"instrumentation_errors":{},"exceptions":[]},"same_result":true},
+"s02":{"trace":{"pairs":[],"partial":[],"statistics":{"pairs":48,"no_bank":48,"limit":6029},"instrumentation_errors":{},"exceptions":[]},"same_result":true},
+"s03":{"trace":{"pairs":[],"partial":[],"statistics":{"pairs":12,"no_bank":12},"instrumentation_errors":{},"exceptions":[]},"same_result":true},
+"s04":{"trace":{"pairs":[],"partial":[],"statistics":{"pairs":6,"no_bank":6},"instrumentation_errors":{},"exceptions":[]},"same_result":true},
+"s05":{"trace":{"pairs":[],"partial":[],"statistics":{"pairs":6,"no_bank":6},"instrumentation_errors":{},"exceptions":[]},"same_result":true},
+"s06":{"trace":{"pairs":[],"partial":[],"statistics":{"pairs":6,"no_bank":6},"instrumentation_errors":{},"exceptions":[]},"same_result":true}
+}}

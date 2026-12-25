@@ -78,3 +78,23 @@ class TraceRepairTests(unittest.TestCase):
                 ("target_hits","target_pass","target_hold","unpaired_rejection")))
             self.assertEqual(fresh["correct_count"],sum(fresh[k] for k in
                 ("correct_pass","correct_reject","correct_hold")))
+
+    def test_all_new_controls_were_run_again(self):
+        data=feedback.read_json(feedback.HERE/"repetition.json")
+        self.assertFalse(any(v for k,v in data.items() if k.startswith("changed_") or k=="errors"))
+        self.assertEqual(set(data["identical_files"]),{report.BASE,*feedback.ARMS})
+        self.assertEqual(data["rows"],data["groups"]*len(report.accepted()[1]))
+
+
+class AutomatedObservationArchiveTests(unittest.TestCase):
+    def test_original_results_preserved_and_both_known_comparisons_recovered(self):
+        from evidence.auto_observation import report as observer
+        scores=observer.summarize(observer.ARCHIVE)
+        self.assertEqual(scores,feedback.read_json(observer.HERE/"summary.json"))
+        self.assertEqual(scores["changed"],0)
+        self.assertEqual(scores["total"]["instrumentation_errors"],0)
+        self.assertEqual(scores["total"]["rows"],130)
+        self.assertEqual(len(scores["references"]),2)
+        self.assertTrue(all(data["max_measurement_error"]<1e-6
+                            for data in scores["references"].values()))
+        self.assertEqual(sum(row["difference"]>0 for row in scores["references"].values()),1)
