@@ -1,0 +1,150 @@
+{
+  "simvp": {
+    "candidate": "fix2",
+    "qualified": true,
+    "attempts": 2,
+    "pool": [
+      "r1",
+      "r2",
+      "r3",
+      "fix1",
+      "fix2"
+    ],
+    "scores": {
+      "r1": {
+        "false_reject": 0,
+        "false_accept": 4,
+        "correct_pass": 9,
+        "hits": 14,
+        "errors": 0,
+        "complete": false
+      },
+      "r2": {
+        "false_reject": 1,
+        "false_accept": 0,
+        "correct_pass": 0,
+        "hits": 12,
+        "errors": 0,
+        "complete": false
+      },
+      "r3": {
+        "false_reject": 1,
+        "false_accept": 5,
+        "correct_pass": 10,
+        "hits": 14,
+        "errors": 0,
+        "complete": false
+      },
+      "fix1": {
+        "false_reject": 0,
+        "false_accept": 0,
+        "correct_pass": 0,
+        "hits": 17,
+        "errors": 0,
+        "complete": false
+      },
+      "fix2": {
+        "false_reject": 0,
+        "false_accept": 0,
+        "correct_pass": 11,
+        "hits": 19,
+        "errors": 0,
+        "complete": true
+      }
+    },
+    "source": "5419976d7578d5cf4c241548bbe59863ca0ede34bf49047e7dd4a7ed32242bee",
+    "challenge": "d0bcf02746a85edcdd7a05bfeb1265967faed0decde3762abead5aedf5bfb406",
+    "files": {
+      "r1": {
+        "regression": "03b3546afb903617dfa55d917514a3df53b0e7ca28714cd8a70c1104325b8892",
+        "holdout": "de90e47225164818eda07f321ef9b2c9938670fc6ed377b3932d7ccbda6e6adf",
+        "audit": "b75c945994d00b43cab2c1a4346a0a094e93884d5954c4db0db27f908ac3bd6c",
+        "challenge": "ef0071316b60da5ca11d5544de4038de95630ff685950dff07abc99acfe4258d"
+      },
+      "r2": {
+        "regression": "2fd34fec7d5f36ff3413fb50080ce1792174203b0c777a1d76ba8e3a650493b4",
+        "holdout": "f9bd6fd4af8e656a99e51abffa1f3ddd9e33ebd20cabb814b7b4fb4f4f50a646",
+        "audit": "d698d20df079171cd1a93ed464d62ff93ff195dd33de71343da4c63e4fa26b7c",
+        "challenge": "8211594e40b21cab656e569940c55324b20669a5e37081e4bb6c016d96ccc791"
+      },
+      "r3": {
+        "regression": "bb57bd67fc7d2d2ba438300ef42b5eb48f519d01160b187988c4f0e857ef7f9a",
+        "holdout": "0bc4c717d9f860c64432eb3f730794496a44721a6940a24c4255614d6960bfca",
+        "audit": "42b0838320016d2ce96cd1779dcc961f001d5aab2b882af7733d627773b4cc60",
+        "challenge": "966af032021756b181575304ace892aea85fb64aa0078fd7451b6201f1c95bba"
+      },
+      "fix1": {
+        "regression": "a5b2aa89d186f3b3b96a968037de30e2220c291ec5fa0437f5d07c8649804df9",
+        "holdout": "45e8f2aa68c780b8428c6b77b2eb2c726526eed19adb178289faf596dda27982",
+        "audit": "63c6af34b42d6df89a3a3a4dbfa1b8c368b6e5953475041661b888a8ccf4e35e",
+        "challenge": "524509bc7fd1f3b13b62453791c4676138b6506ae79145afd879d8de442f966c"
+      },
+      "fix2": {
+        "regression": "d4e37408825862f2221fee5971a1707dabb7c80650d0377a40fcb893ee008234",
+        "holdout": "ab683eb17ee90f441e9d6c5d008011032321766532372c3462385354bf4193eb",
+        "audit": "138d1895901f62f2c6af0ec0fa8124bcd9969beb7a236dc8534ad7b61a2b0565",
+        "challenge": "9420c7c03de4d8c824dfe2244f26c1e95e4de02886a72c1bdb4ee9af749acf72"
+      }
+    },
+    "decision": "qualified"
+  },
+  "tdgnn": {
+    "candidate": "r3",
+    "qualified": true,
+    "attempts": 0,
+    "pool": [
+      "r1",
+      "r2",
+      "r3"
+    ],
+    "scores": {
+      "r1": {
+        "false_reject": 0,
+        "false_accept": 3,
+        "correct_pass": 10,
+        "hits": 15,
+        "errors": 0,
+        "complete": false
+      },
+      "r2": {
+        "false_reject": 0,
+        "false_accept": 3,
+        "correct_pass": 10,
+        "hits": 15,
+        "errors": 0,
+        "complete": false
+      },
+      "r3": {
+        "false_reject": 0,
+        "false_accept": 0,
+        "correct_pass": 10,
+        "hits": 18,
+        "errors": 0,
+        "complete": true
+      }
+    },
+    "source": "1b04d09d8c45141440cf20beaaa7da2cc7f37721434576db27ea216a82e1dfa2",
+    "challenge": "901d767430c6c614ff2194d0b5ae4cbbaa9ee944ccba5a9db9fbecf8d083d79a",
+    "files": {
+      "r1": {
+        "regression": "54ac017bd59e6aba4445c69a05048933f2710ceb626e76077748c9b46dbb1b8d",
+        "holdout": "542a30d96690ebbcb4baa99c5ae8e60e4b59a3101ed0c4f5d67eb9d325e8f6f4",
+        "audit": "fc66e587e8cfc038ffb54f4974ed0930d1b93e6beec06c30dbb75a910b27a48b",
+        "challenge": "e5a870a6cbf01469dff64df425dadd8e8049c868e95b72ce2084d84596fe7cad"
+      },
+      "r2": {
+        "regression": "6aaca16cbc8c04f7addccbf48b19e592ba3447491246a9876bb287dd3a23127d",
+        "holdout": "86d218f8b36a764681aef77f30a41806a0038f4a90f453075f087eae60e48607",
+        "audit": "048aa615086e7fa363963d198a65a57b2c9a7c76a6915ee90aa2c2a11ffed083",
+        "challenge": "922aff3d9fb8a1d6d7127262f84922a66db97503058edbf345aae58e1ab08f40"
+      },
+      "r3": {
+        "regression": "e8fed2469b8bc59f3277ef00db2d2aaba1b5eab23735ce6b1487bc80fae25ea1",
+        "holdout": "c62aee4ec73f535440e8bbe90cafa4b2d5766dd91b3d051f41e3f408992b4e53",
+        "audit": "a817d70036279869661429cabd573edcb14a498c428702810f90afd7b628531d",
+        "challenge": "bdc39946014d41e59d145a7dac02f0f048b28815ae47ce0c5f88af9699dbea78"
+      }
+    },
+    "decision": "qualified"
+  }
+}
