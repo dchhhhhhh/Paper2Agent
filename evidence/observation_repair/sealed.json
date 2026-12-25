@@ -1,0 +1,35 @@
+{
+  "products": {
+    "a1": {
+      "file": "3ecb7d925a5c17a9c5e3fc27a63335613136692fd8158eb2c0f3d81c8ddf45d0",
+      "record": "a1192c80a9b18420c63706b2eb5623da9069d0a05de9e2d905e9dd9f58bcfcb2"
+    },
+    "b1": {
+      "file": "d38e565522b0072465cec6470937d8d07a36e8154182bb8946ad69b847f3fe19",
+      "record": "e923407ee6725143bfa7364aa2efd018eeb1f53d1b1ad680e852517c5e66b5c7"
+    },
+    "a2": {
+      "file": "152d6b3f9b8cf2cecf906bc102135103eb0e005afba9055367ce2847a669156a",
+      "record": "5f13a2f8c150dc4198e97260c029bce39a5eccd95fcc113049cbc11122086ede"
+    },
+    "b2": {
+      "file": "93fc7fda2d9fe092190757628a308a30bca770262765086c99c6849d79d20ffb",
+      "record": "a55fe8be3bf7a38150b9bdfd637c2712e52686ece3fd314355d70692daf6f14f"
+    },
+    "a3": {
+      "file": "482988a31fbe39a834924edb7d476c91bf83f5adf7985c074d0dc8d1069e1fba",
+      "record": "f0c41931566e9233838daf127e838ba588cf13aa4b7d68ce98254d3950b3da8a"
+    },
+    "b3": {
+      "file": "1140b6bff448247ebb304130d8513819b8d83c93366b74ff918ddeb75be59dcf",
+      "record": "28bf2d61622864b1767aabe73f410332615faabbadba7b71dc9ba42bd71aaa08"
+    },
+    "panel0": {
+      "file": "593590ce43f9464f188dc73ba0e412d35588c6b9516a500d9042282dcf814a7b",
+      "record": "3c8ef9fa4368c019cf9a3ba66f916a5987d03a462848b22dce4200eae04c3d6d"
+    }
+  },
+  "origin": "021f2167be5a3e38ad126960378f7cadf813bcd8c639682a5ee9b2afa1cd31ce",
+  "plan": "8fb3101b1c06f30f2e1968909a55809e564228a22e9b015599c3f6b0d547ed66",
+  "generator": "acc4a87fed5cbe7f297cc6a8d43498c2ab7328178e62b29d994ef97cb7f42354"
+}
