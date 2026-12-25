@@ -1,0 +1,371 @@
+{
+  "simvp": {
+    "candidate": "p1",
+    "trials": {
+      "old": {
+        "panels": {
+          "fresh": {
+            "qualified": false,
+            "hits": 3,
+            "paired": {
+              "m1": [],
+              "m2": [
+                "spatial_skip"
+              ],
+              "m3": [
+                "branch_support"
+              ],
+              "m4": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 1,
+                "inconclusive": 1
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 1
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "inconclusive",
+              "eq2": "failed",
+              "m1": "inconclusive",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "original_links": 4,
+            "missing": {},
+            "lost": {},
+            "added": {},
+            "retained": false
+          }
+        },
+        "counts": {
+          "correct": 3,
+          "accepted": 1,
+          "false_reject": 1,
+          "hold": 1,
+          "incorrect": 4,
+          "hits": 3,
+          "released": 0,
+          "error_hold": 1,
+          "links": 4,
+          "lost": 0,
+          "new": 0,
+          "missing": 0,
+          "errors": 0,
+          "qualified": false,
+          "eligible": false
+        }
+      },
+      "p1": {
+        "panels": {
+          "fresh": {
+            "qualified": false,
+            "hits": 3,
+            "paired": {
+              "m1": [],
+              "m2": [
+                "spatial_skip"
+              ],
+              "m3": [
+                "branch_support"
+              ],
+              "m4": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 1,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "failed",
+              "m1": "passed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "original_links": 4,
+            "missing": {},
+            "lost": {},
+            "added": {},
+            "retained": false
+          }
+        },
+        "counts": {
+          "correct": 3,
+          "accepted": 2,
+          "false_reject": 1,
+          "hold": 0,
+          "incorrect": 4,
+          "hits": 3,
+          "released": 1,
+          "error_hold": 0,
+          "links": 4,
+          "lost": 0,
+          "new": 0,
+          "missing": 0,
+          "errors": 0,
+          "qualified": false,
+          "eligible": false
+        }
+      },
+      "p2": {
+        "panels": {
+          "fresh": {
+            "qualified": false,
+            "hits": 3,
+            "paired": {
+              "m1": [],
+              "m2": [
+                "spatial_skip"
+              ],
+              "m3": [
+                "branch_support"
+              ],
+              "m4": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 1,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "failed",
+              "m1": "passed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "original_links": 4,
+            "missing": {},
+            "lost": {},
+            "added": {},
+            "retained": false
+          }
+        },
+        "counts": {
+          "correct": 3,
+          "accepted": 2,
+          "false_reject": 1,
+          "hold": 0,
+          "incorrect": 4,
+          "hits": 3,
+          "released": 1,
+          "error_hold": 0,
+          "links": 4,
+          "lost": 0,
+          "new": 0,
+          "missing": 0,
+          "errors": 0,
+          "qualified": false,
+          "eligible": false
+        }
+      },
+      "p3": {
+        "panels": {
+          "fresh": {
+            "qualified": false,
+            "hits": 3,
+            "paired": {
+              "m1": [],
+              "m2": [
+                "spatial_skip"
+              ],
+              "m3": [
+                "branch_support"
+              ],
+              "m4": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 1,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "failed",
+              "m1": "passed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "original_links": 4,
+            "missing": {},
+            "lost": {},
+            "added": {},
+            "retained": false
+          }
+        },
+        "counts": {
+          "correct": 3,
+          "accepted": 2,
+          "false_reject": 1,
+          "hold": 0,
+          "incorrect": 4,
+          "hits": 3,
+          "released": 1,
+          "error_hold": 0,
+          "links": 4,
+          "lost": 0,
+          "new": 0,
+          "missing": 0,
+          "errors": 0,
+          "qualified": false,
+          "eligible": false
+        }
+      }
+    },
+    "confirmation": {
+      "old": {
+        "rows": 7,
+        "changed_decisions": [],
+        "changed_details": []
+      },
+      "p1": {
+        "rows": 7,
+        "changed_decisions": [],
+        "changed_details": []
+      }
+    }
+  },
+  "tdgnn": {
+    "candidate": "old",
+    "trials": {
+      "old": {
+        "panels": {
+          "fresh": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "shells",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "normalization",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "original_links": 18,
+            "missing": {},
+            "lost": {},
+            "added": {},
+            "retained": true
+          }
+        },
+        "counts": {
+          "correct": 3,
+          "accepted": 3,
+          "false_reject": 0,
+          "hold": 0,
+          "incorrect": 4,
+          "hits": 4,
+          "released": 0,
+          "error_hold": 0,
+          "links": 18,
+          "lost": 0,
+          "new": 0,
+          "missing": 0,
+          "errors": 0,
+          "qualified": true,
+          "eligible": true
+        }
+      }
+    },
+    "confirmation": {
+      "old": {
+        "rows": 7,
+        "changed_decisions": [],
+        "changed_details": []
+      }
+    }
+  }
+}

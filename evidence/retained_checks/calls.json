@@ -1,0 +1,147 @@
+[
+  {
+    "task": "simvp",
+    "id": "hold0",
+    "stage": "cases",
+    "prompt_sha256": "644f6f7edbc80e39983a703f7acfb24caa7efa54ccbc70e1f707eed88f6554bf",
+    "attempt_id": "cases-45c543fe9907",
+    "status": "completed",
+    "started_utc": "2026-12-25T02:52:30.031836+00:00",
+    "finished_utc": "2026-12-25T02:55:50.209189+00:00",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "usage": {
+      "input_tokens": 30770,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 13734,
+      "reasoning_output_tokens": 10712
+    },
+    "response_sha256": "1f7b4fc84891ae2434f8858f0e10775ac648350f01cd48722311e5eb22e4a2f4",
+    "artifact_sha256": "3f189b165001a7c6533dc3e65b7962579e99fe209acea848597a94bdeb445c26"
+  },
+  {
+    "task": "tdgnn",
+    "id": "hold0",
+    "stage": "cases",
+    "prompt_sha256": "0813b0414a110ee012e91214fc11e3be6d5793752cbe3a411eba0b6960cdd941",
+    "attempt_id": "cases-da34f326a922",
+    "status": "completed",
+    "started_utc": "2026-12-25T02:52:30.215165+00:00",
+    "finished_utc": "2026-12-25T02:55:52.708443+00:00",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "usage": {
+      "input_tokens": 32728,
+      "cached_input_tokens": 13824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12393,
+      "reasoning_output_tokens": 9748
+    },
+    "response_sha256": "a179b95dc0aadced6d893daa9ff345bf401f121ffcf62837245ba3399fc4b23d",
+    "artifact_sha256": "dd50fd9a8032fa0ab356fe0beb39013675faf538000b082122fae49f39ecb9e5"
+  },
+  {
+    "task": "simvp",
+    "id": "p1",
+    "stage": "refine",
+    "prompt_sha256": "bfa99375d10db129b758c26fb817ce1f2dcdd8fe36c19053a3bbc8fe337bb2c0",
+    "attempt_id": "refine-05aa08fa6020",
+    "status": "completed",
+    "started_utc": "2026-12-25T02:52:46.627528+00:00",
+    "finished_utc": "2026-12-25T03:01:00.446791+00:00",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "usage": {
+      "input_tokens": 85761,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 24851,
+      "reasoning_output_tokens": 16576
+    },
+    "response_sha256": "fd9015d26f3577847996954c7713a312de55118af19ff0e9281ee27d3fc47a8e",
+    "artifact_sha256": "66709fc8aaa311a4477fa57cebd6cbb0548194522ee039044892e30c4733cb7a"
+  },
+  {
+    "task": "simvp",
+    "id": "p2",
+    "stage": "refine",
+    "prompt_sha256": "bfa99375d10db129b758c26fb817ce1f2dcdd8fe36c19053a3bbc8fe337bb2c0",
+    "attempt_id": "refine-b693a80a318c",
+    "status": "completed",
+    "started_utc": "2026-12-25T02:56:00.346358+00:00",
+    "finished_utc": "2026-12-25T03:01:58.601714+00:00",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "usage": {
+      "input_tokens": 85761,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 22972,
+      "reasoning_output_tokens": 13939
+    },
+    "response_sha256": "04f71bd1f31f2dc6df6d6392e70c1d1c593fd1a294863f006bc60f0b227d613e",
+    "artifact_sha256": "beb4bb940701f21d3c7c8bf11b398c75ece6c7acec72d2724c88526c02d3e246"
+  },
+  {
+    "task": "simvp",
+    "id": "p3",
+    "stage": "refine",
+    "prompt_sha256": "bfa99375d10db129b758c26fb817ce1f2dcdd8fe36c19053a3bbc8fe337bb2c0",
+    "attempt_id": "refine-9ed7f37582b7",
+    "status": "completed",
+    "started_utc": "2026-12-25T02:56:02.289547+00:00",
+    "finished_utc": "2026-12-25T03:03:14.130525+00:00",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "usage": {
+      "input_tokens": 85759,
+      "cached_input_tokens": 13824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 25373,
+      "reasoning_output_tokens": 17309
+    },
+    "response_sha256": "b9f078a2d9615812411a7034b1e98ddfb46f7502f1696f758a8a8b6ba83ee388",
+    "artifact_sha256": "423aab68b692e2ef491e0c2e9f5bdff44ed7fdbed58daae93729fcff8e7c1488"
+  },
+  {
+    "task": "tdgnn",
+    "id": "hold0",
+    "stage": "judge",
+    "prompt_sha256": "90cde343c2c0fc785d1fb42137fa0d9ddaef65039a68c4ac5b792a066d05b7dc",
+    "attempt_id": "judge-a928dbd462c6",
+    "status": "completed",
+    "started_utc": "2026-12-25T03:44:49.489537+00:00",
+    "finished_utc": "2026-12-25T03:45:14.205714+00:00",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "usage": {
+      "input_tokens": 34092,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1085,
+      "reasoning_output_tokens": 301
+    },
+    "response_sha256": "66f77036847e86091a07f23aed710aff46b18828ac87e831afde5ab1d36b4de4"
+  },
+  {
+    "task": "simvp",
+    "id": "hold0",
+    "stage": "judge",
+    "prompt_sha256": "d7643b97c606d32d05b8330aaa875dffe274d5ef2763796119a4acd31d3ba7c8",
+    "attempt_id": "judge-1137fe007704",
+    "status": "completed",
+    "started_utc": "2026-12-25T03:44:49.494656+00:00",
+    "finished_utc": "2026-12-25T03:45:29.191206+00:00",
+    "provider": "codex-cli",
+    "requested_model": "CLI default",
+    "usage": {
+      "input_tokens": 32527,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 1783,
+      "reasoning_output_tokens": 975
+    },
+    "response_sha256": "27887daedeb09cb5997662578a68a5e6ff044b79a85cb3fa542b87b1d53d89bc"
+  }
+]
