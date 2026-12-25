@@ -1,0 +1,56 @@
+[
+  {
+    "id": "c1",
+    "stage": "refine",
+    "prompt_sha256": "0e74125695a7d3287026e6f8e61ff570669ca5f3333598d41fefd0afc960075f",
+    "attempt_id": "refine-b160f69c134d",
+    "started_utc": "2026-12-25T03:19:38.496443+00:00",
+    "finished_utc": "2026-12-25T03:23:43.810177+00:00",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 40535,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12277,
+      "reasoning_output_tokens": 11362
+    },
+    "response_sha256": "bf2e24d427d0e416385172dbb2007430c1e170f153054ec27b145a08624e1b9a",
+    "artifact_sha256": "7869d8b4f24c9f76fb40ec6b2543e881c7997d8332093af06e339c54f7a9debb"
+  },
+  {
+    "id": "c2",
+    "stage": "refine",
+    "prompt_sha256": "0e74125695a7d3287026e6f8e61ff570669ca5f3333598d41fefd0afc960075f",
+    "attempt_id": "refine-3356c50d1cf3",
+    "started_utc": "2026-12-25T03:19:38.497443+00:00",
+    "finished_utc": "2026-12-25T03:23:54.020286+00:00",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 40533,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 12589,
+      "reasoning_output_tokens": 11817
+    },
+    "response_sha256": "218f24ba0de260f1588d6e6af09dcdb63c0d686d33225d9ea5e344f115760d6b",
+    "artifact_sha256": "5b3b93812a03aabeb22cd4e401057a020b67184d6ab636b5a7fbed1304b5b842"
+  },
+  {
+    "id": "c3",
+    "stage": "refine",
+    "prompt_sha256": "0e74125695a7d3287026e6f8e61ff570669ca5f3333598d41fefd0afc960075f",
+    "attempt_id": "refine-7b482180f138",
+    "started_utc": "2026-12-25T03:19:38.497443+00:00",
+    "finished_utc": "2026-12-25T03:24:25.337797+00:00",
+    "status": "completed",
+    "usage": {
+      "input_tokens": 40533,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 14528,
+      "reasoning_output_tokens": 13746
+    },
+    "response_sha256": "e1b871ee95ab7f1c988a0c04b2536ce6cfa9d925c3590b13b3cb2a281dcaa5cd",
+    "artifact_sha256": "613e4796e896813ea9f6f9a0398a4853baed906eb947abe724ef5214227aaa34"
+  }
+]

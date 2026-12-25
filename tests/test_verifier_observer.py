@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from verification_observer import observe, compare_sites
+from observation_feedback import measured_contrasts
 
 
 class ObserverTests(unittest.TestCase):
@@ -82,11 +83,19 @@ class ObserverTests(unittest.TestCase):
         compare = compare_sites(baseline, variant)
         self.assertFalse(compare["incomplete"])
         self.assertEqual(compare["changes"][0]["matches"], [[1], [2]])
+        data = measured_contrasts(baseline, variant)
+        self.assertEqual(len(data["observations"]), 1)
+        record, = data["observations"]
+        self.assertEqual(record["first"]["matches"], [[0], [0]])
+        self.assertEqual(record["second"]["matches"], [[1], [2]])
         self.assertFalse(compare_sites(baseline, baseline)["changes"])
         variant["pairs"] *= 2
         self.assertEqual(compare_sites(baseline, variant)["ambiguous"], 1)
+        self.assertEqual(measured_contrasts(baseline, variant)["observations"], [])
+        variant["pairs"] = variant["pairs"][:1]
         variant["statistics"]["limit"] = 1
         self.assertTrue(compare_sites(baseline, variant)["incomplete"])
+        self.assertFalse(measured_contrasts(baseline, variant)["observations"])
 
     def test_caught_error_reports_location_but_no_message(self):
         def unresolved(_):

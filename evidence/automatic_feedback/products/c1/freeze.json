@@ -1,0 +1,39 @@
+{
+  "id": "c1",
+  "stage": "refine",
+  "prompt_sha256": "0e74125695a7d3287026e6f8e61ff570669ca5f3333598d41fefd0afc960075f",
+  "response_sha256": "bf2e24d427d0e416385172dbb2007430c1e170f153054ec27b145a08624e1b9a",
+  "prior_sha256": "021f2167be5a3e38ad126960378f7cadf813bcd8c639682a5ee9b2afa1cd31ce",
+  "artifact_sha256": "7869d8b4f24c9f76fb40ec6b2543e881c7997d8332093af06e339c54f7a9debb",
+  "reply": {
+    "edits": [
+      {
+        "first": 86,
+        "last": 86,
+        "replacement": "                                  layout=layout, stride=stride, reduce=f in (torch.sum, torch.Tensor.sum),\n                                  add=f in (torch.add, torch.Tensor.add, torch.Tensor.add_,\n                                            torch.Tensor.__add__, torch.Tensor.__radd__,\n                                            torch.Tensor.__iadd__),"
+      },
+      {
+        "first": 299,
+        "last": 299,
+        "replacement": "        # 逆拓扑传播后继路径的交集，找出每条通往预测的路径都经过的节点。\n        required = {}\n        for j in reversed(live):\n            n = graph[j]\n            if n['d'] < last:\n                continue\n            through = required.get(j, set()) | {j}\n            for p in n['par']:\n                required[p] = through if p not in required else required[p] & through\n        used, merged = set(), []"
+      },
+      {
+        "first": 306,
+        "last": 311,
+        "replacement": "            if v.ndim != 4 or v.shape[1] != T*C or not 0 < v.shape[0] <= B:\n                continue\n            if {graph[i]['k'] for i in h} != kernels:\n                continue\n            # 联合处理后拆出的各支可能继承全部卷积祖先，部分和仍有旁路。\n            if not all(j in required.get(i, ()) for i in h):\n                continue\n            ps = n['par']\n            if n['reduce']:\n                if len(ps) != 1 or graph[ps[0]]['v'].numel() <= v.numel():\n                    continue\n            elif (len(kernels) == 1 or not n['add'] or len(set(ps)) != 2 or\n                  any(graph[p]['v'].shape != v.shape for p in ps)):\n                continue"
+      },
+      {
+        "first": 323,
+        "last": 324,
+        "replacement": "            branch = [i for i in acts.get(last, [])\n                      if graph[i]['heads'] and graph[i]['heads'] <= js]\n            need(set().union(*(graph[i]['heads'] for i in branch)) == js)\n            parts.append(join([graph[i]['v'] for i in branch], B, T*C))"
+      },
+      {
+        "first": 355,
+        "last": 361,
+        "replacement": "    compatible = [i for i in range(B) if all(r is None or r[i] == 0 for r in counts)]\n    status = ('failed' if not compatible else\n              'inconclusive' if None in counts else 'passed')\n    def describe(r):\n        if r is None:\n            return '未定位'\n        return '、'.join(str(v)+'/'+str(B*T*C) for v in r)\n    put(3, status, '按 t×'+str(C)+'+c 比较完整平面，两端须采用同一视频顺序。'\n        +'按原序、互换两视频依次统计，输入不符 '+describe(counts[0])\n        +'，输出不符 '+describe(counts[1]))"
+      }
+    ],
+    "rationale": "原测量把覆盖全部卷积祖先误认为分支求和已经完成。第二个合法实现联合处理分支后再拆分，单支张量和部分和都继承了全部祖先，导致提前取值。修复后利用实际加法或归约操作及活跃数据流的路径交集定位完整合并，保留合并之后的错误通道重排供独立检测。视频顺序也改为同时报告两种情况，仅在输入和输出存在共同的零误差顺序时通过。空间路径、瓶颈宽度和数值容差保持不变。",
+    "limitations": "按要求仅依据所给程序和观测静态核对，未执行测试。若融合操作隐藏了求和边界，且无法从各核独立、完整的激活值重建合并结果，输出端将记为未定位。缺少正面证据时不会通过，已有测量排除全部允许的视频顺序时仍会判为失败。"
+  }
+}
