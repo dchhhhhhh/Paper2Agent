@@ -40,16 +40,22 @@ def validate(checks):
     return v
 
 
-def worker(rep,name,stamp):
+def worker(rep,name,stamp,stage=None):
     import numpy as np
     import torch
     torch.set_num_threads(1)
     torch.manual_seed(2701)
     random.seed(2701)
     np.random.seed(2701)
-    f=previous.cases().subject(name)
-    rows=load_file(approved(rep),stamp)["verify"](f)
-    return dict(status=validate(rows),checks=rows)
+    if stage is None:
+        f=previous.cases().subject(name)
+        path,validator=approved(rep),validate
+    else:
+        from evidence.auto_scope.breadth import sample, program
+        f=sample(stage).subject(name)
+        path,validator=program(rep)
+    rows=load_file(path,stamp)["verify"](f)
+    return dict(status=validator(rows),checks=rows)
 
 
 def isolated(params):
@@ -61,7 +67,8 @@ def isolated(params):
         if p.returncode:
             return problem("execution",p.stderr)
         data=json.loads(p.stdout)
-        if data["status"]!=validate(data["checks"]):
+        validator=previous.validate if len(params)==4 and params[0].startswith("ref_") else validate
+        if data["status"]!=validator(data["checks"]):
             raise ValueError("Verdict mismatch")
         return data
     except subprocess.TimeoutExpired:

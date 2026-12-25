@@ -3,14 +3,15 @@ import argparse
 from .generate import (HERE, ROUNDS, EXTRA, LOGS, SCOPE, GUIDE, KEYS, folder, sha, digest,
                        prompt, normalize, read_json, save, materials)
 from .measure import approved, summarize
+from . import breadth
 from evidence.verification_upgrade.provenance import PREFIX
 from evidence.reference_scope import audit as previous
 from evidence.reference_scope.generate import request
 
 
 def inventory():
-    paths=[HERE/n for n in ("generate.py","measure.py","PROTOCOL.md","DIVERSITY.md","calls.json")]
-    paths+=[p for n in ("run","generated") for p in (HERE/n).rglob("*") if p.suffix in (".py",".json")]
+    paths=[HERE/n for n in ("generate.py","measure.py","breadth.py","PROTOCOL.md","DIVERSITY.md","BREADTH.md","calls.json")]
+    paths+=[p for n in ("run","generated","breadth") for p in (HERE/n).rglob("*") if p.suffix in (".py",".json")]
     return {p.relative_to(HERE).as_posix():digest(p) for p in sorted(paths)}
 
 
@@ -91,6 +92,8 @@ def verify():
         raise ValueError("Incorrect conditions")
     if summarize()!=read_json(HERE/"run/summary.json"):
         raise ValueError("Results cannot be reconstructed")
+    if breadth.summarize()!=read_json(breadth.OUT/"summary.json"):
+        raise ValueError("Additional historical results cannot be reconstructed")
     return len(calls)
 
 

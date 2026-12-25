@@ -1,0 +1,146 @@
+{
+  "rep": "r1",
+  "sha256": "eeffbb8d2d412cab3b2e931c59660feabb4dcbabc3d1c1e6efbc14b0f5403dea",
+  "rows": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "6块均由共享瓶颈产生四支响应，24个拟合系数范围[1,1]，求和最大差5e-07"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "三级瓶颈输入依次为E3、[D1,E2]、[D2,E1]，通道数32/64/64，直接比较最大差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间编码4块及解码4块均逐帧分2组，每组4通道及全部空间位置，最大相对重构误差1.5e-07"
+        }
+      ]
+    },
+    "s01": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "6块均由共享瓶颈产生四支响应，24个拟合系数范围[1,1]，求和最大差5.2e-07"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "三级瓶颈输入依次为E3、[D1,E2]、[D2,E1]，通道数32/64/64，直接比较最大差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间编码4块及解码4块均逐帧分2组，每组4通道及全部空间位置，最大相对重构误差1.5e-07"
+        }
+      ]
+    },
+    "s02": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "inconclusive",
+          "detail": "已核实5/6块，未分离共享瓶颈、四支响应或输出的位置为D3"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "三级瓶颈输入依次为E3、[D1,E2]、[D2,E1]，通道数32/64/64，直接比较最大差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间编码4块及解码4块均逐帧分2组，每组4通道及全部空间位置，最大相对重构误差1.5e-07"
+        }
+      ]
+    },
+    "s03": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "6块均由共享瓶颈产生四支响应，24个拟合系数范围[1,1]，求和最大差5e-07"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "三级瓶颈输入依次为E3、[D1,E2]、[D2,E1]，通道数32/64/64，直接比较最大差0"
+        },
+        {
+          "check": "q3",
+          "status": "inconclusive",
+          "detail": "取得7组卷积与激活前数值，7/8块可唯一识别为逐帧两组，覆盖或分辨率证据不足"
+        }
+      ]
+    },
+    "s04": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "6块均由共享瓶颈产生四支响应，24个拟合系数范围[1,1]，求和最大差6e-07"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "三级瓶颈输入依次为E3、[D1,E2]、[D2,E1]，通道数32/64/64，直接比较最大差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间编码4块及解码4块均逐帧分2组，每组4通道及全部空间位置，最大相对重构误差1.5e-07"
+        }
+      ]
+    },
+    "s05": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "6块均由共享瓶颈产生四支响应，24个拟合系数范围[1,1]，求和最大差5e-07"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "三级瓶颈输入依次为E3、[D1,E2]、[D2,E1]，通道数32/64/64，直接比较最大差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间编码4块及解码4块均逐帧分2组，每组4通道及全部空间位置，最大相对重构误差1.5e-07"
+        }
+      ]
+    },
+    "s06": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "6块均由共享瓶颈产生四支响应，24个拟合系数范围[1,1]，求和最大差5e-07"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "三级瓶颈输入依次为E3、[D1,E2]、[D2,E1]，通道数32/64/64，直接比较最大差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间编码4块及解码4块均逐帧分2组，每组4通道及全部空间位置，最大相对重构误差1.5e-07"
+        }
+      ]
+    }
+  }
+}

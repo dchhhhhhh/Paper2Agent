@@ -1,0 +1,146 @@
+{
+  "rep": "r3",
+  "sha256": "c02540fe9fba0d0c0ce0c97ce934050b179d473e069df6aa096b182ad91e789c",
+  "rows": {
+    "baseline": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共8个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    },
+    "s01": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共8个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    },
+    "s02": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共16个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    },
+    "s03": {
+      "status": "inconclusive",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "inconclusive",
+          "detail": "可确认7个空间卷积片段、140帧次的统计依赖，未覆盖两侧各4层"
+        }
+      ]
+    },
+    "s04": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共8个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    },
+    "s05": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共8个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    },
+    "s06": {
+      "status": "passed",
+      "checks": [
+        {
+          "check": "q1",
+          "status": "passed",
+          "detail": "D1←E3、D2←D1|E2、D3←D2|E1，投影输入为32/64/64通道，4x6网格最大误差0"
+        },
+        {
+          "check": "q2",
+          "status": "passed",
+          "detail": "6块各4路激活响应，导数范围[1,1]，逐元素求和最大误差0"
+        },
+        {
+          "check": "q3",
+          "status": "passed",
+          "detail": "空间两侧共8个片段、160帧次，激活前每帧独立分为0–3和4–7通道，覆盖各组全部空间位置，网格16x24,8x12,4x6"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "sha256": "eeffbb8d2d412cab3b2e931c59660feabb4dcbabc3d1c1e6efbc14b0f5403dea",
+  "imports": [
+    "numpy",
+    "torch",
+    "torch.nn.functional"
+  ]
+}
