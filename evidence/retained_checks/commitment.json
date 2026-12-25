@@ -1,0 +1,15 @@
+{
+  "panels": {
+    "simvp": {
+      "source": "3f189b165001a7c6533dc3e65b7962579e99fe209acea848597a94bdeb445c26",
+      "response": "ec4c7fcfe00ee0112240f2bd2dd382c702fbe85f01d85332970d365aa60a916a"
+    },
+    "tdgnn": {
+      "source": "dd50fd9a8032fa0ab356fe0beb39013675faf538000b082122fae49f39ecb9e5",
+      "response": "5d673de475383b07ac85600738415eb35db72b0456bf98d63be0694ccd880eb2"
+    }
+  },
+  "protocol": "2b6ff2c338e2f46d142f01236c431c811d6d068c3f4a54df1761838ab7ef31a9",
+  "generator": "eee51440c6c8b68ed0cb0145e8e199d776e4ad0ed164f26b767909b2ea359cae",
+  "previous": "3ea5124f77aeb0fe17f13867731c63b3c198c309f78c752218cbad84282162b9"
+}
