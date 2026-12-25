@@ -1,0 +1,250 @@
+{
+  "task": "simvp",
+  "id": "u2",
+  "stage": "refine",
+  "prompt_sha256": "953f4f25565a3c235c1a1633a562e396be7fb6421313a9d6bd3007517c8bc8ca",
+  "response_sha256": "e7506ea43d9b35139f0b4d37e49a1288ce2f2e65006fbea7edc81f511d00ce67",
+  "artifact_sha256": "deb986bd9bed945dfd40c443273a78152358c0bc5a07b0a4fbca2a323ae1a3d5",
+  "prior_sha256": "66709fc8aaa311a4477fa57cebd6cbb0548194522ee039044892e30c4733cb7a",
+  "reply": {
+    "edits": [
+      {
+        "first": 283,
+        "last": 283,
+        "replacement": "        snap = x.detach().clone() if (parents or tag in WEIGHTED) and isinstance(x, torch.Tensor) else None"
+      },
+      {
+        "first": 411,
+        "last": 413,
+        "replacement": "    def __init__(self, add=None, fix=None, grab=(), before=(), edit=None, track=False, slots=(), transparent=()):\n        super().__init__()\n        self.transparent = {n.call: n.data_slot for n in transparent if n.data_slot is not None}\n        self.i = 0"
+      },
+      {
+        "first": 455,
+        "last": 455,
+        "replacement": "        if j in self.transparent:\n            out = list(tensors((args, kw)))[self.transparent[j]].clone()\n        else:\n            out = func(*args, **kw)"
+      },
+      {
+        "first": 564,
+        "last": 564,
+        "replacement": "def classify_scales(n):\n    n.bands = {n.kernel[0]: None} if n.kernel[0] == n.kernel[1] else {}\n    n.band_bounds = None\n    if n.tag != 'C' or n.w.ndim != 4 or n.kernel[0] != n.kernel[1] or n.kernel[0] % 2 != 1:\n        return\n    size = n.kernel[0]\n    if size < min(K) or not bool(torch.isfinite(n.w).all()):\n        return\n    mask = n.w.detach().abs().amax(1) > 0\n    if not bool(mask.flatten(1).any(1).all()):\n        return\n    axis = torch.arange(size)\n    dist = (axis-size//2).abs()\n    radius = torch.maximum(dist[:, None], dist[None, :])\n    support = (mask.long()*radius).flatten(1).amax(1)*2+1\n    sizes = [int(v) for v in support.unique().tolist()]\n    if not sizes or not set(sizes).issubset(K) or sizes == [size]:\n        return\n    bounds = []\n    for dim in (1, 2):\n        occupied = mask.any(dim)\n        low = torch.where(occupied, axis, size).amin(1)\n        high = torch.where(occupied, axis, -1).amax(1)\n        bounds.extend((low, high))\n    n.band_bounds = torch.stack(bounds, 1)\n    n.bands = {k: (support == k).nonzero().flatten() for k in sizes}\n\n\ndef bands(n):\n    return getattr(n, 'bands', {n.kernel[0]: None} if n.kernel and n.kernel[0] == n.kernel[1] else {})\n\n\ndef peers_for(bank, k):\n    return [n for n in bank if k in bands(n)]\n\n\ndef band_width(n, k):\n    ix = bands(n)[k]\n    return n.co if ix is None else int(ix.numel())\n\n\ndef band_part(n, value, k):\n    ix = bands(n)[k]\n    return value if ix is None else value.index_select(-3, ix)\n\n\ndef only_band(n, value, k):\n    ix = bands(n)[k]\n    if ix is None:\n        return value\n    return torch.zeros_like(value).index_copy(-3, ix, value.index_select(-3, ix))\n\n\ndef band_weight(n, value, role):\n    if role == 'P':\n        return value\n    k = role[0]\n    ix = bands(n)[k]\n    if ix is None:\n        return value\n    off = (n.kernel[0]-k)//2\n    return value.index_select(0, ix)[..., off:off+k, off:off+k]\n\n\ndef point_slice(t, points, bank, need):"
+      },
+      {
+        "first": 568,
+        "last": 568,
+        "replacement": "        peers = peers_for(bank, k)"
+      },
+      {
+        "first": 670,
+        "last": 671,
+        "replacement": "    origin = {n.j: set(bands(n)) for n in branch}\n    required = set().union(*origin.values())"
+      },
+      {
+        "first": 679,
+        "last": 679,
+        "replacement": "            tags[n.j] = set(origin[n.j])"
+      },
+      {
+        "first": 745,
+        "last": 746,
+        "replacement": ""
+      },
+      {
+        "first": 787,
+        "last": 787,
+        "replacement": "        for n in spatial:\n            classify_scales(n)\n        ks = set().union(*(set(bands(n)) for n in spatial))"
+      },
+      {
+        "first": 814,
+        "last": 814,
+        "replacement": "            peers = peers_for(bank, k)"
+      },
+      {
+        "first": 858,
+        "last": 858,
+        "replacement": "            ns = peers_for(bank, k)"
+      },
+      {
+        "first": 871,
+        "last": 871,
+        "replacement": "            ns = peers_for(bank, k)"
+      },
+      {
+        "first": 883,
+        "last": 883,
+        "replacement": "                delta = random_delta(ns, gen, scale)\n                delta = {n.j: only_band(n, delta[n.j], k) for n in ns}"
+      },
+      {
+        "first": 926,
+        "last": 926,
+        "replacement": "                ns = peers_for(bank, label[1])"
+      },
+      {
+        "first": 1287,
+        "last": 1287,
+        "replacement": "    h.peers = [peers_for(h.bank, k) for k in K]"
+      },
+      {
+        "first": 1735,
+        "last": 1735,
+        "replacement": "                roles = ['P'] if n in ps else [(k, k) for k in bands(n)]\n                for role in roles:\n                    stages.append((i, n, role))"
+      },
+      {
+        "first": 1740,
+        "last": 1740,
+        "replacement": "            if i >= j or role != other or not a.wroots.intersection(b.wroots):\n                continue\n            if band_weight(a, a.w, role).numel() != band_weight(b, b.w, role).numel():"
+      },
+      {
+        "first": 1765,
+        "last": 1766,
+        "replacement": "                role = pairs[k][4]\n                da = band_weight(a, r.edges[ka].double()-original.edges[ka].double(), role)\n                db = band_weight(b, r.edges[kb].double()-original.edges[kb].double(), role)"
+      },
+      {
+        "first": 1786,
+        "last": 1786,
+        "replacement": "    sizes = [sorted({band_width(n, k) for n in bank for k in bands(n)}) for bank in s.banks]"
+      },
+      {
+        "first": 1792,
+        "last": 1792,
+        "replacement": "    if count != 6 and all(len(set().union(*(set(bands(n)) for n in g))) >= 2 for g in s.banks):"
+      },
+      {
+        "first": 1881,
+        "last": 1881,
+        "replacement": "    ix = torch.arange(ow)[:, None]*sw-pw+torch.arange(kw)*dw\n    if getattr(n, 'band_bounds', None) is not None and bands(n):\n        k = min(bands(n))\n        ay, ax = (kh-k)//2, (kw-k)//2\n        iy, ix = iy[:, ay:ay+k], ix[:, ax:ax+k]\n        kh, kw = k, k"
+      },
+      {
+        "first": 1942,
+        "last": 1943,
+        "replacement": "            if k in bands(n):\n                fixes[n.j] = only_band(n, torch.randn(n.v.shape, generator=gen, dtype=n.v.dtype), k)"
+      },
+      {
+        "first": 1946,
+        "last": 1946,
+        "replacement": "            ns = peers_for(group, k)"
+      },
+      {
+        "first": 1951,
+        "last": 1951,
+        "replacement": "            raw = flat([band_part(n, fixes[n.j], k) for n in ns])"
+      },
+      {
+        "first": 1975,
+        "last": 1976,
+        "replacement": "                    common[n.j] = only_band(n, v.expand_as(a).reshape_as(n.v), k)\n                    contrast[n.j] = only_band(n, (v*signs).reshape_as(n.v), k)"
+      },
+      {
+        "first": 1991,
+        "last": 1991,
+        "replacement": "def packed_routing(m, x, t, s, i):\n    bank = s.banks[i]\n    packed = [n for n in bank if getattr(n, 'band_bounds', None) is not None]\n    if not packed:\n        return None\n    dest = branch_consumers(t, bank, s.nexts[i])\n    label = '第%d阶段' % (i+1)\n    if not dest or any(n.data_slot is None or n.x is None for n in dest):\n        return 'inconclusive', label+'融合卷积的实际消费槽未定位'\n    width = 80 if i == len(s.banks)-1 else 32\n    total = x.shape[0]*area(bank[0])*width\n    peers = [peers_for(bank, k) for k in K]\n    if not all(peers) or any(n.g != 4 or n.co % 4 for n in bank):\n        return 'inconclusive', label+'未对齐四组有效输出通道'\n    sizes = [sum(band_part(n, n.v, k).numel() for n in ns) for k, ns in zip(K, peers)]\n    if any(v != total for v in sizes):\n        return 'inconclusive', label+'各尺度实际容量%s，目标切面%d，尚未识别分片约定' % (sizes, total)\n    corridor = t.between(ids(bank), data_parents(dest))\n    transparent = [n for n in t.seq if n.j in corridor and n.tag in ('G','L','A') and n.x is not None and n.v.shape == n.x.shape]\n    guards = first_cut(t, [n for n in transparent if n.tag in ('G','L')])\n    gen = torch.Generator().manual_seed(58301+131*i)\n    zeros = {n.j: torch.zeros_like(n.v) for n in bank}\n    def observe(fix):\n        _, r = run(m, x, fix=fix, before=dest, transparent=transparent)\n        return flat([unpad_input(t, n, r.inputs[n.j]) for n in dest]).double()\n    base = observe(zeros)\n    replay = maximum(observe(zeros)-base)\n    if replay > 4e-6+4e-6*maximum(base):\n        return 'inconclusive', label+'通道定位零基线重放差%.3g' % replay\n    decoded, profiles, failures = [], [], []\n    for k, ns in zip(K, peers):\n        unit, code, signed = dict(zeros), dict(zeros), dict(zeros)\n        group_tags, site_tags, values = [], [], []\n        offset = 0\n        for n in ns:\n            z = band_part(n, n.v, k)\n            count = z.numel()\n            ix = bands(n)[k]\n            if ix is None:\n                ix = torch.arange(n.co)\n            shape = (1,)*(z.ndim-3)+(len(ix),1,1)\n            group = (ix//(n.co//4)).reshape(shape).expand_as(z)\n            site = torch.arange(area(n)).reshape(z.shape[-2:]).expand_as(z)\n            val = torch.rand(z.shape, generator=gen, dtype=z.dtype)*1.7+0.15\n            tag = torch.arange(offset+1, offset+1+count, dtype=z.dtype).reshape_as(z)\n            def embed(v):\n                return torch.zeros_like(n.v).index_copy(-3, ix, v)\n            unit[n.j], code[n.j], signed[n.j] = embed(torch.ones_like(z)), embed(tag), embed(val)\n            group_tags.append(group)\n            site_tags.append(site)\n            values.append(val)\n            offset += count\n        gain = observe(unit)-base\n        mark = observe(code)-base\n        independent = observe(signed)-base\n        mask = gain.abs() > 2e-5\n        live = int(mask.sum())\n        peak = maximum(gain)\n        if not live:\n            profiles.append((k, 0, 0, round(peak, 5)))\n            failures.append((k, '无受控入口响应'))\n            continue\n        index = (mark[mask]/gain[mask]).round().long()-1\n        valid = (index >= 0) & (index < total)\n        unique = int(index[valid].unique().numel())\n        profiles.append((k, live, unique, round(peak, 5)))\n        if not bool(valid.all()):\n            failures.append((k, '非单一通道映射'))\n            continue\n        e1 = maximum(mark[mask]-gain[mask]*(index+1))\n        e2 = maximum(independent[mask]-gain[mask]*flat(values).double()[index])\n        e3 = max(maximum(independent[~mask]), maximum(mark[~mask]))\n        if e1 > 0.01+3e-6*maximum(mark) or e2 > 7e-5+5e-5*maximum(independent) or e3 > 0.01:\n            failures.append((k, '位置标记复测', round(e1, 5), round(e2, 5)))\n            continue\n        counts = torch.bincount(index, minlength=total)\n        if not bool((counts == counts[0]).all()) or int(counts[0]) == 0:\n            failures.append((k, '缺失或不等量复制', unique, total))\n            continue\n        decoded.append((mask, flat(group_tags)[index], flat(site_tags)[index], e2))\n    detail = label+'核/消费值数/独立位置/单位增益%s，归一化入口%d处，定位重放差%.2g' % (profiles, len(guards), replay)\n    if len(decoded) == len(K):\n        common = all(torch.equal(v[0], decoded[0][0]) for v in decoded)\n        if common:\n            group_errors = sum(int((z[1] != decoded[0][1]).sum()) for z in decoded[1:])\n            site_errors = sum(int((z[2] != decoded[0][2]).sum()) for z in decoded[1:])\n            same_bank = all(set(ids(ns)) == set(ids(peers[0])) for ns in peers)\n            if same_bank and (group_errors or site_errors):\n                return 'failed', detail+'，同一物理分组卷积在合流处跨组%d值、跨位置%d值，独立标记复测误差%.3g' % (group_errors, site_errors, max(v[3] for v in decoded))\n            if not group_errors and not site_errors:\n                return 'passed', detail+'，四尺度逐组逐点对应，独立复测最大误差%.3g' % max(v[3] for v in decoded)\n        if not common:\n            disjoint = all(not bool((a[0] & b[0]).any()) for j, a in enumerate(decoded) for b in decoded[j+1:])\n            if disjoint:\n                return 'passed', detail+'，四路独立完整地进入不同消费槽，按拼接表示核对'\n    contrasts = []\n    for trial, signs in enumerate(((1.,-1.,1.,-1.), (1.,1.,-1.,-1.))):\n        common, left, right = {}, {}, {}\n        for n in bank:\n            z = n.v.reshape(-1,4,n.co//4,*n.v.shape[-2:])\n            a = torch.rand(z[:, :1].shape, generator=gen, dtype=z.dtype)+0.25\n            sign = torch.tensor(signs, dtype=z.dtype).reshape(1,4,1,1,1)\n            common[n.j] = a.expand_as(z).reshape_as(n.v)\n            left[n.j] = (a*(sign > 0)).reshape_as(n.v)\n            right[n.j] = (a*(sign < 0)).reshape_as(n.v)\n        ctrl = maximum(observe(common)-base)\n        cross = maximum(observe(left)-observe(right))\n        contrasts.append((ctrl, cross))\n    detail += '，两组组间反差对照%s' % [(round(a, 5), round(b, 7)) for a, b in contrasts]\n    if all(a > 1e-3 and b < 5e-6+5e-6*a for a, b in contrasts):\n        control = consumer_control(m, x, dest, gen)\n        if min(control) > 1e-6:\n            return 'failed', detail+'，组间反差被消除，实际消费者输入/输出/预测对照%.3g/%.3g/%.3g' % control\n    if failures and all(p[1] < total for p in profiles) and all(p[1] > 0 for p in profiles):\n        key = ('packed-routing', i)\n        control = consumer_control(m, x, dest, gen)\n        if min(control) > 1e-6:\n            if key in t.previous:\n                return 'failed', detail+'，各尺度均有独立位置丢失，复测%s，消费者对照%.3g/%.3g/%.3g' % (failures[:2], *control)\n            t.pending.add(key)\n    t.retry = True\n    return 'inconclusive', detail+'，尚未恢复全部消费坐标%s' % str(failures[:2])\n\n\ndef group_test(m, x, t, s):"
+      },
+      {
+        "first": 1996,
+        "last": 1999,
+        "replacement": "        ks = sorted(set().union(*(set(bands(n)) for n in bank)))\n        if ks != list(K):\n            key = ('effective-support', i, tuple(ks))\n            potentially_padded = any(n.kernel[0] >= max(K) and n.co >= 4*(80 if i == len(s.banks)-1 else 32) for n in bank)\n            if potentially_padded and key not in t.previous:\n                t.pending.add(key)\n                t.retry = True\n                unknown.append(i+1)\n            else:\n                failures.append((i+1, '逐输出通道有效核', ks))\n            continue\n        for n in bank:\n            if getattr(n, 'band_bounds', None) is None:\n                continue\n            for k, ix in bands(n).items():\n                lo = (n.kernel[0]-k)//2\n                expected_bounds = torch.tensor([lo, lo+k-1, lo, lo+k-1])\n                shifted = int((n.band_bounds[ix] != expected_bounds).any(1).sum())\n                if shifted:\n                    key = ('off-center', i, k)\n                    if key in t.previous:\n                        failures.append((i+1, k, '有效支撑不居中', shifted, len(ix)))\n                    else:\n                        t.pending.add(key)\n                        unknown.append(i+1)\n                if n.g == 4 and len(bands(n)) > 1:\n                    counts = torch.bincount(ix//(n.co//4), minlength=4)\n                    if not bool((counts == counts[0]).all()):\n                        failures.append((i+1, k, '物理组内有效核数', counts.tolist()))"
+      },
+      {
+        "first": 2008,
+        "last": 2008,
+        "replacement": "            ns = peers_for(bank, k)"
+      },
+      {
+        "first": 2051,
+        "last": 2051,
+        "replacement": "            if getattr(n, 'band_bounds', None) is not None and parts is None:\n                w.zero_()\n                for k, ix in bands(n).items():\n                    off = (n.kernel[0]-k)//2\n                    w[ix, :, off:off+k, off:off+k] = 1\n            if parts is None:"
+      },
+      {
+        "first": 2061,
+        "last": 2061,
+        "replacement": "            if getattr(n, 'band_bounds', None) is not None:\n                core = unpad_input(t, n, u)\n                iy = 0 if group < 2 else core.shape[-2]-1\n                ix = 0 if group % 2 == 0 else core.shape[-1]-1\n                core[..., ci, iy, ix] = 1\n            else:\n                u[..., ci, u.shape[-2]//2, u.shape[-1]//2] = 1"
+      },
+      {
+        "first": 2069,
+        "last": 2069,
+        "replacement": "            expected[n.j] = (n, allowed, u, w)"
+      },
+      {
+        "first": 2073,
+        "last": 2073,
+        "replacement": "        for j, (n, allowed, u, w) in expected.items():"
+      },
+      {
+        "first": 2077,
+        "last": 2078,
+        "replacement": "            if getattr(n, 'band_bounds', None) is not None:\n                ref = conv_reference(n, u, w, None, torch.zeros_like(n.v))[0]\n                impulse_error = maximum(r.values[j].double()-ref)\n                if impulse_error > 3e-5:\n                    return 'failed', '融合核四角脉冲第%d组，实际位置与独立卷积坐标误差%.3g' % (group+1, impulse_error)\n            for k, ix in bands(n).items():\n                selected = sorted(allowed) if ix is None else sorted(allowed.intersection(ix.tolist()))\n                if not selected:\n                    continue\n                on += int(maximum(v[selected]) > 0.5)\n                tested += 1"
+      },
+      {
+        "first": 2084,
+        "last": 2085,
+        "replacement": "    routing = []\n    for i in range(len(s.banks)):\n        result = packed_routing(m, x, t, s, i)\n        if result is not None:\n            if result[0] == 'failed':\n                return result\n            routing.append(result)\n    status, extra = support_paths(m, x, t, s)\n    if status == 'failed':\n        return status, extra\n    uncertain = [v for v in routing if v[0] != 'passed']\n    if uncertain:\n        return uncertain[0]\n    if routing:\n        detail += '，'+routing[0][1]\n    return status, detail + '，' + extra"
+      },
+      {
+        "first": 2088,
+        "last": 2088,
+        "replacement": "def nonlinear_split(m, x, t, s):\n    if not s.banks or not s.dec:\n        return None\n    all_bank = list(dict.fromkeys(n for bank in s.banks for n in bank))\n    points = list(dict.fromkeys(n for ps in s.points for n in ps))\n    if not points:\n        return None\n    gen = torch.Generator().manual_seed(79543)\n    for i in range(3, len(s.banks)):\n        dest = s.nexts[i]\n        if not dest:\n            continue\n        front = ancestors_at(t, dest)\n        arriving = [n for n in all_bank if n.j in front]\n        if len(arriving) < 2:\n            continue\n        groups = []\n        for p in points:\n            ns = [n for n in arriving if p.j in ancestors_at(t, [n])]\n            if ns and set().union(*(set(bands(n)) for n in ns)) == set(K):\n                groups.append((p, ns))\n        for ia, (pa, ga) in enumerate(groups):\n            for pb, gb in groups[ia+1:]:\n                if set(ids(ga)).intersection(ids(gb)) or pa.v.numel() != pb.v.numel() or pa.co != pb.co:\n                    continue\n                if pb.j in t.reach(ids(ga)) or pa.j in t.reach(ids(gb)):\n                    continue\n                if not (set(ids(ga)) | set(ids(gb))).intersection(ids(s.banks[i])):\n                    continue\n                if same_point(pa, pb):\n                    continue\n                roots_a = ancestors_at(t, [pa])\n                roots_b = ancestors_at(t, [pb])\n                if not roots_a or not roots_b or roots_a == roots_b:\n                    continue\n                tied = True\n                for k in K:\n                    aa, bb = peers_for(ga, k), peers_for(gb, k)\n                    tied = tied and any(a.wroots.intersection(b.wroots) and a.w.shape == b.w.shape and torch.equal(a.w, b.w) for a in aa for b in bb)\n                full_exit = i == len(s.banks)-1 and all(sum(band_part(n, n.v, k).numel() for n in peers_for(g, k)) == x.shape[0]*area(g[0])*80 for g in (ga, gb) for k in K)\n                if not tied and not full_exit:\n                    continue\n                def guards_for(ns):\n                    keys = set(ids(ns))\n                    path = t.between(keys, data_parents(dest))\n                    return first_cut(t, [n for n in t.seq if n.j in path and n.tag in ('G','L','A','R','B') and n.data_slot is not None and n.front and n.front.issubset(keys)])\n                ag, bg = guards_for(ga), guards_for(gb)\n                if not ag or not bg:\n                    continue\n                if not all(set(ids(peers_for(g, k))).intersection(set().union(*(n.front for n in guards))) for g, guards in ((ga, ag), (gb, bg)) for k in K):\n                    continue\n                watch = list(dict.fromkeys(dest+ag+bg))\n                def take(delta):\n                    y, r = run(m, x, add=delta, before=watch, grab=ids(dest))\n                    return (flat(actual_inputs(r, dest)).double(), flat([r.values[n.j] for n in dest]).double(), y.detach().double(), flat(actual_inputs(r, ag)).double(), flat(actual_inputs(r, bg)).double())\n                base = take({})\n                clean = take({pa.j: torch.zeros_like(pa.v), pb.j: torch.zeros_like(pb.v)})\n                replay = difference(base, clean)\n                if replay > 4e-6+4e-6*amplitude(base):\n                    continue\n                evidence = []\n                for scale in (0.47, 0.83):\n                    d = torch.randn((pa.v.numel()//pa.co, pa.co), generator=gen, dtype=pa.v.dtype)*scale*max(0.2, rms(pa.v), rms(pb.v))\n                    da, db = from_rows(pa, d, True), from_rows(pb, -d, True)\n                    a, b = take({pa.j: da}), take({pb.j: db})\n                    ma, mb = take({pa.j: -da}), take({pb.j: -db})\n                    joint = take({pa.j: da, pb.j: db})\n                    isolated = min(maximum(a[3]-base[3]), maximum(b[4]-base[4]))\n                    leakage = max(maximum(a[4]-base[4]), maximum(b[3]-base[3]))\n                    bends = [maximum(a[0]+ma[0]-2*base[0]), maximum(b[0]+mb[0]-2*base[0])]\n                    additive = maximum(joint[0]-a[0]-b[0]+base[0])\n                    effects = [maximum(joint[j]-base[j]) for j in range(3)]\n                    bound = 2e-5+2e-5*max(amplitude(base), amplitude(joint))\n                    ok = isolated > 10*bound and leakage < bound and min(bends) > 8*bound and additive < 4*bound and min(effects) > 8*bound\n                    evidence.append((ok, isolated, leakage, min(bends), additive, effects))\n                if all(v[0] for v in evidence):\n                    ctrl = consumer_control(m, x, dest, gen)\n                    if min(ctrl) > 1e-6:\n                        return 'failed', '第%d阶段两套四尺度分支分别进入非线性，独立入口变化%.3g，交叉泄漏%.2g，单路非线性二阶差最小%.3g，末端相加误差%.2g。相反点项扰动后真实消费输入/输出/预测仍变化%.3g/%.3g/%.3g，双次重复，直接对照%.3g' % (i+1, min(v[1] for v in evidence), max(v[2] for v in evidence), min(v[3] for v in evidence), max(v[4] for v in evidence), *[min(v[5][j] for v in evidence) for j in range(3)], ctrl[2])\n    return None\n\n\ndef bottleneck_test(m, x, t, s, gen):\n    split = nonlinear_split(m, x, t, s)\n    if split is not None:\n        return split"
+      },
+      {
+        "first": 2119,
+        "last": 2119,
+        "replacement": "        peers = [peers_for(bank, k) for k in K]"
+      },
+      {
+        "first": 2603,
+        "last": 2603,
+        "replacement": "def temporal_inputs(m, x, t, s):\n    if len(s.banks) != 6 or not s.dec:\n        return None, []\n    gen = torch.Generator().manual_seed(60217)\n    reports, unresolved, probes = [], [], []\n    for i in range(3, 6):\n        bank = s.banks[i]\n        ps = s.points[i]\n        if not ps or not bank or any(n.data_slot is None or n.x is None for n in ps+bank):\n            continue\n        length = x.shape[0]*area(bank[0])\n        size = length*32\n        reps = []\n        for p in ps:\n            if not any(same_point(p, a) for a in reps):\n                reps.append(p)\n        if i in s.joint:\n            h = joined_plan(m, x, t, s, i)\n            if h.test[0] != 'passed':\n                continue\n            reps = h.reps\n            if any(p.co != h.width for p in reps):\n                continue\n        capacity = sum(p.x.numel() for p in reps)\n        if capacity != 2*size:\n            continue\n        if not all(p.v.numel() == length*p.co for p in reps) and i not in s.joint:\n            if any(p.ci != 64 for p in reps):\n                continue\n        meters = list(dict.fromkeys(ps+bank))\n        baseline, ref = run(m, x, before=meters, grab=ids(meters))\n        if any(not close(ref.inputs[n.j], n.x, 4e-6, 4e-6) for n in meters):\n            unresolved.append('第%d阶段真实参数槽重放不一致' % (i+1))\n            continue\n        def operand(r):\n            return flat([rows(p, r.inputs[p.j]) for p in reps]).double()\n        def changes(y, r):\n            dx = operand(r)-operand(ref)\n            dp = difference([r.values[n.j] for n in ps], [ref.values[n.j] for n in ps])\n            du = difference(actual_inputs(r, bank), actual_inputs(ref, bank))\n            dv = difference([r.values[n.j] for n in bank], [ref.values[n.j] for n in bank])\n            dy = maximum(y-baseline)\n            return dx, dp, du, dv, dy\n        source_data = []\n        for j in list(range(2))+[i-1]:\n            src = s.banks[j]\n            blocked = list(dict.fromkeys(n for g in s.banks[j+1:i] for n in g))\n            fixed = {n.j: n.v for n in blocked}\n            if not src:\n                continue\n            clean_y, clean = run(m, x, fix=fixed, before=meters, grab=ids(meters)+ids(blocked))\n            replay = max(maximum(clean_y-baseline), difference(actual_inputs(clean, meters), actual_inputs(ref, meters)))\n            if replay > 4e-6+4e-6*max(maximum(baseline), amplitude(actual_inputs(ref, meters))):\n                continue\n            responses, vectors = [], []\n            for scale in (0.39, -0.67):\n                delta = random_delta(src, gen, scale)\n                yy, rr = run(m, x, fix=fixed, add=delta, before=meters, grab=ids(meters)+ids(blocked))\n                dx, dp, du, dv, dy = changes(yy, rr)\n                hold = max((maximum(rr.values[n.j]-fixed[n.j]) for n in blocked), default=0.0)\n                incoming = max((maximum(rr.raw[n.j]-fixed[n.j]) for n in blocked), default=0.0)\n                responses.append((maximum(dx), dp, du, dv, dy, hold, incoming))\n                vectors.append(dx)\n            lo = [min(v[a] for v in responses) for a in range(7)]\n            hi = [max(v[a] for v in responses) for a in range(7)]\n            mask = torch.stack([v.abs() for v in vectors]).amax(0) > 2e-6+2e-6*maximum(operand(ref))\n            active = min(lo[:5]) > 2e-6 and hi[5] < 1e-7 and (not blocked or lo[6] > 1e-6)\n            source_data.append((j, src, fixed, lo, hi, mask, active, vectors))\n        if len(source_data) != 3:\n            unresolved.append('第%d阶段独立源重放%d/3' % (i+1, len(source_data)))\n            continue\n        main = source_data[-1]\n        shallow = source_data[:-1]\n        live = [v for v in shallow if v[6]]\n        control = consumer_control(m, x, bank, gen)\n        controls = []\n        for p in reps:\n            delta = random_delta([p], gen, 0.41, True)[p.j]\n            yy, rr = run(m, x, edit={p.j: input_edit(delta, p)}, before=meters, grab=ids(meters))\n            dx, dp, du, dv, dy = changes(yy, rr)\n            controls.append((maximum(dx), dp, du, dv, dy))\n        ctrl_ok = min(control) > 1e-6 and controls and all(min(v) > 1e-6 for v in controls)\n        main_count = int(main[5].sum())\n        skip_mask = torch.stack([v[5] for v in shallow]).any(0)\n        skip_count = int(skip_mask.sum())\n        overlap = int((main[5] & skip_mask).sum())\n        stage = '第%d阶段%d个独立投影输入，主路/浅层作用位置%d/%d，重叠%d，容量%d，主路入口/混合/预测%.3g/%.3g/%.3g，浅层最大%.3g/%.3g/%.3g，钳制误差%.2g，钳制前%.3g，逐项对照最小%.3g，消费者对照%.3g' % (i+1, len(reps), main_count, skip_count, overlap, capacity, main[3][0], main[3][3], main[3][4], max(v[4][0] for v in shallow), max(v[4][3] for v in shallow), max(v[4][4] for v in shallow), max(v[4][5] for v in shallow), min(v[3][6] for v in shallow), min(min(v) for v in controls), control[2])\n        clamped = all(v[4][5] < 1e-7 and v[3][6] > 1e-6 for v in shallow)\n        silent = all(v[4][0] < 2e-7 or v[4][2] < 2e-7 or v[4][3] < 2e-7 or v[4][4] < 2e-7 for v in shallow)\n        duplicate = False\n        duplicate_error = float('inf')\n        if main_count >= 2*size-2:\n            errors = []\n            for z in main[7]:\n                ordered = z.sort().values.reshape(-1, 2)\n                errors.append(maximum(ordered[:,0]-ordered[:,1]))\n            duplicate_error = max(errors)\n            duplicate = duplicate_error < 5e-6+5e-6*max(maximum(z) for z in main[7])\n        if live and main[6] and ctrl_ok:\n            independent = [v for v in live if int((v[5] & ~main[5]).sum()) > 0]\n            covered = int((skip_mask | main[5]).sum())\n            if independent and covered >= capacity-2 and overlap <= 2:\n                for j, src, fixed, lo, hi, mask, active, vs in independent:\n                    probes.append(((i+1)*10+j+1, src, fixed, (ps, bank)))\n                reports.append(stage)\n                continue\n            if not duplicate and skip_count and main_count:\n                unresolved.append(stage+'，两源均有作用，未确定混合坐标补偿')\n                continue\n        if main[6] and ctrl_ok and clamped and silent:\n            key = ('temporal-arguments', i, len(reps), bool(duplicate))\n            if duplicate:\n                stage += '，两组主路扰动均成对复制，排序配对误差%.3g' % duplicate_error\n            else:\n                stage += '，浅层源对该联合投影无独立贡献'\n            if key in t.previous:\n                return ('failed', stage+'，更换输入和参数后重复成立'), probes\n            t.pending.add(key)\n            t.retry = True\n        unresolved.append(stage)\n    if unresolved:\n        return ('inconclusive', unresolved[0]), probes\n    if reports:\n        return ('passed', '独立核实%d处联合投影，' % len(reports)+reports[-1]), probes\n    return None, probes\n\n\ndef skip_test(m, x, t, s, temporal, gen):\n    ordinary, probes = skip_measure(m, x, t, s, temporal, gen)\n    if not temporal:\n        return ordinary, probes\n    extra, isolated = temporal_inputs(m, x, t, s)\n    if extra is None:\n        return ordinary, probes\n    if extra[0] == 'failed':\n        return extra, probes+isolated\n    if ordinary[0] == 'failed':\n        return ordinary, probes+isolated\n    if extra[0] == 'inconclusive':\n        return extra, probes+isolated\n    if ordinary[0] == 'passed' or isolated:\n        return ('passed', extra[1]+'，'+ordinary[1]), probes+isolated\n    return ordinary, probes\n\n\ndef skip_measure(m, x, t, s, temporal, gen):"
+      },
+      {
+        "first": 2615,
+        "last": 2615,
+        "replacement": "        outlet_front = ancestors_at(t, s.dec[0])\n        direct_temporal = [n for bank in s.banks for n in bank if n.j in outlet_front]\n        block = list(dict.fromkeys(s.banks[-1]+direct_temporal))"
+      },
+      {
+        "first": 2859,
+        "last": 2859,
+        "replacement": "        peers = [peers_for(bank, k) for k in K]"
+      },
+      {
+        "first": 2864,
+        "last": 2865,
+        "replacement": "                    ends = [[n for n in g if primary(n) in reached] for g in peers]\n                    unique = {tuple(ids(g)): g for g in ends if g}\n                    groups.append(('P%d.%d' % (i+1, pos+1), [p], list(unique.values())))"
+      },
+      {
+        "first": 2867,
+        "last": 2867,
+        "replacement": "                unique = {tuple(ids(g)): g for g in peers if g}\n                groups.append(('P%d' % (i+1), ps, list(unique.values())))"
+      },
+      {
+        "first": 2876,
+        "last": 2876,
+        "replacement": "                selected = []\n                for n in ns:\n                    if bands(n)[k] is None:\n                        selected.append(n)\n                    else:\n                        view = Node()\n                        vars(view).update(vars(n))\n                        view.probe_band = k\n                        selected.append(view)\n                groups.append(('B%d.%d' % (i+1, k), selected, endpoints))"
+      },
+      {
+        "first": 2892,
+        "last": 2893,
+        "replacement": "    def restrict(n, value):\n        k = getattr(n, 'probe_band', None)\n        return value if k is None else only_band(n, value, k)\n    leaves = {n.j: torch.zeros_like(base.values[n.j], requires_grad=True) for n in ns}\n    added = {n.j: restrict(n, leaves[n.j]) for n in ns}\n    yy, r = run(m, x, add=added, fix=fix, before=dest, grab=capture, track=True)"
+      },
+      {
+        "first": 2906,
+        "last": 2906,
+        "replacement": "        delta = {n.j: restrict(n, h*d) for n, d in zip(ns, ds)}"
+      },
+      {
+        "first": 2917,
+        "last": 2917,
+        "replacement": "            endpoints = list(dest) if isinstance(dest, tuple) else [dest]\n            groups.append(('%s.%d' % (name, index), ns, endpoints, fixed))"
+      },
+      {
+        "first": 3058,
+        "last": 3058,
+        "replacement": "                    kernel = n.kernel\n                    if n.tag == 'C' and getattr(n, 'band_bounds', None) is not None and p.ndim == 4 and p.shape[-1] == p.shape[-2] and int(p.shape[-1]) in bands(n):\n                        kernel = tuple(p.shape[-2:])\n                    role.setdefault(p, set()).add((n.d, kernel))"
+      },
+      {
+        "first": 3256,
+        "last": 3256,
+        "replacement": "                if any(needed(key) for key in ('branch_use', 'translator_depth', 'local_vjp', 'learned_reconstruction', 'temporal_skip')):"
+      }
+    ],
+    "rationale": "保留原有19项检查、双批次接口、独立双精度算子复算、空间重建检查和局部及参数方向导数。主要修复三处观测盲点。第一，时间跳连按实际投影的输入槽分别干预浅层源和主路，固定竞争路径，核对投影入口、共享瓶颈、分支输出和预测，增加逐项阳性对照及重复输入检测。另一个跳连仍然生效时，当前联合投影丢失独立来源也能单独判定。第二，在真实消费者之前寻找独立的多尺度非线性路径，通过相反的点映射扰动、单路二阶差和合流可加性区分线性投影分解与非线性之后才合并的结构。第三，从实际卷积权重逐输出通道恢复居中有效核，把融合卷积按逻辑尺度分别进行四组脉冲、独立标记、消费坐标及局部梯度检查。支持按组堆叠再逆置换的表示，并用组间反差和独立位置守恒区分错误切分。融合切面也必须经过固定重放，避免仅凭共同祖先确认合流。",
+    "limitations": "按要求仅依据所给材料进行静态审查，未执行代码，不能确认实际运行时间或未知实现上的判定结果。论文未唯一规定时间跳连配对、瓶颈宽度、分支融合方式及全部边界约定，因此新增的逐来源检查限于可识别的双宽联合投影，非线性分离检查要求实际存在两套可独立观测的完整多尺度路径。高度稀疏或动态生成的核、非标准可逆通道混合、无法显式定位的融合算子仍可能得到 inconclusive。定位融合通道时临时透传已识别的归一化和激活，仅用于恢复坐标，真实前向作用和学习信号仍由未透传的独立实验验证。"
+  }
+}

@@ -1,0 +1,310 @@
+{
+  "task": "simvp",
+  "id": "u3",
+  "stage": "refine",
+  "prompt_sha256": "953f4f25565a3c235c1a1633a562e396be7fb6421313a9d6bd3007517c8bc8ca",
+  "response_sha256": "c7b59fefd1ba7b153aa6ee798ab8eec0770a218849d095016d0172199643cfd0",
+  "artifact_sha256": "31086060dd206f8ee16a98e2a73979f1b2ee5db5dac6b9ed7cbef3afa74a729d",
+  "prior_sha256": "66709fc8aaa311a4477fa57cebd6cbb0548194522ee039044892e30c4733cb7a",
+  "reply": {
+    "edits": [
+      {
+        "first": 283,
+        "last": 283,
+        "replacement": "        snap = x.detach().clone() if (parents or tag in WEIGHTED) and isinstance(x, torch.Tensor) else None"
+      },
+      {
+        "first": 568,
+        "last": 568,
+        "replacement": "        peers = scale_nodes(bank, k)"
+      },
+      {
+        "first": 669,
+        "last": 671,
+        "replacement": "def kernel_set(n):\n    return tuple(n.bands) if hasattr(n, 'bands') else (n.kernel,)\n\n\ndef scale_nodes(bank, k):\n    return [n for n in bank if (k, k) in kernel_set(n)]\n\n\ndef band_width(n, key):\n    return len(n.bands[key]) if hasattr(n, 'bands') else n.co\n\n\ndef band_mask(n, k):\n    if not hasattr(n, 'bands'):\n        return None\n    v = n.v.new_zeros(n.co)\n    v[n.bands[k, k]] = 1\n    return v.reshape((1,)*(n.v.ndim-3)+(n.co, 1, 1))\n\n\ndef scale_sources(bank, k):\n    result = []\n    for n in scale_nodes(bank, k):\n        mask = band_mask(n, k)\n        if mask is None:\n            result.append(n)\n        else:\n            part = Node()\n            vars(part).update(vars(n))\n            part.portion = mask\n            result.append(part)\n    return result\n\n\ndef restrict_delta(ns, values):\n    return {n.j: values[n.j]*n.portion if hasattr(n, 'portion') else values[n.j] for n in ns}\n\n\ndef effective_bands(w):\n    if w.ndim != 4 or w.shape[-2] != w.shape[-1] or w.shape[-1] % 2 != 1:\n        return None\n    side = w.shape[-1]\n    axis = (torch.arange(side)-side//2).abs()\n    radius = torch.maximum(axis[:, None], axis[None, :])\n    active = w.detach().abs().amax(1) > 0\n    if not bool(active.flatten(1).any(1).all()):\n        return None\n    diam = 1+2*(active.long()*radius).flatten(1).amax(1)\n    return {(int(k), int(k)): (diam == k).nonzero().flatten() for k in diam.unique().tolist()}\n\n\ndef discover_bands(m, x, t, s):\n    candidates = []\n    for bank in s.banks:\n        for n in bank:\n            if n.kernel[0] != n.kernel[1] or n.kernel[0] < 5 or n.weight_slot is None:\n                continue\n            bands = effective_bands(n.w)\n            if bands is None or set(bands) != {n.kernel}:\n                candidates.append(n)\n    if not candidates:\n        return\n    slots = [(n.j, n.weight_slot) for n in candidates]\n    roots = list(dict.fromkeys(p for n in candidates for p in n.wroots if p.requires_grad and p.is_floating_point()))\n    saved = [p.detach().clone() for p in roots]\n    gen = torch.Generator().manual_seed(348231)\n    original, a = run(m, x, slots=slots)\n    samples = [a.edges]\n    if roots:\n        try:\n            for trial in range(2):\n                with torch.no_grad():\n                    for p, v in zip(roots, saved):\n                        d = torch.randn(v.shape, generator=gen, dtype=v.dtype)\n                        p.copy_(v+max(0.013, 0.32*rms(v))*d)\n                _, r = run(m, x, slots=slots)\n                samples.append(r.edges)\n        finally:\n            with torch.no_grad():\n                for p, v in zip(roots, saved):\n                    p.copy_(v)\n        restored, b = run(m, x, slots=slots)\n        if not close(original, restored, 4e-6, 4e-6) or any(not torch.equal(a.edges[z], b.edges[z]) for z in slots):\n            raise ValueError('packed weight replay')\n    for n in candidates:\n        key = (n.j, n.weight_slot)\n        weights = [r[key] for r in samples]\n        support = torch.stack([w.abs() for w in weights]).amax(0)\n        bands = effective_bands(support)\n        if bands is None:\n            s.uncertain_bands.add(n.j)\n            t.retry = True\n            continue\n        if set(bands) == {n.kernel}:\n            continue\n        if len(weights) > 1 and maximum(weights[1]-weights[0]) > 1e-8:\n            other = effective_bands(torch.maximum(weights[0].abs(), weights[-1].abs()))\n            if other is None or set(other) != set(bands) or any(not torch.equal(other[k], bands[k]) for k in bands):\n                s.uncertain_bands.add(n.j)\n                t.retry = True\n                continue\n        n.bands = bands\n        n.support_weight = support\n\n\ndef align_side_banks(t, s):\n    if len(s.banks) < 2 or not s.dec:\n        return\n    fronts = [ancestors_at(t, ps) for ps in s.points]+[ancestors_at(t, s.dec[0])]\n    moves = []\n    for i, bank in enumerate(s.banks[:-1]):\n        ordinary = [n for n in bank if n.j in fronts[i+1]]\n        if not ordinary or len(set().union(*(set(kernel_set(n)) for n in ordinary))) < 2:\n            continue\n        for n in bank:\n            if n in ordinary:\n                continue\n            dest = next((j for j in range(i+2, len(fronts)) if n.j in fronts[j]), None)\n            if dest is None:\n                continue\n            peers = [v for v in s.banks[dest-1] if set(kernel_set(n)).intersection(kernel_set(v))]\n            if not peers or not any(v.co == n.co and v.v.shape[-2:] == n.v.shape[-2:] for v in peers):\n                continue\n            if ancestors_at(t, [n]).intersection(ancestors_at(t, ordinary)):\n                continue\n            moves.append((i, dest-1, n))\n    for i, j, n in moves:\n        s.banks[i].remove(n)\n        s.banks[j].append(n)\n    if moves:\n        for i, bank in enumerate(s.banks):\n            s.points[i] = sorted((t.nodes[j] for j in ancestors_at(t, bank) if one_by_one(t.nodes[j])), key=lambda v: v.call)\n\n\ndef fusion_cut(t, branch, stop, width, batch, consumers):\n    origin = {n.j: set(kernel_set(n)) for n in branch}\n    required = set().union(*origin.values())"
+      },
+      {
+        "first": 679,
+        "last": 679,
+        "replacement": "            tags[n.j] = origin[n.j]"
+      },
+      {
+        "first": 745,
+        "last": 746,
+        "replacement": ""
+      },
+      {
+        "first": 767,
+        "last": 767,
+        "replacement": "def structure(t, batch, m, x):"
+      },
+      {
+        "first": 774,
+        "last": 774,
+        "replacement": "    s.packpoints, s.decorder, s.packed = [], None, None\n    s.uncertain_bands, s.isolated, s.routing_ad = set(), [], {}"
+      },
+      {
+        "first": 809,
+        "last": 809,
+        "replacement": "    s.dec_a = [activation_nodes(t, g) for g in s.dec]\n    try:\n        discover_bands(m, x, t, s)\n    except Exception:\n        for bank in s.banks:\n            if len({n.kernel for n in bank}) < len(K):\n                s.uncertain_bands.update(ids(bank))\n        t.retry = True\n    align_side_banks(t, s)"
+      },
+      {
+        "first": 814,
+        "last": 814,
+        "replacement": "            peers = scale_nodes(bank, k)"
+      },
+      {
+        "first": 858,
+        "last": 858,
+        "replacement": "            ns = scale_nodes(bank, k)"
+      },
+      {
+        "first": 871,
+        "last": 871,
+        "replacement": "            ns = scale_sources(bank, k)"
+      },
+      {
+        "first": 883,
+        "last": 883,
+        "replacement": "                delta = restrict_delta(ns, random_delta(ns, gen, scale))"
+      },
+      {
+        "first": 926,
+        "last": 926,
+        "replacement": "                ns = scale_nodes(bank, label[1])"
+      },
+      {
+        "first": 937,
+        "last": 937,
+        "replacement": "                quiet = hi[2] <= max(2e-7, 4*noise) or stalled or (hi[0] <= 2e-7 and hi[1] <= 2e-7 and graph)"
+      },
+      {
+        "first": 957,
+        "last": 957,
+        "replacement": "    if weak or len(positive) != 24 or len(s.banks) != 6 or len(s.confirmed) != 6:"
+      },
+      {
+        "first": 1287,
+        "last": 1287,
+        "replacement": "    h.peers = [scale_nodes(h.bank, k) for k in K]"
+      },
+      {
+        "first": 1653,
+        "last": 1654,
+        "replacement": "def hidden_transfer(m, x, t, s, i, gen, route=None):\n    src, dest = s.fused[i], s.nexts[i]\n    fixed = {}\n    if route is not None:\n        src, dest, fixed = route"
+      },
+      {
+        "first": 1668,
+        "last": 1669,
+        "replacement": "    _, a = run(m, x, fix={**fixed, **zero}, before=dest)\n    _, b = run(m, x, fix={**fixed, **marks}, before=dest)"
+      },
+      {
+        "first": 1678,
+        "last": 1678,
+        "replacement": "        _, c = run(m, x, fix={**fixed, **signed_fix}, before=dest)"
+      },
+      {
+        "first": 1693,
+        "last": 1693,
+        "replacement": "            if v.ndim >= 4 and tuple(v.shape[-2:]) == tuple(s.banks[i][0].v.shape[-2:]) and v.numel() % (32*area(s.banks[i][0])) == 0:\n                return v.reshape(-1, 32, area(s.banks[i][0])).transpose(1, 2).reshape(-1, 32)\n            return None"
+      },
+      {
+        "first": 1730,
+        "last": 1730,
+        "replacement": "def logical_weight(n, role, value):\n    if role == 'P':\n        return point_matrix(n, value) if n.g == 1 else value\n    if not hasattr(n, 'bands'):\n        return value\n    rows0 = n.bands[role]\n    dh = (value.shape[-2]-role[0])//2\n    dw = (value.shape[-1]-role[1])//2\n    return value[rows0, :, dh:dh+role[0], dw:dw+role[1]]\n\n\ndef tied_stages(m, x, t, s, gen):"
+      },
+      {
+        "first": 1735,
+        "last": 1735,
+        "replacement": "                for role in (('P',) if n in ps else kernel_set(n)):\n                    stages.append((i, n, role))"
+      },
+      {
+        "first": 1740,
+        "last": 1740,
+        "replacement": "            if i >= j or role != other or not a.wroots.intersection(b.wroots):\n                continue\n            if logical_weight(a, role, a.w).numel() != logical_weight(b, role, b.w).numel():"
+      },
+      {
+        "first": 1763,
+        "last": 1766,
+        "replacement": "                _, _, a, b, role = pairs[k]\n                ka, kb = (a.j, a.weight_slot), (b.j, b.weight_slot)\n                da = logical_weight(a, role, r.edges[ka].double()-original.edges[ka].double())\n                db = logical_weight(b, role, r.edges[kb].double()-original.edges[kb].double())"
+      },
+      {
+        "first": 1786,
+        "last": 1786,
+        "replacement": "    sizes = [sorted({band_width(n, k) for n in bank for k in kernel_set(n)}) for bank in s.banks]"
+      },
+      {
+        "first": 1792,
+        "last": 1792,
+        "replacement": "    if count != 6 and all(len(set().union(*(set(kernel_set(n)) for n in g))) >= 2 for g in s.banks):"
+      },
+      {
+        "first": 1866,
+        "last": 1866,
+        "replacement": "def planar_support(n, raw, core, effective=None):"
+      },
+      {
+        "first": 1881,
+        "last": 1881,
+        "replacement": "    ix = torch.arange(ow)[:, None]*sw-pw+torch.arange(kw)*dw\n    if effective is not None:\n        eh, ew = effective\n        iy = iy[:, (kh-eh)//2:(kh+eh)//2]\n        ix = ix[:, (kw-ew)//2:(kw+ew)//2]\n        kh, kw = eh, ew"
+      },
+      {
+        "first": 1902,
+        "last": 1902,
+        "replacement": "def packed_transport(m, x, t, s, i, gen):\n    bank, dest = s.banks[i], s.nexts[i]\n    label = '第%d阶段' % (i+1)\n    if not dest or not bank:\n        return 'inconclusive', label+'未定位尺度合流消费者'\n    front = set(ids(bank))\n    path = t.between(front, data_parents(dest))\n    guards = first_cut(t, [n for n in t.seq if n.j in path and n.tag in ('G', 'L', 'B', 'A', 'R') and n.front and n.front.issubset(front) and n.data_slot is not None])\n    physical = [n for n in bank if hasattr(n, 'bands')]\n    mixed_guards = any(len(set().union(*(set(kernel_set(t.nodes[j])) for j in n.front))) > 1 for n in guards)\n    split_path = any(n.j in path and n.slot != 0 for n in t.seq)\n    if not physical and not mixed_guards and not split_path:\n        return None\n    if any(n.g != 4 or n.co % 4 for n in bank):\n        if not physical:\n            return None\n        return 'inconclusive', label+'融合卷积的物理分组尚未与通道切片对齐'\n    counts = [sum(band_width(n, (k, k))*n.v.numel()//n.co for n in scale_nodes(bank, k)) for k in K]\n    if not min(counts) or len(set(counts)) != 1:\n        return 'inconclusive', label+'各尺度有效值数%s' % counts\n    width = counts[0]\n    total = sum(counts)\n    zeros, markers, signed = {}, {}, {}\n    labels, spatial, offset = [], [], 0\n    for n in bank:\n        code = torch.full((n.co,), -1, dtype=torch.long)\n        for ki, k in enumerate(K):\n            if (k, k) not in kernel_set(n):\n                continue\n            selected = n.bands[k, k] if hasattr(n, 'bands') else torch.arange(n.co)\n            code[selected] = 4*ki+selected//(n.co//4)\n        if bool((code < 0).any()):\n            return 'inconclusive', label+'有%d个输出通道的核支撑未定位' % int((code < 0).sum())\n        z = torch.arange(offset, offset+n.v.numel()).reshape_as(n.v)\n        markers[n.j] = (1+z).to(n.v.dtype)\n        signed[n.j] = torch.randn(n.v.shape, generator=gen, dtype=n.v.dtype)\n        zeros[n.j] = torch.zeros_like(n.v)\n        labels.append(code.reshape((1,)*(n.v.ndim-3)+(n.co, 1, 1)).expand_as(n.v).flatten())\n        spatial.append(torch.arange(n.v.numel()) % area(n))\n        offset += n.v.numel()\n    tags, sites = torch.cat(labels), torch.cat(spatial)\n    if offset != total:\n        return 'inconclusive', label+'物理输出%d值，尺度归属%d值' % (offset, total)\n    distribution = torch.bincount(tags, minlength=16).reshape(4, 4)\n    if len(bank) == 1 and not bool((distribution == width//4).all()):\n        return 'failed', label+'实际核逐输出通道的尺度及输入组计数%s，四组有效宽度不一致' % distribution.tolist()\n    source, addresses = bank, {j: v.long()-1 for j, v in markers.items()}\n    target = dest\n    pre_error = 0.0\n    if guards:\n        _, a = run(m, x, fix=zeros, before=guards)\n        _, b = run(m, x, fix=markers, before=guards)\n        leaves = {j: v.detach().clone().requires_grad_(True) for j, v in signed.items()}\n        _, c = run(m, x, fix=leaves, before=guards, track=True)\n        codes = flat([b.inputs[n.j]-a.inputs[n.j] for n in guards])\n        values = flat([c.inputs[n.j]-a.inputs[n.j] for n in guards])\n        ix = codes.detach().round().long()-1\n        permutation = (ix.numel() == total and maximum(codes-codes.round()) < 0.015 and torch.equal(ix.sort().values, torch.arange(total)))\n        if permutation:\n            expected = flat([signed[n.j] for n in bank])[ix]\n            pre_error = maximum(values-expected)\n            if pre_error > 6e-5:\n                return 'failed', label+'归一化入口整数标记一一对应，有符号复测误差%.3g' % pre_error\n            grad_errors = []\n            for trial in range(2):\n                q = torch.randn(total, generator=gen, dtype=torch.double)\n                q[trial::13] = 0\n                loss = (values.double()*q).sum()\n                gs = torch.autograd.grad(loss, list(leaves.values()), allow_unused=True, retain_graph=True) if loss.requires_grad else [None]*len(leaves)\n                actual = flat([torch.zeros_like(v) if g is None else g for v, g in zip(leaves.values(), gs)]).double()\n                ref = torch.empty_like(q).scatter_(0, ix, q)\n                grad_errors.append((maximum(actual-ref), sum(g is None for g in gs)))\n            info = label+'融合核到实际非线性入口%d值，双投影VJP误差及缺路径数%s' % (total, [(round(e, 7), a0) for e, a0 in grad_errors])\n            verdict = 'failed' if all(e > 8e-5 for e, _ in grad_errors) else ('passed' if max(e for e, _ in grad_errors) <= 8e-5 else 'inconclusive')\n            s.routing_ad[i] = (verdict, info, True)\n            if any(n.v.shape != c.inputs[n.j].shape for n in guards):\n                return 'inconclusive', label+'非线性前后通道形状未对齐'\n            source = guards\n            addresses, pos = {}, 0\n            for n in guards:\n                addresses[n.j] = ix[pos:pos+n.v.numel()].reshape_as(n.v)\n                pos += n.v.numel()\n        elif codes.numel() <= total:\n            target = guards\n        else:\n            return 'inconclusive', label+'归一化前%d个值映射到%d个实际入口值，未解析重复计算' % (total, codes.numel())\n    basefix = {n.j: torch.zeros_like(n.v) for n in source}\n    base_y, base = run(m, x, fix=basefix, before=target, grab=ids(target))\n    again, clean = run(m, x, fix=basefix, before=target)\n    floor = max(maximum(base_y-again), difference(actual_inputs(base, target), actual_inputs(clean, target)))\n    if floor > 4e-6+4e-6*maximum(base_y):\n        return 'inconclusive', label+'合流基线重放差%.3g' % floor\n    nonce = 0.25+torch.rand(total, generator=gen)\n    def send(ki, values, group=None):\n        fix = {}\n        for n in source:\n            ix0 = addresses[n.j]\n            use = tags[ix0]//4 == ki\n            if group is not None:\n                use = use & (tags[ix0] % 4 == group)\n            fix[n.j] = torch.where(use, values[ix0].to(n.v.dtype), basefix[n.j])\n        y, r = run(m, x, fix=fix, before=target, grab=ids(target))\n        received = flat([unpad_input(t, n, r.inputs[n.j]-base.inputs[n.j]) for n in target]).double()\n        post = difference([r.values[n.j] for n in target], [base.values[n.j] for n in target])\n        return received, post, maximum(y-base_y)\n    units = torch.ones(total)\n    marks = torch.arange(1, total+1, dtype=torch.float32)\n    routes, sizes, effects, uncertain = [], [], [], []\n    for ki, k in enumerate(K):\n        unit, post, end = send(ki, units)\n        code, _, _ = send(ki, marks)\n        check, post2, end2 = send(ki, nonce)\n        active = unit.abs() > max(2e-6, 8*floor)\n        repeat = check.abs() > max(2e-6, 8*floor)\n        count = int(active.sum())\n        sizes.append(count)\n        effects.append((maximum(check), post2, end2))\n        if count < width and count > 0 and torch.equal(active, repeat):\n            collisions = []\n            for values in (units, nonce):\n                group_masks = [send(ki, values, g)[0].abs() > max(2e-6, 8*floor) for g in range(4)]\n                hits = torch.stack(group_masks).sum(0)\n                collisions.append((int((hits > 1).sum()), int(hits.sum()), int((hits > 0).sum())))\n            if all(a0 > 0 and b0 >= width and c0 < width for a0, b0, c0 in collisions) and min(post, post2, end, end2) > 1e-6:\n                return 'failed', label+'核%d应保留%d个分组贡献，实际入口仅%d个位置，两次组间碰撞/总响应/并集%s，混合输出及预测变化%.3g/%.3g' % (k, width, count, collisions, post2, end2)\n        if count != width or not torch.equal(active, repeat):\n            uncertain.append((k, count, int(repeat.sum())))\n            continue\n        idx = (code[active]/unit[active]).round().long()-1\n        if bool(((idx < 0) | (idx >= total)).any()):\n            uncertain.append((k, '非索引组合'))\n            continue\n        error = maximum(check[active]-unit[active]*nonce[idx].double())\n        if error > 6e-5+4e-5*maximum(check):\n            uncertain.append((k, '标记混合', round(error, 6)))\n            continue\n        if idx.unique().numel() != width or not bool((tags[idx]//4 == ki).all()):\n            return 'failed', label+'核%d的%d个实际入口仅收到%d个互异本尺度标记，独立复测误差%.3g' % (k, count, int(idx[tags[idx]//4 == ki].unique().numel()), error)\n        table = torch.full((unit.numel(),), -1, dtype=torch.long)\n        table[active] = idx\n        routes.append(table)\n    detail = label+'尺度入口支撑%s，非线性前标记误差%.3g，最小入口/混合输出/预测变化%.3g/%.3g/%.3g' % (sizes, pre_error, *(min(a[j] for a in effects) for j in range(3)))\n    if uncertain or len(routes) != 4:\n        return 'inconclusive', detail+'，未解析%s' % uncertain[:2]\n    common = torch.stack([v >= 0 for v in routes]).all(0)\n    if bool(common.any()):\n        indices = torch.stack([v[common] for v in routes])\n        if len(bank) == 1 or len(data_parents(bank)) == 1:\n            groups = tags[indices] % 4\n            mismatch = int((groups != groups[:1]).any(0).sum())\n            if mismatch:\n                return 'failed', detail+'，同一合流坐标中有%d处尺度贡献来自不同输入组' % mismatch\n        coords = sites[indices]\n        if len(bank) == 1 and not bool((coords == coords[:1]).all()):\n            return 'failed', detail+'，%d处尺度贡献的空间坐标不一致' % int((coords != coords[:1]).any(0).sum())\n    return 'passed', detail+'，逐尺度独立标记到达真实消费者，共用坐标%d个' % int(common.sum())\n\n\ndef support_paths(m, x, t, s):"
+      },
+      {
+        "first": 1916,
+        "last": 1916,
+        "replacement": "                bad = next((v for v in (planar_support(n, raw, core, key) for key in kernel_set(n)) if v), None)"
+      },
+      {
+        "first": 1927,
+        "last": 1928,
+        "replacement": "    plans, routed, unresolved = [], [], []\n    for i, group in enumerate(s.banks):\n        result = packed_transport(m, x, t, s, i, gen)\n        if result is not None:\n            if result[0] == 'failed':\n                return result\n            if result[0] == 'passed':\n                routed.append(result[1])\n                continue\n            unresolved.append(result[1])\n            if any(hasattr(n, 'bands') for n in group):\n                continue"
+      },
+      {
+        "first": 1934,
+        "last": 1934,
+        "replacement": "        if unresolved:\n            return 'inconclusive', unresolved[0]\n        return 'passed', '显式边界%d处，已核对融合路由%d处，%s' % (boundary_count, len(routed), routed[0] if routed else '分组卷积后未见独立归一化切面')"
+      },
+      {
+        "first": 1985,
+        "last": 1985,
+        "replacement": "    detail = '卷积到归一化实际输入的独立标记%d路，显式边界%d处' % (tested, boundary_count)\n    if routed:\n        detail += '，融合路由%d处，%s' % (len(routed), routed[0])\n    if unresolved:\n        return 'inconclusive', detail+'，'+unresolved[0]"
+      },
+      {
+        "first": 1996,
+        "last": 1996,
+        "replacement": "        ks = sorted(set().union(*(set(kernel_set(n)) for n in bank)))\n        if set(ids(bank)).intersection(s.uncertain_bands):\n            unknown.append(i+1)\n            continue"
+      },
+      {
+        "first": 2008,
+        "last": 2008,
+        "replacement": "            ns = scale_nodes(bank, k)"
+      },
+      {
+        "first": 2027,
+        "last": 2028,
+        "replacement": "                if n.g == 4:\n                    if not any(v.j == n.j for v, _ in probes):\n                        probes.append((n, None))"
+      },
+      {
+        "first": 2034,
+        "last": 2034,
+        "replacement": "                        if not any(v.j == n.j for v, _ in probes):\n                            probes.append((n, parts))"
+      },
+      {
+        "first": 2061,
+        "last": 2061,
+        "replacement": "            if hasattr(n, 'bands'):\n                for key, index in n.bands.items():\n                    dh, dw = (n.kernel[0]-key[0])//2, (n.kernel[1]-key[1])//2\n                    mask = torch.zeros_like(w[0])\n                    mask[:, dh:dh+key[0], dw:dw+key[1]] = 1\n                    w[index] = w[index]*mask\n            u[..., ci, u.shape[-2]//2, u.shape[-1]//2] = 1\n            if hasattr(n, 'bands'):\n                u[..., ci, 0, -1] += 0.375\n                u[..., ci, -1, 0] -= 0.625"
+      },
+      {
+        "first": 2069,
+        "last": 2069,
+        "replacement": "            expected[n.j] = (n, allowed, u, w)"
+      },
+      {
+        "first": 2073,
+        "last": 2078,
+        "replacement": "        for j, (n, allowed, u, w) in expected.items():\n            v = r.values[j].movedim(-3, 0)\n            outside = sorted(set(range(n.co)) - allowed)\n            leak = max(leak, maximum(v[outside]))\n            if hasattr(n, 'bands'):\n                ref = conv_reference(n, u, w, None, torch.zeros_like(n.v))[0]\n                err = maximum(r.values[j].double()-ref)\n                if err > 5e-5+4e-5*maximum(ref):\n                    return 'failed', '融合核第%d组非对称中心及边缘脉冲，独立抽头复算误差%.3g' % (group+1, err)\n                for key, ix in n.bands.items():\n                    target = sorted(allowed.intersection(ix.tolist()))\n                    on += int(bool(target) and maximum(v[target]) > 0.2)\n                    tested += 1\n            else:\n                on += int(maximum(v[sorted(allowed)]) > 0.5)\n                tested += 1"
+      },
+      {
+        "first": 2088,
+        "last": 2088,
+        "replacement": "def nonlinear_fork(m, x, t, s, i):\n    ps, bank, dest = s.points[i], s.banks[i], s.nexts[i]\n    if len(ps) < 2 or not dest or not bank or i == 0:\n        return None\n    length = x.shape[0]*area(bank[0])\n    width = 80 if i == len(s.banks)-1 else 32\n    previous = t.reach(ids(s.banks[i-1]))\n    gen = torch.Generator().manual_seed(49283+i)\n    for a in ps:\n        if primary(a) not in previous or a.v.numel() != length*a.co:\n            continue\n        for b in ps:\n            if primary(b) in previous or b.co != a.co or b.v.numel() != a.v.numel():\n                continue\n            arms = []\n            for p, q in ((a, b), (b, a)):\n                arm = [n for n in bank if p.j in ancestors_at(t, [n]) and q.j not in ancestors_at(t, [n])]\n                if any(sum(band_width(n, (k, k))*n.v.numel()//n.co for n in scale_nodes(arm, k)) != length*width for k in K):\n                    break\n                front = set(ids(arm))\n                corridor = t.between(front, data_parents(dest))\n                guards = first_cut(t, [n for n in t.seq if n.j in corridor and n.tag in ('G', 'L', 'A', 'R') and n.front and n.front.issubset(front) and n.data_slot is not None])\n                if not guards or sum(n.v.numel() for n in guards) != 4*length*width:\n                    break\n                guards.sort(key=lambda n: (sorted(set().union(*(set(kernel_set(t.nodes[j])) for j in n.front))), n.call))\n                arms.append(guards)\n            if len(arms) != 2:\n                continue\n            ga, gb = arms\n            watch = list(dict.fromkeys(ga+gb+dest))\n            def probe(delta):\n                y, r = run(m, x, add=delta, before=watch, grab=ids(watch))\n                return [flat(actual_inputs(r, g)).double() for g in (ga, gb, dest)]+[flat([r.values[n.j] for n in g]).double() for g in (ga, gb, dest)]+[y.detach().double()]\n            center = probe({})\n            noise = difference(center, probe({}))\n            if noise > 4e-6+4e-6*amplitude(center):\n                continue\n            obs = []\n            for scale in (0.41, 0.73):\n                u = torch.randn((length, a.co), generator=gen, dtype=a.v.dtype)*scale\n                da, db = from_rows(a, u, True), from_rows(b, -u, True)\n                va, vb = probe({a.j: da}), probe({b.j: db})\n                together = probe({a.j: da, b.j: db})\n                na, nb = probe({a.j: -da}), probe({b.j: -db})\n                effect = min(maximum(va[0]-center[0]), maximum(vb[1]-center[1]))\n                cross = max(maximum(va[1]-center[1]), maximum(vb[0]-center[0]))\n                bend = min(maximum(va[3]+na[3]-2*center[3]), maximum(vb[4]+nb[4]-2*center[4]))\n                merged = maximum(together[2]-center[2])\n                end = maximum(together[-1]-center[-1])\n                separate = min(maximum(va[2]-center[2]), maximum(vb[2]-center[2]), maximum(va[-1]-center[-1]), maximum(vb[-1]-center[-1]))\n                mix = maximum(together[2]-va[2]-vb[2]+center[2])\n                overlap = int(((va[2]-center[2]).abs().gt(2e-5) & (vb[2]-center[2]).abs().gt(2e-5)).sum())\n                cancel = maximum((va[0]-center[0])+(vb[1]-center[1]))\n                obs.append((effect, cross, bend, merged, end, separate, mix, overlap, cancel))\n            if all(e > 1e-4 and c < 5e-6+5*noise and h > 1e-4 and d > 1e-4 and y > 1e-6 and p > 1e-6 and o > 0 and (z < 5e-5+5e-5*e or r < 6e-5+6e-5*d) for e, c, h, d, y, p, r, o, z in obs):\n                return 'failed', '第%d阶段两项分别送入完整四尺度非线性支路，双次独立入口/交叉泄漏/非线性二阶差/反向等量扰动后合流入口/预测变化%s，合流前已分别归一化或激活' % (i+1, [tuple(round(v, 6) for v in z[:5]) for z in obs])\n    return None\n\n\ndef bottleneck_test(m, x, t, s, gen):"
+      },
+      {
+        "first": 2106,
+        "last": 2106,
+        "replacement": "        if len(ps) > 1:\n            fork = nonlinear_fork(m, x, t, s, i)\n            if fork is not None:\n                return fork\n        if i in s.joint:"
+      },
+      {
+        "first": 2119,
+        "last": 2119,
+        "replacement": "        peers = [scale_nodes(bank, k) for k in K]"
+      },
+      {
+        "first": 2235,
+        "last": 2235,
+        "replacement": "        elif v.ndim >= 4 and math.prod(v.shape[-2:]) == loc and v.numel() % (80*loc) == 0:"
+      },
+      {
+        "first": 2603,
+        "last": 2603,
+        "replacement": "def transplant(m, x, points, observed, before, grab, track=False):\n    edits = {}\n    for n in points:\n        value = observed.inputs[n.j]\n        def edit(a, kw, n=n, value=value):\n            ts = list(tensors((a, kw)))\n            if n.data_slot is None or ts[n.data_slot].shape != value.shape:\n                raise ValueError('projection slot')\n            return slot_args(a, kw, {n.data_slot: value.clone()})\n        edits[n.j] = edit\n    return run(m, x, edit=edits, before=before, grab=grab, track=track)\n\n\ndef temporal_routes(m, x, t, s):\n    if len(s.banks) != 6:\n        return None\n    gen = torch.Generator().manual_seed(713524)\n    summaries, weak = [], []\n    for i in range(3, 6):\n        ps, bank = s.points[i], s.banks[i]\n        if not ps or not bank or any(n.x is None or n.data_slot is None for n in ps+bank):\n            continue\n        sites = x.shape[0]*area(bank[0])\n        width = sites*32\n        main = s.banks[i-1]\n        if not main:\n            continue\n        representatives = ps\n        h = None\n        if i in s.joint:\n            h = joined_plan(m, x, t, s, i)\n            if h.test[0] == 'passed':\n                representatives = h.reps\n        full = sum(n.x.numel() for n in representatives) == 2*width\n        full = full and all(n.ci in (32, 64) for n in representatives)\n        if full and len(representatives) > 1:\n            joined = h is not None and h.test[0] == 'passed' and all(n.co == h.width for n in representatives)\n            full = joined or all(n.ci == 64 for n in representatives)\n        candidates = []\n        for src_index in (0, 1):\n            src = s.banks[src_index]\n            blocked = list(dict.fromkeys(s.banks[src_index+1]+main))\n            if not src or not blocked:\n                continue\n            direct = bool(data_parents(ps).intersection(t.reach(ids(src), ids(blocked))))\n            if full or direct:\n                candidates.append((src_index, src, blocked, direct))\n        if not candidates:\n            continue\n        meters = list(dict.fromkeys(ps+bank))\n        y0, base = run(m, x, before=meters, grab=ids(meters))\n        yb, copy = transplant(m, x, ps, base, meters, ids(meters))\n        replay = max(maximum(yb-y0), difference(actual_inputs(copy, meters), actual_inputs(base, meters)))\n        if replay > 4e-6+4e-6*max(maximum(y0), amplitude(actual_inputs(base, meters))):\n            weak.append('第%d阶段实参重放误差%.3g' % (i+1, replay))\n            continue\n        def observe(src, blocked):\n            fixed = {n.j: n.v for n in blocked}\n            baseline, clean = run(m, x, fix=fixed, before=ps, grab=ids(blocked))\n            err = max(maximum(baseline-y0), difference(actual_inputs(clean, ps), actual_inputs(base, ps)))\n            if err > 5e-6+5e-6*max(maximum(y0), amplitude(actual_inputs(base, ps))):\n                return None\n            records, masks = [], []\n            for scale in (0.39, -0.62):\n                delta = random_delta(src, gen, scale)\n                _, r = run(m, x, add=delta, fix=fixed, before=ps, grab=ids(blocked))\n                held = max((maximum(r.values[n.j]-fixed[n.j]) for n in blocked), default=0.0)\n                incoming = max((maximum(r.raw[n.j]-fixed[n.j]) for n in blocked), default=0.0)\n                y, out = transplant(m, x, ps, r, meters, ids(meters))\n                inserted = difference(actual_inputs(r, ps), actual_inputs(out, ps))\n                dx = difference(actual_inputs(out, ps), actual_inputs(base, ps))\n                du = difference([out.values[n.j] for n in ps], [base.values[n.j] for n in ps])\n                db = difference(actual_inputs(out, bank), actual_inputs(base, bank))\n                dv = difference([out.values[n.j] for n in bank], [base.values[n.j] for n in bank])\n                dy = maximum(y-y0)\n                masks.append(flat([(out.inputs[n.j]-base.inputs[n.j]).abs() > 3e-6+3e-6*base.inputs[n.j].abs() for n in representatives]))\n                records.append((dx, du, db, dv, dy, max(held, inserted), incoming))\n            lo = tuple(min(v[j] for v in records) for j in range(7))\n            hi = tuple(max(v[j] for v in records) for j in range(7))\n            return lo, hi, masks[0] | masks[1], fixed\n        ordinary = observe(main, [])\n        if ordinary is None:\n            weak.append('第%d阶段主路重放未对齐' % (i+1))\n            continue\n        main_effect, main_hi, main_mask, _ = ordinary\n        trials, positive = [], []\n        for index, src, blocked, direct in candidates:\n            measurement = observe(src, blocked)\n            if measurement is None:\n                continue\n            lo, hi, mask, fixed = measurement\n            trials.append((index, lo, hi, mask, direct))\n            if min(lo[:5]) > max(1e-6, 8*replay) and hi[5] <= 1e-7 and lo[6] > 1e-6:\n                positive.append((index, lo, mask))\n                s.isolated.append(('temporal_skip.%d到%d' % (index+1, i+1), src, [ps, bank], fixed, ps))\n        ctrl = consumer_control(m, x, bank, gen)\n        good_control = min(ctrl) > 1e-6 and min(main_effect[:5]) > max(1e-6, 8*replay)\n        if positive and good_control:\n            index, lo, mask = max(positive, key=lambda a: min(a[1][:5]))\n            overlap = int((main_mask & mask).sum())\n            summaries.append('第%d阶段源%d，主/旁实参数%d/%d，重叠%d，旁路入口/联合瓶颈/卷积输出/预测%.3g/%.3g/%.3g/%.3g' % (i+1, index+1, int(main_mask.sum()), int(mask.sum()), overlap, lo[0], lo[2], lo[3], lo[4]))\n            if full and index in s.confirmed and s.fused[index] and not overlap and int(mask.sum()) == width:\n                pinned = {n.j: n.v for n in dict.fromkeys(s.banks[index+1]+main)}\n                src_cut = s.fused[index]\n                path = t.between(ids(src_cut), data_parents(ps))\n                unseen = data_parents(ps).intersection(t.reach(ids(s.banks[index]), set(pinned) | set(ids(src_cut))))\n                if not unseen and not any(n.j in path and n.tag in WEIGHTED and n.j not in pinned and n.j not in ids(src_cut) and n.j in t.reach(ids(src_cut), pinned) for n in t.seq):\n                    status, note = hidden_transfer(m, x, t, s, i-1, gen, (src_cut, ps, pinned))\n                    if status == 'failed':\n                        return status, '第%d阶段独立浅层实参，%s' % (i+1, note)\n                    if status == 'inconclusive':\n                        weak.append('第%d阶段旁路标记，%s' % (i+1, note))\n            continue\n        if not trials:\n            weak.append('第%d阶段独立浅层干预未完成' % (i+1))\n            continue\n        peak = tuple(max(v[2][j] for v in trials) for j in range(7))\n        held = max(v[2][5] for v in trials)\n        incoming = min(v[1][6] for v in trials)\n        quiet = min(peak[:5]) <= max(2e-7, 4*replay)\n        detail = '第%d阶段%d个实际投影实参，主路响应%d/%d值，浅层源逐一干预后实参/投影/联合瓶颈/卷积输出/预测最大变化%s，钳制误差%.2g，钳制前变化%.3g，主路及消费者预测对照%.3g/%.3g' % (i+1, len(representatives), int(main_mask.sum()), main_mask.numel(), tuple(round(v, 7) for v in peak[:5]), held, incoming, main_effect[4], ctrl[2])\n        key = ('temporal_argument', i)\n        if quiet and good_control and len(trials) == len(candidates) and held <= 1e-7 and incoming > 1e-6:\n            if key in t.previous:\n                return 'failed', detail+'，更换输入及可恢复权重后仍缺少独立浅层贡献'\n            t.pending.add(key)\n        weak.append(detail)\n    if weak:\n        t.retry = True\n        return 'inconclusive', weak[0]\n    if summaries:\n        return 'passed', '，'.join(summaries)\n    return None\n\n\ndef skip_test(m, x, t, s, temporal, gen):\n    result, probes = basic_skip_test(m, x, t, s, temporal, gen)\n    if not temporal or result[0] == 'failed':\n        return result, probes\n    extra = temporal_routes(m, x, t, s)\n    if extra is None:\n        return result, probes\n    if extra[0] != 'passed':\n        return extra, probes\n    if result[0] == 'passed':\n        return ('passed', extra[1]+'，'+result[1]), probes\n    if s.isolated:\n        return extra, probes\n    return result, probes\n\n\ndef basic_skip_test(m, x, t, s, temporal, gen):"
+      },
+      {
+        "first": 2615,
+        "last": 2615,
+        "replacement": "        terminal = ancestors_at(t, s.dec[0])\n        block = list(dict.fromkeys(s.banks[-1]+[n for g in s.banks[:-1] for n in g if n.j in terminal]))"
+      },
+      {
+        "first": 2859,
+        "last": 2859,
+        "replacement": "        peers = [scale_nodes(bank, k) for k in K]"
+      },
+      {
+        "first": 2867,
+        "last": 2867,
+        "replacement": "                unique = {tuple(ids(g)): g for g in peers if g}\n                groups.append(('P%d' % (i+1), ps, list(unique.values())))"
+      },
+      {
+        "first": 2876,
+        "last": 2876,
+        "replacement": "                groups.append(('B%d.%d' % (i+1, k), scale_sources(bank, k), endpoints))"
+      },
+      {
+        "first": 2887,
+        "last": 2887,
+        "replacement": "def route_gradient(m, x, ns, ends, fix, gen, via=()):"
+      },
+      {
+        "first": 2893,
+        "last": 2893,
+        "replacement": "    def play(delta, track):\n        delta = restrict_delta(ns, delta)\n        if via:\n            _, mid = run(m, x, add=delta, fix=fix, before=via, track=track)\n            return transplant(m, x, via, mid, dest, capture, track)\n        return run(m, x, add=delta, fix=fix, before=dest, grab=capture, track=track)\n    yy, r = play(leaves, True)"
+      },
+      {
+        "first": 2907,
+        "last": 2907,
+        "replacement": "        y, rr = play(delta, False)"
+      },
+      {
+        "first": 2918,
+        "last": 2918,
+        "replacement": "    results = {} if previous is None else dict(previous)\n    for i, value in s.routing_ad.items():\n        key = '第%d阶段融合路由VJP' % (i+1)\n        if value[0] == 'failed' or key not in results or results[key][0] == 'inconclusive':\n            results[key] = value"
+      },
+      {
+        "first": 2944,
+        "last": 2944,
+        "replacement": "    isolated_gen = torch.Generator().manual_seed(857122)\n    for name, ns, ends, fixed, via in s.isolated:\n        if name in results and results[name][0] in ('passed', 'failed'):\n            continue\n        try:\n            results[name] = route_gradient(m, x, ns, ends, fixed, isolated_gen, via)\n        except Exception:\n            results[name] = ('inconclusive', '独立投影实参%d处，局部叶与消费者重放未对齐' % len(via), False)\n    failures = [(name, v) for name, v in results.items() if v[0] == 'failed']"
+      },
+      {
+        "first": 2962,
+        "last": 2962,
+        "replacement": "    localized = [v[1] for name, v in results.items() if (name.endswith('合成') or name.endswith('路由VJP') or '到' in name) and v[0] == 'passed']"
+      },
+      {
+        "first": 3024,
+        "last": 3024,
+        "replacement": "def effective_parameter_roles(m, x, t):\n    role = {}\n    packed = [n for n in t.seq if n.tag in WEIGHTED and hasattr(n, 'bands') and n.weight_slot is not None]\n    if packed:\n        slots = [(n.j, n.weight_slot) for n in packed]\n        _, r = run(m, x, slots=slots, track=True)\n        gen = torch.Generator().manual_seed(619223)\n        for n in packed:\n            roots = [p for p in n.wroots if p.requires_grad and p.is_floating_point()]\n            w = r.edges[n.j, n.weight_slot]\n            if not roots or not w.requires_grad:\n                continue\n            for key in kernel_set(n):\n                block = logical_weight(n, key, w)\n                q = torch.randn(block.shape, generator=gen, dtype=block.dtype)\n                gs = torch.autograd.grad((block*q).sum(), roots, allow_unused=True, retain_graph=True)\n                for p, g in zip(roots, gs):\n                    if g is not None and maximum(g) > 1e-10:\n                        role.setdefault(p, set()).add((n.d, key))\n    for n in t.seq:\n        if n.tag in WEIGHTED:\n            for p in n.wroots:\n                if not hasattr(n, 'bands') or p not in role:\n                    role.setdefault(p, set()).add((n.d, n.kernel))\n    return role\n\n\ndef parameter_test(m, x, yref, t, params, q, gen):"
+      },
+      {
+        "first": 3054,
+        "last": 3058,
+        "replacement": "        role = effective_parameter_roles(m, x, t)"
+      },
+      {
+        "first": 3249,
+        "last": 3249,
+        "replacement": "                    s2, s1 = structure(t2, 2, m, x2), structure(t1, 1, m, x1)"
+      },
+      {
+        "first": 3256,
+        "last": 3256,
+        "replacement": "                if any(needed(key) for key in ('branch_use', 'translator_depth', 'local_vjp', 'learned_reconstruction', 'temporal_skip')):"
+      }
+    ],
+    "rationale": "保留原有19个检查名及接口、样本隔离、时空标记、解析算子复算和端到端梯度检查。主要修补三处。第一，时间捷径按实际投影输入槽分别干预，固定竞争路径后将变化的实参单独移植到原基线，测量投影、联合瓶颈、分组卷积及预测响应，并对同一条隔离路径比较自动微分与多步长中心差分。另一处有效捷径不能代替缺失的独立投影项。第二，按下一消费者的数据来源重新归属并行计算，利用独立入口响应、交叉泄漏、非线性二阶差及反向等量扰动区分联合瓶颈和分支非线性之后才相加的计算。第三，按实际权重槽的逐输出通道有效支撑辨认居中补零的融合核，保留物理调用与逻辑尺度的对应。逐尺度、逐组干预贯穿归一化入口及后续混合消费者，检查标记守恒、组间碰撞、空间坐标和局部VJP。融合切面必须通过钳制重放，不能只凭共同祖先和宽度确认。",
+    "limitations": "仅依据题内材料进行了静态审查，按要求未运行程序，因此尚未实测补丁的执行结果、数值容差和单例耗时。覆盖范围为指定CPU float32、eval模式下的缩小配置及可微前向。时间捷径不强制固定层配对，独立实参检查以已观察到的联合投影或浅层直达路径为依据。融合核识别主要覆盖可从实际二维卷积权重恢复居中支撑和分组坐标的实现。任意稠密基变换、无法恢复坐标的复合融合或持续退化的响应仍可能得到inconclusive。论文对归一化、边界、瓶颈宽度及融合细节的歧义仍然存在，未据此增加固定实现要求。"
+  }
+}

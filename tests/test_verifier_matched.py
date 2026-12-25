@@ -1,7 +1,11 @@
 """Scoring never looks at candidate code or labels embedded in a subject."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 import json
 
+from evidence.matched_controls import experiment
 from evidence.matched_controls.experiment import eligible
 from evidence.matched_controls.results import priority
 from evidence.verifier_cycle.panels import KEYS, LABELS, SEEDS
@@ -88,3 +92,20 @@ class MatchedTests(TestCase):
         self.assertFalse(data["complete"])
         self.assertTrue(data["usable"])
         self.assertIn("counterpart unavailable",data["reasons"]["m3"])
+
+    def test_scheduled_panel_is_executed_and_confirm_uses_separate_invocations(self):
+        meta=dict(cases=["one","two"])
+        schedule=[("simvp","fresh","old")]
+        def run(info):
+            return {k:self.ok for k in info["cases"]}
+        with TemporaryDirectory() as tmp, patch.object(experiment,"schedule",return_value=schedule), \
+             patch.object(experiment,"assignment",return_value=meta), \
+             patch.object(experiment,"isolated",side_effect=run) as isolated:
+            for mode,calls in [("fresh",1),("confirm",2)]:
+                dest=Path(tmp)/mode
+                experiment.collect(dest,mode,1,["simvp"])
+                self.assertEqual(isolated.call_count,calls)
+                self.assertEqual(experiment.rows(dest,*schedule[0]),{"one":self.ok,"two":self.ok})
+                experiment.collect(dest,mode,1,["simvp"])
+                self.assertEqual(isolated.call_count,calls)
+                isolated.reset_mock()

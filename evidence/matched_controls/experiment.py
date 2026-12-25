@@ -158,6 +158,24 @@ def collect(root,mode,jobs,tasks):
                 raise ValueError("Cannot reuse a different execution strategy")
             continue
         todo.append((dest,meta))
+
+    def execute(job):
+        dest,meta=job
+        if mode=="confirm":
+            records={}
+            for k in meta["cases"]:
+                records.update(isolated({**meta,"cases":[k]}))
+        else:
+            records=isolated(meta)
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        save(dest,dict(assignment=meta,isolated_cases=mode=="confirm",rows=records))
+        print(dest.parent.parent.name,dest.parent.name,dest.stem,len(records),
+              "errors",sum(bool(v.get("error")) for v in records.values()),flush=True)
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        list(pool.map(execute,todo))
+
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("mode",choices=("approve","qualify","candidates","history","fresh","confirm"))
