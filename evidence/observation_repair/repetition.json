@@ -1,0 +1,18 @@
+{
+  "rows": 49,
+  "groups": 7,
+  "changed_details": [],
+  "changed_verdicts": [],
+  "changed_question": [],
+  "changed_pairs": [],
+  "identical_files": [
+    "original",
+    "a1",
+    "b1",
+    "a2",
+    "b2",
+    "a3",
+    "b3"
+  ],
+  "errors": []
+}
