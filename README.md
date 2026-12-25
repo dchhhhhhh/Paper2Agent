@@ -1,5 +1,13 @@
 # Paper2Agent
 
+## 验证器能否发现自己选错了观测位置
+
+在 SimVP 与 TDGNN-w 上，模型独立生成验证程序、等价写法和单错实现。开发阶段允许从匿名反馈修订，冻结后另测四组新留出。共 28 个实现。SimVP 入选程序对正确实现的误拒由 2 个降至 0 个，完整通过由 4/6 升至 5/6。TDGNN-w 维持 6/6。两篇新旧入选程序各自都能区分 8/8 个错误。SimVP 三份初稿的稳定性仍有问题，完整放行从 12/18 次降到 8/18 次。
+
+从[主实验](evidence/verifier_cycle/README.md)进入[逐例对照](evidence/verifier_cycle/MATRIX.md)、[故障定位](evidence/verifier_cycle/LOCALIZATION.md)和[重放指南](evidence/verifier_cycle/REPLAY.md)。[带图的示例](evidence/verifier_cycle/GUIDE.md)解释了为什么第一块特征和四块特征的总和可能带着相同的来源标签，以及怎样核对真正进入下一层的值。这些是指定小配置上的验证程序实验，没有重新训练预测模型。
+
+另有两项独立的 SimVP 对照。给定三个查询方向，[补充作者实现](evidence/reference_scope/README.md)能识别论文未充分规定的三个选择。[让模型自主选择问题](evidence/auto_scope/README.md)后，重复提问集中在同三类性质，错过这三个已知差异。提供已问清单可以在其他历史样本上扩大覆盖，也可能增加误放。
+
 ## 生成验证程序后，先用独立样本审核
 
 两篇论文沿用同一套[生成规则](verifier_design.py)，每篇独立生成三次。SimVP 已知错例中，连续三轮检出的从 5/8 增至 7/8，时序梯度截断和首次上采样替换均被稳定检出。换成四个新错例后，只有部分梯度截断被其中两轮发现，入选程序还误拒了一种等价归一化写法。TDGNN-w 的八个原错例和三个新错例均连续三轮检出。详见[实验报告](evidence/verification_upgrade/README.md)、[逐例对照](evidence/verification_upgrade/MATRIX.md)、[误拒原因](evidence/verification_upgrade/DIAGNOSTICS.md)和[离线重放](evidence/verification_upgrade/REPLAY.md)。

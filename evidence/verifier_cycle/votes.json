@@ -1,0 +1,606 @@
+{
+  "simvp": {
+    "previous": {
+      "majority": {
+        "panels": {
+          "blind_a": {
+            "status": {
+              "base": "passed",
+              "eq1": "inconclusive",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 1,
+              "false_reject": 0,
+              "unclear_correct": 2,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          },
+          "blind_b": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 3,
+              "false_reject": 0,
+              "unclear_correct": 0,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          }
+        },
+        "totals": {
+          "correct": 6,
+          "faulty": 8,
+          "accepted": 4,
+          "false_reject": 0,
+          "unclear_correct": 2,
+          "false_accept": 0,
+          "unclear_faulty": 0,
+          "raw_reject": 8,
+          "hits": 8,
+          "with_passing_parent": 8
+        }
+      },
+      "conflict_hold": {
+        "panels": {
+          "blind_a": {
+            "status": {
+              "base": "passed",
+              "eq1": "inconclusive",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 1,
+              "false_reject": 0,
+              "unclear_correct": 2,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          },
+          "blind_b": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 2,
+              "false_reject": 0,
+              "unclear_correct": 1,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          }
+        },
+        "totals": {
+          "correct": 6,
+          "faulty": 8,
+          "accepted": 3,
+          "false_reject": 0,
+          "unclear_correct": 3,
+          "false_accept": 0,
+          "unclear_faulty": 0,
+          "raw_reject": 8,
+          "hits": 8,
+          "with_passing_parent": 8
+        }
+      }
+    },
+    "updated": {
+      "majority": {
+        "panels": {
+          "blind_a": {
+            "status": {
+              "base": "passed",
+              "eq1": "inconclusive",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 1,
+              "false_reject": 0,
+              "unclear_correct": 2,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          },
+          "blind_b": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 2,
+              "false_reject": 0,
+              "unclear_correct": 1,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          }
+        },
+        "totals": {
+          "correct": 6,
+          "faulty": 8,
+          "accepted": 3,
+          "false_reject": 0,
+          "unclear_correct": 3,
+          "false_accept": 0,
+          "unclear_faulty": 0,
+          "raw_reject": 8,
+          "hits": 8,
+          "with_passing_parent": 8
+        }
+      },
+      "conflict_hold": {
+        "panels": {
+          "blind_a": {
+            "status": {
+              "base": "passed",
+              "eq1": "inconclusive",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 1,
+              "false_reject": 0,
+              "unclear_correct": 2,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          },
+          "blind_b": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 2,
+              "false_reject": 0,
+              "unclear_correct": 1,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          }
+        },
+        "totals": {
+          "correct": 6,
+          "faulty": 8,
+          "accepted": 3,
+          "false_reject": 0,
+          "unclear_correct": 3,
+          "false_accept": 0,
+          "unclear_faulty": 0,
+          "raw_reject": 8,
+          "hits": 8,
+          "with_passing_parent": 8
+        }
+      }
+    }
+  },
+  "tdgnn": {
+    "previous": {
+      "majority": {
+        "panels": {
+          "blind_a": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 3,
+              "false_reject": 0,
+              "unclear_correct": 0,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          },
+          "blind_b": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 3,
+              "false_reject": 0,
+              "unclear_correct": 0,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          }
+        },
+        "totals": {
+          "correct": 6,
+          "faulty": 8,
+          "accepted": 6,
+          "false_reject": 0,
+          "unclear_correct": 0,
+          "false_accept": 0,
+          "unclear_faulty": 0,
+          "raw_reject": 8,
+          "hits": 8,
+          "with_passing_parent": 8
+        }
+      },
+      "conflict_hold": {
+        "panels": {
+          "blind_a": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 3,
+              "false_reject": 0,
+              "unclear_correct": 0,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          },
+          "blind_b": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 3,
+              "false_reject": 0,
+              "unclear_correct": 0,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          }
+        },
+        "totals": {
+          "correct": 6,
+          "faulty": 8,
+          "accepted": 6,
+          "false_reject": 0,
+          "unclear_correct": 0,
+          "false_accept": 0,
+          "unclear_faulty": 0,
+          "raw_reject": 8,
+          "hits": 8,
+          "with_passing_parent": 8
+        }
+      }
+    },
+    "updated": {
+      "majority": {
+        "panels": {
+          "blind_a": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 3,
+              "false_reject": 0,
+              "unclear_correct": 0,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          },
+          "blind_b": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 3,
+              "false_reject": 0,
+              "unclear_correct": 0,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          }
+        },
+        "totals": {
+          "correct": 6,
+          "faulty": 8,
+          "accepted": 6,
+          "false_reject": 0,
+          "unclear_correct": 0,
+          "false_accept": 0,
+          "unclear_faulty": 0,
+          "raw_reject": 8,
+          "hits": 8,
+          "with_passing_parent": 8
+        }
+      },
+      "conflict_hold": {
+        "panels": {
+          "blind_a": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 3,
+              "false_reject": 0,
+              "unclear_correct": 0,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          },
+          "blind_b": {
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            },
+            "paired_votes": {
+              "m1": 3,
+              "m2": 3,
+              "m3": 3,
+              "m4": 3
+            },
+            "totals": {
+              "correct": 3,
+              "faulty": 4,
+              "accepted": 3,
+              "false_reject": 0,
+              "unclear_correct": 0,
+              "false_accept": 0,
+              "unclear_faulty": 0,
+              "raw_reject": 4,
+              "hits": 4,
+              "with_passing_parent": 4
+            }
+          }
+        },
+        "totals": {
+          "correct": 6,
+          "faulty": 8,
+          "accepted": 6,
+          "false_reject": 0,
+          "unclear_correct": 0,
+          "false_accept": 0,
+          "unclear_faulty": 0,
+          "raw_reject": 8,
+          "hits": 8,
+          "with_passing_parent": 8
+        }
+      }
+    }
+  }
+}

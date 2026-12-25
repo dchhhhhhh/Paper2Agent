@@ -1,0 +1,162 @@
+{
+  "tdgnn/blind_a/m1/prev_r1": [
+    "direct",
+    "shell",
+    "三阶支持集外出现数值 2，该层只应包含特定距离与自身。"
+  ],
+  "tdgnn/blind_a/m1/r3": [
+    "direct",
+    "shells",
+    "最短距离单层检查两次都出现额外支持项，直接违反距离分层。"
+  ],
+  "tdgnn/blind_a/m2/prev_r1": [
+    "direct",
+    "diffusion",
+    "四阶层对角项应为 3，实测 6，直接违反该层的扩散和。"
+  ],
+  "tdgnn/blind_a/m2/r3": [
+    "direct",
+    "diffusion",
+    "只激活一层时，按正确下界复算的对角权重两次与实测冲突。"
+  ],
+  "tdgnn/blind_a/m3/prev_r1": [
+    "indirect",
+    "propagate",
+    "传播结果与直接作用于初始特征的参考不符。无法单独确定多乘了一次邻接矩阵。"
+  ],
+  "tdgnn/blind_a/m3/r3": [
+    "indirect",
+    "propagation",
+    "单独第二层的数值已偏离，尚未隔离额外的一次邻接乘法。"
+  ],
+  "tdgnn/blind_a/m4/prev_r1": [
+    "direct",
+    "grad_h0",
+    "初始特征梯度在应为 −8.23 的位置为零，前向核查无冲突。"
+  ],
+  "tdgnn/blind_a/m4/r3": [
+    "direct",
+    "grad_h0",
+    "初始表示的转置传播梯度有 140 次冲突。前向各层仍通过，定位到输入反向路径。"
+  ],
+  "tdgnn/blind_b/m1/prev_r1": [
+    "direct",
+    "norm",
+    "单步不等度端点的权重为 0.5，正确的双端点归一化为 0.40825。"
+  ],
+  "tdgnn/blind_b/m1/r3": [
+    "direct",
+    "normalization",
+    "单步传播的四次归一化探针均冲突，端点对照直接复现 0.5 对 0.40825。"
+  ],
+  "tdgnn/blind_b/m2/prev_r1": [
+    "direct",
+    "shell",
+    "二阶距离层外存在 2.5 的泄漏，包含了不属于这一层的节点。"
+  ],
+  "tdgnn/blind_b/m2/r3": [
+    "direct",
+    "shells",
+    "直接检查距离层的非对角支持集，出现越界位置。"
+  ],
+  "tdgnn/blind_b/m3/prev_r1": [
+    "direct",
+    "diffusion",
+    "仅取第四层时，单位对角项累加次数从三次增至六次。"
+  ],
+  "tdgnn/blind_b/m3/r3": [
+    "direct",
+    "diffusion",
+    "单独在目标层测量扩散总和，实际对角权重与从本层开始的累加不一致。"
+  ],
+  "tdgnn/blind_b/m4/prev_r1": [
+    "direct",
+    "grad_theta",
+    "零层系数梯度在参考为 7.75 时变成 0。"
+  ],
+  "tdgnn/blind_b/m4/r3": [
+    "direct",
+    "grad_theta",
+    "只激活零层，系数梯度实测 0，解析值约 −40.35。"
+  ],
+  "simvp/blind_a/m1/prev_r2": [
+    "direct",
+    "isolation",
+    "改变同批另一段视频，当前视频出现最高 1.11 的泄漏，重复测量噪声为零。"
+  ],
+  "simvp/blind_a/m1/fix2": [
+    "direct",
+    "sample_isolation",
+    "双向替换产生约 0.65 和 0.64 的跨视频响应，即使交换顺序的误差仍为零。"
+  ],
+  "simvp/blind_a/m2/prev_r2": [
+    "direct",
+    "temporal_skip",
+    "切断深层路线后图上不可达，两次旁路扰动均为零。"
+  ],
+  "simvp/blind_a/m2/fix2": [
+    "direct",
+    "temporal_skip",
+    "隔离深层后无浅层路径，三处响应全为零，而消费端正对照仍有 0.462 的响应。"
+  ],
+  "simvp/blind_a/m3/prev_r2": [
+    "direct",
+    "group_support",
+    "第 3 级 7×7 分支的单个输出连接 16 个输入，四组结构只允许 4 个。"
+  ],
+  "simvp/blind_a/m3/fix2": [
+    "direct",
+    "branch_support",
+    "第 3 级 7×7 卷积的 32 个输出和 16 个输入处在同一连通分量，丢掉了分组约束。"
+  ],
+  "simvp/blind_a/m4/prev_r2": [
+    "direct",
+    "grad_parameters",
+    "一个参数张量没有梯度路径，数值方向导数为 7.112，自动梯度为零。"
+  ],
+  "simvp/blind_a/m4/fix2": [
+    "direct",
+    "parameter_vjp",
+    "同一参数无自动梯度路径，两个扰动方向及两种步长的数值响应都高于 0.00018 的噪声。"
+  ],
+  "simvp/blind_b/m1/prev_r2": [
+    "direct",
+    "isolation",
+    "同批另一视频改变后泄漏达到 1.86，单例运行差 2.14，暴露了跨样本读错位置。"
+  ],
+  "simvp/blind_b/m2/prev_r2": [
+    "direct",
+    "pack",
+    "时间打包遇到归约，1,920 个位置只保留 170 个唯一标记。"
+  ],
+  "simvp/blind_b/m3/prev_r2": [
+    "direct",
+    "branch_use",
+    "第六阶段的 3×3 分支未参与合流，其他 23 条独立路径有响应。"
+  ],
+  "simvp/blind_b/m4/prev_r2": [
+    "direct",
+    "grad_branches",
+    "第六阶段的 11×11 分支只有数值导数 34.71，自动梯度为零，其余 23 个分支一致。"
+  ],
+  "simvp/blind_b/m1/fix2": [
+    "direct",
+    "sample_isolation",
+    "两次跨样本泄漏分别为 1.14 和 1.23，交换批次后仍有 1.1 的误差，定位到样本间混用。"
+  ],
+  "simvp/blind_b/m2/fix2": [
+    "direct",
+    "time_pack",
+    "3,840 个位置只有 384 个不同标记，正好对应沿十帧取均值再复制。"
+  ],
+  "simvp/blind_b/m3/fix2": [
+    "direct",
+    "branch_use",
+    "第六阶段的 3×3 分支被执行却没有到预测的路径，其余 23 条路径都有响应。"
+  ],
+  "simvp/blind_b/m4/fix2": [
+    "indirect",
+    "parameter_vjp",
+    "测得 4 个参数张量缺梯度，数值差分与反传不符。日志举出的错位投影来自上游，没有指明最终的 11×11 分支。"
+  ]
+}

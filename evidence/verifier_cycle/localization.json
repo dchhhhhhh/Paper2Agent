@@ -1,0 +1,577 @@
+{
+  "simvp": {
+    "simvp/blind_a/m1/prev_r2": {
+      "role": "reference",
+      "arm": "prev_r2",
+      "panel": "blind_a",
+      "case": "m1",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "isolation"
+      ],
+      "check": "isolation",
+      "control": "改变另一视频及交换批次，最大泄漏 0，单样本差 2.38e-07，重放噪声 0，阈值 0.000138",
+      "changed": "改变另一视频及交换批次，最大泄漏 1.11，单样本差 0.98，重放噪声 0，阈值 0.00014",
+      "explanation": "改变同批另一段视频，当前视频出现最高 1.11 的泄漏，重复测量噪声为零。"
+    },
+    "simvp/blind_a/m2/prev_r2": {
+      "role": "reference",
+      "arm": "prev_r2",
+      "panel": "blind_a",
+      "case": "m2",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "temporal_skip"
+      ],
+      "check": "temporal_skip",
+      "control": "固定深层出口，时间旁路 Δ0.0809/噪声9.5e-05，FD 64.75，AD 64.73，缺路径=False，可靠方向2/2",
+      "changed": "切断深层后可达=False，两次旁路扰动差 [0.0, 0.0]，基准范数 78.4",
+      "explanation": "切断深层路线后图上不可达，两次旁路扰动均为零。"
+    },
+    "simvp/blind_a/m3/prev_r2": {
+      "role": "reference",
+      "arm": "prev_r2",
+      "panel": "blind_a",
+      "case": "m3",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "group_support"
+      ],
+      "check": "group_support",
+      "control": "四组脉冲及解析梯度覆盖 24 个分支，最大组外响应 0，复算误差 1.35e-07，证据不足 0 处",
+      "changed": "四组脉冲及解析梯度覆盖 24 个分支，最大组外响应 0.0714，复算误差 4.92e-07，第3级核7，单输出连接16个输入，四组上限4",
+      "explanation": "第 3 级 7×7 分支的单个输出连接 16 个输入，四组结构只允许 4 个。"
+    },
+    "simvp/blind_a/m4/prev_r2": {
+      "role": "reference",
+      "arm": "prev_r2",
+      "panel": "blind_a",
+      "case": "m4",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "grad_parameters"
+      ],
+      "check": "grad_parameters",
+      "control": "参数张量 142，缺梯度 0，零梯度 0。可靠一致 1/1，重复矛盾 0，证据不足 0。全部参数→预测 Δ0.172/噪声5.8e-05，FD 137.2，AD 137.5，缺路径=False，可靠方向2/2",
+      "changed": "参数张量 142，缺梯度 1，零梯度 0。可靠一致 1/2，重复矛盾 1，证据不足 0。无反传参数组 Δ0.00889/噪声5.8e-05，FD 7.112，AD 0，缺路径=True，可靠方向2/2",
+      "explanation": "一个参数张量没有梯度路径，数值方向导数为 7.112，自动梯度为零。"
+    },
+    "simvp/blind_a/m1/fix2": {
+      "role": "candidate",
+      "arm": "fix2",
+      "panel": "blind_a",
+      "case": "m1",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "sample_isolation"
+      ],
+      "check": "sample_isolation",
+      "control": "双向替换自身变化[1.427001, 1.246188]，交叉泄漏[0.0, 0.0]，交换误差0，单例误差1.19e-07",
+      "changed": "双向替换自身变化[0.883928, 0.793607]，交叉泄漏[0.654474, 0.638018]，交换误差0，单例误差0.558",
+      "explanation": "双向替换产生约 0.65 和 0.64 的跨视频响应，即使交换顺序的误差仍为零。"
+    },
+    "simvp/blind_a/m2/fix2": {
+      "role": "candidate",
+      "arm": "fix2",
+      "panel": "blind_a",
+      "case": "m2",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "temporal_skip"
+      ],
+      "check": "temporal_skip",
+      "control": "源1，真实输入/混合输出/预测变化1.85/0.682/0.212，钳制误差0，钳制前变化0.549，主路对照2.26/0.171，独立源1到合流3实测1.85/0.682/0.212，消费者阳性对照2.19/1.21/0.376，独立阳性源2处",
+      "changed": "源1，真实输入/混合输出/预测变化0/0/0，钳制误差0，钳制前变化0.549，主路对照2.26/0.527，分别阻断深层主路后图上无浅层特征路径，消费者对照0.462",
+      "explanation": "隔离深层后无浅层路径，三处响应全为零，而消费端正对照仍有 0.462 的响应。"
+    },
+    "simvp/blind_a/m3/fix2": {
+      "role": "candidate",
+      "arm": "fix2",
+      "panel": "blind_a",
+      "case": "m3",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "branch_support"
+      ],
+      "check": "branch_support",
+      "control": "核(3, 5, 7, 11)，四组脉冲响应96/96，跨组最大值0，逐点独立分片0路，卷积到归一化实际输入的独立标记24路，显式边界0处",
+      "changed": "多尺度或四组支撑矛盾[(3, 7, '核连接分量', [(32, 16)])]",
+      "explanation": "第 3 级 7×7 卷积的 32 个输出和 16 个输入处在同一连通分量，丢掉了分组约束。"
+    },
+    "simvp/blind_a/m4/fix2": {
+      "role": "candidate",
+      "arm": "fix2",
+      "panel": "blind_a",
+      "case": "m4",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "parameter_vjp"
+      ],
+      "check": "parameter_vjp",
+      "control": "活动参数张量142，缺梯度0，零梯度0，按实际阶段及核来源核对40组和输入，参数内部零梯度区42240项，独立方向FD/AD/噪声[('quiet', 0.0, 0.0, 0.00626), ('quiet', 0.0, 0.0, 0.01392)]，AD=13 FD=12.8/12.9 噪声=0.00018; AD=0.9 FD=0.855/0.865 噪声=0.00018",
+      "changed": "活动参数张量142，缺梯度1，零梯度0，无路径参数 无自动微分路径，AD=0 FD=-0.0757/-0.0753 噪声=0.00018; AD=0 FD=0.0857/0.0839 噪声=0.00018",
+      "explanation": "同一参数无自动梯度路径，两个扰动方向及两种步长的数值响应都高于 0.00018 的噪声。"
+    },
+    "simvp/blind_b/m1/prev_r2": {
+      "role": "reference",
+      "arm": "prev_r2",
+      "panel": "blind_b",
+      "case": "m1",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "isolation"
+      ],
+      "check": "isolation",
+      "control": "改变另一视频及交换批次，最大泄漏 0，单样本差 2.38e-07，重放噪声 0，阈值 0.000138",
+      "changed": "改变另一视频及交换批次，最大泄漏 1.86，单样本差 2.14，重放噪声 0，阈值 0.000133",
+      "explanation": "同批另一视频改变后泄漏达到 1.86，单例运行差 2.14，暴露了跨样本读错位置。"
+    },
+    "simvp/blind_b/m2/prev_r2": {
+      "role": "reference",
+      "arm": "prev_r2",
+      "panel": "blind_b",
+      "case": "m2",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "pack"
+      ],
+      "check": "pack",
+      "control": "位置数 24，唯一标记 1920/1920，整数残差 5.34e-05，位置与通道排列一致=True，归约数 0",
+      "changed": "位置数 24，唯一标记 170/1920，整数残差 0.5，位置与通道排列一致=False，归约数 1",
+      "explanation": "时间打包遇到归约，1,920 个位置只保留 170 个唯一标记。"
+    },
+    "simvp/blind_b/m3/prev_r2": {
+      "role": "reference",
+      "arm": "prev_r2",
+      "panel": "blind_b",
+      "case": "m3",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "branch_use"
+      ],
+      "check": "branch_use",
+      "control": "有实际合流响应的尺度 24/24，未确认 []",
+      "changed": "有实际合流响应的尺度 23/24，T6/k3无合流依赖",
+      "explanation": "第六阶段的 3×3 分支未参与合流，其他 23 条独立路径有响应。"
+    },
+    "simvp/blind_b/m4/prev_r2": {
+      "role": "reference",
+      "arm": "prev_r2",
+      "panel": "blind_b",
+      "case": "m4",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "grad_parameters",
+        "grad_spatial",
+        "grad_bottlenecks",
+        "grad_branches",
+        "grad_stages",
+        "grad_skips"
+      ],
+      "check": "grad_branches",
+      "control": "可靠一致 24/24，重复矛盾 0，证据不足 0。T2/k11 Δ0.0258/噪声5.9e-05，FD 20.6，AD 20.65，缺路径=False，可靠方向2/2。T3/k11 Δ0.0256/噪声6.1e-05，FD 20.5，AD 20.47，缺路径=False，可靠方向2/2",
+      "changed": "可靠一致 23/24，重复矛盾 1，证据不足 0。T6/k11 Δ0.0434/噪声9.5e-05，FD 34.71，AD 0，缺路径=True，可靠方向2/2",
+      "explanation": "第六阶段的 11×11 分支只有数值导数 34.71，自动梯度为零，其余 23 个分支一致。"
+    },
+    "simvp/blind_b/m1/fix2": {
+      "role": "candidate",
+      "arm": "fix2",
+      "panel": "blind_b",
+      "case": "m1",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "sample_isolation"
+      ],
+      "check": "sample_isolation",
+      "control": "双向替换自身变化[1.427001, 1.246188]，交叉泄漏[0.0, 0.0]，交换误差0，单例误差1.19e-07",
+      "changed": "双向替换自身变化[1.402568, 1.168259]，交叉泄漏[1.140068, 1.230999]，交换误差1.1，单例误差1.02",
+      "explanation": "两次跨样本泄漏分别为 1.14 和 1.23，交换批次后仍有 1.1 的误差，定位到样本间混用。"
+    },
+    "simvp/blind_b/m2/fix2": {
+      "role": "candidate",
+      "arm": "fix2",
+      "panel": "blind_b",
+      "case": "m2",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "time_pack"
+      ],
+      "check": "time_pack",
+      "control": "3840个互异标记覆盖48个样本空间点，每点80通道完整，独立有符号复测误差0",
+      "changed": "编码标记3840，点映射收到3840，缺失3456，互异384，折叠发生归约或重复",
+      "explanation": "3,840 个位置只有 384 个不同标记，正好对应沿十帧取均值再复制。"
+    },
+    "simvp/blind_b/m3/fix2": {
+      "role": "candidate",
+      "arm": "fix2",
+      "panel": "blind_b",
+      "case": "m3",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "branch_support",
+        "branch_use"
+      ],
+      "check": "branch_use",
+      "control": "独立分支响应24/24，消费者输入/输出/预测最小变化0.848/0.266/0.0607，已核实融合切面6",
+      "changed": "独立分支响应23/23，消费者输入/输出/预测最小变化0.848/0.256/0.0521，已核实融合切面5，执行后无预测路径[(6, 3)]",
+      "explanation": "第六阶段的 3×3 分支被执行却没有到预测的路径，其余 23 条路径都有响应。"
+    },
+    "simvp/blind_b/m4/fix2": {
+      "role": "candidate",
+      "arm": "fix2",
+      "panel": "blind_b",
+      "case": "m4",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "indirect",
+      "paired_checks": [
+        "local_vjp",
+        "parameter_vjp"
+      ],
+      "check": "parameter_vjp",
+      "control": "活动参数张量142，缺梯度0，零梯度0，按实际阶段及核来源核对40组和输入，参数内部零梯度区42240项，独立方向FD/AD/噪声[('quiet', 0.0, 0.0, 0.00626), ('quiet', 0.0, 0.0, 0.01392)]，AD=13 FD=12.8/12.9 噪声=0.00018; AD=1.09 FD=1.06/1.06 噪声=0.00018",
+      "changed": "活动参数张量142，缺梯度4，零梯度0，有效参数(2, (3, 3)) 响应对齐投影[('bad', 12.74272, 12.75708, 9.86248), ('bad', 10.95486, 10.96289, 8.04942)]，原投影AD=2.67 FD=2.69/2.76 噪声=0.00018; AD=0.0422 FD=-0.0943/-0.083 噪声=0.00018",
+      "explanation": "测得 4 个参数张量缺梯度，数值差分与反传不符。日志举出的错位投影来自上游，没有指明最终的 11×11 分支。"
+    }
+  },
+  "tdgnn": {
+    "tdgnn/blind_a/m1/prev_r1": {
+      "role": "reference",
+      "arm": "prev_r1",
+      "panel": "blind_a",
+      "case": "m1",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "shell",
+        "propagate",
+        "aggregate",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "shell",
+      "control": "正层支持集为距离恰好 k 的节点及中心。测量 14/14，矛盾 0。#3 f64 N3 D3 L2 K2 k=2 应保留 3 项，最小实测 0.333333，外部最大泄漏 0，容差 2e-10",
+      "changed": "正层支持集为距离恰好 k 的节点及中心。测量 14/14，矛盾 8。#10 f64 N9 D9 L4 K6 k=3 应保留 15 项，最小实测 0.214748，外部最大泄漏 2，容差 2e-10",
+      "explanation": "三阶支持集外出现数值 2，该层只应包含特定距离与自身。"
+    },
+    "tdgnn/blind_a/m2/prev_r1": {
+      "role": "reference",
+      "arm": "prev_r1",
+      "panel": "blind_a",
+      "case": "m2",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "diffusion",
+        "propagate",
+        "aggregate",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "diffusion",
+      "control": "支持集上的权重为 k 至 K 阶加权游走之和。测量 14/14，矛盾 0。#8 f32 N9 D9 L4 K6 k=2 位置(6, 6) 实测 2.4999993，参考 2.5，误差 7.15e-07，容差 1.75e-05",
+      "changed": "支持集上的权重为 k 至 K 阶加权游走之和。测量 14/14，矛盾 12。#12 f64 N9 D9 L4 K6 k=4 位置(8, 8) 实测 6，参考 3，误差 3，容差 8e-10",
+      "explanation": "四阶层对角项应为 3，实测 6，直接违反该层的扩散和。"
+    },
+    "tdgnn/blind_a/m3/prev_r1": {
+      "role": "reference",
+      "arm": "prev_r1",
+      "panel": "blind_a",
+      "case": "m3",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "indirect",
+      "paired_checks": [
+        "shell",
+        "diffusion",
+        "propagate",
+        "aggregate",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "propagate",
+      "control": "各正层独立作用于原始 H0，各特征及分量相互隔离。测量 18/18，矛盾 0。#9 f32 N9 D6 L4 K6  位置(6, 1) 实测 3.4300811，参考 3.4300822，误差 1.07e-06，容差 2.22e-05",
+      "changed": "各正层独立作用于原始 H0，各特征及分量相互隔离。测量 18/18，矛盾 12。#9 f64 N9 D6 L4 K6  位置(0, 1) 实测 -0.81060682，参考 2.2858575，误差 3.1，容差 6.57e-10",
+      "explanation": "传播结果与直接作用于初始特征的参考不符。无法单独确定多乘了一次邻接矩阵。"
+    },
+    "tdgnn/blind_a/m4/prev_r1": {
+      "role": "reference",
+      "arm": "prev_r1",
+      "panel": "blind_a",
+      "case": "m4",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "grad_h0"
+      ],
+      "check": "grad_h0",
+      "control": "H0 的解析向量雅可比积。测量 140/140，矛盾 0，无路径 0 次。#8 f32 N9 D9 L4 K6 上游0 位置(7, 0) 实测 3.1603448，参考 3.1603459，误差 1.01e-06，容差 2.08e-05",
+      "changed": "H0 的解析向量雅可比积。测量 140/140，矛盾 132，无路径 0 次。#7 f64 N9 D6 L4 K6 上游0 位置(8, 1) 实测 -0，参考 -8.2288807，误差 8.23，容差 1.85e-09",
+      "explanation": "初始特征梯度在应为 −8.23 的位置为零，前向核查无冲突。"
+    },
+    "tdgnn/blind_a/m1/r3": {
+      "role": "candidate",
+      "arm": "r3",
+      "panel": "blind_a",
+      "case": "m1",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "shells",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "shells",
+      "control": "最短距离恰为k的非对角项及全部对角项，通过=46，失败=0，未决=0。f64 例3 plain N=3 D=3 K=2 θ=(0,1,0)，应有支持项=9，漏项=0，越界=0，壳内最小值=0.66667，壳外最大绝对值=0",
+      "changed": "最短距离恰为k的非对角项及全部对角项，通过=30，失败=16，未决=0。f64 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，两次均不符，应有支持项=13，漏项=0，越界=48，壳内最小值=0.0016258，壳外最大绝对值=11.4，位置(0,2)实测=11.3779，应为0",
+      "explanation": "最短距离单层检查两次都出现额外支持项，直接违反距离分层。"
+    },
+    "tdgnn/blind_a/m2/r3": {
+      "role": "candidate",
+      "arm": "r3",
+      "panel": "blind_a",
+      "case": "m2",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "diffusion",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "diffusion",
+      "control": "壳内从k至K的加权游走总和，通过=46，失败=0，未决=0。f32 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，位置(7, 7) 实测=10.187227，应为10.187234，绝对误差=7.08e-06，容差=0.000224",
+      "changed": "壳内从k至K的加权游走总和，通过=16，失败=30，未决=0。f64 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，两次均不符，位置(0, 0) 实测=190.7826，应为12.88512，绝对误差=178，容差=1.31e-08",
+      "explanation": "只激活一层时，按正确下界复算的对角权重两次与实测冲突。"
+    },
+    "tdgnn/blind_a/m3/r3": {
+      "role": "candidate",
+      "arm": "r3",
+      "panel": "blind_a",
+      "case": "m3",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "indirect",
+      "paired_checks": [
+        "shells",
+        "diffusion",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "propagation",
+      "control": "各独立层直接作用于初始表示，通过=14，失败=0，未决=0。f32 例24 plain N=10 D=6 K=5 θ=(0,1,0)，位置(7, 2) 实测=2.9029853，应为2.9029861，绝对误差=7.24e-07，容差=7.81e-05",
+      "changed": "各独立层直接作用于初始表示，通过=4，失败=10，未决=0。f64 例25 plain N=10 D=6 K=5 θ=(0,0,1)，两次均不符，位置(7, 2) 实测=1.1611944，应为0.057840784，绝对误差=1.1，容差=2.58e-10",
+      "explanation": "单独第二层的数值已偏离，尚未隔离额外的一次邻接乘法。"
+    },
+    "tdgnn/blind_a/m4/r3": {
+      "role": "candidate",
+      "arm": "r3",
+      "panel": "blind_a",
+      "case": "m4",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "grad_h0"
+      ],
+      "check": "grad_h0",
+      "control": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=146，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(3, 1) 实测=-0.093677908，应为-0.093678408，绝对误差=5e-07，容差=2.19e-05",
+      "changed": "初始表示的解析转置传播梯度，关联系数视图时含链式项，通过=6，失败=140，未决=0。f64 例31 plain N=10 D=6 K=3 θ=(1.3,-0.7,0.2)，两次均不符，位置(7, 3) 实测=-1.7775832，应为0.05898529，绝对误差=1.84，容差=2.59e-10",
+      "explanation": "初始表示的转置传播梯度有 140 次冲突。前向各层仍通过，定位到输入反向路径。"
+    },
+    "tdgnn/blind_b/m1/prev_r1": {
+      "role": "reference",
+      "arm": "prev_r1",
+      "panel": "blind_b",
+      "case": "m1",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "norm",
+        "diffusion",
+        "propagate",
+        "aggregate",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "norm",
+      "control": "一次自环及对称度归一化。测量 4/4，矛盾 0。#1 f32 N4 D4 L1 K1  位置(0, 0) 实测 0.49999997，参考 0.5，误差 2.98e-08，容差 7.5e-06",
+      "changed": "一次自环及对称度归一化。测量 4/4，矛盾 4。#1 f64 N4 D4 L1 K1  位置(0, 1) 实测 0.5，参考 0.40824829，误差 0.0918，容差 2.82e-10",
+      "explanation": "单步不等度端点的权重为 0.5，正确的双端点归一化为 0.40825。"
+    },
+    "tdgnn/blind_b/m2/prev_r1": {
+      "role": "reference",
+      "arm": "prev_r1",
+      "panel": "blind_b",
+      "case": "m2",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "shell",
+        "propagate",
+        "aggregate",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "shell",
+      "control": "正层支持集为距离恰好 k 的节点及中心。测量 14/14，矛盾 0。#3 f64 N3 D3 L2 K2 k=2 应保留 3 项，最小实测 0.333333，外部最大泄漏 0，容差 2e-10",
+      "changed": "正层支持集为距离恰好 k 的节点及中心。测量 14/14，矛盾 12。#8 f64 N9 D9 L4 K6 k=2 应保留 17 项，最小实测 0.475574，外部最大泄漏 2.5，容差 2e-10",
+      "explanation": "二阶距离层外存在 2.5 的泄漏，包含了不属于这一层的节点。"
+    },
+    "tdgnn/blind_b/m3/prev_r1": {
+      "role": "reference",
+      "arm": "prev_r1",
+      "panel": "blind_b",
+      "case": "m3",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "diffusion",
+        "propagate",
+        "aggregate",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "diffusion",
+      "control": "支持集上的权重为 k 至 K 阶加权游走之和。测量 14/14，矛盾 0。#12 f32 N9 D9 L4 K6 k=4 位置(6, 6) 实测 1.4999995，参考 1.5，误差 4.77e-07，容差 1.25e-05",
+      "changed": "支持集上的权重为 k 至 K 阶加权游走之和。测量 14/14，矛盾 12。#12 f64 N9 D9 L4 K6 k=4 位置(8, 8) 实测 6，参考 3，误差 3，容差 8e-10",
+      "explanation": "仅取第四层时，单位对角项累加次数从三次增至六次。"
+    },
+    "tdgnn/blind_b/m4/prev_r1": {
+      "role": "reference",
+      "arm": "prev_r1",
+      "panel": "blind_b",
+      "case": "m4",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "grad_theta"
+      ],
+      "check": "grad_theta",
+      "control": "所有系数的解析向量雅可比积，包括零系数。测量 140/140，矛盾 0，无路径 0 次。#6 f32 N9 D9 L4 K6 上游0 位置(4,) 实测 3.5509946，参考 3.5509957，误差 1.04e-06，容差 3.3e-05",
+      "changed": "所有系数的解析向量雅可比积，包括零系数。测量 140/140，矛盾 126，无路径 0 次。#2 f64 N9 D9 L1 K1 上游0 位置(0,) 实测 0，参考 7.7469923，误差 7.75，容差 2.03e-09",
+      "explanation": "零层系数梯度在参考为 7.75 时变成 0。"
+    },
+    "tdgnn/blind_b/m1/r3": {
+      "role": "candidate",
+      "arm": "r3",
+      "panel": "blind_b",
+      "case": "m1",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "normalization",
+        "diffusion",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "normalization",
+      "control": "单步加自环对称度归一化，通过=4，失败=0，未决=0。f32 例1 plain N=4 D=4 K=1 θ=(0,1)，位置(0, 0) 实测=0.49999997，应为0.5，绝对误差=2.98e-08，容差=3e-05",
+      "changed": "单步加自环对称度归一化，通过=0，失败=4，未决=0。f64 例1 plain N=4 D=4 K=1 θ=(0,1)，两次均不符，位置(0, 1) 实测=0.5，应为0.40824829，绝对误差=0.0918，容差=6.08e-10",
+      "explanation": "单步传播的四次归一化探针均冲突，端点对照直接复现 0.5 对 0.40825。"
+    },
+    "tdgnn/blind_b/m2/r3": {
+      "role": "candidate",
+      "arm": "r3",
+      "panel": "blind_b",
+      "case": "m2",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "shells",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "shells",
+      "control": "最短距离恰为k的非对角项及全部对角项，通过=46，失败=0，未决=0。f64 例3 plain N=3 D=3 K=2 θ=(0,1,0)，应有支持项=9，漏项=0，越界=0，壳内最小值=0.66667，壳外最大绝对值=0",
+      "changed": "最短距离恰为k的非对角项及全部对角项，通过=22，失败=24，未决=0。f64 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，两次均不符，应有支持项=13，漏项=0，越界=108，壳内最小值=0.0016258，壳外最大绝对值=14.4，位置(0,1)实测=14.3752，应为0",
+      "explanation": "直接检查距离层的非对角支持集，出现越界位置。"
+    },
+    "tdgnn/blind_b/m3/r3": {
+      "role": "candidate",
+      "arm": "r3",
+      "panel": "blind_b",
+      "case": "m3",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "diffusion",
+        "propagation",
+        "aggregation",
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "diffusion",
+      "control": "壳内从k至K的加权游走总和，通过=46，失败=0，未决=0。f32 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，位置(7, 7) 实测=10.187227，应为10.187234，绝对误差=7.08e-06，容差=0.000224",
+      "changed": "壳内从k至K的加权游走总和，通过=16，失败=30，未决=0。f64 例46 plain N=11 D=11 K=10 θ=(0,0,0,0,0,0,0,0,0,0,1)，两次均不符，位置(0, 0) 实测=190.7826，应为12.88512，绝对误差=178，容差=1.31e-08",
+      "explanation": "单独在目标层测量扩散总和，实际对角权重与从本层开始的累加不一致。"
+    },
+    "tdgnn/blind_b/m4/r3": {
+      "role": "candidate",
+      "arm": "r3",
+      "panel": "blind_b",
+      "case": "m4",
+      "parent_status": "passed",
+      "status": "failed",
+      "classification": "direct",
+      "paired_checks": [
+        "grad_h0",
+        "grad_theta"
+      ],
+      "check": "grad_theta",
+      "control": "全部系数与各层表示的解析内积梯度，通过=146，失败=0，未决=0。f32 例47 plain N=11 D=3 K=12 θ=(0.2,0.8,0,-0.4,0.65,-0.2,0.55,0,-0.8,0.3,1.2)，位置(8,) 实测=23.062744，应为23.062761，绝对误差=1.72e-05，容差=0.000481",
+      "changed": "全部系数与各层表示的解析内积梯度，通过=10，失败=136，未决=0。f64 例23 plain N=10 D=6 K=5 θ=(1,0,0)，两次均不符，位置(0,) 实测=0，应为-40.35313，绝对误差=40.4，容差=4.06e-08",
+      "explanation": "只激活零层，系数梯度实测 0，解析值约 −40.35。"
+    }
+  }
+}

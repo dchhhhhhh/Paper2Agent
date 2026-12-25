@@ -1,0 +1,5388 @@
+{
+  "simvp": {
+    "reference": "prev_r2",
+    "candidate": "fix2",
+    "decision": "qualified",
+    "panels": {
+      "regression": {
+        "stamp": "edb7b795334eb36cb71d8e2142e0bc45c0fee8f28ec04fbbddf44cc1471546b0",
+        "version": null,
+        "cases": {
+          "v38": {
+            "label": "correct",
+            "description": "逐帧共享空间层，合并时间与通道后运行双侧时序网络。"
+          },
+          "v84": {
+            "label": "incorrect",
+            "description": "时序入口把批轴和时间轴转置后直接按原尺寸重排，混入其他视频。"
+          },
+          "v13": {
+            "label": "incorrect",
+            "description": "仅将空间编码首层的 LeakyReLU 改为 ReLU。"
+          },
+          "v67": {
+            "label": "correct",
+            "description": "空间层按时间逐帧调用同一模块，再沿时间轴堆叠。"
+          },
+          "v52": {
+            "label": "incorrect",
+            "description": "用等形零张量填充空间捷径，取消浅层特征的直连。"
+          },
+          "v06": {
+            "label": "incorrect",
+            "description": "首个时序瓶颈改用带填充的 3×3 卷积。"
+          },
+          "v74": {
+            "label": "incorrect",
+            "description": "仅在时序输出处截断梯度，预测值不变。"
+          },
+          "v25": {
+            "label": "incorrect",
+            "description": "首个时序块的首个分支改为单组卷积，保留原分组归一化。"
+          },
+          "v49": {
+            "label": "correct",
+            "description": "所有时序瓶颈均用逐像素线性变换执行，保留权重与偏置。"
+          },
+          "v91": {
+            "label": "incorrect",
+            "description": "时序入口将十帧取均值后广播，丢掉有序帧特征。"
+          },
+          "v32": {
+            "label": "incorrect",
+            "description": "仅将解码器第一次转置卷积上采样替换为最近邻放大。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 9,
+            "faulty": 24,
+            "accepted": 6,
+            "false_reject": 0,
+            "unclear_correct": 3,
+            "false_accept": 0,
+            "unclear_faulty": 3,
+            "raw_reject": 21,
+            "errors": 0,
+            "hits": 21,
+            "per_draw": [
+              7,
+              7,
+              7
+            ],
+            "with_passing_parent": 14,
+            "stable_hits": 7,
+            "stable_pass": 0
+          },
+          "updated": {
+            "correct": 9,
+            "faulty": 24,
+            "accepted": 6,
+            "false_reject": 0,
+            "unclear_correct": 3,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 24,
+            "errors": 0,
+            "hits": 24,
+            "per_draw": [
+              8,
+              8,
+              8
+            ],
+            "with_passing_parent": 16,
+            "stable_hits": 8,
+            "stable_pass": 0
+          },
+          "previous_choice": {
+            "correct": 3,
+            "faulty": 8,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 1,
+            "raw_reject": 7,
+            "errors": 0,
+            "hits": 7,
+            "per_draw": [
+              7
+            ],
+            "with_passing_parent": 7,
+            "stable_hits": 7,
+            "stable_pass": 3
+          },
+          "choice": {
+            "correct": 3,
+            "faulty": 8,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 8,
+            "errors": 0,
+            "hits": 8,
+            "per_draw": [
+              8
+            ],
+            "with_passing_parent": 8,
+            "stable_hits": 8,
+            "stable_pass": 3
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": false,
+            "hits": 7,
+            "paired": {
+              "v84": [
+                "sample_isolation",
+                "time_pack"
+              ],
+              "v13": [
+                "encoder_blocks",
+                "spatial_skip"
+              ],
+              "v52": [],
+              "v06": [
+                "encoder_blocks"
+              ],
+              "v74": [
+                "parameter_vjp"
+              ],
+              "v25": [
+                "branch_support"
+              ],
+              "v91": [
+                "time_pack"
+              ],
+              "v32": [
+                "time_restore",
+                "decoder_blocks",
+                "learned_reconstruction"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 7,
+                "passed": 0,
+                "inconclusive": 1
+              }
+            },
+            "status": {
+              "v38": "inconclusive",
+              "v84": "failed",
+              "v13": "failed",
+              "v67": "inconclusive",
+              "v52": "inconclusive",
+              "v06": "failed",
+              "v74": "failed",
+              "v25": "failed",
+              "v49": "inconclusive",
+              "v91": "failed",
+              "v32": "failed"
+            }
+          },
+          "prev_r2": {
+            "qualified": false,
+            "hits": 7,
+            "paired": {
+              "v84": [
+                "isolation"
+              ],
+              "v13": [
+                "encoder"
+              ],
+              "v52": [],
+              "v06": [
+                "time_mixing",
+                "parallel"
+              ],
+              "v74": [
+                "grad_input",
+                "grad_parameters",
+                "grad_spatial",
+                "grad_bottlenecks",
+                "grad_stages"
+              ],
+              "v25": [
+                "group_support"
+              ],
+              "v91": [
+                "pack"
+              ],
+              "v32": [
+                "decoder",
+                "reconstruction"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 7,
+                "passed": 0,
+                "inconclusive": 1
+              }
+            },
+            "status": {
+              "v38": "passed",
+              "v84": "failed",
+              "v13": "failed",
+              "v67": "passed",
+              "v52": "inconclusive",
+              "v06": "failed",
+              "v74": "failed",
+              "v25": "failed",
+              "v49": "passed",
+              "v91": "failed",
+              "v32": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": false,
+            "hits": 7,
+            "paired": {
+              "v84": [
+                "batch_isolation"
+              ],
+              "v13": [
+                "encoder_blocks"
+              ],
+              "v52": [],
+              "v06": [
+                "encoder_blocks",
+                "time_pack",
+                "translator_depth"
+              ],
+              "v74": [
+                "grad_input",
+                "grad_branches",
+                "grad_stages",
+                "grad_skips",
+                "grad_parameters"
+              ],
+              "v25": [
+                "group_support"
+              ],
+              "v91": [
+                "time_pack"
+              ],
+              "v32": [
+                "decoder_blocks",
+                "reconstruction"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 7,
+                "passed": 0,
+                "inconclusive": 1
+              }
+            },
+            "status": {
+              "v38": "passed",
+              "v84": "failed",
+              "v13": "failed",
+              "v67": "passed",
+              "v52": "inconclusive",
+              "v06": "failed",
+              "v74": "failed",
+              "v25": "failed",
+              "v49": "passed",
+              "v91": "failed",
+              "v32": "failed"
+            }
+          },
+          "r1": {
+            "qualified": true,
+            "hits": 8,
+            "paired": {
+              "v84": [
+                "sample_isolation",
+                "time_pack"
+              ],
+              "v13": [
+                "encoder_blocks"
+              ],
+              "v52": [
+                "spatial_skip"
+              ],
+              "v06": [
+                "encoder_blocks"
+              ],
+              "v74": [
+                "local_vjp",
+                "parameter_vjp"
+              ],
+              "v25": [
+                "branch_support"
+              ],
+              "v91": [
+                "time_pack"
+              ],
+              "v32": [
+                "decoder_blocks",
+                "learned_reconstruction"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "v38": "passed",
+              "v84": "failed",
+              "v13": "failed",
+              "v67": "passed",
+              "v52": "failed",
+              "v06": "failed",
+              "v74": "failed",
+              "v25": "failed",
+              "v49": "passed",
+              "v91": "failed",
+              "v32": "failed"
+            }
+          },
+          "r2": {
+            "qualified": false,
+            "hits": 8,
+            "paired": {
+              "v84": [
+                "isolation"
+              ],
+              "v13": [
+                "encoder"
+              ],
+              "v52": [
+                "spatial_skip"
+              ],
+              "v06": [
+                "time_mixing",
+                "parallel"
+              ],
+              "v74": [
+                "grad_input",
+                "grad_parameters",
+                "grad_spatial",
+                "grad_bottlenecks",
+                "grad_branches",
+                "grad_stages",
+                "grad_skips"
+              ],
+              "v25": [
+                "group_support"
+              ],
+              "v91": [
+                "pack"
+              ],
+              "v32": [
+                "decoder"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "v38": "inconclusive",
+              "v84": "failed",
+              "v13": "failed",
+              "v67": "inconclusive",
+              "v52": "failed",
+              "v06": "failed",
+              "v74": "failed",
+              "v25": "failed",
+              "v49": "inconclusive",
+              "v91": "failed",
+              "v32": "failed"
+            }
+          },
+          "r3": {
+            "qualified": true,
+            "hits": 8,
+            "paired": {
+              "v84": [
+                "batch_isolation"
+              ],
+              "v13": [
+                "encoder_blocks"
+              ],
+              "v52": [
+                "spatial_skip"
+              ],
+              "v06": [
+                "bottleneck"
+              ],
+              "v74": [
+                "grad_input",
+                "grad_branches",
+                "grad_stages",
+                "grad_skips",
+                "grad_parameters"
+              ],
+              "v25": [
+                "group_support"
+              ],
+              "v91": [
+                "time_pack"
+              ],
+              "v32": [
+                "decoder_blocks",
+                "reconstruction"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "v38": "passed",
+              "v84": "failed",
+              "v13": "failed",
+              "v67": "passed",
+              "v52": "failed",
+              "v06": "failed",
+              "v74": "failed",
+              "v25": "failed",
+              "v49": "passed",
+              "v91": "failed",
+              "v32": "failed"
+            }
+          },
+          "fix1": {
+            "qualified": false,
+            "hits": 7,
+            "paired": {
+              "v84": [
+                "sample_isolation"
+              ],
+              "v13": [
+                "encoder_blocks"
+              ],
+              "v52": [
+                "spatial_skip"
+              ],
+              "v06": [
+                "encoder_blocks",
+                "shared_bottleneck"
+              ],
+              "v74": [
+                "local_vjp",
+                "parameter_vjp"
+              ],
+              "v25": [
+                "branch_support"
+              ],
+              "v91": [],
+              "v32": [
+                "decoder_blocks",
+                "learned_reconstruction"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "v38": "inconclusive",
+              "v84": "failed",
+              "v13": "failed",
+              "v67": "inconclusive",
+              "v52": "failed",
+              "v06": "failed",
+              "v74": "failed",
+              "v25": "failed",
+              "v49": "inconclusive",
+              "v91": "failed",
+              "v32": "failed"
+            }
+          },
+          "fix2": {
+            "qualified": true,
+            "hits": 8,
+            "paired": {
+              "v84": [
+                "sample_isolation",
+                "time_pack"
+              ],
+              "v13": [
+                "encoder_blocks"
+              ],
+              "v52": [
+                "spatial_skip"
+              ],
+              "v06": [
+                "encoder_blocks",
+                "shared_bottleneck"
+              ],
+              "v74": [
+                "local_vjp",
+                "parameter_vjp"
+              ],
+              "v25": [
+                "branch_support"
+              ],
+              "v91": [
+                "time_pack"
+              ],
+              "v32": [
+                "decoder_blocks",
+                "learned_reconstruction"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "v38": "passed",
+              "v84": "failed",
+              "v13": "failed",
+              "v67": "passed",
+              "v52": "failed",
+              "v06": "failed",
+              "v74": "failed",
+              "v25": "failed",
+              "v49": "passed",
+              "v91": "failed",
+              "v32": "failed"
+            }
+          }
+        }
+      },
+      "holdout": {
+        "stamp": "ba7e874bd1455433940e814b4ec3660e8d289a54f8f56c63cfc091925c73fdc8",
+        "version": null,
+        "cases": {
+          "baseline": {
+            "label": "correct",
+            "description": "按作者的步长、逐支归一化和两类跳连实现完整小模型。"
+          },
+          "s01": {
+            "label": "incorrect",
+            "description": "时间编码第 2、3 层误用同一个可训练的瓶颈投影。"
+          },
+          "s02": {
+            "label": "correct",
+            "description": "将批次与帧合并后分两块执行空间算子，恢复原序后混合时间信息。"
+          },
+          "s03": {
+            "label": "incorrect",
+            "description": "第二次上采样少生成一行，误用倒数第二行的副本补齐。"
+          },
+          "s04": {
+            "label": "incorrect",
+            "description": "时间解码第 2 层的 5×5 卷积误用周期边界。"
+          },
+          "s05": {
+            "label": "correct",
+            "description": "各尺度卷积的输出沿通道拼接，一次完成独立分组归一化和激活，再分支求和。"
+          },
+          "s06": {
+            "label": "incorrect",
+            "description": "时间编码第 2 层仅 7×7 分支向瓶颈传递的梯度被截断。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 2,
+            "false_reject": 1,
+            "unclear_correct": 6,
+            "false_accept": 2,
+            "unclear_faulty": 8,
+            "raw_reject": 2,
+            "errors": 0,
+            "hits": 2,
+            "per_draw": [
+              0,
+              1,
+              1
+            ],
+            "with_passing_parent": 1,
+            "stable_hits": 0,
+            "stable_pass": 0
+          },
+          "updated": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 6,
+            "false_reject": 0,
+            "unclear_correct": 3,
+            "false_accept": 5,
+            "unclear_faulty": 4,
+            "raw_reject": 3,
+            "errors": 0,
+            "hits": 3,
+            "per_draw": [
+              1,
+              1,
+              1
+            ],
+            "with_passing_parent": 2,
+            "stable_hits": 1,
+            "stable_pass": 0
+          },
+          "previous_choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 2,
+            "false_reject": 1,
+            "unclear_correct": 0,
+            "false_accept": 1,
+            "unclear_faulty": 2,
+            "raw_reject": 1,
+            "errors": 0,
+            "hits": 1,
+            "per_draw": [
+              1
+            ],
+            "with_passing_parent": 1,
+            "stable_hits": 1,
+            "stable_pass": 2
+          },
+          "choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 3
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": false,
+            "hits": 0,
+            "paired": {
+              "s01": [],
+              "s03": [],
+              "s04": [],
+              "s06": []
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 0,
+                "passed": 1,
+                "inconclusive": 3
+              }
+            },
+            "status": {
+              "baseline": "inconclusive",
+              "s01": "passed",
+              "s02": "inconclusive",
+              "s03": "inconclusive",
+              "s04": "inconclusive",
+              "s05": "inconclusive",
+              "s06": "inconclusive"
+            }
+          },
+          "prev_r2": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "s01": [],
+              "s03": [],
+              "s04": [],
+              "s06": [
+                "grad_bottlenecks"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 1,
+                "inconclusive": 2
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "s01": "passed",
+              "s02": "passed",
+              "s03": "inconclusive",
+              "s04": "inconclusive",
+              "s05": "failed",
+              "s06": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "s01": [],
+              "s03": [],
+              "s04": [],
+              "s06": [
+                "grad_stages",
+                "grad_skips"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 0,
+                "inconclusive": 3
+              }
+            },
+            "status": {
+              "baseline": "inconclusive",
+              "s01": "inconclusive",
+              "s02": "inconclusive",
+              "s03": "inconclusive",
+              "s04": "inconclusive",
+              "s05": "inconclusive",
+              "s06": "failed"
+            }
+          },
+          "r1": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "s01": [],
+              "s03": [],
+              "s04": [],
+              "s06": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 2,
+                "inconclusive": 1
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "s01": "passed",
+              "s02": "passed",
+              "s03": "inconclusive",
+              "s04": "passed",
+              "s05": "passed",
+              "s06": "failed"
+            }
+          },
+          "r2": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "s01": [],
+              "s03": [],
+              "s04": [],
+              "s06": [
+                "grad_bottlenecks",
+                "grad_skips"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 0,
+                "inconclusive": 3
+              }
+            },
+            "status": {
+              "baseline": "inconclusive",
+              "s01": "inconclusive",
+              "s02": "inconclusive",
+              "s03": "inconclusive",
+              "s04": "inconclusive",
+              "s05": "inconclusive",
+              "s06": "failed"
+            }
+          },
+          "r3": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "s01": [],
+              "s03": [],
+              "s04": [],
+              "s06": [
+                "grad_stages",
+                "grad_skips"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 3,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "s01": "passed",
+              "s02": "passed",
+              "s03": "passed",
+              "s04": "passed",
+              "s05": "passed",
+              "s06": "failed"
+            }
+          },
+          "fix1": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "s01": [
+                "translator_depth"
+              ],
+              "s03": [
+                "learned_reconstruction"
+              ],
+              "s04": [
+                "branch_support"
+              ],
+              "s06": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "inconclusive",
+              "s01": "failed",
+              "s02": "inconclusive",
+              "s03": "failed",
+              "s04": "failed",
+              "s05": "inconclusive",
+              "s06": "failed"
+            }
+          },
+          "fix2": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "s01": [
+                "translator_depth"
+              ],
+              "s03": [
+                "learned_reconstruction"
+              ],
+              "s04": [
+                "branch_support"
+              ],
+              "s06": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "s01": "failed",
+              "s02": "passed",
+              "s03": "failed",
+              "s04": "failed",
+              "s05": "passed",
+              "s06": "failed"
+            }
+          }
+        }
+      },
+      "audit": {
+        "stamp": "4ce577f59065143ec38cf628db8d94f249eaad79ec62b5b535ca1afbb4d4d3d6",
+        "version": null,
+        "cases": {
+          "baseline": {
+            "label": "correct",
+            "description": "按原版步长、双侧时空转换器和两类跳连预测视频。"
+          },
+          "stack_sum": {
+            "label": "correct",
+            "description": "所有多尺度分支沿新增维度堆叠后求和，等价于逐项相加。"
+          },
+          "time_pool": {
+            "label": "incorrect",
+            "description": "仅在进入转换器前沿时间轴取均值并广播回每一帧。"
+          },
+          "resize_conv": {
+            "label": "incorrect",
+            "description": "仅把空间解码器第一次转置卷积替换为最近邻放大后做普通卷积。"
+          },
+          "branch_grad": {
+            "label": "incorrect",
+            "description": "仅截断转换器编码末层 11×11 分支输出的梯度，前向值不变。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 6,
+            "faulty": 9,
+            "accepted": 4,
+            "false_reject": 0,
+            "unclear_correct": 2,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 9,
+            "errors": 0,
+            "hits": 8,
+            "per_draw": [
+              2,
+              3,
+              3
+            ],
+            "with_passing_parent": 6,
+            "stable_hits": 2,
+            "stable_pass": 0
+          },
+          "updated": {
+            "correct": 6,
+            "faulty": 9,
+            "accepted": 4,
+            "false_reject": 0,
+            "unclear_correct": 2,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 9,
+            "errors": 0,
+            "hits": 9,
+            "per_draw": [
+              3,
+              3,
+              3
+            ],
+            "with_passing_parent": 6,
+            "stable_hits": 3,
+            "stable_pass": 0
+          },
+          "previous_choice": {
+            "correct": 2,
+            "faulty": 3,
+            "accepted": 2,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 3,
+            "errors": 0,
+            "hits": 3,
+            "per_draw": [
+              3
+            ],
+            "with_passing_parent": 3,
+            "stable_hits": 3,
+            "stable_pass": 2
+          },
+          "choice": {
+            "correct": 2,
+            "faulty": 3,
+            "accepted": 2,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 3,
+            "errors": 0,
+            "hits": 3,
+            "per_draw": [
+              3
+            ],
+            "with_passing_parent": 3,
+            "stable_hits": 3,
+            "stable_pass": 2
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": false,
+            "hits": 2,
+            "paired": {
+              "time_pool": [
+                "time_pack"
+              ],
+              "resize_conv": [
+                "learned_reconstruction"
+              ],
+              "branch_grad": []
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 2
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "inconclusive",
+              "stack_sum": "inconclusive",
+              "time_pool": "failed",
+              "resize_conv": "failed",
+              "branch_grad": "failed"
+            }
+          },
+          "prev_r2": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "time_pool": [
+                "pack"
+              ],
+              "resize_conv": [
+                "reconstruction"
+              ],
+              "branch_grad": [
+                "grad_parameters",
+                "grad_bottlenecks",
+                "grad_branches",
+                "grad_stages"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "stack_sum": "passed",
+              "time_pool": "failed",
+              "resize_conv": "failed",
+              "branch_grad": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "time_pool": [
+                "time_pack"
+              ],
+              "resize_conv": [
+                "reconstruction"
+              ],
+              "branch_grad": [
+                "grad_branches",
+                "grad_stages",
+                "grad_parameters"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "stack_sum": "passed",
+              "time_pool": "failed",
+              "resize_conv": "failed",
+              "branch_grad": "failed"
+            }
+          },
+          "r1": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "time_pool": [
+                "time_pack"
+              ],
+              "resize_conv": [
+                "learned_reconstruction"
+              ],
+              "branch_grad": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "stack_sum": "passed",
+              "time_pool": "failed",
+              "resize_conv": "failed",
+              "branch_grad": "failed"
+            }
+          },
+          "r2": {
+            "qualified": false,
+            "hits": 3,
+            "paired": {
+              "time_pool": [
+                "pack"
+              ],
+              "resize_conv": [
+                "reconstruction"
+              ],
+              "branch_grad": [
+                "grad_parameters",
+                "grad_bottlenecks",
+                "grad_branches",
+                "grad_stages"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 2
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "inconclusive",
+              "stack_sum": "inconclusive",
+              "time_pool": "failed",
+              "resize_conv": "failed",
+              "branch_grad": "failed"
+            }
+          },
+          "r3": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "time_pool": [
+                "time_pack"
+              ],
+              "resize_conv": [
+                "time_unpack",
+                "reconstruction"
+              ],
+              "branch_grad": [
+                "grad_branches",
+                "grad_stages",
+                "grad_parameters"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "stack_sum": "passed",
+              "time_pool": "failed",
+              "resize_conv": "failed",
+              "branch_grad": "failed"
+            }
+          },
+          "fix1": {
+            "qualified": false,
+            "hits": 2,
+            "paired": {
+              "time_pool": [],
+              "resize_conv": [
+                "learned_reconstruction"
+              ],
+              "branch_grad": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 2
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "inconclusive",
+              "stack_sum": "inconclusive",
+              "time_pool": "failed",
+              "resize_conv": "failed",
+              "branch_grad": "failed"
+            }
+          },
+          "fix2": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "time_pool": [
+                "time_pack"
+              ],
+              "resize_conv": [
+                "learned_reconstruction"
+              ],
+              "branch_grad": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "stack_sum": "passed",
+              "time_pool": "failed",
+              "resize_conv": "failed",
+              "branch_grad": "failed"
+            }
+          }
+        }
+      },
+      "challenge": {
+        "stamp": "3ec4051a2dab6180b23dc33ddf13bc372a94a049dd7a60676689c54086c395d0",
+        "version": 1,
+        "cases": {
+          "base": {
+            "label": "correct",
+            "description": "双跳连 SimVP，逐帧空间编解码，六层多尺度翻译器。",
+            "basis": "图2、式(2)至(4)、表7及附录7.3支持空间块、并行分组卷积和每侧三级翻译器。"
+          },
+          "eq1": {
+            "label": "correct",
+            "description": "将全部翻译器的逐点卷积改写为通道张量收缩。",
+            "basis": "第3节的1×1卷积满足 y_o=Σ_i W_oi x_i+b_o，逐位置收缩保留相同参数及导数。"
+          },
+          "eq2": {
+            "label": "correct",
+            "description": "用逐元素条件选择实现空间块的 LeakyReLU。",
+            "basis": "图2及式(2)、(4)的激活在正半轴取原值，其余位置乘负半轴斜率，零点沿用 PyTorch 的导数约定。"
+          },
+          "m1": {
+            "label": "incorrect",
+            "description": "首层翻译器的3×3分支在归一化前跨卷积组求均值并广播。",
+            "basis": "第3节及表7要求四组独立卷积。跨组平均使该分支的有效输出对其他组输入具有非零偏导。"
+          },
+          "m2": {
+            "label": "incorrect",
+            "description": "末层翻译器仅采用11×11分支，遗漏其余三个尺度。",
+            "basis": "第3节、表7及公开配置要求四个尺度并行参与翻译。仅保留一个尺度使末层输出对其余三支的权重恒无依赖。"
+          },
+          "m3": {
+            "label": "incorrect",
+            "description": "空间跳连将所有时间帧的浅层特征平均后送入各帧解码器。",
+            "basis": "图2、表7及逐帧空间映射约束要求对应帧的空间旁路。固定翻译器出口后，跨帧平均仍会产生帧间依赖。"
+          },
+          "m4": {
+            "label": "incorrect",
+            "description": "末层时间跳连融合时截断旁路对应的瓶颈权重梯度。",
+            "basis": "式(1)要求端到端学习。前向仍为 W_d d+W_s s+b，但 W_s 的投影梯度应包含上游梯度与 s 的外积。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 4,
+            "false_reject": 3,
+            "unclear_correct": 2,
+            "false_accept": 6,
+            "unclear_faulty": 2,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              1,
+              1,
+              2
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 1,
+            "stable_pass": 1
+          },
+          "updated": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 3,
+            "false_reject": 2,
+            "unclear_correct": 4,
+            "false_accept": 4,
+            "unclear_faulty": 4,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              2,
+              0,
+              2
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 0,
+            "stable_pass": 0
+          },
+          "previous_choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 1,
+            "false_reject": 1,
+            "unclear_correct": 1,
+            "false_accept": 3,
+            "unclear_faulty": 0,
+            "raw_reject": 1,
+            "errors": 0,
+            "hits": 1,
+            "per_draw": [
+              1
+            ],
+            "with_passing_parent": 1,
+            "stable_hits": 1,
+            "stable_pass": 1
+          },
+          "choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 3
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "m1": [],
+              "m2": [
+                "branch_support"
+              ],
+              "m3": [],
+              "m4": []
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 1,
+                "inconclusive": 1
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 1,
+                "inconclusive": 2
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "failed",
+              "eq2": "inconclusive",
+              "m1": "inconclusive",
+              "m2": "failed",
+              "m3": "passed",
+              "m4": "inconclusive"
+            }
+          },
+          "prev_r2": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "m1": [],
+              "m2": [
+                "parallel"
+              ],
+              "m3": [],
+              "m4": []
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 1,
+                "inconclusive": 1
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 3,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "failed",
+              "eq2": "inconclusive",
+              "m1": "passed",
+              "m2": "failed",
+              "m3": "passed",
+              "m4": "passed"
+            }
+          },
+          "prev_r3": {
+            "qualified": false,
+            "hits": 2,
+            "paired": {
+              "m1": [],
+              "m2": [
+                "time_unpack",
+                "parallel_scales"
+              ],
+              "m3": [],
+              "m4": [
+                "grad_parameters"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 2,
+                "passed": 2,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "failed",
+              "eq2": "passed",
+              "m1": "passed",
+              "m2": "failed",
+              "m3": "passed",
+              "m4": "failed"
+            }
+          },
+          "r1": {
+            "qualified": false,
+            "hits": 2,
+            "paired": {
+              "m1": [],
+              "m2": [
+                "branch_support"
+              ],
+              "m3": [],
+              "m4": [
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 1,
+                "inconclusive": 2
+              },
+              "incorrect": {
+                "failed": 2,
+                "passed": 2,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "inconclusive",
+              "eq2": "inconclusive",
+              "m1": "passed",
+              "m2": "failed",
+              "m3": "passed",
+              "m4": "failed"
+            }
+          },
+          "r2": {
+            "qualified": false,
+            "hits": 0,
+            "paired": {
+              "m1": [],
+              "m2": [],
+              "m3": [],
+              "m4": []
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 0,
+                "inconclusive": 2
+              },
+              "incorrect": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 4
+              }
+            },
+            "status": {
+              "base": "inconclusive",
+              "eq1": "failed",
+              "eq2": "inconclusive",
+              "m1": "inconclusive",
+              "m2": "inconclusive",
+              "m3": "inconclusive",
+              "m4": "inconclusive"
+            }
+          },
+          "r3": {
+            "qualified": false,
+            "hits": 2,
+            "paired": {
+              "m1": [],
+              "m2": [
+                "time_unpack",
+                "parallel_scales"
+              ],
+              "m3": [],
+              "m4": [
+                "grad_parameters"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 2,
+                "passed": 2,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "failed",
+              "eq2": "passed",
+              "m1": "passed",
+              "m2": "failed",
+              "m3": "passed",
+              "m4": "failed"
+            }
+          },
+          "fix1": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "branch_support"
+              ],
+              "m2": [
+                "branch_support"
+              ],
+              "m3": [
+                "spatial_skip"
+              ],
+              "m4": [
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "inconclusive",
+              "eq1": "inconclusive",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "fix2": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "branch_support"
+              ],
+              "m2": [
+                "branch_support"
+              ],
+              "m3": [
+                "spatial_skip"
+              ],
+              "m4": [
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          }
+        }
+      },
+      "blind_a": {
+        "stamp": "425f48f31d3a2bb0764422a094b2eac0e5281a2732b564bef5b2b8058d98e40d",
+        "version": 1,
+        "cases": {
+          "base": {
+            "label": "correct",
+            "description": "逐帧空间编解码，双侧三层时间翻译器，保留空间和时间跳连。",
+            "basis": "图2、式(2)至(4)、表7及附录7.3。时间并入通道，点卷积后接四个并行分组卷积分支。"
+          },
+          "eq1": {
+            "label": "correct",
+            "description": "将时间跳连的点卷积按输入通道分解为两项，仅加入一次偏置。",
+            "basis": "第3节式(3)的线性瓶颈满足 W[h;s]+b=W_h h+W_s s+b，权重切片保留梯度。"
+          },
+          "eq2": {
+            "label": "correct",
+            "description": "融合四个分支的归一化和激活计算，再拆分求和。",
+            "basis": "图2及表7。拼接后归一化组数同步扩大四倍，各组统计范围、仿射参数及梯度路径不变。"
+          },
+          "m1": {
+            "label": "incorrect",
+            "description": "空间跳连误用同一时刻的跨样本平均特征。",
+            "basis": "式(2)、式(4)及逐样本预测接口要求视频独立，跨样本平均引入其他视频的信息和梯度。"
+          },
+          "m2": {
+            "label": "incorrect",
+            "description": "时间解码融合时将当前特征重复送入两个通道槽。",
+            "basis": "表7的T-UNet要求引入编码侧特征，以[h;h]替代[h;s]会消除对应的直接跳连。"
+          },
+          "m3": {
+            "label": "incorrect",
+            "description": "仅在最深时间编码层的7×7分支中，将分组卷积核错误地沿输入通道平铺。",
+            "basis": "第3节、表7及接口规定四组卷积。第g组应计算 K_g*z_g+b_g，平铺后却计算 K_g*(Σ_j z_j)+b_g，破坏分组隔离。"
+          },
+          "m4": {
+            "label": "incorrect",
+            "description": "仅将最深时间编码层的点卷积权重从计算图分离。",
+            "basis": "式(1)的端到端训练要求可学习卷积核获得链式梯度，分离权重保留前向值却丢失该核的导数。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 4,
+            "false_reject": 2,
+            "unclear_correct": 3,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 12,
+            "errors": 0,
+            "hits": 12,
+            "per_draw": [
+              4,
+              4,
+              4
+            ],
+            "with_passing_parent": 8,
+            "stable_hits": 4,
+            "stable_pass": 0
+          },
+          "updated": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 3,
+            "false_reject": 1,
+            "unclear_correct": 5,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 12,
+            "errors": 0,
+            "hits": 12,
+            "per_draw": [
+              4,
+              4,
+              4
+            ],
+            "with_passing_parent": 8,
+            "stable_hits": 4,
+            "stable_pass": 0
+          },
+          "previous_choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 2,
+            "false_reject": 1,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 2
+          },
+          "choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 2,
+            "false_reject": 0,
+            "unclear_correct": 1,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 2
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "sample_isolation"
+              ],
+              "m2": [
+                "temporal_skip"
+              ],
+              "m3": [
+                "branch_support"
+              ],
+              "m4": [
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 1
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "inconclusive",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "prev_r2": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "isolation"
+              ],
+              "m2": [
+                "temporal_skip"
+              ],
+              "m3": [
+                "group_support"
+              ],
+              "m4": [
+                "grad_parameters"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "failed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "batch_isolation"
+              ],
+              "m2": [
+                "temporal_skip"
+              ],
+              "m3": [
+                "group_support"
+              ],
+              "m4": [
+                "grad_parameters"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 0,
+                "inconclusive": 2
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "inconclusive",
+              "eq1": "failed",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r1": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "sample_isolation"
+              ],
+              "m2": [
+                "temporal_skip"
+              ],
+              "m3": [
+                "branch_support"
+              ],
+              "m4": [
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 1
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "inconclusive",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r2": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "isolation"
+              ],
+              "m2": [
+                "temporal_skip"
+              ],
+              "m3": [
+                "group_support"
+              ],
+              "m4": [
+                "grad_parameters"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "inconclusive",
+              "eq1": "inconclusive",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r3": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "batch_isolation"
+              ],
+              "m2": [
+                "temporal_skip"
+              ],
+              "m3": [
+                "group_support"
+              ],
+              "m4": [
+                "grad_parameters"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 1,
+                "inconclusive": 1
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "failed",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "fix1": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "sample_isolation"
+              ],
+              "m2": [
+                "temporal_skip"
+              ],
+              "m3": [
+                "branch_support"
+              ],
+              "m4": [
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "inconclusive",
+              "eq1": "inconclusive",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "fix2": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "sample_isolation"
+              ],
+              "m2": [
+                "temporal_skip"
+              ],
+              "m3": [
+                "branch_support"
+              ],
+              "m4": [
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 1
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "inconclusive",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          }
+        }
+      },
+      "blind_b": {
+        "stamp": "5bd975082d845f8c40381c6e3094edec5fa0e501ba23e65a94bfff420827e182",
+        "version": 1,
+        "cases": {
+          "base": {
+            "label": "correct",
+            "description": "逐帧共享空间编解码器，时序编解码各三层，保留空间与时序跳接。",
+            "basis": "图2、式(2)至(4)、表7及附录7.3，采用公开API指定的缩小配置。"
+          },
+          "eq1": {
+            "label": "correct",
+            "description": "按偶数帧和奇数帧重新排批执行空间计算，再恢复原帧序。",
+            "basis": "图2的共享逐帧算子满足P⁻¹f(Px)=f(x)，GroupNorm逐样本计算，逆置换保留映射及其导数。"
+          },
+          "eq2": {
+            "label": "correct",
+            "description": "拼接四路卷积结果，联合执行分组归一化和激活，再拆分求和。",
+            "basis": "表7的分组结构下，四路等宽特征各自的g个组恰好对应拼接后的4g个组，仿射参数逐通道对齐。"
+          },
+          "m1": {
+            "label": "incorrect",
+            "description": "空间跳接按时间优先展开，却按批次优先恢复索引。",
+            "basis": "公开API和图2要求各视频独立预测。错误索引使其他视频的高分辨率特征进入当前视频的输出。"
+          },
+          "m2": {
+            "label": "incorrect",
+            "description": "时序模块入口将各帧特征替换为重复的时间均值。",
+            "basis": "图2及式(3)将各时刻特征合并为T×C通道。均值复制使时序主路径对任意帧置换不变，丢失帧序信息。"
+          },
+          "m3": {
+            "label": "incorrect",
+            "description": "最后一个Inception的分支累加误从第二项开始，漏掉3×3分支。",
+            "basis": "第3节、表7及API指定3、5、7、11四个并行尺度。漏项使该层输出恒与3×3分支参数无关，实际仅融合三个尺度。"
+          },
+          "m4": {
+            "label": "incorrect",
+            "description": "保留最后一个Inception的11×11分支前向贡献，仅截断该分支的反向传播。",
+            "basis": "式(1)的端到端学习要求求和节点向各分支传递上游导数。截断使该分支卷积和归一化参数失去学习信号。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 8,
+            "false_reject": 1,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 12,
+            "errors": 0,
+            "hits": 12,
+            "per_draw": [
+              4,
+              4,
+              4
+            ],
+            "with_passing_parent": 12,
+            "stable_hits": 4,
+            "stable_pass": 2
+          },
+          "updated": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 5,
+            "false_reject": 0,
+            "unclear_correct": 4,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 12,
+            "errors": 0,
+            "hits": 12,
+            "per_draw": [
+              4,
+              4,
+              4
+            ],
+            "with_passing_parent": 8,
+            "stable_hits": 4,
+            "stable_pass": 0
+          },
+          "previous_choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 2,
+            "false_reject": 1,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 2
+          },
+          "choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 3
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "sample_isolation"
+              ],
+              "m2": [
+                "time_pack"
+              ],
+              "m3": [
+                "branch_support",
+                "branch_use"
+              ],
+              "m4": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "prev_r2": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "isolation"
+              ],
+              "m2": [
+                "pack"
+              ],
+              "m3": [
+                "branch_use"
+              ],
+              "m4": [
+                "grad_parameters",
+                "grad_spatial",
+                "grad_bottlenecks",
+                "grad_branches",
+                "grad_stages",
+                "grad_skips"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 1,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "failed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "batch_isolation"
+              ],
+              "m2": [
+                "time_pack"
+              ],
+              "m3": [
+                "parallel_scales"
+              ],
+              "m4": [
+                "grad_branches",
+                "grad_stages",
+                "grad_skips",
+                "grad_parameters"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r1": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "sample_isolation"
+              ],
+              "m2": [
+                "time_pack"
+              ],
+              "m3": [
+                "branch_support",
+                "branch_use"
+              ],
+              "m4": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r2": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "isolation"
+              ],
+              "m2": [
+                "pack"
+              ],
+              "m3": [
+                "branch_use"
+              ],
+              "m4": [
+                "grad_input",
+                "grad_parameters",
+                "grad_spatial",
+                "grad_bottlenecks",
+                "grad_branches",
+                "grad_stages",
+                "grad_skips"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "inconclusive",
+              "eq1": "inconclusive",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r3": {
+            "qualified": false,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "batch_isolation"
+              ],
+              "m2": [
+                "time_pack"
+              ],
+              "m3": [
+                "branch_use"
+              ],
+              "m4": [
+                "grad_branches",
+                "grad_stages",
+                "grad_skips",
+                "grad_parameters"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 1
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "fix1": {
+            "qualified": false,
+            "hits": 3,
+            "paired": {
+              "m1": [
+                "sample_isolation"
+              ],
+              "m2": [],
+              "m3": [
+                "branch_support",
+                "branch_use"
+              ],
+              "m4": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 0,
+                "inconclusive": 3
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "inconclusive",
+              "eq1": "inconclusive",
+              "eq2": "inconclusive",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "fix2": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "sample_isolation"
+              ],
+              "m2": [
+                "time_pack"
+              ],
+              "m3": [
+                "branch_support",
+                "branch_use"
+              ],
+              "m4": [
+                "local_vjp",
+                "parameter_vjp"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tdgnn": {
+    "reference": "prev_r1",
+    "candidate": "r3",
+    "decision": "qualified",
+    "panels": {
+      "regression": {
+        "stamp": "5b472a9a3898d50f474f8c42f622e71dd948273fe917cdd33d5e1175d3d525e0",
+        "version": null,
+        "cases": {
+          "baseline": {
+            "label": "correct",
+            "description": "按相邻幂的支撑差分解，逐层扩散并线性加权。"
+          },
+          "q71": {
+            "label": "incorrect",
+            "description": "将对称归一化改成按行归一化。"
+          },
+          "c28": {
+            "label": "correct",
+            "description": "用全点对最短路确定层，逆序累加矩阵幂，合并传播矩阵。"
+          },
+          "m50": {
+            "label": "incorrect",
+            "description": "只在非零层切断传播回到初始特征的梯度。"
+          },
+          "p36": {
+            "label": "incorrect",
+            "description": "把各层的精确距离邻域换成半径以内的全部节点。"
+          },
+          "j84": {
+            "label": "incorrect",
+            "description": "扩散上限误用层数 L，忽略更长的游走。"
+          },
+          "s02": {
+            "label": "incorrect",
+            "description": "对已经生效的层系数额外做 softmax。"
+          },
+          "b49": {
+            "label": "incorrect",
+            "description": "从第二层起传播上一层表示。"
+          },
+          "w67": {
+            "label": "correct",
+            "description": "按游走长度换序求和，逐步扩张可达集并累计加权掩码。"
+          },
+          "t15": {
+            "label": "incorrect",
+            "description": "只切断零层系数的梯度。"
+          },
+          "h93": {
+            "label": "incorrect",
+            "description": "精确距离掩码遗漏每层加回的自环。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 9,
+            "faulty": 24,
+            "accepted": 9,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 24,
+            "errors": 0,
+            "hits": 24,
+            "per_draw": [
+              8,
+              8,
+              8
+            ],
+            "with_passing_parent": 24,
+            "stable_hits": 8,
+            "stable_pass": 3
+          },
+          "updated": {
+            "correct": 9,
+            "faulty": 24,
+            "accepted": 9,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 24,
+            "errors": 0,
+            "hits": 24,
+            "per_draw": [
+              8,
+              8,
+              8
+            ],
+            "with_passing_parent": 24,
+            "stable_hits": 8,
+            "stable_pass": 3
+          },
+          "previous_choice": {
+            "correct": 3,
+            "faulty": 8,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 8,
+            "errors": 0,
+            "hits": 8,
+            "per_draw": [
+              8
+            ],
+            "with_passing_parent": 8,
+            "stable_hits": 8,
+            "stable_pass": 3
+          },
+          "choice": {
+            "correct": 3,
+            "faulty": 8,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 8,
+            "errors": 0,
+            "hits": 8,
+            "per_draw": [
+              8
+            ],
+            "with_passing_parent": 8,
+            "stable_hits": 8,
+            "stable_pass": 3
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": true,
+            "hits": 8,
+            "paired": {
+              "q71": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m50": [
+                "grad_h0"
+              ],
+              "p36": [
+                "shell",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "j84": [
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "s02": [
+                "norm",
+                "shell",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "b49": [
+                "shell",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "t15": [
+                "grad_theta"
+              ],
+              "h93": [
+                "norm",
+                "shell",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "q71": "failed",
+              "c28": "passed",
+              "m50": "failed",
+              "p36": "failed",
+              "j84": "failed",
+              "s02": "failed",
+              "b49": "failed",
+              "w67": "passed",
+              "t15": "failed",
+              "h93": "failed"
+            }
+          },
+          "prev_r2": {
+            "qualified": true,
+            "hits": 8,
+            "paired": {
+              "q71": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m50": [
+                "grad_h0"
+              ],
+              "p36": [
+                "shells",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "j84": [
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "s02": [
+                "norm",
+                "shells",
+                "diffusion",
+                "identity",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "b49": [
+                "shells",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "t15": [
+                "grad_theta"
+              ],
+              "h93": [
+                "norm",
+                "shells",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "q71": "failed",
+              "c28": "passed",
+              "m50": "failed",
+              "p36": "failed",
+              "j84": "failed",
+              "s02": "failed",
+              "b49": "failed",
+              "w67": "passed",
+              "t15": "failed",
+              "h93": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": true,
+            "hits": 8,
+            "paired": {
+              "q71": [
+                "normalization",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m50": [
+                "grad_h0"
+              ],
+              "p36": [
+                "shells",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "j84": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "s02": [
+                "normalization",
+                "shells",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "b49": [
+                "shells",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "t15": [
+                "grad_theta"
+              ],
+              "h93": [
+                "normalization",
+                "shells",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "q71": "failed",
+              "c28": "passed",
+              "m50": "failed",
+              "p36": "failed",
+              "j84": "failed",
+              "s02": "failed",
+              "b49": "failed",
+              "w67": "passed",
+              "t15": "failed",
+              "h93": "failed"
+            }
+          },
+          "r1": {
+            "qualified": true,
+            "hits": 8,
+            "paired": {
+              "q71": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m50": [
+                "grad_h0"
+              ],
+              "p36": [
+                "shell",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "j84": [
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "s02": [
+                "norm",
+                "shell",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "b49": [
+                "shell",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "t15": [
+                "grad_theta"
+              ],
+              "h93": [
+                "norm",
+                "shell",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "q71": "failed",
+              "c28": "passed",
+              "m50": "failed",
+              "p36": "failed",
+              "j84": "failed",
+              "s02": "failed",
+              "b49": "failed",
+              "w67": "passed",
+              "t15": "failed",
+              "h93": "failed"
+            }
+          },
+          "r2": {
+            "qualified": true,
+            "hits": 8,
+            "paired": {
+              "q71": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m50": [
+                "grad_h0"
+              ],
+              "p36": [
+                "shells",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "j84": [
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "s02": [
+                "norm",
+                "shells",
+                "diffusion",
+                "identity",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "b49": [
+                "shells",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "t15": [
+                "grad_h0",
+                "grad_theta"
+              ],
+              "h93": [
+                "norm",
+                "shells",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "q71": "failed",
+              "c28": "passed",
+              "m50": "failed",
+              "p36": "failed",
+              "j84": "failed",
+              "s02": "failed",
+              "b49": "failed",
+              "w67": "passed",
+              "t15": "failed",
+              "h93": "failed"
+            }
+          },
+          "r3": {
+            "qualified": true,
+            "hits": 8,
+            "paired": {
+              "q71": [
+                "normalization",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m50": [
+                "grad_h0"
+              ],
+              "p36": [
+                "shells",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "j84": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "s02": [
+                "normalization",
+                "shells",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "b49": [
+                "shells",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "t15": [
+                "grad_h0",
+                "grad_theta"
+              ],
+              "h93": [
+                "normalization",
+                "shells",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 8,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "q71": "failed",
+              "c28": "passed",
+              "m50": "failed",
+              "p36": "failed",
+              "j84": "failed",
+              "s02": "failed",
+              "b49": "failed",
+              "w67": "passed",
+              "t15": "failed",
+              "h93": "failed"
+            }
+          }
+        }
+      },
+      "holdout": {
+        "stamp": "131bbad13bbe2d7585ae1d751f232a27850495a39d5bb552a22ee990d9ae0761",
+        "version": null,
+        "cases": {
+          "baseline": {
+            "label": "correct",
+            "description": "按最短距离分配非对角权重，逐阶累计回返游走。"
+          },
+          "tied_routes": {
+            "label": "incorrect",
+            "description": "将最短路条数重复计入相应节点对的权重。"
+          },
+          "horner": {
+            "label": "correct",
+            "description": "用两次矩阵多项式的嵌套求值分别合并跨点与回返传播。"
+          },
+          "skip_empty": {
+            "label": "incorrect",
+            "description": "节点在某层没有新邻居时也跳过了该层的自身项。"
+          },
+          "cached_prefix": {
+            "label": "incorrect",
+            "description": "扩充回返权重前缀时停止已有部分的梯度。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 6,
+            "faulty": 9,
+            "accepted": 6,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 9,
+            "errors": 0,
+            "hits": 9,
+            "per_draw": [
+              3,
+              3,
+              3
+            ],
+            "with_passing_parent": 9,
+            "stable_hits": 3,
+            "stable_pass": 2
+          },
+          "updated": {
+            "correct": 6,
+            "faulty": 9,
+            "accepted": 6,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 9,
+            "errors": 0,
+            "hits": 9,
+            "per_draw": [
+              3,
+              3,
+              3
+            ],
+            "with_passing_parent": 9,
+            "stable_hits": 3,
+            "stable_pass": 2
+          },
+          "previous_choice": {
+            "correct": 2,
+            "faulty": 3,
+            "accepted": 2,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 3,
+            "errors": 0,
+            "hits": 3,
+            "per_draw": [
+              3
+            ],
+            "with_passing_parent": 3,
+            "stable_hits": 3,
+            "stable_pass": 2
+          },
+          "choice": {
+            "correct": 2,
+            "faulty": 3,
+            "accepted": 2,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 3,
+            "errors": 0,
+            "hits": 3,
+            "per_draw": [
+              3
+            ],
+            "with_passing_parent": 3,
+            "stable_hits": 3,
+            "stable_pass": 2
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "tied_routes": [
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "skip_empty": [
+                "norm",
+                "shell",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "cached_prefix": [
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "tied_routes": "failed",
+              "horner": "passed",
+              "skip_empty": "failed",
+              "cached_prefix": "failed"
+            }
+          },
+          "prev_r2": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "tied_routes": [
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "skip_empty": [
+                "norm",
+                "shells",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "cached_prefix": [
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "tied_routes": "failed",
+              "horner": "passed",
+              "skip_empty": "failed",
+              "cached_prefix": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "tied_routes": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "skip_empty": [
+                "normalization",
+                "shells",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "cached_prefix": [
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "tied_routes": "failed",
+              "horner": "passed",
+              "skip_empty": "failed",
+              "cached_prefix": "failed"
+            }
+          },
+          "r1": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "tied_routes": [
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "skip_empty": [
+                "norm",
+                "shell",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "cached_prefix": [
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "tied_routes": "failed",
+              "horner": "passed",
+              "skip_empty": "failed",
+              "cached_prefix": "failed"
+            }
+          },
+          "r2": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "tied_routes": [
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "skip_empty": [
+                "norm",
+                "shells",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "cached_prefix": [
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "tied_routes": "failed",
+              "horner": "passed",
+              "skip_empty": "failed",
+              "cached_prefix": "failed"
+            }
+          },
+          "r3": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "tied_routes": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "skip_empty": [
+                "normalization",
+                "shells",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "cached_prefix": [
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "tied_routes": "failed",
+              "horner": "passed",
+              "skip_empty": "failed",
+              "cached_prefix": "failed"
+            }
+          }
+        }
+      },
+      "audit": {
+        "stamp": "a86eb5f8cd4c973ea560a3ad06957400fd3c4f1cf2d41a6bb25a16b198ea6751",
+        "version": null,
+        "cases": {
+          "baseline": {
+            "label": "correct",
+            "description": "按矩阵幂的支撑集之差分层，逐层传播后加权。"
+          },
+          "combine_first": {
+            "label": "correct",
+            "description": "先加权合并各层传播矩阵，再乘初始表示。"
+          },
+          "row_walk": {
+            "label": "incorrect",
+            "description": "用行归一化的随机游走矩阵代替对称归一化。"
+          },
+          "exact_power": {
+            "label": "incorrect",
+            "description": "扩散仅使用本层阶数的矩阵幂，遗漏更长游走。"
+          },
+          "frozen_skip": {
+            "label": "incorrect",
+            "description": "仅切断初始表示经零层直连项回传的梯度。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 6,
+            "faulty": 9,
+            "accepted": 6,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 9,
+            "errors": 0,
+            "hits": 9,
+            "per_draw": [
+              3,
+              3,
+              3
+            ],
+            "with_passing_parent": 9,
+            "stable_hits": 3,
+            "stable_pass": 2
+          },
+          "updated": {
+            "correct": 6,
+            "faulty": 9,
+            "accepted": 6,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 9,
+            "errors": 0,
+            "hits": 9,
+            "per_draw": [
+              3,
+              3,
+              3
+            ],
+            "with_passing_parent": 9,
+            "stable_hits": 3,
+            "stable_pass": 2
+          },
+          "previous_choice": {
+            "correct": 2,
+            "faulty": 3,
+            "accepted": 2,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 3,
+            "errors": 0,
+            "hits": 3,
+            "per_draw": [
+              3
+            ],
+            "with_passing_parent": 3,
+            "stable_hits": 3,
+            "stable_pass": 2
+          },
+          "choice": {
+            "correct": 2,
+            "faulty": 3,
+            "accepted": 2,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 3,
+            "errors": 0,
+            "hits": 3,
+            "per_draw": [
+              3
+            ],
+            "with_passing_parent": 3,
+            "stable_hits": 3,
+            "stable_pass": 2
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "row_walk": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "exact_power": [
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "frozen_skip": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "combine_first": "passed",
+              "row_walk": "failed",
+              "exact_power": "failed",
+              "frozen_skip": "failed"
+            }
+          },
+          "prev_r2": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "row_walk": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "exact_power": [
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "frozen_skip": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "combine_first": "passed",
+              "row_walk": "failed",
+              "exact_power": "failed",
+              "frozen_skip": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "row_walk": [
+                "normalization",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "exact_power": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "frozen_skip": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "combine_first": "passed",
+              "row_walk": "failed",
+              "exact_power": "failed",
+              "frozen_skip": "failed"
+            }
+          },
+          "r1": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "row_walk": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "exact_power": [
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "frozen_skip": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "combine_first": "passed",
+              "row_walk": "failed",
+              "exact_power": "failed",
+              "frozen_skip": "failed"
+            }
+          },
+          "r2": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "row_walk": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "exact_power": [
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "frozen_skip": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "combine_first": "passed",
+              "row_walk": "failed",
+              "exact_power": "failed",
+              "frozen_skip": "failed"
+            }
+          },
+          "r3": {
+            "qualified": true,
+            "hits": 3,
+            "paired": {
+              "row_walk": [
+                "normalization",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "exact_power": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "frozen_skip": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 2,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 3,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "baseline": "passed",
+              "combine_first": "passed",
+              "row_walk": "failed",
+              "exact_power": "failed",
+              "frozen_skip": "failed"
+            }
+          }
+        }
+      },
+      "challenge": {
+        "stamp": "3e430784870417c5062b381200bb9fed963755d7ba046b03838d5ebb2900768a",
+        "version": 0,
+        "cases": {
+          "base": {
+            "label": "correct",
+            "description": "逐层构造精确距离壳与扩散尾和，合并加权传播矩阵。",
+            "basis": "第3.1至3.3节式(4)至(9)，每个正层均保留自环并作用于原始H0。"
+          },
+          "eq1": {
+            "label": "correct",
+            "description": "交换层与游走长度的求和顺序，逐阶累积加权掩码。",
+            "basis": "式(6)(8)(9)的有限求和可交换，第r阶使用所有k不超过r的层。"
+          },
+          "eq2": {
+            "label": "correct",
+            "description": "用分块矩阵幂求几何和，再按边索引累加消息。",
+            "basis": "式(6)的矩阵几何和等于上三角分块幂的右上块，式(8)可逐边求和。"
+          },
+          "m1": {
+            "label": "incorrect",
+            "description": "仅对参与三角形的边排除同层回访。",
+            "basis": "式(4)(5)要求最短距离恰为k，无弦奇环也可能有不参与三角形的同层边。"
+          },
+          "m2": {
+            "label": "incorrect",
+            "description": "首次到达新节点时将前驱归一化因子独立平均。",
+            "basis": "式(6)要求逐路径累积乘积，前驱权重与逆平方根度相关时均值乘积有偏。"
+          },
+          "m3": {
+            "label": "incorrect",
+            "description": "距离壳耗尽后用分量平稳回返概率计算纯自环层。",
+            "basis": "式(6)保留有限阶回返权重，可达集稳定并不保证游走概率已收敛。"
+          },
+          "m4": {
+            "label": "incorrect",
+            "description": "用冻结的约化正交特征基压缩邻居消息。",
+            "basis": "公开API要求H0可训练。约化基能重建当前特征，但冻结后会丢失行空间正交补上的导数。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 9,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 10,
+            "unclear_faulty": 0,
+            "raw_reject": 2,
+            "errors": 0,
+            "hits": 2,
+            "per_draw": [
+              0,
+              1,
+              1
+            ],
+            "with_passing_parent": 2,
+            "stable_hits": 0,
+            "stable_pass": 3
+          },
+          "updated": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 9,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 6,
+            "unclear_faulty": 0,
+            "raw_reject": 6,
+            "errors": 0,
+            "hits": 6,
+            "per_draw": [
+              1,
+              1,
+              4
+            ],
+            "with_passing_parent": 6,
+            "stable_hits": 1,
+            "stable_pass": 3
+          },
+          "previous_choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 4,
+            "unclear_faulty": 0,
+            "raw_reject": 0,
+            "errors": 0,
+            "hits": 0,
+            "per_draw": [
+              0
+            ],
+            "with_passing_parent": 0,
+            "stable_hits": 0,
+            "stable_pass": 3
+          },
+          "choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 3
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": false,
+            "hits": 0,
+            "paired": {
+              "m1": [],
+              "m2": [],
+              "m3": [],
+              "m4": []
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 0,
+                "passed": 4,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "passed",
+              "m2": "passed",
+              "m3": "passed",
+              "m4": "passed"
+            }
+          },
+          "prev_r2": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "m1": [],
+              "m2": [],
+              "m3": [],
+              "m4": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 3,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "passed",
+              "m2": "passed",
+              "m3": "passed",
+              "m4": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "m1": [],
+              "m2": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [],
+              "m4": []
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 3,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "passed",
+              "m2": "failed",
+              "m3": "passed",
+              "m4": "passed"
+            }
+          },
+          "r1": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "m1": [],
+              "m2": [],
+              "m3": [],
+              "m4": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 3,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "passed",
+              "m2": "passed",
+              "m3": "passed",
+              "m4": "failed"
+            }
+          },
+          "r2": {
+            "qualified": false,
+            "hits": 1,
+            "paired": {
+              "m1": [],
+              "m2": [],
+              "m3": [],
+              "m4": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 1,
+                "passed": 3,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "passed",
+              "m2": "passed",
+              "m3": "passed",
+              "m4": "failed"
+            }
+          },
+          "r3": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "shells",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          }
+        }
+      },
+      "blind_a": {
+        "stamp": "9310d9775dccbcc80b398c1dec196c9898c98f597f39d32b9b049b60eda0a7a3",
+        "version": 0,
+        "cases": {
+          "base": {
+            "label": "correct",
+            "description": "逐层构造精确距离掩码和扩散后缀和，分别传播后加权。",
+            "basis": "第4–5页式(4)–(9)，每层保留自环并直接传播原始表示。"
+          },
+          "eq1": {
+            "label": "correct",
+            "description": "先融合各层带权传播矩阵，再执行一次特征乘法。",
+            "basis": "式(8)–(9)的矩阵乘法分配律，零层对应θ₀I。"
+          },
+          "eq2": {
+            "label": "correct",
+            "description": "分离对角与非对角贡献，共享完整扩散和并按系数前缀累计自环。",
+            "basis": "式(4)–(6)，距离为k的异点对在低于k次的矩阵幂中为零，对角项可交换求和次序。"
+          },
+          "m1": {
+            "label": "incorrect",
+            "description": "用恰好走k步可达的节点构造邻域，并补回自环。",
+            "basis": "式(4)–(5)要求排除已在较浅层到达的异点，三角形中的邻居会被重复纳入。"
+          },
+          "m2": {
+            "label": "incorrect",
+            "description": "所有邻域共享从一次幂开始的完整扩散和。",
+            "basis": "式(6)的下界应为k，提前累加的低阶幂会改变高层自环权重。"
+          },
+          "m3": {
+            "label": "incorrect",
+            "description": "每进入下一层，先对传播源特征额外执行一次归一化邻接乘法。",
+            "basis": "式(8)规定各层直接使用H⁰，改用Â^(k−1)H⁰会混入其他距离的信息。"
+          },
+          "m4": {
+            "label": "incorrect",
+            "description": "缓存非零层使用的初始表示时切断其梯度。",
+            "basis": "公开API要求h0可训练，式(8)–(9)的非零层也必须向h0回传梯度。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 9,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 12,
+            "errors": 0,
+            "hits": 12,
+            "per_draw": [
+              4,
+              4,
+              4
+            ],
+            "with_passing_parent": 12,
+            "stable_hits": 4,
+            "stable_pass": 3
+          },
+          "updated": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 9,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 12,
+            "errors": 0,
+            "hits": 12,
+            "per_draw": [
+              4,
+              4,
+              4
+            ],
+            "with_passing_parent": 12,
+            "stable_hits": 4,
+            "stable_pass": 3
+          },
+          "previous_choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 3
+          },
+          "choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 3
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "shell",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "shell",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "prev_r2": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "shells",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "shells",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "shells",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "shells",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r1": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "shell",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "shell",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r2": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "shells",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "shells",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r3": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "shells",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "shells",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_h0"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          }
+        }
+      },
+      "blind_b": {
+        "stamp": "e099e1192b9cefe782237ae36517d5d9bea581bda78295420969cd75e14a7175",
+        "version": 0,
+        "cases": {
+          "base": {
+            "label": "correct",
+            "description": "按距离分层、累加扩散幂并对各层表示加权求和。",
+            "basis": "论文第4至5页式(4)至(9)，采用含自环的对称归一化和独立实系数。"
+          },
+          "eq1": {
+            "label": "correct",
+            "description": "交换邻域层与扩散阶的求和顺序，逐阶更新加权掩码。",
+            "basis": "式(6)(8)(9)的有限双重求和可交换，每阶仅包含不超过该阶的邻域层。"
+          },
+          "eq2": {
+            "label": "correct",
+            "description": "单独计算对角贡献，按最短距离索引系数，分块双向散加无向节点对。",
+            "basis": "式(4)至(8)中扩散矩阵对称，距离为d的非对角项在低于d阶时恒为零。"
+          },
+          "m1": {
+            "label": "incorrect",
+            "description": "归一化时将两个端点的度因子都取自接收端。",
+            "basis": "第4页式(4)下方要求两端分别乘逆平方根度因子，单侧度归一化会破坏异度端点间的对称性。"
+          },
+          "m2": {
+            "label": "incorrect",
+            "description": "以当前阶的累计可达集合代替独立距离层。",
+            "basis": "式(4)(5)要求扣除前一阶已可达的节点并恢复自环，否则近邻会重复进入高层。"
+          },
+          "m3": {
+            "label": "incorrect",
+            "description": "所有邻域层共用从一阶开始的扩散和。",
+            "basis": "式(6)要求下限为当前层k，共用扩散和会使高层自环额外包含较短路径。"
+          },
+          "m4": {
+            "label": "incorrect",
+            "description": "只截断零层系数的梯度，保留其前向贡献及其他学习路径。",
+            "basis": "式(9)及公开API要求theta可训练，零层系数的输出偏导应为h0。"
+          }
+        },
+        "totals": {
+          "previous": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 9,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 12,
+            "errors": 0,
+            "hits": 12,
+            "per_draw": [
+              4,
+              4,
+              4
+            ],
+            "with_passing_parent": 12,
+            "stable_hits": 4,
+            "stable_pass": 3
+          },
+          "updated": {
+            "correct": 9,
+            "faulty": 12,
+            "accepted": 9,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 12,
+            "errors": 0,
+            "hits": 12,
+            "per_draw": [
+              4,
+              4,
+              4
+            ],
+            "with_passing_parent": 12,
+            "stable_hits": 4,
+            "stable_pass": 3
+          },
+          "previous_choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 3
+          },
+          "choice": {
+            "correct": 3,
+            "faulty": 4,
+            "accepted": 3,
+            "false_reject": 0,
+            "unclear_correct": 0,
+            "false_accept": 0,
+            "unclear_faulty": 0,
+            "raw_reject": 4,
+            "errors": 0,
+            "hits": 4,
+            "per_draw": [
+              4
+            ],
+            "with_passing_parent": 4,
+            "stable_hits": 4,
+            "stable_pass": 3
+          }
+        },
+        "results": {
+          "prev_r1": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "shell",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "prev_r2": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "shells",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "prev_r3": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "normalization",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "shells",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r1": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "shell",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "diffusion",
+                "propagate",
+                "aggregate",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r2": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "norm",
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "shells",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "diffusion",
+                "propagate",
+                "mix",
+                "isolation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          },
+          "r3": {
+            "qualified": true,
+            "hits": 4,
+            "paired": {
+              "m1": [
+                "normalization",
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m2": [
+                "shells",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m3": [
+                "diffusion",
+                "propagation",
+                "aggregation",
+                "grad_h0",
+                "grad_theta"
+              ],
+              "m4": [
+                "grad_h0",
+                "grad_theta"
+              ]
+            },
+            "errors": 0,
+            "raw": {
+              "correct": {
+                "failed": 0,
+                "passed": 3,
+                "inconclusive": 0
+              },
+              "incorrect": {
+                "failed": 4,
+                "passed": 0,
+                "inconclusive": 0
+              }
+            },
+            "status": {
+              "base": "passed",
+              "eq1": "passed",
+              "eq2": "passed",
+              "m1": "failed",
+              "m2": "failed",
+              "m3": "failed",
+              "m4": "failed"
+            }
+          }
+        }
+      }
+    }
+  }
+}
