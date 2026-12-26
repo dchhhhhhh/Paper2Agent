@@ -21,6 +21,7 @@ GROUPS = {
     ],
     "reader": [
         ("accuracy.retrieval.metrics", "按论文分组的证据检索与排序选择"),
+        ("accuracy.retrieval.ablation_check", "注意力、等权、本段和线性排序的配对差异"),
         ("accuracy.retrieval.course_check", "四篇课程论文的候选顺序与短语覆盖"),
     ],
     "traffic": [
