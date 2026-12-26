@@ -48,6 +48,8 @@ python -m paperflow audit axis-demo
 
 ## 给组员独立复核
 
+新增的[局部梯度实验与两次在线修复](../evidence/accuracy/paths/README.md)可在普通任务通过后复现。执行 `python -m paperflow challenge traffic-study --variant gradient --name gradient-demo`，随后运行 `python -m paperflow run gradient-demo --first-check` 查看首次检查，再用 `python -m paperflow run gradient-demo` 修复并复测。在工作台的“建立错误对照”中也可以选择梯度错例。
+
 任务通过训练前复核后，可在网页下载“复现包”，或执行 `python -m paperflow export axis-demo --out ../axis-demo.zip`。如需在本机另存含本次训练权重的包，训练结束后加 `--weights`。包内包含当前实现、输入文件指纹、实验配置、独立检查、训练与复算程序、各版证据及轻量日志。无模型密钥或原始调用记录，不包含外部 PDF、数据集、教师权重和大型预测数组。
 
 解压并进入包内目录。执行 `python reproduce.py inspect` 核对清单。按 README 准备材料，`python reproduce.py stage --materials 材料文件夹` 只接受与清单一致的文件。运行 `python reproduce.py check` 真实复测，`python reproduce.py train` 训练，`python reproduce.py audit` 独立复算。原报告存放在 `record` 与 `report.md`，新任务单独保存在 `replay`。

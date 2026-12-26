@@ -109,6 +109,7 @@ def publish(job, programs, revision, parts, *, origin, evidence=None):
     source = job.put(prefix+".py", code.encode())
     graph = job.put(prefix+".json", programs)
     record = {"revision": revision, "model_sha256": source, "graph_sha256": graph,
+              "gradient_protocol": 1,
               "base_sha256": job.get("inputs.json")["files"]["base"]["sha256"],
               "spec_sha256": job.token("spec.json"), "symbols": locations(job.profile, code),
               "origin": origin, "parts": list(parts), "evidence_sha256": evidence}
@@ -146,11 +147,13 @@ def generate(job):
 
 def repair(job, report):
     """One bounded replacement. A repair never edits the previous version or its checks."""
+    from .validation import verify_record
     rev = job.state["revision"]
     key = f"r{rev}.checks.json"
     if (rev >= MAX_REPAIRS or report != job.get(key) or report["decision"] != "repair"
             or report["model_sha256"] != job.token(f"r{rev}.py")):
         raise ValueError("修复缺少一致证据或超出上限")
+    verify_record(job, rev, report)
     parts = sorted({TARGETS[k] for k in report["confirmed"]})
     if not parts or set(parts) - set(PARTS[job.profile.key]):
         raise ValueError("未定位到可修复的计算部件")

@@ -1,0 +1,109 @@
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+class BasicBlock(nn.Module):
+    def __init__(self, in_channels, out_channels, stride=1):
+        super().__init__()
+        self.conv1 = nn.Conv2d(
+            in_channels, out_channels, kernel_size=3,
+            stride=stride, padding=1, bias=False
+        )
+        self.bn1 = nn.BatchNorm2d(out_channels)
+        self.conv2 = nn.Conv2d(
+            out_channels, out_channels, kernel_size=3,
+            stride=1, padding=1, bias=False
+        )
+        self.bn2 = nn.BatchNorm2d(out_channels)
+        self.relu = nn.ReLU(inplace=True)
+
+        self.downsample = None
+        if stride != 1 or in_channels != out_channels:
+            self.downsample = nn.Sequential(
+                nn.Conv2d(
+                    in_channels, out_channels, kernel_size=1,
+                    stride=stride, bias=False
+                ),
+                nn.BatchNorm2d(out_channels),
+            )
+
+    def forward(self, x):
+        identity = x if self.downsample is None else self.downsample(x)
+        out = self.relu(self.bn1(self.conv1(x)))
+        out = self.bn2(self.conv2(out))
+        return self.relu(out + identity)
+
+
+class CIFARResNet(nn.Module):
+    def __init__(self, blocks, num_classes):
+        super().__init__()
+        self.conv1 = nn.Conv2d(
+            3, 32, kernel_size=3, stride=1, padding=1, bias=False
+        )
+        self.bn1 = nn.BatchNorm2d(32)
+        self.relu = nn.ReLU(inplace=True)
+        self.layer1 = self._make_layer(32, 64, blocks[0], stride=1)
+        self.layer2 = self._make_layer(64, 128, blocks[1], stride=2)
+        self.layer3 = self._make_layer(128, 256, blocks[2], stride=2)
+        self.avgpool = nn.AvgPool2d(8)
+        self.fc = nn.Linear(256, num_classes)
+
+        for module in self.modules():
+            if isinstance(module, nn.Conv2d):
+                nn.init.kaiming_normal_(
+                    module.weight, mode='fan_out', nonlinearity='relu'
+                )
+            elif isinstance(module, nn.BatchNorm2d):
+                nn.init.ones_(module.weight)
+                nn.init.zeros_(module.bias)
+
+    @staticmethod
+    def _make_layer(in_channels, out_channels, count, stride):
+        layers = [BasicBlock(in_channels, out_channels, stride)]
+        layers.extend(
+            BasicBlock(out_channels, out_channels) for _ in range(1, count)
+        )
+        return nn.Sequential(*layers)
+
+    def forward(self, x):
+        x = self.relu(self.bn1(self.conv1(x)))
+        x = self.layer1(x)
+        x = self.layer2(x)
+        x = self.layer3(x)
+        x = self.avgpool(x)
+        x = torch.flatten(x, 1)
+        return self.fc(x)
+
+
+def build_teacher(num_classes=100):
+    return CIFARResNet((5, 5, 5), num_classes)
+
+
+def build_student(num_classes=100):
+    return CIFARResNet((1, 1, 1), num_classes)
+
+
+def dkd_components(student_logits, teacher_logits, labels, temperature):
+    mask = ~F.one_hot(labels, num_classes=student_logits.size(1)).bool()
+    v0 = teacher_logits.detach()
+    v1 = v0 / temperature
+    v2 = v1.gather(1, labels.reshape(-1, 1))
+    v3 = v1.masked_select(mask).reshape(labels.size(0), -1)
+    v4 = torch.logsumexp(v3, 1, keepdim=True)
+    v5 = torch.cat((v2, v4), dim=1)
+    v6 = F.log_softmax(v5, dim=1)
+    v7 = F.log_softmax(v3, dim=1)
+    v8 = student_logits / temperature
+    v9 = v8.detach()
+    v10 = v9.gather(1, labels.reshape(-1, 1))
+    v11 = v8.masked_select(mask).reshape(labels.size(0), -1)
+    v12 = torch.logsumexp(v11, 1, keepdim=True)
+    v13 = torch.cat((v10, v12), dim=1)
+    v14 = F.log_softmax(v13, dim=1)
+    v15 = F.log_softmax(v11, dim=1)
+    v16 = F.kl_div(v14, v6, reduction='batchmean', log_target=True)
+    v17 = v16 * (temperature ** 2)
+    v18 = F.kl_div(v15, v7, reduction='batchmean', log_target=True)
+    v19 = v18 * (temperature ** 2)
+    return v17, v19

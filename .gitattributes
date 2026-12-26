@@ -1,6 +1,7 @@
 # These files are inputs to the recorded SHA-256 checks. Preserve their exact bytes.
 /paperflow/** text eol=lf
 /evidence/accuracy/** -text whitespace=cr-at-eol
+/evidence/accuracy/**/*.diff -text whitespace=-blank-at-eol,cr-at-eol
 /evidence/accuracy/**/*.py text eol=lf
 /evidence/accuracy/**/*.md text eol=lf
 /evidence/accuracy/*.md text eol=lf

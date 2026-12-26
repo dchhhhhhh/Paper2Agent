@@ -103,7 +103,7 @@ def forecast_control(file, profile):
     return {"checks": rows, "status": verdict(rows), "report": result}
 
 
-def decide(profile, independent, control):
+def decide(profile, independent, control, gradients=None):
     """Require full coverage for pass, and two specific observations for auto-repair."""
     a = verdict(independent)
     b = verdict(control["checks"])
@@ -144,8 +144,46 @@ def decide(profile, independent, control):
         choice, reason = "repair", "独立探针与另一组实测对同一机制给出失败证据"
     else:
         choice, reason = "hold", "检查覆盖不完整、结论不一致或存在待核项，暂缓训练与自动改写"
-    return {"decision": choice, "reason": reason, "independent_status": a, "control_status": b,
-            "confirmed": confirmed, "missing": missing, "mechanisms": topics}
+    result = {"decision": choice, "reason": reason, "independent_status": a, "control_status": b,
+              "confirmed": confirmed, "missing": missing, "mechanisms": topics}
+    if gradients is None:
+        return result  # read-only replay of archived P0 observations
+    from .differential import conclusion
+    from .generation import TARGETS
+    path = conclusion(gradients)
+    result["gradient_check"] = path
+    if path["status"] == "passed":
+        return result
+    # For a composite loss keep the independent component oracle as the locator.
+    covered = {TARGETS[k] for k in confirmed}
+    parts = set(path["parts"])
+    named = {t["id"] for t in topics if t["id"] in parts}
+    if path["status"] == "failed" and choice != "hold" and parts <= covered | named:
+        for row in topics:
+            if row["id"] in named:
+                if not row["corroborated"]:
+                    row["independent_failures"].append("whole_gradient")
+                    row["control_failures"].append("edge_gradient")
+                row.update(status="failed", corroborated=True)
+        result.update(decision="repair", confirmed=sorted(named | set(confirmed)),
+                      reason="两组输入均出现梯度不一致，已通过局部干预定位断路部件")
+    else:
+        result.update(decision="hold", reason="训练梯度证据不足或定位不一致，等待复核")
+    return result
+
+
+def verify_record(job, revision, record):
+    metadata = job.get(f"r{revision}.source.json")
+    if metadata.get("gradient_protocol") is not None:
+        if metadata["gradient_protocol"] != 1 or not record.get("gradients"):
+            raise ValueError("缺少已登记的训练路径验证")
+    expected = decide(job.profile, record["checks"], record["control"], record.get("gradients"))
+    if (record["revision"] != revision or record["model_sha256"] != job.token(f"r{revision}.py")
+            or record["spec_sha256"] != job.token("spec.json")
+            or record["verifier_sha256"] != job.get("spec.json")["verifier_sha256"]
+            or any(record.get(k) != v for k,v in expected.items())):
+        raise ValueError("当前源码与准入证据不符")
+    return expected["decision"]
 
 
 def measure(job: Job):
@@ -170,7 +208,10 @@ def measure(job: Job):
     random.seed(SEED)
     subject = getattr(module_from(code, "_subject"), profile.entry)
     rows = module_from(verifier, "_independent").verify(subject)
-    return {**decide(profile, rows, control), "checks": rows, "control": control,
+    from .differential import exercise
+    gradients = exercise(profile, job.get(f"r{revision}.json"))
+    return {**decide(profile, rows, control, gradients), "checks": rows, "control": control,
+            "gradients": gradients,
             "seed": SEED, "torch": str(torch.__version__), "revision": revision,
             "model_sha256": job.token(f"r{revision}.py"), "spec_sha256": job.token("spec.json"),
             "verifier_sha256": job.get("spec.json")["verifier_sha256"]}
@@ -193,12 +234,8 @@ def permit(job):
                   or record["evidence_sha256"] != job.token(f"r{i-1}.checks.json")
                   or record["diff_sha256"] != job.token(prefix+".diff")):
             raise ValueError("修复与历史证据失去关联")
-        recalculated = decide(job.profile, checks["checks"], checks["control"])
         expected = "pass" if i == rev else "repair"
-        if (checks["revision"] != i or checks["model_sha256"] != job.token(prefix+".py")
-                or checks["spec_sha256"] != job.token("spec.json")
-                or checks["verifier_sha256"] != job.get("spec.json")["verifier_sha256"]
-                or recalculated["decision"] != expected or any(checks[k] != v for k, v in recalculated.items())):
+        if verify_record(job, i, checks) != expected:
             raise ValueError("当前源码与准入证据不符")
         links.append({"source": job.token(prefix+".source.json"), "checks": job.token(prefix+".checks.json")})
     return dict(profile=job.profile.key, inputs_sha256=job.token("inputs.json"),

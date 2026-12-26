@@ -1,0 +1,42 @@
+{
+  "revision": 0,
+  "model_sha256": "612eaf0659ef48898d7715ae00dbe302cd1ae09956ba3c421f941126e60520f7",
+  "graph_sha256": "f29ed05ffa7cf8c38241fecf70202d17ee3be47aee1e0b951479ff84b854d524",
+  "gradient_protocol": 1,
+  "base_sha256": "f5d2560ef3ab04d6bb2705cf3f1d4950fc7b89b32b025a357c87ffde55df673d",
+  "spec_sha256": "688132345e2134d1764a572a5df0298cd65809b19fdea931966854141dfa2813",
+  "symbols": {
+    "scale": {
+      "symbol": "Forecaster.forward",
+      "first": 178,
+      "last": 216
+    },
+    "tokens": {
+      "symbol": "Forecaster.forward",
+      "first": 178,
+      "last": 216
+    },
+    "attention": {
+      "symbol": "_VariableSelfAttention.forward",
+      "first": 71,
+      "last": 87
+    },
+    "block": {
+      "symbol": "_EncoderBlock.forward",
+      "first": 120,
+      "last": 128
+    },
+    "forecast": {
+      "symbol": "Forecaster.forward",
+      "first": 178,
+      "last": 216
+    }
+  },
+  "origin": "controlled_negative",
+  "parts": [
+    "attention",
+    "block",
+    "forecast"
+  ],
+  "evidence_sha256": null
+}

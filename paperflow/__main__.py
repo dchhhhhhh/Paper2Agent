@@ -43,6 +43,7 @@ def main():
     fork = commands.add_parser("challenge")
     fork.add_argument("task")
     fork.add_argument("--name")
+    fork.add_argument("--variant", choices=("standard","gradient"), default="standard")
     commands.add_parser("status").add_argument("task")
     commands.add_parser("audit").add_argument("task")
     package = commands.add_parser("export")
@@ -73,7 +74,7 @@ def main():
         print(result["metric"], result["value"], result["unit"], result["audit"]["status"])
     elif args.action == "challenge":
         from .workflow import challenge
-        print(challenge(args.root/args.task, args.name).path)
+        print(challenge(args.root/args.task, args.name, variant=args.variant).path)
     elif args.action in ("generate", "run"):
         from .workflow import run
         through = ("generation" if args.action == "generate" else

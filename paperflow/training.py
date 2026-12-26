@@ -192,6 +192,12 @@ def train(job, *, audit_only=False):
     with exclusive_run(root):
         release = permit(job)
         check(release == job.get("permit.json"), "Permission no longer matches evidence")
+        if not audit_only and not job.get(f"r{release['revision']}.checks.json").get("gradients"):
+            # An untrained legacy task may hold a P0 permit that checked forward values only.
+            from .differential import exercise, conclusion
+            probes = exercise(job.profile, job.get(f"r{release['revision']}.json"))
+            save(root/"legacy_gradients.json", probes)
+            check(conclusion(probes)["status"] == "passed", "旧许可未通过新增梯度检查，请建立新任务复核")
         forecast = job.profile.key == "itransformer"
         if not audit_only:
             out = (fit_forecast if forecast else fit_dkd)(job, release)

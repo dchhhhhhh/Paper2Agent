@@ -1,0 +1,541 @@
+{
+  "decision": "repair",
+  "reason": "两组输入均出现梯度不一致，已通过局部干预定位断路部件",
+  "independent_status": "passed",
+  "control_status": "passed",
+  "confirmed": [
+    "attention"
+  ],
+  "missing": [],
+  "mechanisms": [
+    {
+      "id": "scale",
+      "status": "passed",
+      "checks": [
+        "history",
+        "affine"
+      ],
+      "corroborated": false,
+      "independent_failures": [],
+      "control_failures": []
+    },
+    {
+      "id": "tokens",
+      "status": "passed",
+      "checks": [
+        "permutation",
+        "embedding",
+        "early",
+        "token_local",
+        "token_order"
+      ],
+      "corroborated": false,
+      "independent_failures": [],
+      "control_failures": []
+    },
+    {
+      "id": "attention",
+      "status": "failed",
+      "checks": [
+        "attention1",
+        "attention2",
+        "interaction",
+        "replication"
+      ],
+      "corroborated": true,
+      "independent_failures": [
+        "whole_gradient"
+      ],
+      "control_failures": [
+        "edge_gradient"
+      ]
+    },
+    {
+      "id": "block",
+      "status": "passed",
+      "checks": [
+        "att_residual1",
+        "att_residual2",
+        "feature_norm",
+        "ff_width1",
+        "ff_width2",
+        "ff_shared1",
+        "ff_shared2",
+        "ff_curve1",
+        "ff_curve2",
+        "ff_residual1",
+        "ff_residual2",
+        "recurrence",
+        "depth"
+      ],
+      "corroborated": false,
+      "independent_failures": [],
+      "control_failures": []
+    },
+    {
+      "id": "forecast",
+      "status": "passed",
+      "checks": [
+        "readout",
+        "contract",
+        "mse_gradient",
+        "batch",
+        "repeat",
+        "trace_agreement"
+      ],
+      "corroborated": false,
+      "independent_failures": [],
+      "control_failures": []
+    }
+  ],
+  "gradient_check": {
+    "status": "failed",
+    "parts": [
+      "attention"
+    ],
+    "matched": [
+      [
+        "attention",
+        0,
+        0,
+        0
+      ],
+      [
+        "attention",
+        0,
+        0,
+        1
+      ]
+    ],
+    "conditions": 2
+  },
+  "checks": [
+    {
+      "check": "contract",
+      "status": "passed",
+      "detail": "同一实例完成9次前向，N=1,3,6，含常量序列，形状及有限性正确"
+    },
+    {
+      "check": "repeat",
+      "status": "passed",
+      "detail": "eval 重复前向，最大缩放误差=0，容差=5e-05"
+    },
+    {
+      "check": "permutation",
+      "status": "passed",
+      "detail": "变量置换等变，最大缩放误差=1.26e-06，容差=5e-05"
+    },
+    {
+      "check": "affine",
+      "status": "passed",
+      "detail": "逐样本逐变量正尺度和平移，最大缩放误差=5.72e-06，容差=0.0008"
+    },
+    {
+      "check": "batch",
+      "status": "passed",
+      "detail": "替换第二个样本后的第一项，最大缩放误差=0，容差=5e-05"
+    },
+    {
+      "check": "replication",
+      "status": "passed",
+      "detail": "完整复制变量集合后的注意力不变性，最大缩放误差=1.38e-06，容差=5e-05"
+    },
+    {
+      "check": "early",
+      "status": "passed",
+      "detail": "仅倒序第一列前48步，所测预测最大变化=5.24"
+    },
+    {
+      "check": "interaction",
+      "status": "passed",
+      "detail": "仅倒序第一列前48步，所测预测最大变化=1.27"
+    },
+    {
+      "check": "trace_agreement",
+      "status": "passed",
+      "detail": "带钩子前向与公开输出，记录14次运算，最大缩放误差=0，容差=0.0001"
+    },
+    {
+      "check": "history",
+      "status": "passed",
+      "detail": "逐列96步标准化及转置，兼容两种方差除数，最大缩放误差=3.04e-07，容差=0.0008"
+    },
+    {
+      "check": "embedding",
+      "status": "passed",
+      "detail": "逐 token 共享历史投影 96→32，最大缩放误差=1.67e-07，容差=5e-05"
+    },
+    {
+      "check": "token_local",
+      "status": "passed",
+      "detail": "注意力前同列单独嵌入及未改列独立性，最大缩放误差=2.78e-07，容差=5e-05"
+    },
+    {
+      "check": "token_order",
+      "status": "passed",
+      "detail": "保持统计量和后48步，首个 token 变化=0.774"
+    },
+    {
+      "check": "attention1",
+      "status": "passed",
+      "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=7.8e-08，复核=6.7e-08，最大缩放误差=7.82e-08，容差=8e-05"
+    },
+    {
+      "check": "att_residual1",
+      "status": "passed",
+      "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+    },
+    {
+      "check": "attention2",
+      "status": "passed",
+      "detail": "双头逐查询 softmax(QKᵀ/4)V，原始=6.2e-08，复核=6.7e-08，最大缩放误差=6.73e-08，容差=8e-05"
+    },
+    {
+      "check": "att_residual2",
+      "status": "passed",
+      "detail": "注意力残差进入后置归一化，最大缩放误差=0，容差=5e-05"
+    },
+    {
+      "check": "feature_norm",
+      "status": "passed",
+      "detail": "4次逐 token 32维归一化，分别拟合公共稳定项，最大缩放误差=1.1e-07，容差=0.0002"
+    },
+    {
+      "check": "ff_width1",
+      "status": "passed",
+      "detail": "实际执行 32→64→32"
+    },
+    {
+      "check": "ff_shared1",
+      "status": "passed",
+      "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+    },
+    {
+      "check": "ff_curve1",
+      "status": "passed",
+      "detail": "等距三点二阶差=0.198，两投影间恒等误差=2.25"
+    },
+    {
+      "check": "ff_residual1",
+      "status": "passed",
+      "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+    },
+    {
+      "check": "ff_width2",
+      "status": "passed",
+      "detail": "实际执行 32→64→32"
+    },
+    {
+      "check": "ff_shared2",
+      "status": "passed",
+      "detail": "复制及跨样本重排相同 token 后的 FFN 输出，最大缩放误差=0，容差=5e-05"
+    },
+    {
+      "check": "ff_curve2",
+      "status": "passed",
+      "detail": "等距三点二阶差=0.278，两投影间恒等误差=2.19"
+    },
+    {
+      "check": "ff_residual2",
+      "status": "passed",
+      "detail": "归一化输出进入 FFN，残差和进入第二次归一化，最大缩放误差=0，容差=5e-05"
+    },
+    {
+      "check": "recurrence",
+      "status": "passed",
+      "detail": "前块输出进入后块注意力，最大缩放误差=0，容差=5e-05"
+    },
+    {
+      "check": "depth",
+      "status": "passed",
+      "detail": "完整块=2，注意力=2，FFN=2，首尾及层间边界可定位=True"
+    },
+    {
+      "check": "readout",
+      "status": "passed",
+      "detail": "共享投影、时间转置、零/一/随机读出及尺度恢复，重复标记误差=1.8e-07，最大缩放误差=1.37e-06，容差=0.0008"
+    },
+    {
+      "check": "mse_gradient",
+      "status": "passed",
+      "detail": "逐元素平均 MSE 对读出权重的解析梯度，最大缩放误差=2.12e-07，容差=0.0002"
+    }
+  ],
+  "control": {
+    "checks": [
+      {
+        "check": "real_training_window",
+        "status": "passed",
+        "detail": "Checked forecast dimensions and finiteness on a real training window."
+      },
+      {
+        "check": "output_contract",
+        "status": "passed",
+        "detail": "Checked finite floating forecasts at two supplied sensor counts."
+      },
+      {
+        "check": "variable_attention",
+        "status": "passed",
+        "detail": "The full projection-level numerical reference matched every configured layer."
+      },
+      {
+        "check": "encoder_residual_order",
+        "status": "passed",
+        "detail": "Checked both post-residual normalization inputs in each observed block on a synthetic forward pass."
+      },
+      {
+        "check": "sensor_permutation",
+        "status": "passed",
+        "detail": "Reorder the input sensors and require the same reordering in the forecasts."
+      },
+      {
+        "check": "batch_independence",
+        "status": "passed",
+        "detail": "Changing one window must leave the other samples' forecasts unchanged."
+      },
+      {
+        "check": "cross_sensor_effect",
+        "status": "passed",
+        "detail": "Changing one sensor's temporal pattern must reach at least one other forecast."
+      },
+      {
+        "check": "history_scale_restore",
+        "status": "passed",
+        "detail": "Change each sensor's offset/scale independently and check its restoration."
+      }
+    ],
+    "status": "passed",
+    "report": {
+      "passed": true,
+      "status": "passed",
+      "checks": [
+        {
+          "criterion": "real_training_window",
+          "status": "passed",
+          "detail": "Checked forecast dimensions and finiteness on a real training window.",
+          "evidence": {
+            "status": "passed",
+            "input_shape": [
+              1,
+              96,
+              862
+            ],
+            "output_shape": [
+              1,
+              96,
+              862
+            ]
+          }
+        },
+        {
+          "criterion": "output_contract",
+          "status": "passed",
+          "detail": "Checked finite floating forecasts at two supplied sensor counts.",
+          "input_shape": [
+            3,
+            96,
+            7
+          ],
+          "expected_horizon": 96,
+          "sensor_counts": [
+            7,
+            5
+          ]
+        },
+        {
+          "criterion": "variable_attention",
+          "status": "passed",
+          "detail": "The full projection-level numerical reference matched every configured layer.",
+          "expected_layers": 2,
+          "matched_projection_inputs": 2,
+          "builtin_mha": [],
+          "sdpa_calls": [
+            {
+              "query_shape": [
+                3,
+                2,
+                7,
+                16
+              ],
+              "key_shape": [
+                3,
+                2,
+                7,
+                16
+              ],
+              "tokens_ok": true,
+              "width_ok": true,
+              "formula_ok": true,
+              "batch_heads": 6
+            },
+            {
+              "query_shape": [
+                3,
+                2,
+                7,
+                16
+              ],
+              "key_shape": [
+                3,
+                2,
+                7,
+                16
+              ],
+              "tokens_ok": true,
+              "width_ok": true,
+              "formula_ok": true,
+              "batch_heads": 6
+            }
+          ]
+        },
+        {
+          "criterion": "encoder_residual_order",
+          "status": "passed",
+          "layers": [
+            {
+              "attention": {
+                "status": "passed",
+                "detail": "LayerNorm input matches the skip tensor plus the separately traced branch output."
+              },
+              "ffn": {
+                "status": "passed",
+                "detail": "LayerNorm input matches the skip tensor plus the separately traced branch output."
+              }
+            },
+            {
+              "attention": {
+                "status": "passed",
+                "detail": "LayerNorm input matches the skip tensor plus the separately traced branch output."
+              },
+              "ffn": {
+                "status": "passed",
+                "detail": "LayerNorm input matches the skip tensor plus the separately traced branch output."
+              }
+            }
+          ],
+          "observed_token_norms": 4,
+          "detail": "Checked both post-residual normalization inputs in each observed block on a synthetic forward pass."
+        },
+        {
+          "criterion": "sensor_permutation",
+          "status": "passed",
+          "detail": "Reorder the input sensors and require the same reordering in the forecasts.",
+          "max_abs_error": 4.76837158203125e-07
+        },
+        {
+          "criterion": "batch_independence",
+          "status": "passed",
+          "detail": "Changing one window must leave the other samples' forecasts unchanged.",
+          "max_abs_error": 0.0
+        },
+        {
+          "criterion": "cross_sensor_effect",
+          "status": "passed",
+          "detail": "Changing one sensor's temporal pattern must reach at least one other forecast.",
+          "max_effect_on_other_sensors": 0.24050626158714294
+        },
+        {
+          "criterion": "history_scale_restore",
+          "status": "passed",
+          "detail": "Change each sensor's offset/scale independently and check its restoration.",
+          "max_abs_error": 1.1444091796875e-05
+        }
+      ],
+      "model_sha256": "612eaf0659ef48898d7715ae00dbe302cd1ae09956ba3c421f941126e60520f7",
+      "seed": 7631,
+      "protocol_version": 2,
+      "input": "real training window and synthetic",
+      "torch": "2.5.1+cpu"
+    }
+  },
+  "gradients": [
+    {
+      "seed": 29819,
+      "whole": {
+        "analytic": 0.11893077423583295,
+        "coarse": 0.1224571973656996,
+        "fine": 0.1224571973656996,
+        "status": "failed",
+        "unused": 0,
+        "leaves": 28
+      },
+      "local": [
+        {
+          "edge": [
+            "attention",
+            0,
+            0,
+            0
+          ],
+          "analytic": 0,
+          "coarse": -0.0007190834561132675,
+          "fine": -0.0007190834605541596,
+          "status": "failed",
+          "unused": 1,
+          "leaves": 1
+        },
+        {
+          "edge": [
+            "attention",
+            0,
+            0,
+            1
+          ],
+          "analytic": 0,
+          "coarse": -0.004374609941515395,
+          "fine": -0.0043746099431807295,
+          "status": "failed",
+          "unused": 1,
+          "leaves": 1
+        }
+      ]
+    },
+    {
+      "seed": 64303,
+      "whole": {
+        "analytic": -0.04074329944310312,
+        "coarse": -0.04115385877495603,
+        "fine": -0.04115385877190292,
+        "status": "failed",
+        "unused": 0,
+        "leaves": 28
+      },
+      "local": [
+        {
+          "edge": [
+            "attention",
+            0,
+            0,
+            0
+          ],
+          "analytic": 0,
+          "coarse": -0.0015999058838866986,
+          "fine": -0.001599905882221364,
+          "status": "failed",
+          "unused": 1,
+          "leaves": 1
+        },
+        {
+          "edge": [
+            "attention",
+            0,
+            0,
+            1
+          ],
+          "analytic": 0,
+          "coarse": 0.0016902204175162083,
+          "fine": 0.0016902204191815429,
+          "status": "failed",
+          "unused": 1,
+          "leaves": 1
+        }
+      ]
+    }
+  ],
+  "seed": 2701,
+  "torch": "2.5.1+cpu",
+  "revision": 0,
+  "model_sha256": "612eaf0659ef48898d7715ae00dbe302cd1ae09956ba3c421f941126e60520f7",
+  "spec_sha256": "688132345e2134d1764a572a5df0298cd65809b19fdea931966854141dfa2813",
+  "verifier_sha256": "3398a82ca1b1abd64d7429d15517f94a575e5c7ec79da84f014193906f3fa788"
+}

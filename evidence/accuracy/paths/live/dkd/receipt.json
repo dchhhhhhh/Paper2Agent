@@ -1,0 +1,128 @@
+{
+  "parent": {
+    "id": "dkd-live",
+    "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+    "permit": "7d0769c8674f781d5915bb862707e7cfcac5275d2fad075cc76b5fd8bd75a9a2",
+    "spec": "3d691ae4661842399de7353dcf6549e41755f93545278d4bb1c486693d9b3eb4"
+  },
+  "id": "dkd-gradient",
+  "call": {
+    "attempt_id": "repair-8dde9a7184c7",
+    "stage": "repair",
+    "status": "completed",
+    "started_utc": "2026-12-26T04:52:31.043901+00:00",
+    "finished_utc": "2026-12-26T04:52:42.496802+00:00",
+    "usage": {
+      "input_tokens": 18152,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 406,
+      "reasoning_output_tokens": 161
+    },
+    "cost": null,
+    "requested_model": "CLI default"
+  },
+  "events": [
+    {
+      "time": "2026-12-26T04:51:16+00:00",
+      "stage": "inputs",
+      "status": "created",
+      "message": "已创建本地任务，等待材料核对"
+    },
+    {
+      "time": "2026-12-26T04:51:16+00:00",
+      "stage": "inputs",
+      "status": "running",
+      "message": "正在核对论文、数据、实验配置和验证器版本"
+    },
+    {
+      "time": "2026-12-26T04:51:17+00:00",
+      "stage": "inputs",
+      "status": "running",
+      "message": "材料与已审核范围一致",
+      "files": 13
+    },
+    {
+      "time": "2026-12-26T04:51:17+00:00",
+      "stage": "review",
+      "status": "ready",
+      "message": "复用已通过对照任务的规格与计算图，未重复提取"
+    },
+    {
+      "time": "2026-12-26T04:51:17+00:00",
+      "stage": "generation",
+      "status": "ready",
+      "message": "已按计算图生成候选源码",
+      "revision": 0,
+      "model_sha256": "c688aa224ce9b61ef0f0cfeb8510d7e72dac4a9afebfb58b2c54567289d80a31",
+      "origin": "controlled_negative"
+    },
+    {
+      "time": "2026-12-26T04:51:18+00:00",
+      "stage": "verify",
+      "status": "running",
+      "message": "正在核对论文机制、真实小批次和训练梯度",
+      "revision": 0
+    },
+    {
+      "time": "2026-12-26T04:51:40+00:00",
+      "stage": "verify",
+      "status": "checked",
+      "message": "两组输入均出现梯度不一致，已通过局部干预定位断路部件",
+      "revision": 0,
+      "decision": "repair"
+    },
+    {
+      "time": "2026-12-26T04:51:40+00:00",
+      "stage": "verify",
+      "status": "repair_pending",
+      "message": "确认实现差异，可从当前记录继续修复",
+      "revision": 0
+    },
+    {
+      "time": "2026-12-26T04:52:29+00:00",
+      "stage": "repair",
+      "status": "running",
+      "message": "根据双重证据重新生成相关计算部件",
+      "revision": 1,
+      "parts": [
+        "loss"
+      ]
+    },
+    {
+      "time": "2026-12-26T04:52:42+00:00",
+      "stage": "repair",
+      "status": "ready",
+      "message": "修订已保存，等待完整复测",
+      "revision": 1,
+      "model_sha256": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+      "origin": "live_repair"
+    },
+    {
+      "time": "2026-12-26T04:52:42+00:00",
+      "stage": "verify",
+      "status": "running",
+      "message": "正在核对论文机制、真实小批次和训练梯度",
+      "revision": 1
+    },
+    {
+      "time": "2026-12-26T04:52:58+00:00",
+      "stage": "verify",
+      "status": "checked",
+      "message": "必要检查全部通过，允许使用当前源码进行本机范围训练",
+      "revision": 1,
+      "decision": "pass"
+    },
+    {
+      "time": "2026-12-26T04:52:59+00:00",
+      "stage": "verify",
+      "status": "eligible",
+      "message": "已通过训练前复核，等待启动 CPU 训练",
+      "revision": 1
+    }
+  ],
+  "prompt": "466bedc2c557a689e3cd3e2c2a26a6e72bdf5edacb23466df804916bc12a8b9a",
+  "response": "42ab0a9a98d12a342e279b909f4c9a2e6714bd71fefde9499989cdf058e9121e",
+  "spec": "3d691ae4661842399de7353dcf6549e41755f93545278d4bb1c486693d9b3eb4",
+  "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2"
+}

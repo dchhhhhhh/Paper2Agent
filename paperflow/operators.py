@@ -138,11 +138,18 @@ def base_code(profile):
     return profile.candidate.read_text(encoding="utf-8")
 
 
-def lower(profile, programs):
+def lower(profile, programs, *, observe=False):
     """Compile the model-selected operators into a standalone training module."""
     if set(programs) != set(PARTS[profile.key]):
         raise ValueError("缺少主干所需的计算程序")
     converted = {part: compile_part(part, value) for part, value in programs.items()}
+    if observe:
+        # Wrap only compiler-owned expressions. The saved training module is always uninstrumented.
+        for part, (lines, _) in converted.items():
+            for i, row in enumerate(programs[part]["steps"]):
+                template = SPACES[part][2][row["op"]].expression
+                inputs = [f"_probe.before({part!r},{i},{j},{v})" for j,v in enumerate(row["args"])]
+                lines[i] = f"v{i} = _probe.after({part!r},{i},{template.format(*inputs)})"
     source = base_code(profile)
     if profile.key == "dkd":
         lines, result = converted["loss"]
@@ -168,6 +175,47 @@ def lower(profile, programs):
         source += "        tokens = layer(tokens)\n    return tokens\n"
     ast.parse(source)
     return source
+
+
+def insert_edge(program, step, arg, ops):
+    """Reindex a straight-line program after editing just one consumer's input."""
+    rows, refs = [], {}
+    if not ops or not 0 <= step <= len(program["steps"]):
+        raise ValueError("Invalid mutation")
+    def append(op, args):
+        rows.append(dict(op=op, args=args))
+        return "v"+str(len(rows)-1)
+    def edit(i, names):
+        args = [refs.get(n,n) for n in names]
+        if step == i:
+            if not 0 <= arg < len(args):
+                raise ValueError("Unknown consumer input")
+            for op in ops:
+                args[arg] = append(op,[args[arg]])
+        return args
+    for i, row in enumerate(program["steps"]):
+        refs[f"v{i}"] = append(row["op"], edit(i,row["args"]))
+    return dict(steps=rows, outputs=edit(len(program["steps"]),program["outputs"]))
+
+
+def gradient_variant(profile, programs):
+    """Controlled negative for demonstrations, kept outside every verification step."""
+    from copy import deepcopy
+    data = deepcopy(programs)
+    if profile.key == "itransformer":
+        part, op, name, cut = "attention", "sdpa", "q", "stop"
+    else:
+        part, op, name, cut = "loss", "label", "student_logits", "stop_logits"
+    rows = data[part]["steps"]
+    deps = {}
+    for i,row in enumerate(rows):
+        inputs = [deps.get(k,{k}) for k in row["args"]]
+        if row["op"] == op and name in inputs[0]:
+            data[part] = insert_edge(data[part],i,0,[cut])
+            compile_part(part,data[part])
+            return data
+        deps[f"v{i}"] = set().union(*inputs)
+    raise ValueError("当前计算图没有适于演示的可训练分支")
 
 
 def inject(profile, programs):

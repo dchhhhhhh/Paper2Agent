@@ -206,9 +206,13 @@ document.addEventListener('click',event=>{
   }
   if(action==='confirm-train'){dialog.close();move('train')}
   if(action==='challenge'){
-    show('创建一份带错实现',`<p>在独立任务内复用这次已核对的规格和程序。${d.profile==='dkd'?'切断 NCKD 的学生梯度':'对调注意力头和变量轴'}，重新执行全部检查。原任务保留。</p><p>检查发现错误后会暂停，便于查看修复依据。${d.mode==='live'?'继续修复会调用 Codex CLI。':'继续时在本地替换部件，无需调用模型。'}</p>`,btn('confirm-fork','创建对照','branch','primary'))
+    show('创建一份带错实现',`<p>复用已核对的规格和程序。原任务保留，独立对照会重新执行全部检查。</p>
+      <label for="case-kind">选择要验证的错误</label><select id="case-kind">
+      <option value="challenge">${d.profile==='dkd'?'截断 NCKD 输出梯度':'对调注意力头和变量轴'}</option>
+      <option value="gradient">${d.profile==='dkd'?'截断学生目标类别的一条梯度路径':'截断查询分支的梯度，保持前向数值不变'}</option></select>
+      <p>检查发现错误后会暂停，便于查看修复依据。${d.mode==='live'?'继续修复会调用 Codex CLI。':'继续时在本地替换部件，无需调用模型。'}</p>`,btn('confirm-fork','创建对照','branch','primary'))
   }
-  if(action==='confirm-fork'){dialog.close();move('challenge')}
+  if(action==='confirm-fork'){const kind=el('#case-kind').value;dialog.close();move(kind)}
   if(action==='close')dialog.close()
   if(action==='clear-file'){const p=el('[name=paper]');p.value='';p.dispatchEvent(new Event('change',{bubbles:true}))}
   if(action==='local-paper'){const data=new FormData();data.set('field','paper');post(api(d)+'/material',data)}

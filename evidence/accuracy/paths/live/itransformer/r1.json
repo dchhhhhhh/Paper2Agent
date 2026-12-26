@@ -1,0 +1,117 @@
+{
+  "attention": {
+    "steps": [
+      {
+        "op": "sdpa",
+        "args": [
+          "q",
+          "k",
+          "v"
+        ]
+      }
+    ],
+    "outputs": [
+      "v0"
+    ]
+  },
+  "block": {
+    "steps": [
+      {
+        "op": "attention",
+        "args": [
+          "tokens"
+        ]
+      },
+      {
+        "op": "dropout",
+        "args": [
+          "v0"
+        ]
+      },
+      {
+        "op": "sum",
+        "args": [
+          "tokens",
+          "v1"
+        ]
+      },
+      {
+        "op": "norm1",
+        "args": [
+          "v2"
+        ]
+      },
+      {
+        "op": "ff",
+        "args": [
+          "v3"
+        ]
+      },
+      {
+        "op": "sum",
+        "args": [
+          "v3",
+          "v4"
+        ]
+      },
+      {
+        "op": "norm2",
+        "args": [
+          "v5"
+        ]
+      }
+    ],
+    "outputs": [
+      "v6"
+    ]
+  },
+  "forecast": {
+    "steps": [
+      {
+        "op": "normalize",
+        "args": [
+          "x"
+        ]
+      },
+      {
+        "op": "to_vars",
+        "args": [
+          "v0"
+        ]
+      },
+      {
+        "op": "embed",
+        "args": [
+          "v1"
+        ]
+      },
+      {
+        "op": "stack",
+        "args": [
+          "v2"
+        ]
+      },
+      {
+        "op": "readout",
+        "args": [
+          "v3"
+        ]
+      },
+      {
+        "op": "to_time",
+        "args": [
+          "v4"
+        ]
+      },
+      {
+        "op": "restore",
+        "args": [
+          "v5"
+        ]
+      }
+    ],
+    "outputs": [
+      "v6"
+    ]
+  }
+}

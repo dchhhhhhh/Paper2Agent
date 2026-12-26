@@ -39,6 +39,7 @@ def summarize(job, active=False):
     info = {k: s[k] for k in ("id", "profile", "mode", "stage", "created", "revision", "fault")}
     return {**info, "updated": s.get("updated", s["created"]), "title": job.profile.title,
             "scope": job.profile.scope, "status": state, "active": active or locked,
+            "variant": s.get("variant", "standard"),
             "parent": s.get("parent"), "message": s["events"][-1]["message"] if s["events"] else ""}
 
 
@@ -156,6 +157,16 @@ def markdown(job):
                     text.append(f"| {group} | {row['check']} | {OUTCOMES[row['status']]} | {detail} |")
             if verification["missing"]:
                 text += ["", "缺少观测的项目为 " + "、".join(verification["missing"]) + "。"]
+            if verification.get("gradients"):
+                g = verification["gradient_check"]
+                text += ["", "### 训练路径核对", "",
+                         "独立方向导数与局部干预的结论为" + OUTCOMES[g["status"]] + "。",
+                         "", "| 输入种子 | 自动微分 | 数值导数 | 半步长数值导数 | 确认部件 |",
+                         "|---|---|---|---|---|"]
+                for trial in verification["gradients"]:
+                    w = trial["whole"]
+                    text.append(f"| {trial['seed']} | {w['analytic']:.8g} | {w['coarse']:.8g} | "
+                                f"{w['fine']:.8g} | {', '.join(g['parts']) or '—'} |")
             text.append("")
     text += ["## 过程记录", ""]
     for event in d["events"]:

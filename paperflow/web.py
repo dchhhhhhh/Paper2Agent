@@ -211,10 +211,11 @@ def build_app(root=RUNS):
     def action(name: str, command: str = Form(...)):
         job = desk.job(name)
         desk.idle(job)
-        if command == "challenge":
+        if command in ("challenge", "gradient"):
             if not job.has("permit.json") or job.state["fault"]:
                 fail(409, "请选择已通过检查的普通任务")
-            return desk.enqueue(challenge(job.path), through="first_check")
+            variant = "gradient" if command == "gradient" else "standard"
+            return desk.enqueue(challenge(job.path, variant=variant), through="first_check")
         if job.state["status"] == "completed":
             fail(409, "已完成的运行保留原样")
         if command == "train":

@@ -1,0 +1,18 @@
+{
+  "profile": "itransformer",
+  "inputs_sha256": "c414ed98ffe10dcc6211ea8437a5ba1a5373768b00ddf5e5f87799bb24d4b580",
+  "spec_sha256": "688132345e2134d1764a572a5df0298cd65809b19fdea931966854141dfa2813",
+  "model_sha256": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+  "revision": 1,
+  "chain": [
+    {
+      "source": "16f5085f0e75657211ffa6bc76ec8eac696fd4114f9f4e0d3e00749c8fc79830",
+      "checks": "f442f262a1c19c39e012ade0acfa11338f418754ac1eb9522be4c0460bf48482"
+    },
+    {
+      "source": "d6dfe1b04dee8da9ed7bb70928f52c5f7ab72799920c8ee18206973605f8cd0a",
+      "checks": "76b11a89681aecc37932f1a029a8e3aa772f769734b9f6bfe3fc00cf88eb46ff"
+    }
+  ],
+  "scope": "宽度 32，2 层 2 头，10 轮 CPU"
+}

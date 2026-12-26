@@ -9,19 +9,23 @@ from uuid import uuid4
 from run_experiment import exclusive_run
 from .catalog import ROOT, read
 from .generation import MAX_REPAIRS, generate, publish, repair
-from .operators import inject, PARTS
+from .operators import gradient_variant, inject, PARTS
 from .reading import analyze, input_check
 from .store import Job, atomic, canonical
 from .validation import permit, source
 
 
-def challenge(parent, name=None):
+def challenge(parent, name=None, *, variant="standard"):
     """Fork the *same* accepted program into a controlled, explicitly labelled negative task."""
     with exclusive_run(parent):
         original = Job(parent)
         if (original.state["fault"] or original.get("permit.json") != permit(original)):
             raise ValueError("需要一份已通过验证的普通任务作为对照")
         rev = original.state["revision"]
+        if variant not in ("standard","gradient"):
+            raise ValueError("不支持该对照")
+        clean = original.get(f"r{rev}.json")
+        changed = (gradient_variant if variant == "gradient" else inject)(original.profile, clean)
         job = Job.create(original.path.parent, original.profile.key, original.state["mode"], True,
                          original.paper.read_bytes() if original.state["upload"] else None, name)
         with exclusive_run(job.path):
@@ -31,9 +35,8 @@ def challenge(parent, name=None):
                                    "permit": original.token("permit.json"), "spec": original.token("spec.json")}
             job.put("spec.json", original.file("spec.json").read_bytes())
             job.event("review", "ready", "复用已通过对照任务的规格与计算图，未重复提取")
-            clean = original.get(f"r{rev}.json")
             job.put("clean.json", clean)
-            changed = inject(job.profile, clean)
+            job.state["variant"] = variant
             publish(job, changed, 0, PARTS[job.profile.key], origin="controlled_negative")
         return job
 
@@ -57,7 +60,7 @@ def verify(job):
     name = f"r{rev}.checks.json"
     source(job, rev)
     if not job.has(name):
-        job.event("verify", "running", "真实小批次与独立机制验证器正在检查同一份源码", revision=rev)
+        job.event("verify", "running", "正在核对论文机制、真实小批次和训练梯度", revision=rev)
         report = cpu(job, "verify")
         job.put(name, report)
         job.event("verify", "checked", report["reason"], revision=rev, decision=report["decision"])

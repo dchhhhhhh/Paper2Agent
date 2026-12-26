@@ -22,13 +22,19 @@ function comparison(d,item){
   const observed=real.checks?.find(c=>c.criterion==='real_training_window')?.evidence
   const paired=effective(first,item.id).control_failures[0]
   const gradient=real.oracle?.[paired]
-  const observation=observed?.status==='passed'&&paired==='variable_attention'?
+  const observation=paired==='edge_gradient'?
+    '前向检查通过，训练时数值扰动与自动微分却不一致。对同一个中间张量单独施加扰动，确认了需要重写的部件。':
+    observed?.status==='passed'&&paired==='variable_attention'?
     `预测形状 ${observed.output_shape.join(' × ')} 正确。两组检查都发现注意力没有按变量轴计算，系统只重写了注意力部件。`:
     gradient?.value_passed&&!gradient.gradient_passed?
     `真实批次的 ${paired.toUpperCase()} 数值通过，但学生梯度未通过。程序重新生成蒸馏损失，并复测数值和梯度。`:''
   function snapshot(rev,label){
     const obs=effective(rev,item.id)
     const group=shown(rev,item).filter(c=>checks.includes(c.check))
+    if(paired==='edge_gradient')for(const t of rev.verification?.gradients||[]){
+      const w=t.whole
+      group.push({check:'输入种子 '+t.seed,detail:'自动微分 '+w.analytic.toPrecision(6)+'　数值导数 '+w.fine.toPrecision(6)})
+    }
     const kind=obs?.status==='failed'?'bad':obs?.status==='passed'?'good':''
     const measured=rev.verification?.control.report.oracle?.[paired]
     const gradientValue=measured?(measured.gradient_max_abs_error===null?'未收到梯度':'最大梯度差 '+measured.gradient_max_abs_error.toExponential(2)):null
@@ -76,11 +82,24 @@ export function mechanisms(d,id){
               ${records(rows)}${item.expected_checks.filter(k=>!rows.some(c=>c.check===k)).map(k=>`<div class="check-row">${tag('inconclusive')}<span>${esc(k)} · 缺少观测</span></div>`).join('')}</details>`:''}
         </div>
       </section>
-      ${control?`<section class="panel"><div class="row"><h3>训练前的双重检查</h3>${tag(last.verification.decision==='pass'?'passed':'inconclusive',last.verification.decision==='pass'?'可进入训练':'暂停训练')}</div>
+      ${control?`<section class="panel"><div class="row"><h3>训练前检查</h3>${tag(last.verification.decision==='pass'?'passed':'inconclusive',last.verification.decision==='pass'?'可进入训练':'暂停训练')}</div>
+      ${pathDetails(last.verification)}
       <details data-block="all"><summary>独立验证器　${last.verification.checks.filter(c=>c.status==='passed').length} / ${new Set(all.flatMap(x=>x.expected_checks)).size} 通过</summary>${records(last.verification.checks)}</details>
       <details data-block="controls"><summary>真实小批次与对照检查　${control.checks.filter(c=>c.status==='passed').length} / ${control.checks.length} 通过</summary>
       ${records(control.checks)}${link(asset(d,'r'+last.revision+'.checks.json'),'下载完整检查记录','download','text-btn')}</details></section>`:''}
     </div></div>`
+}
+
+function pathDetails(r){
+  if(!r?.gradient_check)return ''
+  const g=r.gradient_check
+  const data=r.gradients.map(t=>{
+    const w=t.whole
+    const lines=t.local.map(m=>'局部 '+m.edge[0]+' · 第 '+(m.edge[1]+1)+' 步 · 自动微分 '+m.analytic.toPrecision(5)+'，数值导数 '+m.fine.toPrecision(5))
+    return {status:w.status, check:'输入种子 '+t.seed,detail:['自动微分 '+w.analytic.toPrecision(6)+'，两种步长的数值导数为 '+w.coarse.toPrecision(6)+' 和 '+w.fine.toPrecision(6),...lines].join('。')}
+  })
+  return `<details data-block="gradients"><summary>训练梯度核对　${tag(g.status)}</summary>
+    <p class="muted">固定每次前向计算的随机性，改变可训练参数或学生输入。若两种步长和两组输入均确认差异，再结合局部干预定位。</p>${records(data)}</details>`
 }
 
 export function sources(d,which){

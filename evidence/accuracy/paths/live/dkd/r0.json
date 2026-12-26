@@ -1,0 +1,134 @@
+{
+  "loss": {
+    "steps": [
+      {
+        "op": "stop_logits",
+        "args": [
+          "teacher_logits"
+        ]
+      },
+      {
+        "op": "divide",
+        "args": [
+          "v0"
+        ]
+      },
+      {
+        "op": "label",
+        "args": [
+          "v1"
+        ]
+      },
+      {
+        "op": "remaining",
+        "args": [
+          "v1"
+        ]
+      },
+      {
+        "op": "logsum",
+        "args": [
+          "v3"
+        ]
+      },
+      {
+        "op": "pair",
+        "args": [
+          "v2",
+          "v4"
+        ]
+      },
+      {
+        "op": "binary_logp",
+        "args": [
+          "v5"
+        ]
+      },
+      {
+        "op": "other_logp",
+        "args": [
+          "v3"
+        ]
+      },
+      {
+        "op": "divide",
+        "args": [
+          "student_logits"
+        ]
+      },
+      {
+        "op": "stop_logits",
+        "args": [
+          "v8"
+        ]
+      },
+      {
+        "op": "label",
+        "args": [
+          "v9"
+        ]
+      },
+      {
+        "op": "remaining",
+        "args": [
+          "v8"
+        ]
+      },
+      {
+        "op": "logsum",
+        "args": [
+          "v11"
+        ]
+      },
+      {
+        "op": "pair",
+        "args": [
+          "v10",
+          "v12"
+        ]
+      },
+      {
+        "op": "binary_logp",
+        "args": [
+          "v13"
+        ]
+      },
+      {
+        "op": "other_logp",
+        "args": [
+          "v11"
+        ]
+      },
+      {
+        "op": "binary_kl",
+        "args": [
+          "v6",
+          "v14"
+        ]
+      },
+      {
+        "op": "scale",
+        "args": [
+          "v16"
+        ]
+      },
+      {
+        "op": "other_kl",
+        "args": [
+          "v7",
+          "v15"
+        ]
+      },
+      {
+        "op": "scale",
+        "args": [
+          "v18"
+        ]
+      }
+    ],
+    "outputs": [
+      "v17",
+      "v19"
+    ]
+  }
+}
