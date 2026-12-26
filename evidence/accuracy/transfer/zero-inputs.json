@@ -1,0 +1,1227 @@
+{
+  "policy": "9d818cd5d2b41e908bb737ea7b641368137b636b64f5a0efd33e3098a2ee02df",
+  "source": "fb60c82b75fa653d95be45906b23f161f87d2d58af961b64452c8991b6566fc4",
+  "score": "b04f017d7c74bbc73996489a012689a060726f41e3444f0eb23c5ff5ea745fef",
+  "method": "ff92c521486c651d60fc5c488e2efd222f9adda4f485bcb5389d872b131d3b39",
+  "previous": "a2aaadc6c931e2c274cd8d03283449b2067385e285b36e51b64ef21b29200a9b",
+  "archive": "680412461d67966964ac4972e6f5660828ca58fbc9a6eb3fa057d094033547f3",
+  "samples": [
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "indices": [
+        4
+      ],
+      "n": 28,
+      "sizes": [
+        1024
+      ],
+      "coordinate": 665,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "indices": [
+        4
+      ],
+      "n": 28,
+      "sizes": [
+        1024
+      ],
+      "coordinate": 665,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "indices": [
+        4
+      ],
+      "n": 28,
+      "sizes": [
+        1024
+      ],
+      "coordinate": 665,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "indices": [
+        4
+      ],
+      "n": 28,
+      "sizes": [
+        1024
+      ],
+      "coordinate": 665,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "indices": [
+        2
+      ],
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "coordinate": 509,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "indices": [
+        2
+      ],
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "coordinate": 509,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "indices": [
+        2
+      ],
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "coordinate": 509,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "indices": [
+        2
+      ],
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "coordinate": 509,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "indices": [
+        8
+      ],
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "coordinate": 281,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "indices": [
+        8
+      ],
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "coordinate": 281,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "indices": [
+        8
+      ],
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "coordinate": 281,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "indices": [
+        8
+      ],
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "coordinate": 281,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 3,
+      "indices": [
+        11
+      ],
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "coordinate": 10,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 3,
+      "indices": [
+        11
+      ],
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "coordinate": 10,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 3,
+      "indices": [
+        11
+      ],
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "coordinate": 10,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 3,
+      "indices": [
+        11
+      ],
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "coordinate": 10,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 65,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 65,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 65,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 65,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 60,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 60,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 60,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 60,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 19,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 19,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 19,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 19,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 3,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 12,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 3,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 12,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 3,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 12,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 3,
+      "indices": [
+        0
+      ],
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "coordinate": 12,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "indices": [
+        37
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "indices": [
+        37
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "indices": [
+        37
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "indices": [
+        37
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "indices": [
+        38
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "indices": [
+        38
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "indices": [
+        38
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "indices": [
+        38
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "indices": [
+        102
+      ],
+      "n": 142,
+      "sizes": [
+        15488
+      ],
+      "coordinate": 10443,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "indices": [
+        102
+      ],
+      "n": 142,
+      "sizes": [
+        15488
+      ],
+      "coordinate": 10443,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "indices": [
+        102
+      ],
+      "n": 142,
+      "sizes": [
+        15488
+      ],
+      "coordinate": 10443,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "indices": [
+        102
+      ],
+      "n": 142,
+      "sizes": [
+        15488
+      ],
+      "coordinate": 10443,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 3,
+      "indices": [
+        92
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 28,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 3,
+      "indices": [
+        92
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 28,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 3,
+      "indices": [
+        92
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 28,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 3,
+      "indices": [
+        92
+      ],
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "coordinate": 28,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 16,
+      "seeds": [
+        76948237,
+        89471701
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 27,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 27,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 27,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 27,
+      "seeds": [
+        76982066,
+        89505530
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 32,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 32,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 32,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 32,
+      "seeds": [
+        77015895,
+        89539359
+      ],
+      "mode": "fault",
+      "action": "half"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 3,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 17,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "control",
+      "action": "identity"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 3,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 17,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "fault",
+      "action": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 3,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 17,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "control",
+      "action": "cancel"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 3,
+      "indices": [
+        0
+      ],
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "coordinate": 17,
+      "seeds": [
+        77049724,
+        89573188
+      ],
+      "mode": "fault",
+      "action": "half"
+    }
+  ],
+  "torch": "2.5.1+cpu"
+}
