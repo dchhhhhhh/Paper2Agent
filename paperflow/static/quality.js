@@ -50,6 +50,17 @@ function curvePlot(row){
   return `<div class="q-legend"><span>普通参数</span><span>指数平均参数</span></div><svg class="q-chart" role="img" aria-label="${description}" viewBox="0 0 735 186">${[max,(min+max)/2,min].map(v=>`<text x="43" y="${y(v)+4}" text-anchor="end">${n(v,3)}</text><line x1="58" x2="702" y1="${y(v)}" y2="${y(v)}"/>`).join('')}${Array.from({length:10},(_,i)=>`<text x="${x(i)}" y="177" text-anchor="middle">${i+1}</text>`).join('')}${plot(row.raw,'q-raw')}${plot(row.ema,'q-ema')}</svg>`
 }
 
+function equalDirections(data){
+  if(!data?.length)return ''
+  const names={single:'新测 · 单处',double:'新测 · 双处',all:'新测合计'}
+  const rows=data.flatMap(z=>z.rows.map(x=>[z.historical?'历史回归':names[x.key],x.n,x.F.correct,x.R.correct,x.G.correct,
+    x.G.partial,x.G.wrong,x.G.inconclusive,x.G.passed,numeral(x.G.extra)]))
+  return panel('多测几次，还是选好方向？','同一输入 · 两组增加相同次数的测量',
+    table(['样本','故障数','原定位','随机定位','引导定位','部分定位','错报位置','待核','漏过','每组附加方向'],rows)+
+    note('只复查已有线索但未定位的情况。随机组和梯度引导组每个输入各测三个方向。前三项定位数只计找全且没有多报的故障。部分定位、错报位置、待核和漏过均为引导组的结果。')+
+    data.map(z=>note((z.historical?'历史回归':'新增条件')+'的正常对照通过数，原方法 '+ratio(z.normal.F,z.controls)+'，随机组 '+ratio(z.normal.R,z.controls)+'，引导组 '+ratio(z.normal.G,z.controls)+'。')).join(''))
+}
+
 function transfers(d){
   if(!d?.trials?.length)return section('不同模型能共用一种诊断方法吗？','未找到已复核的数值记录。','')
   const name={itransformer:'iTransformer',dkd:'DKD',simvp:'SimVP',tdgnn:'TDGNN-w',all:'合计'}
@@ -78,6 +89,7 @@ function transfers(d){
     (weak.length?panel('只改一个坐标，整组检查能看出来吗？','新测 64 个微小故障和 32 个正常对照',
       table(['模型','故障数','原检出','原定位','补查后检出','补查后定位','补查数','附加方向','正常通过'],weak)+
       note('把一个张量的梯度缩小，或屏蔽一部分坐标。只有整组结果待核且留下定位线索时才追加测量。定位指找全对应张量，不要求指出具体元素。DKD 有一处已检出，但两个输入的局部证据不足，未计为定位成功。')):'')+
+    equalDirections(d.alignment)+
     panel('回到实际任务核对','四条已有记录',table(['原任务','修复前梯度','原流程','修复后梯度','复测流程'],live)+
       note('注意力轴用错时，梯度仍然与前向一致。公式检查可以发现这类错误。这里是已有任务的只读复查，两条 DKD 记录包含相同类别的故障。'))+
     note('在已研究论文中人为改变实现，只能测出这些条件下的表现。尚无法由此估计全新论文的错误率。'))

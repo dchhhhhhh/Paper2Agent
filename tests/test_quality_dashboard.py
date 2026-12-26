@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from paperflow.quality.dashboard import overview, pooling
+from paperflow.quality.dashboard import overview, pooling, direction_results
 
 
 class QualityDashboard(unittest.TestCase):
@@ -77,6 +77,22 @@ class QualityDashboard(unittest.TestCase):
         with patch("paperflow.quality.dashboard.ARCHIVE",self.root):
             with self.assertRaisesRegex(ValueError,"局部确认"):
                 overview(self.root)
+
+    def test_direction_table_compares_equal_budgets_and_counts_partial_locations(self):
+        path=Path("evidence/accuracy/transfer/aligned-fresh-summary.json")
+        if not path.exists():
+            self.skipTest("Waiting for measurements")
+        doc=json.loads(path.read_bytes())
+        self.write("transfer/aligned-fresh-summary.json",doc)
+        view,=direction_results(self.root)
+        self.assertFalse(view["historical"])
+        self.assertEqual([r["n"] for r in view["rows"]],[138,120,18])
+        self.assertEqual(view["controls"],48)
+        self.assertEqual(view["rows"][0]["G"]["partial"],doc["all"]["fault"]["G"]["partial"])
+        doc["all"]["fault"]["G"]["extra"]-=1
+        self.write("transfer/aligned-fresh-summary.json",doc)
+        with self.assertRaises(ValueError):
+            direction_results(self.root)
 
     def test_changed_receipt_or_invalid_progress_is_not_silently_published(self):
         self.write("dkd/progress.json",dict(updates=16000))

@@ -317,6 +317,52 @@ def dkd(root):
                 curve=curve,budget=budget(root,results))
 
 
+def direction_results(base):
+    """A new intervention with separate historical, single- and double-fault counts."""
+    result = []
+    for file, categories, controls in (
+            ("archive", (("all",64),), 32),
+            ("fresh", (("all",138),("single",120),("double",18)),48)):
+        data=source(base,"transfer/aligned-"+file+"-summary.json")
+        if not data:
+            continue
+        group=[]
+        for key,n in categories:
+            faults=data[key]["fault"]
+            rows={}
+            for arm in "FRG":
+                record=faults[arm]
+                fields=("correct","partial","wrong","failed","inconclusive","passed","triggered","inactive")
+                row={f:count(record.get(f,0),n) for f in fields}
+                row["extra"]=count(record.get("extra",0),30*row["triggered"])
+                if (record["n"]!=n or sum(row[f] for f in ("failed","passed","inconclusive"))!=n or
+                        sum(row[f] for f in ("correct","wrong","partial"))>row["failed"]):
+                    raise ValueError("方向对照的定位计数不一致")
+                rows[arm]=row
+            if (rows["R"]["extra"]!=rows["G"]["extra"] or rows["R"]["triggered"]!=rows["G"]["triggered"]
+                    or rows["F"]["extra"]!=0 or rows["F"]["triggered"]!=0):
+                raise ValueError("方向对照的附加次数不一致")
+            for k in "FR":
+                gap=rows["G"]["correct"]-rows[k]["correct"]
+                if gap!=faults["difference"]["G_minus_"+k]:
+                    raise ValueError("方向对照的配对差值不一致")
+            group.append(dict(key=key,n=n,**rows))
+        if len(group)>1:
+            for arm in "FRG":
+                for metric,value in group[0][arm].items():
+                    if value!=sum(item[arm][metric] for item in group[1:]):
+                        raise ValueError("方向对照的单处和双处合计不一致")
+        normal={}
+        for arm in "FRG":
+            row=data["all"]["control"][arm]
+            normal[arm]=count(row.get("passed",0),controls)
+            if (row["n"]!=controls or normal[arm]!=row["correct"] or
+                    sum(count(row.get(k,0),controls) for k in ("passed","failed","inconclusive"))!=controls):
+                raise ValueError("方向对照的正常样本计数不一致")
+        result.append(dict(historical=file=="archive",rows=group,normal=normal,controls=controls))
+    return result
+
+
 def transfers():
     confirmed=source(ARCHIVE,"transfer/confirm-summary.json")
     balanced=source(ARCHIVE,"transfer/balanced-summary.json")
@@ -383,7 +429,8 @@ def transfers():
                 for figures in (weak,[r["clean"] for r in weak]):
                     if sum(r[arm][field] for r in figures[:-1])!=figures[-1][arm][field]:
                         raise ValueError("弱梯度分组计分不完整")
-    return dict(trials=trials,balanced=rows,live=live,isolation=isolation,weak=weak)
+    return dict(trials=trials,balanced=rows,live=live,isolation=isolation,weak=weak,
+                alignment=direction_results(ARCHIVE))
 
 
 def pooling(folder, row, locked):

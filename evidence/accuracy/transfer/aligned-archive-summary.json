@@ -1,0 +1,2046 @@
+{
+  "all": {
+    "control": {
+      "F": {
+        "n": 32,
+        "passed": 32,
+        "correct": 32,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 32,
+        "passed": 32,
+        "correct": 32,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 32,
+        "passed": 32,
+        "correct": 32,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 64,
+        "failed": 64,
+        "correct": 63,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 64,
+        "failed": 64,
+        "correct": 63,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "G": {
+        "n": 64,
+        "failed": 64,
+        "correct": 64,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 1,
+        "G_minus_F": 1
+      },
+      "gain_over_F": [
+        45
+      ],
+      "gain_over_R": [
+        45
+      ]
+    }
+  },
+  "itransformer": {
+    "control": {
+      "F": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "identity": {
+    "control": {
+      "F": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "itransformer-0": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "scale_both": {
+    "control": {
+      "F": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "shrink_8": {
+    "fault": {
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "active": {
+    "fault": {
+      "F": {
+        "n": 64,
+        "failed": 64,
+        "correct": 63,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 64,
+        "failed": 64,
+        "correct": 63,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "G": {
+        "n": 64,
+        "failed": 64,
+        "correct": 64,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 1,
+        "G_minus_F": 1
+      },
+      "gain_over_F": [
+        45
+      ],
+      "gain_over_R": [
+        45
+      ]
+    }
+  },
+  "single": {
+    "fault": {
+      "F": {
+        "n": 64,
+        "failed": 64,
+        "correct": 63,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 64,
+        "failed": 64,
+        "correct": 63,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "G": {
+        "n": 64,
+        "failed": 64,
+        "correct": 64,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 1,
+        "G_minus_F": 1
+      },
+      "gain_over_F": [
+        45
+      ],
+      "gain_over_R": [
+        45
+      ]
+    }
+  },
+  "shrink_half_pct": {
+    "fault": {
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "correct": 15,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 16,
+        "failed": 16,
+        "correct": 15,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "G": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 1,
+        "G_minus_F": 1
+      },
+      "gain_over_F": [
+        45
+      ],
+      "gain_over_R": [
+        45
+      ]
+    }
+  },
+  "stride": {
+    "fault": {
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "one": {
+    "fault": {
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "itransformer-1": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "itransformer-2": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "itransformer-3": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "dkd": {
+    "control": {
+      "F": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "correct": 15,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 16,
+        "failed": 16,
+        "correct": 15,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "G": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 1,
+        "G_minus_F": 1
+      },
+      "gain_over_F": [
+        45
+      ],
+      "gain_over_R": [
+        45
+      ]
+    }
+  },
+  "dkd-0": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "dkd-1": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "dkd-2": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "dkd-3": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 3,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 3,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 6,
+        "extra_forward": 30,
+        "triggered": 1,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 1,
+        "G_minus_F": 1
+      },
+      "gain_over_F": [
+        45
+      ],
+      "gain_over_R": [
+        45
+      ]
+    }
+  },
+  "simvp": {
+    "control": {
+      "F": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "simvp-0": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "simvp-1": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "simvp-2": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "simvp-3": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "tdgnn": {
+    "control": {
+      "F": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "tdgnn-0": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "tdgnn-1": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "tdgnn-2": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  },
+  "tdgnn-3": {
+    "control": {
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    },
+    "fault": {
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "R": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "G": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0,
+        "extra": 0,
+        "extra_forward": 0,
+        "triggered": 0,
+        "inactive": 0
+      },
+      "difference": {
+        "G_minus_R": 0,
+        "G_minus_F": 0
+      }
+    }
+  }
+}

@@ -17,6 +17,7 @@ GROUPS = {
         ("accuracy.transfer.challenge_score", "平衡方向对照"),
         ("accuracy.transfer.isolate_score", "张量逐个复查"),
         ("accuracy.transfer.local_score", "弱信号补查"),
+        ("accuracy.transfer.aligned_score", "相同测量次数下随机与梯度引导方向的定位"),
         ("accuracy.local_check", "四条已存任务的八份实现"),
     ],
     "reader": [
