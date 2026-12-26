@@ -97,6 +97,16 @@ function comparePooling(s){
     note('任一命中差值按论文重采样的 95% 区间为 '+u.bounds.map(x=>n(x,2)).join(' 至 ')+' 个百分点。前三种方案的初始参数、批次顺序和训练轮数相同。所有方案都能看到段落排名与相邻段落得分。'))
 }
 
+function sections(d){
+  if(!d)return ''
+  const names={W:'关键词去重',G:'学习后去重',H:'分章学习排序',I:'分章关键词',J:'分章等距浏览',K:'全文首段加分章'}
+  const lines=Object.entries(names).map(([key,title])=>[title,...['forecast','dkd','simvp','tdgnn'].map(p=>d.rows[p][key]),ratio(d.totals[key],20)])
+  return panel('什么时候值得按章节查找？','每篇同样展示 15 段',
+    table(['方式','iTransformer','DKD','SimVP','TDGNN-w','总计'],lines)+
+    note('每篇用 5 条已存短语核对。分章查找优先读方法和实验。等距浏览只按位置取段落，不使用相关性分数。')+
+    note('普通问答中，全文学习排序命中 '+ratio(d.hits.D,d.n)+'。优先指定章节后为 '+ratio(d.hits.H,d.n)+'，保留首段再分章为 '+ratio(d.hits.K,d.n)+'。工作台保留全文查找，分章作为补充。'))
+}
+
 function retrieval(d){
   if(!d)return ''
   const dev=d.scores.find(x=>x.split==='dev')
@@ -117,7 +127,7 @@ function retrieval(d){
   return section('能在前三段中找到论文证据吗？','对同一篇英文论文中的候选段落排序。任一命中要求展示的三段中至少出现一处标注，完整覆盖要求找齐至少一套可定位证据。',
     stats([['本机拟合',title,d.choice?'固定训练 '+d.choice.epoch+' 轮 · 3 个种子':'按论文划分选型'],['任一命中',show(dev,'any_of'),'公开开发集 · 学习排序'],['完整覆盖',show(dev,'sets'),'公开开发集 · 学习排序']])+
     (!dev?panel('本地编码进度','问题与段落配对',finish(d.pairs,184122)+note(numeral(d.pairs)+' / 184,122 对。先在训练集内完成选型与确认，再评估公开开发集。')):'')+
-    blocks+d.scores.map(comparePooling).join('')+extra+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
+    blocks+d.scores.map(comparePooling).join('')+extra+sections(d.sections)+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
 }
 
 function readoutPanels(report){

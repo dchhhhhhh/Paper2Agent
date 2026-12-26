@@ -130,7 +130,12 @@ function evidenceBrowser(d,context,names){
   const method=area.querySelector('[data-ranking]')
   const question=area.querySelector('[data-prompt]')
   const row=area.querySelector('[data-ranked-passages]')
-  methods.forEach(k=>method.add(new Option(names[k],k)))
+  for(const [title,keys] of [['全文查找','ADBC'],['按章节核对','IHKJ'],['去重与融合','WGEF']]){
+    const group=document.createElement('optgroup')
+    group.label=title
+    for(const key of keys)if(methods.includes(key))group.append(new Option(names[key],key))
+    if(group.children.length)method.append(group)
+  }
   topics.forEach((v,i)=>question.add(new Option('问题 '+(i+1)+' · '+v,String(i))))
   method.value=methods.includes('D')?'D':'A'
   function choose(){
@@ -141,13 +146,27 @@ function evidenceBrowser(d,context,names){
       const p=context.previews[id]
       const rank=original.indexOf(id)
       const note=method.value==='A'?'':rank!==-1?'关键词第 '+(rank+1)+' 段':'关键词前三段以外'
-      return '<li><div><a target="_blank" rel="noopener" href="'+api(d)+'/paper#page='+p.page+'">第 '+(j+1)+' 段 · PDF 第 '+p.page+' 页</a><small>'+note+'</small></div>'+
+      const section=({method:'方法章',experiment:'实验章'})[p.section]
+      return '<li tabindex="-1"><div><a target="_blank" rel="noopener" href="'+api(d)+'/paper#page='+p.page+'">第 '+(j+1)+' 段 · PDF 第 '+p.page+' 页</a><small>'+[section,note].filter(Boolean).join(' · ')+'</small></div>'+
         '<p lang="en">'+esc(p.prefix)+(p.match?'<mark>'+esc(p.match)+'</mark>':'')+esc(p.suffix)+'</p></li>'
     }).join('')
-    row.innerHTML='<p lang="en">'+esc(context.questions[q])+'</p><ol>'+parts+'</ol>'
+    const helper=method.value==='J'?'按章节等距选取，用于浏览正文。段落未按问题相关性排序。':
+      'IHK'.includes(method.value)?'前 3 问优先找方法，后 2 问优先找实验。位置不足时补入全文候选。':''
+    row.innerHTML='<p lang="en">'+esc(context.questions[q])+'</p>'+(helper?'<small>'+helper+'</small>':'')+'<ol>'+parts+'</ol>'
   }
   question.addEventListener('change',choose)
   method.addEventListener('change',choose)
+  for(const link of document.querySelectorAll('#dialog-content [data-slot-link]')){
+    link.addEventListener('click',()=>{
+      method.value=link.dataset.slotLink
+      question.value=link.dataset.question
+      area.open=true
+      choose()
+      const found=row.querySelectorAll('li')[Number(link.dataset.index)]
+      found?.focus({preventScroll:true})
+      found?.scrollIntoView({block:'center'})
+    })
+  }
   choose()
   area.hidden=false
 }
@@ -161,18 +180,21 @@ async function openContext(d){
     const context=await(await get(api(d)+'/evidence/'+encodeURIComponent(item.id))).json()
     if(!dialog.open||!pending.isConnected||state.job?.id!==d.id||context.id!==item.id)return
     const t=context.text
-    const titles={A:'关键词',B:'前 12 段重排',C:'全文重排',D:'学习排序',E:'名次融合',F:'融合后去重',G:'学习后去重'}
-    const rows=Object.entries(context.matches).map(([k,found])=>{
-      const matches=found.map(([q,r])=>'问题 '+q+' · 第 '+r+' 段').join('，')
-      return '<div><span>'+esc(titles[k])+'</span><b>'+esc(matches||'未展示')+'</b></div>'
+    const titles={A:'关键词',B:'前 12 段重排',C:'全文重排',D:'学习排序',E:'名次融合',F:'融合后去重',G:'学习后去重',
+      W:'关键词去重',H:'分章学习排序',I:'分章关键词',J:'分章等距浏览',K:'全文首段加分章'}
+    const rows=keys=>[...keys].filter(k=>context.matches[k]).map(k=>{
+      const matches=context.matches[k].map(([q,r])=>'<button type="button" class="text-btn" data-slot-link="'+k+'" data-question="'+(q-1)+'" data-index="'+(r-1)+'" aria-label="'+titles[k]+'，问题 '+q+'，第 '+r+' 段">问题 '+q+' · 第 '+r+' 段</button>').join(' ')
+      return '<div><span>'+esc(titles[k])+'</span><b>'+(matches||'未展示')+'</b></div>'
     }).join('')
-    const extra=context.cache==='verified_inputs'?'关键词在本机重算，其他顺序来自同一份 PDF 的冻结记录。':'当前只显示本机关键词搜索。'
+    const extra=context.cache==='verified_inputs'?'关键词和章节在本机重算，学习得分来自同一份 PDF 的冻结记录。':'当前只显示可在本机直接计算的选项。'
+    const alternate=rows('BCWGEFKJ')
     const caution=context.in_any_window?'即使某种排序没有展示这条短语，也应以对应页的完整论述为准。':'原文短语横跨窗口或不在单一切片内。请直接核对 PDF。'
     const qs=context.questions.map(q=>'<li>'+esc(q)+'</li>').join('')
     show(label,'<h3>核对论文中的说法</h3><p>'+esc(item.claim)+'</p>'+
       '<blockquote class="context-source" lang="en">'+esc(t.prefix)+'<mark>'+esc(t.match)+'</mark>'+esc(t.suffix)+'</blockquote>'+
       '<p>本页匹配 '+t.occurrences+' 处，显示首处附近的文字。公式排版请查看 <a target="_blank" rel="noopener" href="'+api(d)+'/paper#page='+context.page+'">PDF 第 '+context.page+' 页</a>。</p>'+
-      '<h3>哪些检索方式能把这条短语放到前三段？</h3><p>每题展示三段。'+extra+'</p><div class="context-ranks">'+rows+'</div>'+
+      '<h3>哪些方式找到了这条短语？</h3><p>每题展示三段，点击位置可查看原文。'+extra+'</p><div class="context-ranks">'+rows('ADIH')+'</div>'+
+      (alternate?'<details class="context-queries"><summary>查看其他排序与浏览方式</summary><div class="context-ranks">'+alternate+'</div></details>':'')+
       '<details hidden class="context-queries" data-passage-browser><summary>逐题查看检索到的原文</summary>'+
       '<div class="context-picks"><label>要核对的问题<select data-prompt></select></label><label>排序方式<select data-ranking></select></label></div>'+
       '<div data-ranked-passages aria-live="polite"></div></details>'+

@@ -422,6 +422,28 @@ def pooling(folder, row, locked):
     return results
 
 
+def section_results(folder):
+    data=source(folder,"sections-scores.json")
+    if data is None:
+        return None
+    if any(data[key] != sha(folder/file) for key,file in (
+            ("original","course.json"), ("questions","dev.jsonl"), ("scoring","section_score.py"),
+            ("locations","sections-locations.json"), ("frozen","sections-frozen.json"))):
+        raise ValueError("分章查找的来源已变化")
+    report=data["course"]["counts"]["reference"]
+    totals={k:count(report["hits"][k],20) for k in "WGHIJK"}
+    rows={paper:{k:count(report["papers"][paper]["hits"][k],5) for k in totals}
+          for paper in ("forecast","dkd","simvp","tdgnn")}
+    if report["n"]!=20 or any(sum(r[k] for r in rows.values())!=n for k,n in totals.items()):
+        raise ValueError("各篇的分章查找记录与合计不符")
+    natural=data["dev"]["all"]["any_of"]
+    n=count(natural["n"],1005)
+    hits={k:count(natural["hits"][k],n) for k in "DHK"}
+    if hits["D"]!=source(folder,"dev-scores.json")["any_of"]["hits"]["D"]["count"]:
+        raise ValueError("分章检索对照与开发集的主结果不一致")
+    return dict(rows=rows,totals=totals,n=n,hits=hits)
+
+
 def retrieval(root):
     progress=source(root,"retrieval/progress.json")
     pairs=0
@@ -461,7 +483,8 @@ def retrieval(root):
     if course and len(output)==2 and course["model"]==sha(folder/"final.json"):
         coverage={k:count(course["coverage"][k],20) for k in "ABCDEFG"}
     done = 184122 if len(output)==2 else (137835 if selection else 0)
-    return dict(pairs=max(done,pairs),scores=output,choice=choice,coverage=coverage)
+    return dict(pairs=max(done,pairs),scores=output,choice=choice,coverage=coverage,
+                sections=section_results(folder) if coverage else None)
 
 
 def agent(root):

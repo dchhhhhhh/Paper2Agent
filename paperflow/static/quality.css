@@ -5,6 +5,8 @@
 .context-source mark{background:#f4df96;color:inherit;box-decoration-break:clone}
 .context-ranks>div{display:grid;grid-template-columns:minmax(100px,32%) 1fr;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}
 .context-ranks b{color:var(--deep);text-align:right;font-weight:570}
+.context-ranks .text-btn{padding:3px 2px;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+[data-ranked-passages] li:focus{outline:2px solid #568873;outline-offset:2px;border-radius:4px}
 .context-queries{margin:14px 0}
 .context-queries summary{color:var(--deep);cursor:pointer}
 .context-queries ol{margin:10px 0 10px 20px;line-height:1.65}

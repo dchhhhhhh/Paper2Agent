@@ -1,4 +1,8 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from paper_search import allocate
 from paperflow.quality.sections import (boundaries, map_windows, display, promote,
@@ -6,6 +10,30 @@ from paperflow.quality.sections import (boundaries, map_windows, display, promot
 
 
 class SectionNavigation(unittest.TestCase):
+    def test_missing_local_ranker_does_not_hide_lexical_navigation(self):
+        from paperflow.quality import reading_window
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            card = root/"task.json"
+            card.write_text('{"experiment":{"method":"test","dataset":"demo"}}',encoding="utf8")
+            pages = ["1 Introduction\n"+"start "*200, "2 Method\n"+"core "*900,
+                     "3 Experiments\n"+"test "*700, "4 Conclusion\nend"]
+            with patch.object(reading_window, "STUDY", root):
+                got = reading_window.locate(SimpleNamespace(card=card),pages,2,"core","hash")
+            self.assertEqual(got["cache"],"missing")
+            self.assertEqual(set(got["orders"]),set("AWIJ"))
+            self.assertTrue(got["matches"]["I"])
+            for q,rank in got["matches"]["I"]:
+                i = got["orders"]["I"][q-1][rank-1]
+                self.assertEqual(got["previews"][str(i)]["section"], "method")
+
+    def test_additional_locations_exclude_duplicate_and_overlapping_anchors(self):
+        from evidence.accuracy.retrieval.section_score import classify
+        samples = [dict(group=i>0,key=v,ids=ids) for i,(v,ids) in enumerate((
+            ("a",[1,2]),("a",[1,2]),("b",[2]),("c",[]),("d",[4]),("e",[4,5])))]
+        self.assertEqual(list(classify(samples)), [
+            "reference","duplicate","overlap","absent","additional","overlap"])
+
     def test_outline_uses_text_not_fixed_section_numbers(self):
         text = ["1 University of Test\n1 I NTRODUCTION\n"+"words "*250,
                 "2. Related work\n"+"2.1. Prior approaches\n"+"words "*120,

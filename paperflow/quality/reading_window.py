@@ -5,7 +5,8 @@ from dataclasses import replace
 from functools import lru_cache
 
 from paper_analysis import read_paper
-from paper_search import Index, default_questions, normalize, windows
+from paper_search import Index, allocate, default_questions, normalize, windows
+from . import sections
 from task_input import load_plan
 from ..catalog import ROOT,read,sha
 from ..store import signature
@@ -52,7 +53,7 @@ def hit(rows,passages,page,needle):
 def previews(passages,orders,page,anchor):
     """Only send verified local PDF text for the union of the shown top-three slots."""
     needle = normalize(anchor).casefold()
-    if not needle or not set(orders) <= set("ABCDEFG") or "A" not in orders:
+    if not needle or not set(orders) <= set("ABCDEFGHIJKW") or "A" not in orders:
         raise ValueError("无效的检索方案或原文短语")
     refs = set()
     for rows in orders.values():
@@ -76,9 +77,15 @@ def locate(profile,pages,page,anchor,digest):
     questions=default_questions(read(profile.card)["experiment"])
     needle=normalize(anchor).casefold()
     idx=Index(s.text for s in pieces)
-    bm25=[idx.shortlist(x)[0][:3] for x in questions]
+    scores=[idx.shortlist(x)[1] for x in questions]
+    lexical=[sorted(range(len(row)),key=lambda i:-row[i]) for row in scores]
+    bm25=[r[:3] for r in lexical]
+    roles=sections.map_windows(pages)
     ranks={"A":hit(bm25,pieces,page,needle)}
-    orders={"A":bm25}
+    orders={"A":bm25,"W":allocate(lexical)}
+    if set(roles).intersection(sections.GUIDE):
+        orders.update(I=sections.display(roles,lexical),J=sections.spread(roles))
+    ranks.update({k:hit(v,pieces,page,needle) for k,v in orders.items() if k!="A"})
     doc=STUDY/"course.json"
     cache="missing"
     if doc.is_file():
@@ -94,14 +101,25 @@ def locate(profile,pages,page,anchor,digest):
                     result["general"]["A"]["top"]==bm25 and
                     study["model"]==sha(STUDY/"final.json")):
                 raw={name:result["general"][name]["top"] for name in "BCDEFG"}
+                archived=result["orders"]
+                if [v["A"] for v in archived]!=lexical:
+                    raise ValueError("关键词完整顺序已变化")
+                learned=[v["D"] for v in archived]
+                if allocate(learned)!=raw["G"] or [v[:3] for v in learned]!=raw["D"]:
+                    raise ValueError("原始排序与展示位置不一致")
+                if "I" in orders:
+                    raw.update(H=sections.display(roles,learned),K=sections.display(roles,learned,1))
                 extra={name:hit(rows,pieces,page,needle) for name,rows in raw.items()}
                 ranks.update(extra)
                 orders.update(raw)
                 cache="verified_inputs"
         except (ValueError,TypeError,KeyError,IndexError,OSError):
             pass
+    snippets=previews(pieces,orders,page,anchor)
+    for key,row in snippets.items():
+        row["section"]=roles[int(key)]
     return dict(matches=ranks,questions=questions,cache=cache,orders=orders,
-                previews=previews(pieces,orders,page,anchor),
+                previews=snippets,
                 in_any_window=any(p.page==page and needle in p.text.casefold() for p in pieces))
 
 

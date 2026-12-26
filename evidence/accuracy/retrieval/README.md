@@ -54,6 +54,8 @@ D 没有命中 iTransformer 的存档短语。TDGNN-w 的专项问题里，对�
 
 [迁移方案](COURSE_PLAN.md) · [全部位置及命中](course.json) · [候选复核](course_check.py)
 
+**后续对照。** [按章节查找](SECTION_RESULTS.md)对部分课程论文有用，但普通问题的命中由 587/888 降至 513/888。工作台保留全文方式，另提供分章关键词、分章学习排序与等距浏览。
+
 ## 资料边界
 
 按[预先登记的划分](PROTOCOL.md)，888 篇训练论文中用 623 篇拟合、82 篇选型、183 篇作内部确认。[选型](selection.json)后先提交[初始权重](selected.json)，确认后再用全体 888 篇中的 2,098 道可定位问题[重新拟合](refit.json)。训练集中有一篇[缺失正文](EMPTY.md)，题目保留，不构造标签。数据切分以论文为单位。
@@ -62,7 +64,7 @@ D 没有命中 iTransformer 的存档短语。TDGNN-w 的专项问题里，对�
 
 ## 如何在自己电脑上运行
 
-在仓库根目录执行。仅复算三份汇总时只需 Python 标准库，无需模型文件、数据集或 GPU。
+在仓库根目录执行。仅复算四项汇总时只需 Python 标准库，无需模型文件、数据集或 GPU。
 
 ```powershell
 python -B -X utf8 -m evidence.accuracy.verify --group reader

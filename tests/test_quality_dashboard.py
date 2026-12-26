@@ -39,6 +39,14 @@ class QualityDashboard(unittest.TestCase):
         self.assertNotIn("PRIVATE",json.dumps(doc))
         self.assertNotIn("SECRET",json.dumps(doc))
 
+    def test_sections_expose_harm_as_well_as_method_coverage(self):
+        doc=overview()["retrieval"]["sections"]
+        self.assertEqual(doc["rows"]["forecast"]["G"],0)
+        self.assertEqual(doc["rows"]["forecast"]["H"],3)
+        self.assertEqual(doc["hits"],dict(D=587,H=513,K=570))
+        self.assertEqual(doc["n"],888)
+        self.assertNotIn("anchor",json.dumps(doc))
+
     def test_ranker_pooling_matches_main_and_rejects_wrong_contingency_table(self):
         import shutil
         source = Path("evidence/accuracy/retrieval")
