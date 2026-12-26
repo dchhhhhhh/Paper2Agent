@@ -1,4 +1,13 @@
 # These files are inputs to the recorded SHA-256 checks. Preserve their exact bytes.
+/dkd_cpu.py -text
+/traffic_cpu.py -text
+/traffic_cpu_probe.py -text
+/examples/reproducebench/dkd/cpu.json -text
+/examples/reproducebench/dkd/cpu_240.json -text
+# These are raw receipts from Windows. The checkpoint hashes include CRLF.
+/evidence/cpu_training/** -text whitespace=cr-at-eol
+/evidence/traffic_cpu_probe/** -text
+/examples/itransformer_traffic/cpu_full.json -text
 /examples/itransformer_traffic/task.json -text
 /examples/reproducebench/*/task.json -text
 /examples/reproducebench/dkd/step.json -text

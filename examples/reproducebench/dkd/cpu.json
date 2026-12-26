@@ -1,0 +1,9 @@
+{
+  "device": "cpu",
+  "threads": 4,
+  "epochs": 1,
+  "checkpoint_batches": 32,
+  "decay_at": [150, 180, 210],
+  "eval_batch_size": 64,
+  "selection": "last_epoch"
+}

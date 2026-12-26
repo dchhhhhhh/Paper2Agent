@@ -9,5 +9,11 @@ __pycache__/
 # Bulk artifacts remain available locally beside the tracked metrics and audit.
 /runs/*/fit/predictions*.npy
 /runs/*/fit/test_truth_series.npy
+# Resumable training state and full DKD predictions are local to each run.
+/runs/*/latest.pt
+/runs/*/student.pt
+/runs/*/logits.npy
+/runs/*/fit/latest.pt
+/runs/*/fit/best-?.pt
 /runs/*/calls/*/stderr.log
 /evidence/quality_study/**/calls/*/stderr.log

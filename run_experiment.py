@@ -16,7 +16,7 @@ from model_call import invoke_model
 
 
 def load_task(card):
-    """Only the legacy implementation has a trainer. Keep it off the v2 path."""
+    """Keep the versioned CPU runner separate from historical Traffic inputs."""
     from traffic_baseline import load_task as load_legacy
     return load_legacy(card)
 
@@ -250,8 +250,10 @@ def train(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["analyze", "generate", "check", "repair", "train", "all"])
-    parser.add_argument("--card", type=Path, required=True)
+    parser.add_argument("stage", choices=["analyze", "generate", "check", "repair", "train", "all", "train-cpu", "status"])
+    parser.add_argument("--resume", action="store_true", help="Resume a train-cpu checkpoint")
+    parser.add_argument("--pause-after", type=int, help="Stop after a fixed number of total CPU updates")
+    parser.add_argument("--card", type=Path)
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--invoke", action="store_true",
                         help="Only for analyze. Send the paper and experiment description to the configured model.")
@@ -260,6 +262,38 @@ def main():
                         help="Generation protocol; default reviewed. Older runs retain their protocol.")
     parser.add_argument("--python", default=sys.executable, help="Interpreter with torch for training")
     args = parser.parse_args()
+    if args.stage == "status":
+        from cpu_workflow import inspect
+        if args.card or args.config or args.invoke or args.protocol or args.resume or args.pause_after is not None:
+            parser.error("status requires only --run")
+        try:
+            print(json.dumps(inspect(args.run),ensure_ascii=False,indent=2))
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        return 0
+    if args.card is None:
+        parser.error("--card is required")
+    if args.stage == "train-cpu":
+        if args.invoke or args.protocol or not args.config or args.python != sys.executable:
+            parser.error("train-cpu needs --config and uses an already reviewed candidate")
+        from cpu_workflow import preflight
+        from task_input import InputProblem
+        try:
+            kind = preflight(args.card, args.run, args.resume, args.pause_after)
+        except InputProblem as exc:
+            print(json.dumps(dict(stage="input_check", status=exc.status, model_calls=0,
+                                  task_id=exc.task_id, issues=exc.issues),ensure_ascii=False))
+            return 2
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        if kind == "dkd":
+            from dkd_cpu import fit
+        else:
+            from traffic_cpu import fit
+        fit(args.card, args.config, args.run, resume=args.resume, stop=args.pause_after)
+        return 0
+    if args.resume or args.pause_after is not None:
+        parser.error("--resume and --pause-after apply only to train-cpu")
     if args.stage == "analyze":
         if args.config or args.protocol:
             parser.error("analyze uses only the v2 task card and paper")

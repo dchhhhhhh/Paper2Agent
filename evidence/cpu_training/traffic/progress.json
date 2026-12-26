@@ -1,0 +1,9 @@
+{
+  "epoch": 1,
+  "windows": 512,
+  "updates": 32,
+  "total_updates": 7560,
+  "seconds": 484.844,
+  "batch_mse": 0.4998537488281727,
+  "best_epoch": 0
+}

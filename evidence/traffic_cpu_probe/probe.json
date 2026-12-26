@@ -1,0 +1,95 @@
+{
+  "scope": "timing_only",
+  "epochs_completed": 0,
+  "test_used": false,
+  "checkpoint_saved": false,
+  "device": "cpu",
+  "threads": 4,
+  "python": "3.12.5",
+  "torch": "2.5.1+cpu",
+  "config": {
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "d_model": 512,
+    "n_heads": 8,
+    "e_layers": 4,
+    "d_ff": 512,
+    "dropout": 0.1,
+    "batch_size": 16,
+    "eval_batch_size": 4,
+    "variables_per_train_window": 862,
+    "lr": 0.001,
+    "lr_schedule": "constant",
+    "seed": 2026,
+    "threads": 4,
+    "device": "cpu",
+    "epochs": 10
+  },
+  "micro_batch": 2,
+  "parameters": 6410848,
+  "model_sha256": "f5d2560ef3ab04d6bb2705cf3f1d4950fc7b89b32b025a357c87ffde55df673d",
+  "csv_prefix_sha256": "446599da1558c63e276ac49ec4aaa72249bab687d62d420c82881e7590006001",
+  "scaler_fit_rows": 12280,
+  "validation_rows_read": 103,
+  "train_steps": [
+    {
+      "windows": [
+        10713,
+        7159,
+        7954,
+        9975,
+        10605,
+        8770,
+        7686,
+        1187,
+        4394,
+        9148,
+        4563,
+        11770,
+        3691,
+        1373,
+        9296,
+        11331
+      ],
+      "train_mse": 1.3797310888767242,
+      "seconds": 11.496995199999219,
+      "max_abs_parameter_delta": 0.001000046730041504
+    },
+    {
+      "windows": [
+        4432,
+        2092,
+        10737,
+        1208,
+        7838,
+        997,
+        311,
+        3634,
+        1564,
+        7514,
+        5609,
+        8689,
+        4062,
+        7729,
+        6549,
+        557
+      ],
+      "train_mse": 0.8768907785415649,
+      "seconds": 11.85196569999971,
+      "max_abs_parameter_delta": 0.0010013580322265625
+    }
+  ],
+  "validation_first_eight_batch_seconds": [
+    0.9037053000001833,
+    0.8025729000000865
+  ],
+  "process_peak_working_set_bytes": 1524781056,
+  "estimated_budget": {
+    "steps_per_epoch": 756,
+    "validation_batches_per_epoch": 416,
+    "train_validation_hours_min": 25.071107493331795,
+    "train_validation_hours_max": 25.933409649999604,
+    "train_validation_hours_mean": 25.5022585716657
+  }
+}

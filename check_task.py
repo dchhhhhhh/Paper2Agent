@@ -18,6 +18,19 @@ def check(card: Path, *, plan_only=False) -> tuple[dict, int]:
         return {**report, "status": exc.status, "issues": exc.issues}, 2
     if isinstance(task, TaskPlan):
         report.update(task_id=task.task_id, plan=task.describe())
+        # Generic analysis never supplies a trainer for arbitrary v2 inputs.
+        # A separately reviewed candidate can cover a single exact card.
+        manifest = Path(__file__).resolve().parent / "evidence/dkd_step/generated/manifest.json"
+        if task.family == "classification_distillation" and manifest.is_file():
+            from cpu_workflow import digest, read
+            if digest(card) == read(manifest)["card_sha256"]:
+                report["reviewed_cpu"] = {
+                    "entrypoint": "run_experiment.py train-cpu",
+                    "scope": "reviewed_candidate_only",
+                    "configs": ["examples/reproducebench/dkd/cpu.json",
+                                "examples/reproducebench/dkd/cpu_240.json"],
+                    "material_check": "python prepare_dkd_cpu.py",
+                }
         if plan_only:
             return {**report, "status": "plan_created", "pending_inputs": task.missing()}, 0
         return {**report, "status": "inputs_present"}, 0

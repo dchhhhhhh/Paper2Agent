@@ -1,0 +1,11 @@
+{"time": "2026-12-26T02:49:15.234579+00:00", "stage": "cpu_start", "resume": false, "epochs": 10}
+{"time": "2026-12-26T02:49:52.974331+00:00", "stage": "train_progress", "epoch": 1, "windows": 16, "updates": 1, "total_updates": 7560, "seconds": 16.954, "batch_mse": 1.3797310888767242, "best_epoch": 0}
+{"time": "2026-12-26T02:49:52.977333+00:00", "stage": "paused", "updates": 1}
+{"time": "2026-12-26T02:50:02.956472+00:00", "stage": "cpu_start", "resume": true, "epochs": 10}
+{"time": "2026-12-26T02:50:21.525092+00:00", "stage": "resumed", "updates": 1}
+{"time": "2026-12-26T02:50:36.943384+00:00", "stage": "train_progress", "epoch": 1, "windows": 32, "updates": 2, "total_updates": 7560, "seconds": 32.204, "batch_mse": 0.8768907785415649, "best_epoch": 0}
+{"time": "2026-12-26T02:50:36.955659+00:00", "stage": "paused", "updates": 2}
+{"time": "2026-12-26T02:51:40.005188+00:00", "stage": "cpu_start", "resume": true, "epochs": 10}
+{"time": "2026-12-26T02:52:01.728626+00:00", "stage": "resumed", "updates": 2}
+{"time": "2026-12-26T02:59:34.542236+00:00", "stage": "train_progress", "epoch": 1, "windows": 512, "updates": 32, "total_updates": 7560, "seconds": 484.844, "batch_mse": 0.4998537488281727, "best_epoch": 0}
+{"time": "2026-12-26T02:59:34.548476+00:00", "stage": "paused", "updates": 32}

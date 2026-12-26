@@ -1,0 +1,35 @@
+{
+  "scope": "partial_training",
+  "status": "paused",
+  "epochs_completed": 0,
+  "test_evaluated": false,
+  "saved_updates": 32,
+  "total_updates": 7560,
+  "signature": {
+    "task_id": "reproducebench-itransformer-traffic-96",
+    "device": "cpu",
+    "torch": "2.5.1+cpu",
+    "python": "3.12.5",
+    "model_sha256": "f5d2560ef3ab04d6bb2705cf3f1d4950fc7b89b32b025a357c87ffde55df673d",
+    "config_sha256": "6e71f6baf62211255a3db73f183a1f39776ce14c59b321a55ebdec38e73c9cec",
+    "loader_sha256": "767842dd13738391e0b850dc4b6d869350946fe8f0382ccf04bf472889c8b6e5",
+    "paper_sha256": "83e889795af52c672090255493266e3ea93e7b2a32c528f58074f2f9f757ffc5",
+    "data_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+    "card_sha256": "6ecdc56f40c9ad0a37f3bc51d70e36f70cc359df99c7aa4d51dfae34bdfa35e9",
+    "trainer": "8f0afd2eef7b98989f5a858fb2c9b8d1da34a31d8f62e6bfcf890e7efb2f4a9a",
+    "engine": "9a198078ddc110278b04b7189743538eae3b696ce08d2330ce2fb89dc5bb9e16",
+    "advance": "2d5f17fd89e72a1d1abe3675b1adb40153676e02ffc2f31691142c51c16ae5bd"
+  },
+  "resumed_after": [
+    1,
+    2
+  ],
+  "first_two_batch_losses_match_continuous_probe": true,
+  "checkpoint_sha256": "1ef8b3006734027b1ed2469719b5daa86a79652bad02e2520504445ae5dc07ec",
+  "checkpoint_bytes": 76993723,
+  "adam_state_entries": 52,
+  "all_adam_steps": 32,
+  "finite_model_state": true,
+  "rng_state_bytes": 5056,
+  "training_only_hours_at_observed_speed": 31.82
+}

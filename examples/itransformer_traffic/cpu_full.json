@@ -1,0 +1,8 @@
+{
+  "seq_len": 96, "label_len": 48, "pred_len": 96,
+  "d_model": 512, "n_heads": 8, "e_layers": 4, "d_ff": 512, "dropout": 0.1,
+  "batch_size": 16, "micro_batch": 2, "eval_batch_size": 4,
+  "variables_per_train_window": 862, "epochs": 10,
+  "lr": 0.001, "lr_schedule": "constant",
+  "seed": 2026, "threads": 4, "device": "cpu", "checkpoint_batches": 32
+}
