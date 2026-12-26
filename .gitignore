@@ -1,4 +1,5 @@
 __pycache__/
+/.paperflow/
 *.pyc
 .workflow.lock
 # The complete Traffic CSV is distributed by the authors (136 MB).

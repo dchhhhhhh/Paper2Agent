@@ -1,0 +1,57 @@
+"""Local entry points for Paper2Agent."""
+import argparse
+from pathlib import Path
+
+from run_experiment import exclusive_run
+
+from .catalog import RUNS, PROFILES
+from .reading import analyze, input_check
+from .store import Job, valid_id
+
+
+def prepare(path):
+    with exclusive_run(path):
+        job = Job(path)
+        if job.has("spec.json"):
+            print("已保存规格", job.file("spec.json"))
+            return
+        try:
+            if input_check(job):
+                analyze(job)
+        except Exception as exc:
+            job.event(job.state["stage"], "interrupted", f"{type(exc).__name__} · 已保留可恢复的阶段记录")
+            raise
+        print(job.state["id"], job.state["status"], job.state["events"][-1]["message"])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=RUNS)
+    commands = parser.add_subparsers(dest="action", required=True)
+    create = commands.add_parser("new")
+    create.add_argument("profile", choices=list(PROFILES))
+    create.add_argument("--mode", choices=["reviewed", "live"], default="reviewed")
+    create.add_argument("--fault", action="store_true")
+    create.add_argument("--name")
+    create.add_argument("--paper", type=Path)
+    commands.add_parser("prepare").add_argument("task")
+    commands.add_parser("status").add_argument("task")
+    args = parser.parse_args()
+    if args.action == "new":
+        job = Job.create(args.root, args.profile, args.mode, args.fault,
+                         args.paper.read_bytes() if args.paper else None, name=args.name)
+        prepare(job.path)
+        return
+    if not valid_id(args.task) or not (args.root/args.task/"task.json").is_file():
+        parser.error("本地任务不存在")
+    if args.action == "prepare":
+        prepare(args.root/args.task)
+    else:
+        job = Job(args.root/args.task)
+        for item in job.state["events"]:
+            print(item["time"], item["stage"], item["status"], item["message"])
+        print(job.path, len(job.calls()), "calls")
+
+
+if __name__ == "__main__":
+    main()
