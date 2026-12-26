@@ -1,0 +1,27 @@
+{
+  "inputs": "37328160129aa1c74730a75aacf7c0005fd5ea055151a82544456b628e135b86",
+  "training": "9d26c8088f5a9f5b091959f6bb9c54478e9e0ae0f2daabe8b6e7d1cfc9ae828c",
+  "validation": "bee307a6dab508bbe1c3b3e83b54d1da9e855d7160931f06dffd9e2000732a28",
+  "head": "19b6cf440c8d55098073a9495a8403d992f83b140839787ea509567a5f945dba",
+  "base": "83ac7fc065d0ce50a76b9c7a97f2aaf1c9e94c80e296dfcc9353b707d1fa11df",
+  "baseline": {
+    "training": 0.2422606548436352,
+    "val": 0.3720449729354633
+  },
+  "trials": [
+    {
+      "strength": 0.01,
+      "training": 0.24018753784175031,
+      "penalty": 0.00019453333629835891,
+      "val": 0.37001896537347934,
+      "delta_norm": 1.3665723648838504
+    }
+  ],
+  "selected": {
+    "strength": 0.01,
+    "training": 0.24018753784175031,
+    "penalty": 0.00019453333629835891,
+    "val": 0.37001896537347934,
+    "delta_norm": 1.3665723648838504
+  }
+}
