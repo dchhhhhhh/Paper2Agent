@@ -62,3 +62,18 @@ class QualityDashboard(unittest.TestCase):
         self.write("dkd/at-05/test/verified.json",dict(status="verified",test_used_for_selection=False,plan="fake"))
         with self.assertRaises(ValueError):
             overview(self.root)
+
+    def test_partial_supplements_do_not_replace_main_results(self):
+        self.write("dkd/budget/linear/study.json",dict(arm="linear"))
+        self.write("traffic/readout/2026/inputs.json",dict(fit_split="train"))
+        view=overview(self.root)
+        self.assertIsNone(view["dkd"]["budget"])
+        self.assertEqual(view["traffic"]["readout"],{"fits":[],"tests":[]})
+        self.write("dkd/budget/paired.json",dict(top1={"flat-A":99}))
+        with self.assertRaises(ValueError):
+            overview(self.root)
+
+    def test_readout_requires_matched_origins(self):
+        self.write("traffic/readout/2026/fit.json",dict(selected={"val":0}))
+        with self.assertRaises(ValueError):
+            overview(self.root)

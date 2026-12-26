@@ -122,6 +122,35 @@ function render(d,keep=false){
   if(state.tab==='code')loadCode(d).catch(e=>toast(e.message))
   if(position!=null)window.scrollTo(0,position)
 }
+function evidenceBrowser(d,context,names){
+  const area=el('#dialog-content [data-passage-browser]')
+  if(!area||!context.orders||!context.previews)return
+  const methods=Object.keys(context.orders).filter(k=>Object.hasOwn(names,k))
+  const topics=['核心机制','输入与输出','训练目标','实验设置','数据划分与评测']
+  const method=area.querySelector('[data-ranking]')
+  const question=area.querySelector('[data-prompt]')
+  const row=area.querySelector('[data-ranked-passages]')
+  methods.forEach(k=>method.add(new Option(names[k],k)))
+  topics.forEach((v,i)=>question.add(new Option('问题 '+(i+1)+' · '+v,String(i))))
+  method.value=methods.includes('D')?'D':'A'
+  function choose(){
+    const q=Number(question.value)
+    const entries=context.orders[method.value][q]
+    const original=context.orders.A[q]
+    const parts=entries.map((id,j)=>{
+      const p=context.previews[id]
+      const rank=original.indexOf(id)
+      const note=method.value==='A'?'':rank!==-1?'关键词第 '+(rank+1)+' 段':'关键词前三段以外'
+      return '<li><div><a target="_blank" rel="noopener" href="'+api(d)+'/paper#page='+p.page+'">第 '+(j+1)+' 段 · PDF 第 '+p.page+' 页</a><small>'+note+'</small></div>'+
+        '<p lang="en">'+esc(p.prefix)+(p.match?'<mark>'+esc(p.match)+'</mark>':'')+esc(p.suffix)+'</p></li>'
+    }).join('')
+    row.innerHTML='<p lang="en">'+esc(context.questions[q])+'</p><ol>'+parts+'</ol>'
+  }
+  question.addEventListener('change',choose)
+  method.addEventListener('change',choose)
+  choose()
+  area.hidden=false
+}
 async function openContext(d){
   const item=selected(d,state.id)
   if(!item)return
@@ -144,8 +173,12 @@ async function openContext(d){
       '<blockquote class="context-source" lang="en">'+esc(t.prefix)+'<mark>'+esc(t.match)+'</mark>'+esc(t.suffix)+'</blockquote>'+
       '<p>本页匹配 '+t.occurrences+' 处，显示首处附近的文字。公式排版请查看 <a target="_blank" rel="noopener" href="'+api(d)+'/paper#page='+context.page+'">PDF 第 '+context.page+' 页</a>。</p>'+
       '<h3>哪些检索方式能把这条短语放到前三段？</h3><p>每题展示三段。'+extra+'</p><div class="context-ranks">'+rows+'</div>'+
+      '<details hidden class="context-queries" data-passage-browser><summary>逐题查看检索到的原文</summary>'+
+      '<div class="context-picks"><label>要核对的问题<select data-prompt></select></label><label>排序方式<select data-ranking></select></label></div>'+
+      '<div data-ranked-passages aria-live="polite"></div></details>'+
       '<details class="context-queries"><summary>查看五个检索问题</summary><ol lang="en">'+qs+'</ol></details>'+
       '<p>'+caution+' 文字命中不能证明代码实现正确。</p>')
+    evidenceBrowser(d,context,titles)
   }catch(e){
     if(dialog.open&&pending.isConnected)show(label,'<p>'+esc(e.message)+'</p>')
   }

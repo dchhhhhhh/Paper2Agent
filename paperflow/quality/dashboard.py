@@ -99,6 +99,66 @@ def forecast_pairs(root,results,summary):
     return rows
 
 
+def readout(root, results):
+    """Keep the extra head fit separate from the model originally selected by validation."""
+    folder = root/"traffic/readout"
+    seeds = (2026,2027,2028)
+    fits = []
+    policy = sha(ARCHIVE/"READOUT.md")
+    for seed in seeds:
+        d = folder/str(seed)
+        fit = source(d, "fit.json")
+        if not fit:
+            continue
+        cfg = source(d, "inputs.json")
+        best = fit["selected"]
+        dev = seed == 2026
+        if (not cfg or cfg["policy"] != policy or cfg["seed"] != seed
+                or cfg["fit_split"] != "train" or cfg["test_used_for_selection"] is not False
+                or cfg["selection"] != "validation_2026" or fit["inputs"] != sha(d/"inputs.json")
+                or cfg["plan"]["selection_sha256"] != sha(root/"traffic/selection.json")
+                or cfg["transfer"] != (None if dev else sha(folder/"2026/fit.json"))
+                or not dev and (not fits or fits[0]["seed"] != 2026)
+                or cfg["grid"] != ([.001,.01,.1,1.] if dev else [fits[0]["strength"]])
+                or [r["strength"] for r in fit["trials"]] != cfg["grid"]
+                or best != min(fit["trials"],key=lambda r:(number(r["val"]),-number(r["strength"])))
+                or abs(fit["baseline"]["val"]-cfg["plan"]["arms"]["selected"]["val_mse"]) > 1e-10):
+            raise ValueError("输出层试验与固定的训练和验证范围不符")
+        fits.append(dict(seed=seed,strength=number(best["strength"]),before=number(fit["baseline"]["val"]),
+                         after=number(best["val"])))
+    paired = source(folder,"paired.json")
+    errors = []
+    if paired:
+        plan = source(folder,"test-plan.json")
+        if (not plan or len(fits)!=3 or [r["seed"] for r in results]!=list(seeds)
+                or plan["policy"]!=policy or plan["test_used_for_selection"] is not False
+                or plan["fits"]!=[sha(folder/str(s)/"fit.json") for s in seeds]
+                or paired["policy"]!=sha(ARCHIVE/"PAIRS.md")
+                or paired["sources"]!=[sha(folder/str(s)/"verified.json") for s in seeds]):
+            raise ValueError("输出层配对记录与预测源文件不符")
+        for i,key in enumerate(("2026","2027","2028","confirmation")):
+            if i<3:
+                s=seeds[i]
+                d=folder/key
+                data=source(d,"verified.json")
+                if (not data or data["registration"]!=sha(folder/"test-plan.json")
+                        or data["seed"]!=s or data["status"]!="verified"
+                        or data["baseline"]!=sha(root/f"traffic/test-{s}/verified.json")
+                        or data["audit"]["truth_elementwise_exact"] is not True
+                        or data["predictions"]!=sha(d/"predictions.json")
+                        or source(d,"predictions.json")["baseline_equal"] is not True
+                        or data["elements"]!=282432576 or number(data["discrepancy"])>1e-11):
+                    raise ValueError("输出层复核不完整")
+                before,after=results[i]["selected"], number(data["recalculated_mse"])
+            else:
+                before,after=[(errors[1][k]+errors[2][k])/2 for k in ("before","after")]
+            row=paired["comparisons"][key]
+            if abs(number(row["mean_gain"],-100,100)-(before-after))>1e-10:
+                raise ValueError("输出层改变量不一致")
+            errors.append(dict(tag=key,before=before,after=after,bounds=interval(row["intervals"]["168"])))
+    return dict(fits=fits,tests=errors)
+
+
 def traffic(root):
     rows = []
     for seed in (2026,2027,2028):
@@ -154,7 +214,64 @@ def traffic(root):
         summary=dict(scale=number(extra["scale"],0,1),
                      scores={k:number(extra["scores"][k]["mse"]) for k in ("baseline","selected","corrected")})
     return dict(curves=rows,winner=winner,results=results,ensemble=summary,
-                pairs=forecast_pairs(root,results,summary))
+                pairs=forecast_pairs(root,results,summary),readout=readout(root,results))
+
+
+def budget(root, results):
+    """Do not expose an arm as a gain before both measured schedules have been matched."""
+    folder=root/"dkd/budget"
+    record=source(folder,"paired.json")
+    if not record:
+        return None
+    keys=("flat","linear")
+    plan=source(folder,"test-plan.json")
+    if (not plan or not results or results[-1]["epoch"]!=20 or plan["test_used_for_selection"] is not False
+            or record["policy"]!=sha(ARCHIVE/"BUDGET.md") or record["policy"]!=plan["policy"]
+            or record["pairs"]!=sha(ARCHIVE/"PAIRS.md") or record["plan"]!=sha(folder/"test-plan.json")
+            or plan["plans"]!=[sha(folder/k/"test/plan.json") for k in keys]
+            or record["sources"]!=[sha(root/"dkd/at-20/test/verified.json")]+[
+                sha(folder/k/t/"verified.json") for k in keys for t in ("test","flip")]):
+        raise ValueError("补充分类结果与预先固定的计划不符")
+    scores={"warmup-A":results[-1]["A"]}
+    for key in keys:
+        source_dir=folder/key
+        frozen=source(source_dir,"freeze.json")
+        spec=source(source_dir,"study.json")
+        config=source(source_dir,"test/plan.json")
+        if (not frozen or not spec or not config or spec["arm"]!=key or config["arm"]!=key or
+                spec["warmup"]!=sha(root/"dkd/at-20/freeze.json") or spec["policy"]!=record["policy"]
+                or frozen["study"]!=sha(source_dir/"study.json") or frozen["updates"]!=3128
+                or frozen["teacher_unchanged"] is not True or config["freeze"]!=sha(source_dir/"freeze.json")):
+            raise ValueError("追加训练与原始权重不一致")
+        for subset,items in (("test","ABC"),("flip","C")):
+            measured=source(source_dir,subset+"/verified.json")
+            if (not measured or measured["epoch"]!=24 or measured["status"]!="verified"
+                    or measured["plan"]!=sha(source_dir/subset/"plan.json")):
+                raise ValueError("第 24 轮记录不完整")
+            for item in items:
+                row=measured["scores"][item]
+                label=key+"-"+(item if subset=="test" else "flip")
+                if row["count"]!=10000 or row["replay_rows"]!=10000 or row["hits"]/100!=row["top1"]:
+                    raise ValueError("分类重放计数不符")
+                scores[label]=count(row["hits"],10000)/100
+    if scores!=record["top1"]:
+        raise ValueError("配对分类准确率不同")
+    pairs=[]
+    for tag in ("flat-A->linear-A","flat-B->linear-B","flat-C->linear-C",
+                "warmup-A->flat-A","warmup-A->linear-A","flat-C->flat-flip",
+                "linear-C->linear-flip","flat-flip->linear-flip"):
+        left,right=tag.split("->")
+        data=record["comparisons"][tag]
+        stats=data["pairs"]
+        gain,loss=[count(stats[name],10000) for name in ("gained","lost")]
+        both=count(stats["both_right"],10000)
+        if (both+gain+loss+count(stats["both_wrong"],10000)!=10000
+                or (gain-loss)/100!=stats["delta_pp"] or scores[left]!=(both+loss)/100
+                or scores[right]!=(both+gain)/100):
+            raise ValueError("配对分类计数未对齐")
+        pairs.append(dict(tag=tag,delta=(gain-loss)/100,gain=gain,loss=loss,
+                          bounds=interval(data["interval_pp"])))
+    return dict(scores=scores,pairs=pairs)
 
 
 def dkd(root):
@@ -196,7 +313,8 @@ def dkd(root):
                 row["flip"]={k:number(extra["scores"][k]["top1"],0,100) for k in "ABC"}
                 row["pairs"]=classification_pairs(base,doc,extra)
             results.append(row)
-    return dict(updates=count(state.get("updates",len(curve)*782),15640),complete=bool(done),results=results,curve=curve)
+    return dict(updates=count(state.get("updates",len(curve)*782),15640),complete=bool(done),results=results,
+                curve=curve,budget=budget(root,results))
 
 
 def transfers():

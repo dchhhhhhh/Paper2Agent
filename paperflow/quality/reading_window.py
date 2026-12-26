@@ -49,6 +49,28 @@ def hit(rows,passages,page,needle):
             if passages[i].page==page and needle in passages[i].text.casefold()]
 
 
+def previews(passages,orders,page,anchor):
+    """Only send verified local PDF text for the union of the shown top-three slots."""
+    needle = normalize(anchor).casefold()
+    if not needle or not set(orders) <= set("ABCDEFG") or "A" not in orders:
+        raise ValueError("无效的检索方案或原文短语")
+    refs = set()
+    for rows in orders.values():
+        hit(rows, passages, page, needle)
+        refs.update(i for row in rows for i in row)
+    result = {}
+    for i in sorted(refs):
+        passage = passages[i]
+        if passage.page == page and needle in passage.text.casefold():
+            text = excerpt(passage.text,anchor,165)
+        else:
+            text = dict(prefix=passage.text[:330]+("…" if len(passage.text)>330 else ""),
+                        match="",suffix="")
+        result[str(i)] = dict(page=passage.page,offset=passage.offset,
+                              **{key:text[key] for key in ("prefix","match","suffix")})
+    return result
+
+
 def locate(profile,pages,page,anchor,digest):
     pieces=list(windows(pages))
     questions=default_questions(read(profile.card)["experiment"])
@@ -56,6 +78,7 @@ def locate(profile,pages,page,anchor,digest):
     idx=Index(s.text for s in pieces)
     bm25=[idx.shortlist(x)[0][:3] for x in questions]
     ranks={"A":hit(bm25,pieces,page,needle)}
+    orders={"A":bm25}
     doc=STUDY/"course.json"
     cache="missing"
     if doc.is_file():
@@ -65,17 +88,20 @@ def locate(profile,pages,page,anchor,digest):
             study=read(doc)
             result=study["results"][profile.folder]
             question=read(ROOT/"evidence/paper_search/cases.json")[profile.folder]["question"]
-            if (result["key"]==signature([idx.texts,[question,*questions]]) and
+            if (study["program"]==sha(STUDY/"course.py") and study["policy"]==sha(STUDY/"COURSE_PLAN.md") and
+                    result["key"]==signature([idx.texts,[question,*questions]]) and
                     result["paper"]==digest and result["card"]==sha(profile.card) and
                     result["general"]["A"]["top"]==bm25 and
                     study["model"]==sha(STUDY/"final.json")):
-                extra={name:hit(result["general"][name]["top"],pieces,page,needle)
-                       for name in ("B","C","D","E","F","G")}
+                raw={name:result["general"][name]["top"] for name in "BCDEFG"}
+                extra={name:hit(rows,pieces,page,needle) for name,rows in raw.items()}
                 ranks.update(extra)
+                orders.update(raw)
                 cache="verified_inputs"
         except (ValueError,TypeError,KeyError,IndexError,OSError):
             pass
-    return dict(matches=ranks,questions=questions,cache=cache,
+    return dict(matches=ranks,questions=questions,cache=cache,orders=orders,
+                previews=previews(pieces,orders,page,anchor),
                 in_any_window=any(p.page==page and needle in p.text.casefold() for p in pieces))
 
 

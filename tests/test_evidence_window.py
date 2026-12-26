@@ -30,6 +30,18 @@ class PageWindow(unittest.TestCase):
         with self.assertRaises(ValueError):
             window.hit([[0,0]]*5,pieces,1,"one")
 
+    def test_ranked_previews_are_local_deduplicated_and_page_bound(self):
+        parts=list(window.windows(["Other uses of Straße", "The Straße reference", "Third", "Not selected"]))
+        data=window.previews(parts,{"A":[[0,2]]*5,"G":[[1,2]]*5},2,"STRASSE")
+        self.assertEqual(set(data),{"0","1","2"})
+        self.assertNotIn("Not selected",str(data))
+        self.assertEqual(data["0"]["match"],"")
+        self.assertEqual(data["1"]["match"],"Straße")
+        self.assertEqual(data["2"]["page"],3)
+        for rows in ([[1,2,3,0]]*5,[[4]]*5,[[True]]*5):
+            with self.assertRaises(ValueError):
+                window.previews(parts,{"A":rows},2,"reference")
+
     @unittest.skipUnless(build_app,"Install web dependencies for API tests")
     def test_read_only_local_route(self):
         with TemporaryDirectory() as folder:

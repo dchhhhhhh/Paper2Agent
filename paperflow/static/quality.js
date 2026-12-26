@@ -106,6 +106,17 @@ function retrieval(d){
     blocks+extra+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
 }
 
+function readoutPanels(report){
+  if(!report?.fits?.length)return ''
+  const rows=report.fits.map(x=>[x.seed,x.strength,n(x.before,7),n(x.after,7),n(x.before-x.after,7)])
+  const tests=report.tests.map(x=>[x.tag==='confirmation'?'确认种子均值':x.tag,n(x.before,7),n(x.after,7),n(x.before-x.after,7),x.bounds.map(t=>n(t,6)).join(' 至 ')])
+  return panel('固定编码器，单独重估输出层','补充实验 · 训练段 3,023 个起点',
+    table(['种子','正则强度','原验证 MSE','调整后验证 MSE','降低量'],rows)+
+    note('固定已训练的特征，对 862 个变量重新拟合最后的线性映射。正则强度仅由开发种子 2026 在验证集上选择。')+
+    (tests.length?table(['测试种子','原测试 MSE','调整后测试 MSE','降低量','重采样中间 95%'],tests)+
+      note('正值表示降低误差。比较对象是同一组已选权重，不叠加预测取平均或残差校准。'):note('等待独立测试。')))
+}
+
 function traffic(d,chosen){
   const group={'2026':'2026 · 开发','2027':'2027 · 确认','2028':'2028 · 确认',confirmation:'两个确认种子均值','average-selected':'所选三种子取平均的额外收益',ensemble:'两种配置分别取平均',correction:'平均后加校准的额外收益'}
   const sensitivity=(d.pairs||[]).map(x=>[group[x.tag],n(x.delta,6),x.bounds.map(t=>n(t,6)).join(' 至 '),x.origins[0],x.origins[2]])
@@ -130,7 +141,25 @@ function traffic(d,chosen){
     (sensitivity.length?panel('改善是否集中在少数时段？','每块连续 168 个预测起点',
         table(['配对比较','MSE 降低量','重采样中间 95%','改善窗口','退步窗口'],sensitivity)+
         note('正值表示误差降低。前四行对照窄模型，后面三行分解预测取平均和校准的作用。按时间块重采样 5,000 次，保留模型和时间顺序，不代表重新训练的波动。')):'')+
+    readoutPanels(d.readout)+
     note('D 表示隐藏宽度。后期减半从第 7 轮开始。每个窗口保留全部 862 个变量用于验证和测试，按训练集统计量标准化。重叠窗口不视为独立重复实验。'))
+}
+
+function budgetPanel(report){
+  if(!report)return ''
+  const s=report.scores
+  const variants={flat:'保持恒定',linear:'逐步减小'}
+  const labels={
+    'flat-A->linear-A':'改学习率 · 原始 A','flat-B->linear-B':'改学习率 · 校准 B','flat-C->linear-C':'改学习率 · 平均 C',
+    'warmup-A->flat-A':'原始 A 追加恒定 4 轮','warmup-A->linear-A':'原始 A 追加衰减 4 轮',
+    'flat-C->flat-flip':'恒定 C 加翻转','linear-C->linear-flip':'衰减 C 加翻转','flat-flip->linear-flip':'改学习率 · 翻转 C'}
+  return panel('只有四轮训练时间，如何安排学习率？','补充实验 · 第 24 轮',
+    table(['末段学习率','原始 A','校准 B','平均 C','平均 C 加翻转'],Object.entries(variants).map(([key,label])=>
+       [label,...['A','B','C','flip'].map(k=>pct(s[key+'-'+k]))]))+
+    note('从完全相同的第 20 轮继续，使用同样的样本顺序与增强。首行比较是主要对照，按同一张图比较线性减小和恒定学习率下的原始学生。')+
+    table(['配对的改动','改对','改错','净变化','重采样中间 95%'],report.pairs.map(x=>
+        [labels[x.tag],x.gain,x.loss,n(x.delta,2),x.bounds.map(t=>n(t,2)).join(' 至 ')]))+
+    note('变化量单位为百分点。两个分支共用同一训练起点。包含自定的学习率和推理步骤，单列在主实验外。'))
 }
 
 function dkd(d){
@@ -148,6 +177,7 @@ function dkd(d){
      (sensitivity.length?panel('哪些改动让同一张图从错变对？','变化量与区间均为百分点',
         table(['轮次','改动','改对','改错','净变化','重采样中间 95%','改善 / 持平 / 下降类别'],sensitivity)+
         note('在每个真实类别内抽取相同数量的图片，重复 5,000 次。这只说明对图片组成的敏感程度。最后一列统计 100 个类别中准确率变化的方向。')):'')+
+     budgetPanel(d.budget)+
      (d.curve?.length?panel('逐轮训练记录','训练集 · 每轮 50,000 张',
         '<div class="q-compare">'+d.curve.map((x,i)=>'<div class="q-score"><span>第 '+(i+1)+' 轮</span><div><i style="width:'+x+'%"></i></div><strong>'+pct(x)+'</strong></div>').join('')+'</div>'+note('条形图显示训练集 Top-1。每个批次按当时的学生参数记录，不代表独立测试成绩。')):'')+
      note('B 和 C 使用相同的 8,192 张未增强训练图片重新估计批归一化统计量。测试分数不参与选轮或调整参数。这里只观察一条训练轨迹。'))

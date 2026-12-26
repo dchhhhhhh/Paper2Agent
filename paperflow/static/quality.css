@@ -8,6 +8,17 @@
 .context-queries{margin:14px 0}
 .context-queries summary{color:var(--deep);cursor:pointer}
 .context-queries ol{margin:10px 0 10px 20px;line-height:1.65}
+.context-picks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.context-picks label{color:var(--muted);font-size:13px;min-width:0}
+.context-picks select{display:block;width:100%;min-width:0;margin-top:5px;color:var(--deep);border:1px solid var(--line);background:white;border-radius:6px;padding:8px;font-size:14px}
+[data-ranked-passages]>p{color:var(--deep);font-weight:570}
+[data-ranked-passages] ol{list-style:none;margin:10px 0}
+[data-ranked-passages] li{padding:12px 0;border-bottom:1px solid var(--line)}
+[data-ranked-passages] li div{display:flex;align-items:baseline;gap:6px;justify-content:space-between;flex-wrap:wrap}
+[data-ranked-passages] li p{font:16px/1.5 Georgia,serif;color:#263e35;overflow-wrap:anywhere;margin:6px 0}
+[data-ranked-passages] small{color:var(--muted);font-size:12px}
+[data-ranked-passages] mark{color:inherit;background:#f4df96}
+@media(max-width:500px){.context-picks{grid-template-columns:1fr}}
 @media(max-width:650px){.quote{flex-wrap:wrap}.context-source{font-size:16px}.quote-actions{max-width:100%}}
 #quality-nav{display:flex;margin-bottom:22px;color:var(--deep);font-weight:600;border-color:#ceddd5;background:white}
 #quality-nav:hover,#quality-nav[aria-current]{background:#def0e6;border-color:#b7dacb}
