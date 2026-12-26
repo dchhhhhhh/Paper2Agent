@@ -83,6 +83,20 @@ function transfers(d){
     note('在已研究论文中人为改变实现，只能测出这些条件下的表现。尚无法由此估计全新论文的错误率。'))
 }
 
+function comparePooling(s){
+  if(!s.pooling)return ''
+  const group=s.split==='confirm'?'内部确认':'公开开发集'
+  const names={D:'学习段落权重',U:'全文等权平均',S:'只读本段向量',L:'线性校正'}
+  const {any_of:h,sets:c}=s.pooling
+  const lines=['D','U','S','L'].map(k=>[names[k],ratio(h.hits[k],s.any_of.n),ratio(c.hits[k],s.sets.n)])
+  const u=h.comparisons.U,v=c.comparisons.U
+  const describe=(a)=>'新增 '+a.gain+' 题，丢失 '+a.loss+' 题，净变化 '+n(a.delta,2)+' 个百分点'
+  return panel('学到的段落权重有多少帮助？',group+' · 同一组问题',
+    table(['段落聚合方式','任一命中','完整覆盖'],lines)+
+    note('与等权平均相比，学习权重后任一命中'+describe(u)+'。完整覆盖'+describe(v)+'。')+
+    note('任一命中差值按论文重采样的 95% 区间为 '+u.bounds.map(x=>n(x,2)).join(' 至 ')+' 个百分点。前三种方案的初始参数、批次顺序和训练轮数相同。所有方案都能看到段落排名与相邻段落得分。'))
+}
+
 function retrieval(d){
   if(!d)return ''
   const dev=d.scores.find(x=>x.split==='dev')
@@ -102,8 +116,8 @@ function retrieval(d){
     note('每篇提五个固定问题，每问展示三段。去重会把重复位置分给其他候选。命中以指定页中的完整短语为准，其他位置也可能有充分依据。')):''
   return section('能在前三段中找到论文证据吗？','对同一篇英文论文中的候选段落排序。任一命中要求展示的三段中至少出现一处标注，完整覆盖要求找齐至少一套可定位证据。',
     stats([['本机拟合',title,d.choice?'固定训练 '+d.choice.epoch+' 轮 · 3 个种子':'按论文划分选型'],['任一命中',show(dev,'any_of'),'公开开发集 · 学习排序'],['完整覆盖',show(dev,'sets'),'公开开发集 · 学习排序']])+
-    (!dev?panel('本地编码进度','问题与段落配对',finish(d.pairs,184122)+note(numeral(d.pairs)+' / 184,122 对。完整缓存通过核对后，模型才进入选型与评价。')):'')+
-    blocks+extra+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
+    (!dev?panel('本地编码进度','问题与段落配对',finish(d.pairs,184122)+note(numeral(d.pairs)+' / 184,122 对。先在训练集内完成选型与确认，再评估公开开发集。')):'')+
+    blocks+d.scores.map(comparePooling).join('')+extra+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
 }
 
 function readoutPanels(report){

@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from paperflow.quality.dashboard import overview
+from paperflow.quality.dashboard import overview, pooling
 
 
 class QualityDashboard(unittest.TestCase):
@@ -38,6 +38,23 @@ class QualityDashboard(unittest.TestCase):
         self.assertEqual(doc["traffic"]["curves"][0]["raw"],[.52])
         self.assertNotIn("PRIVATE",json.dumps(doc))
         self.assertNotIn("SECRET",json.dumps(doc))
+
+    def test_ranker_pooling_matches_main_and_rejects_wrong_contingency_table(self):
+        import shutil
+        source = Path("evidence/accuracy/retrieval")
+        for name in ("controls-confirm.json", "controls-confirm.jsonl", "selection.json", "confirm.jsonl"):
+            shutil.copyfile(source/name, self.root/name)
+        saved = json.loads((source/"controls-confirm-scores.json").read_bytes())
+        lock = json.loads((source/"confirm-freeze.json").read_bytes())
+        row = overview()["retrieval"]["scores"][0]
+        self.assertEqual(row["pooling"]["any_of"]["hits"], dict(D=243,U=243,S=241,L=234))
+        self.assertIsNone(pooling(self.root,row,lock))
+        self.write("controls-confirm-scores.json", saved)
+        self.assertEqual(pooling(self.root,row,lock),row["pooling"])
+        saved["any_of"]["comparisons"]["D-U"]["gained"] += 1
+        self.write("controls-confirm-scores.json", saved)
+        with self.assertRaisesRegex(ValueError,"配对"):
+            pooling(self.root,row,lock)
 
     def test_weak_faults_keep_detection_and_location_distinct(self):
         rows=overview()["transfer"]["weak"]

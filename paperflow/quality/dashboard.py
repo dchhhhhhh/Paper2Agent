@@ -386,6 +386,42 @@ def transfers():
     return dict(trials=trials,balanced=rows,live=live,isolation=isolation,weak=weak)
 
 
+def pooling(folder, row, locked):
+    """Join only matching, previously published paper IDs. Keep question text private."""
+    part = row["split"]
+    stem = f"controls-{part}"
+    study = source(folder, stem+"-scores.json")
+    if study is None:
+        return None
+    fit = source(folder, stem+".json")
+    if (not fit or fit["stage"] != part or study["stage"] != part or
+            fit["main"] != sha(folder/("selection.json" if part == "confirm" else "refit.json")) or
+            study["fit"] != sha(folder/(stem+".json")) or
+            study["controls"] != sha(folder/(stem+".jsonl")) or
+            study["main"] != locked["records"] or study["main"] != sha(folder/(part+".jsonl"))):
+        raise ValueError("段落聚合比较与已登记的训练或问题集合不一致")
+    results = {}
+    for key in ("any_of", "sets"):
+        source_block = row[key]
+        n = source_block["n"]
+        block = study[key]
+        hits = {k:count(block["hits"][k]["count"],n) for k in "DUSL"}
+        if not n or n != block["questions"] or source_block["hits"]["D"] != hits["D"]:
+            raise ValueError("注意力比较与主实验的分母或命中数不同")
+        comparisons = {}
+        for arm in "USL":
+            pairs = block["comparisons"]["D-"+arm]
+            gain, loss, both, neither = [count(pairs[k],n) for k in ("gained","lost","both","neither")]
+            if (gain+both != hits["D"] or loss+both != hits[arm] or
+                    gain+loss+both+neither != n or
+                    number(pairs["delta_pp"],-100,100) != round(100*(gain-loss)/n,4)):
+                raise ValueError("段落排序配对计数与总数不符")
+            comparisons[arm] = dict(gain=gain,loss=loss,delta=pairs["delta_pp"],
+                                    bounds=interval(pairs["cluster95_pp"]))
+        results[key] = dict(hits=hits, comparisons=comparisons)
+    return results
+
+
 def retrieval(root):
     progress=source(root,"retrieval/progress.json")
     pairs=0
@@ -418,12 +454,14 @@ def retrieval(root):
             n=count(block["questions"],2593)
             hits={arm:count(block["hits"][arm]["count"],n) for arm in ("A","B","C","D","D12")}
             row[k]=dict(n=n,hits=hits)
+        row["pooling"]=pooling(folder,row,locked)
         output.append(row)
     course=source(folder,"course.json")
     coverage=None
     if course and len(output)==2 and course["model"]==sha(folder/"final.json"):
         coverage={k:count(course["coverage"][k],20) for k in "ABCDEFG"}
-    return dict(pairs=184122 if len(output)==2 else pairs,scores=output,choice=choice,coverage=coverage)
+    done = 184122 if len(output)==2 else (137835 if selection else 0)
+    return dict(pairs=max(done,pairs),scores=output,choice=choice,coverage=coverage)
 
 
 def agent(root):
