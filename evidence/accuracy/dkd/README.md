@@ -1,5 +1,22 @@
 # DKD 在同一训练轨迹上比较权重平均
 
+## 从冻结权重得到成绩
+
+如果已有下文训练生成的第 5 轮冻结记录，可在仓库根目录运行。第 20 轮结束时把 `$epoch` 设为 20，依次重复三条计分命令。
+
+```powershell
+$epoch = 5
+$base = '.paperflow/student'
+$dest = '../long-student'
+python -m paperflow.quality.dkd_eval --base $base --out $dest --epoch $epoch
+python -m paperflow.quality.dkd_flip --base $base --out $dest --epoch $epoch
+python -m evidence.accuracy.dkd.score --base $base --root $dest --official --write --epoch $epoch
+```
+
+第一条在读取测试集前固定 A 原始学生、B 重新校准批归一化的原始学生和 C 同样校准的指数平均学生。每个模型用两套处理代码读取分类图片，逐张重放分类分数。第二条测[翻转推理](../INFERENCE.md)。第三条重新核对本机原始标签和预测，再生成[按类别配对分析](../PAIRS.md)。它不会输出测试图片或标签。
+
+在仅有 Git 存档的环境里，用 `python -m evidence.accuracy.dkd.score --epoch 5` 对已发布的第 5 轮记录复算命中数、改对和改错的计数与重采样区间。再加 `--official` 才会用本机的官方文件核对每张图片。
+
 [预先登记的三组对照](../PROTOCOL.md)从通过 Paperflow 验证的单轮任务继续。使用相同的 DKD 损失、冻结的教师、相同的学生参数、SGD 动量和逐批增强顺序。EMA 是独立的学生参数副本，第一轮已结束时才开始平均，不会反馈给训练。长程任务与原任务使用不同目录。
 
 ## 从完成的单轮任务继续

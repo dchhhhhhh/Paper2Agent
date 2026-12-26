@@ -1,0 +1,49 @@
+# Traffic-96 的 CPU 对照
+
+使用[原任务通过检查的生成代码](../../p0_live/itransformer/r1.py)。相同的历史长度、预测长度、数据划分、172 个训练变量、全部 862 个评估变量、两头和两层。[主比较](../PROTOCOL.md)按验证 MSE 选权重。验证集覆盖 1,661 个窗口。最终测试才使用全部 3,413 个窗口，按训练段均值和标准差标准化。每个窗口包含 96 × 862 项，重叠时间不能当作独立样本。
+
+## 开发阶段
+
+| 宽度与学习率 | 普通参数的最低验证 MSE | 参数平均的最低验证 MSE | 证据 |
+| --- | ---: | ---: | --- |
+| 32，恒定 | 0.436926 | 0.433649 | [每轮记录](s2026-d32-constant/validation.json) |
+| 32，第 7 轮起每轮减半 | 0.439337 | 0.439189 | [每轮记录](s2026-d32-late/validation.json) |
+| 128，恒定 | 0.395489 | 0.389557 | [每轮记录](s2026-d128-constant/validation.json) |
+
+在同一开发种子 2026、相同恒定学习率下，宽度由 32 增至 128 时，前馈宽度也从 64 增至 256。普通参数最低验证 MSE 降低 9.48%，两边都使用参数平均时降低 10.17%。这些变化尚未扣除开发选型影响。评判依据为固定配置后的独立种子和时间段。
+
+## 如何重做
+
+安装[仓库依赖并准备原材料](../../../README.md)。从一个已有训练许可且完成训练和复算的 Traffic 窄模型任务开始。示例任务名为 `traffic-study`。在仓库根目录用 PowerShell 运行。每条轨迹需要较长 CPU 时间，完整预测仅留在本机。单个测试数组约 1.13 GB。请为多模型测试预留存储空间。所有步骤的输出位置与原任务分开。
+
+```powershell
+$base = '.paperflow/traffic-study'
+$dest = '../study/traffic'
+python -m paperflow.quality.traffic_run --base $base --out $dest --group dev
+python -m evidence.accuracy.traffic.score --base $base --root $dest --selection-only
+python -m paperflow.quality.traffic_run --base $base --out $dest --group confirm
+```
+
+开发先跑五种配置，每个模型同时记录两套参数。选出唯一优胜方案后，确认组分别以 2027、2028 为种子重新训练基线和优胜方案，两边仍各按验证选轮。已完成轨迹核验后会跳过。若中断，原命令可从完整轮次恢复。[多宽度安全检查](../width/README.md)不通过时应回看代码与证据。
+
+补充研究包括[用训练目标重新拟合输出层](../READOUT.md)与[拟合验证集残差](../INFERENCE.md)。它们不改变主实验权重。重做完整实验时，先冻结三种子的所有额外参数，才进入测试。只重做主实验可以略过本段，并仅执行下段前三条计分命令。
+
+```powershell
+python -m paperflow.quality.readout_fit --base $base --out $dest --group dev
+python -m paperflow.quality.readout_fit --base $base --out $dest --group confirm
+python -m paperflow.quality.forecast_calibration --base $base --out $dest
+```
+
+三个测试入口各自核对检查点、验证成绩、时间窗口和原始 CSV 真值，并把保存的预测重新算一遍。最后两组命令分别生成补充计分和配对报告。
+
+```powershell
+python -m paperflow.quality.traffic_eval --base $base --out $dest --seed 2026
+python -m paperflow.quality.traffic_eval --base $base --out $dest --seed 2027
+python -m paperflow.quality.traffic_eval --base $base --out $dest --seed 2028
+python -m paperflow.quality.forecast_ensemble --base $base --out $dest
+python -m evidence.accuracy.traffic.score --base $base --root $dest --write
+python -m paperflow.quality.readout_eval --base $base --out $dest
+python -m evidence.accuracy.traffic.readout --base $base --root $dest --write
+```
+
+[计分复核程序](score.py)默认读取 Git 中的轻量研究记录。用 `--base` 指明自己已经完成的原任务，`--root` 指向该任务的扩展实验目录。复核前会重新审核训练许可、模型、配置和测试证据是否匹配。完整复现需原数据和本机预测。仅有汇总曲线可以复算选轮、报告差值与统计分解，无法重建每个传感器的预测。

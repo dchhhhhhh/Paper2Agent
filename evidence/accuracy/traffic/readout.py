@@ -11,15 +11,16 @@ from paperflow.quality import readout_math as math
 from .score import HERE, CODE, SEEDS, choice, validate, check_curve, compare, close
 from .. import pairs
 from ..pairs import need
+from ..provenance import lineage
 
 
-def check_fit(root, seed):
+def check_fit(root, seed, origin=None):
     out = root/"readout"/str(seed)
     doc = read(out/"inputs.json")
     record = read(out/"fit.json")
     plan = doc["plan"]
-    base = choice(root)
-    picked = validate(root, seed, base["width"], base["flat"])[0][base["mode"]]
+    base = choice(root, origin)
+    picked = validate(root, seed, base["width"], base["flat"], origin)[0][base["mode"]]
     earlier = root/"readout/2026/fit.json"
     grid = [read(earlier)["selected"]["strength"]] if seed != 2026 else list(math.GRID)
     need(plan["arms"]["selected"] == picked and doc["seed"] == plan["seed"] == seed
@@ -60,7 +61,7 @@ def check_fit(root, seed):
     return record
 
 
-def report(root, write=False):
+def report(root, write=False, origin=None):
     out = root/"readout"
     frozen = read(out/"test-plan.json")
     need(frozen["policy"] == sha(HERE.parent/"READOUT.md") and frozen["test_used_for_selection"] is False
@@ -68,7 +69,7 @@ def report(root, write=False):
          and frozen["fits"] == [sha(out/str(s)/"fit.json") for s in SEEDS], "Changed test plan")
     prior, updated, comparisons = [], [], {}
     for seed in SEEDS:
-        check_fit(root, seed)
+        check_fit(root, seed, origin)
         d = out/str(seed)
         test = root/f"test-{seed}"
         plan = read(d/"inputs.json")["plan"]
@@ -105,12 +106,14 @@ def report(root, write=False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=HERE)
+    ap.add_argument("--base", type=Path)
     ap.add_argument("--fit", type=int, choices=SEEDS, action="append")
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
+    parent = lineage("itransformer", args.base)
     if args.fit:
         for s in args.fit:
-            print(s, check_fit(args.root, s)["selected"])
+            print(s, check_fit(args.root, s, parent)["selected"])
     else:
-        for k,v in report(args.root,args.write).items():
+        for k,v in report(args.root,args.write,parent).items():
             print(k, v["mean_gain"], v["origins"], v["intervals"]["168"])

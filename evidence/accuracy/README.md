@@ -1,0 +1,38 @@
+# 怎样判断 Paper2Agent 有没有进步
+
+先看系统能不能把论文要求落实到正确的实现，再看训练出的模型能不能把未来车流预测得更准、把图片分得更准。两类成绩分开记录。第三个问题是读论文时能否更快找到依据。
+
+在仓库根目录按[工作台说明](../../paperflow/README.md)安装依赖，执行 `python -m paperflow.web`。打开[质量对照实验](http://127.0.0.1:8765/#research/quality)可以浏览随 Git 发布的记录。使用 `--studies ../study` 可切换到自己生成的本机数据。空缺项不计作零分。每项以冻结文件和已复算的测试记录为准。
+
+## 用四个例子理解判断依据
+
+| 问题 | 看什么 | 怎么读 |
+| --- | --- | --- |
+| 能运行就能训练吗 | [梯度回归](paths-v2/README.md)与[初始样本](paths/PAIRED.md) | 有些代码能算出正确的数值，却切断学生或某个分支的训练信号。23 个这类已知错误中，原流程放行 14 个。新流程在原位置重连 23 个，全部复测通过。10 个正确对照保留。 |
+| 直接换成一整段正常代码不就好了吗 | [另外 40 个组合样本](paths/COMPOSITION.md) | 在预算内 24 个错误上两种修复都能通过。局部重连保留了 24 份原写法，整段替换保留 0 份。超出局部预算的 8 例暂停。这是保留改写的能力，不能算作多修对 24 例。 |
+| 换模型还能用吗 | [多方向](transfer/CONFIRMATION.md)、[方向平衡](transfer/BALANCED_RESULTS.md)、[候选位置独立复查](transfer/ISOLATION.md) | iTransformer、DKD、SimVP 和 TDGNN-w 使用相同诊断算法，输入接口各自适配。分别统计检出、定位、待核、误放和正确通过。四篇都已参与开发，不能据此预测对陌生论文的错误率。 |
+| 真实任务怎么查错 | [四条任务的八个实现版本](diagnosis-v2/README.md) | 新方向确认过两个 DKD 记录的学生分数失配。Traffic 同一断点可影响很多上游参数，回到原计算图看局部干预。注意力轴写反也可以有自洽导数，仍须核对原文公式。 |
+
+**可自动执行的范围。** 现在工作流只会对有充分证据、符合受限算子契约的断路作局部改动。独立验证和真实小批量都要重跑。新诊断命令及四接口挑战单独报告，不签发训练许可。对新论文仍须准备任务接口、独立审核生成的验证程序、确认可执行范围。
+
+## 其他实验分别回答什么问题
+
+- [Traffic 预测与复算](traffic/README.md)对照容量、学习率、指数平均。宽度提升到 128 或 256 前先检查[独立验证程序的适用范围](width/README.md)。[组合预测与残差校准](INFERENCE.md)、[单独拟合最后一层](READOUT.md)是不同的补充实验。
+- [DKD 分类与复算](dkd/README.md)在同一条训练轨迹上分开测量延长训练、重新估计批归一化统计量、参数平均、翻转推理。计划只到 20 轮，论文配置为 240 轮。
+- [论文证据检索](retrieval/PROTOCOL.md)对照局部重排、全文重排和学习排序。[训练细节](retrieval/METHOD.md)和[四份课程资料的迁移回归](retrieval/COURSE_PLAN.md)分别记录。命中参考段落能帮助核对，不能证明后续公式理解正确。
+- [配对汇总口径](PAIRS.md)保留改对和改错的样本数，按图片类别或连续的时间块检查波动。按论文聚类分析检索结果。重复运行不计入样本总数。
+
+## 无需训练的复查
+
+在项目根目录执行。下列脚本复查证据和数值关系，完整生成及训练仍需要相应环境和材料。
+
+```powershell
+python -B -X utf8 -m evidence.p0_live.check
+python -B -X utf8 -m evidence.accuracy.width.check
+python -B -X utf8 -m evidence.accuracy.paths.audit
+python -B -X utf8 -m evidence.accuracy.paths.review
+python -B -X utf8 -m evidence.accuracy.transfer.score
+python -B -X utf8 -m evidence.accuracy.transfer.confirm_score
+python -B -X utf8 -m evidence.accuracy.transfer.challenge_score
+python -B -X utf8 -m evidence.accuracy.local_check
+```

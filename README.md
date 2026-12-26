@@ -1,6 +1,8 @@
 # Paper2Agent
 
-Paper2Agent 将论文要求、生成代码、独立检查、定向修复和 CPU 训练放在同一份任务记录中。当前可运行 iTransformer / Traffic-96 窄模型和 DKD / CIFAR-100 单轮实验。两套验证器来自先前按论文独立生成、审核并冻结的版本。
+Paper2Agent 将论文要求、生成代码、独立检查、定向修复和 CPU 训练放在同一份任务记录中。工作台支持 iTransformer / Traffic-96 窄模型和 DKD / CIFAR-100 单轮实验。两套验证器来自先前按论文独立生成、审核并冻结的版本。
+
+**[查看准确率与质量对照](evidence/accuracy/README.md)**　用同一批实现检查错误能否被发现和修复，再分别对照 [Traffic 的模型宽度](evidence/accuracy/traffic/README.md)、[DKD 的参数平均](evidence/accuracy/dkd/README.md)与[原文证据排序](evidence/accuracy/retrieval/PROTOCOL.md)。扩展训练使用独立的 CPU 命令，沿用工作台已核验的代码和材料。
 
 ## 打开本地复现工作台
 

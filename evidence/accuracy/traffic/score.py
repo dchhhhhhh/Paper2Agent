@@ -11,9 +11,9 @@ import numpy as np
 from paperflow.catalog import ROOT, read, sha
 from .. import pairs
 from ..pairs import need
+from ..provenance import lineage
 
 HERE = Path(__file__).parent
-PARENT = ROOT/"evidence/p0_live/itransformer"
 CODE = ROOT/"paperflow/quality"
 BASE = ROOT/"examples/itransformer_traffic/cpu_first_run.json"
 DEV = ((32,10), (32,6), (128,10), (128,6), (256,6))
@@ -25,16 +25,17 @@ def close(x, y):
     return bool(np.allclose(x, y, atol=1e-11, rtol=1e-11))
 
 
-def validate(root, seed, width, flat):
+def validate(root, seed, width, flat, origin=None):
+    origin = origin or lineage("itransformer")
     folder = root/f"s{seed}-d{width}-{'constant' if flat == 10 else 'late'}"
     cfg = dict(read(BASE), seed=seed, d_model=width, d_ff=width*2,
                lr_schedule="constant" if flat == 10 else "halve_after_six")
     study = read(folder/"study.json")
-    model = sha(PARENT/"r1.py")
+    model = origin.model
     gate = study["gate"]
-    expected = read(PARENT/"inputs.json")["files"]
+    expected = origin.inputs["files"]
     need(study["profile"] == "itransformer" and study["config"] == cfg and study["base_config"] == sha(BASE)
-         and study["permit"] == sha(PARENT/"permit.json") and study["flat"] == flat and study["decay"] == .99
+         and study["permit"] == origin.permit and study["flat"] == flat and study["decay"] == .99
          and study["data"] == expected["series"]["sha256"] and model == study["model"] == gate["model"]
          and study["trainer"] == sha(CODE/"traffic_run.py") and study["average_code"] == sha(CODE/"common.py")
          and study["checks"] == sha(CODE/"width_gate.py") and gate["width"] == width
@@ -64,10 +65,11 @@ def validate(root, seed, width, flat):
     return chosen, history
 
 
-def choice(root):
+def choice(root, origin=None):
+    origin = origin or lineage("itransformer")
     candidates, paths = [], {}
     for width, flat in DEV:
-        records, history = validate(root, 2026, width, flat)
+        records, history = validate(root, 2026, width, flat, origin)
         candidates.extend(records.values())
         paths[width,flat] = [[e[k]["mse"] for k in ("raw","ema")] for e in history[:6]]
     for w in (32,128):
@@ -105,21 +107,22 @@ def compare(x, y, old):
     return report
 
 
-def run_seed(root, seed, selected):
+def run_seed(root, seed, selected, origin=None):
+    origin = origin or lineage("itransformer")
     out = root/f"test-{seed}"
     plan, doc = read(out/"plan.json"), read(out/"verified.json")
-    expected = read(PARENT/"inputs.json")["files"]
+    expected = origin.inputs["files"]
     need(plan["seed"] == doc["seed"] == seed and plan["selection_sha256"] == sha(root/"selection.json")
          and doc["plan"] == sha(out/"plan.json") and doc["audit"]["truth_elementwise_exact"] is True
          and plan["test_used_for_selection"] is False and doc["test_used_for_selection"] is False
-         and plan["model"] == sha(PARENT/"r1.py") and plan["data_sha256"] == expected["series"]["sha256"]
+         and plan["model"] == origin.model and plan["data_sha256"] == expected["series"]["sha256"]
          and plan["card_sha256"] == expected["execution_card"]["sha256"]
          and plan["code"] == sha(CODE/"traffic_eval.py") and plan["shape"] == [3413,96,862]
          and doc["status"] == "verified" and doc["metric"] == "mse_train_standardized", "Bad test plan")
     plans = dict(baseline=(32, 10, "raw"), selected=(selected["width"], selected["flat"], selected["mode"]))
     errors = {}
     for k, (width, flat, mode) in plans.items():
-        candidate = validate(root, seed, width, flat)[0][mode]
+        candidate = validate(root, seed, width, flat, origin)[0][mode]
         arm = doc["scores"][k]
         use = k if k == "baseline" or plan["comparison"] else "baseline"
         need(candidate == plan["arms"][k] and candidate["checkpoint"] == arm["checkpoint"]
@@ -130,7 +133,7 @@ def run_seed(root, seed, selected):
              "Test receipt conflict")
         errors[k] = check_curve(out, use, arm)
     if seed == 2026:
-        p0 = read(PARENT/"result.json")
+        p0 = origin.scoring
         need(doc["p0"]["mse"] == p0["value"] and doc["p0"]["same_predictions"] ==
              (doc["scores"]["baseline"]["predictions_sha256"] == p0["files"]["predictions.npy"])
              and close(doc["p0"]["delta"], errors["baseline"].mean()-p0["value"]), "P0 mismatch")
@@ -170,9 +173,10 @@ def quadratic(gram, b):
     return gram[-1,-1] - 2*b@gram[:6,-1] + b@gram[:6,:6]@b
 
 
-def audit(root, write=False):
-    best = choice(root)
-    runs = [run_seed(root,s,best) for s in SEEDS]
+def audit(root, write=False, origin=None):
+    origin = origin or lineage("itransformer")
+    best = choice(root, origin)
+    runs = [run_seed(root,s,best,origin) for s in SEEDS]
     need(len({x[1]["truth"] for x in runs}) == 1, "Unmatched labels")
     report = {str(s): run[-1] for s,run in zip(SEEDS,runs)}
     mean = {k: np.mean([row[2][k] for row in runs], axis=0) for k in STYLES}
@@ -213,11 +217,13 @@ def audit(root, write=False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=HERE)
+    ap.add_argument("--base", type=Path, help="An optional completed Paperflow task, verified before use")
     ap.add_argument("--selection-only", action="store_true")
     ap.add_argument("--write", action="store_true")
     args = ap.parse_args()
+    parent = lineage("itransformer", args.base)
     if args.selection_only:
-        print(choice(args.root))
+        print(choice(args.root, parent))
     else:
-        for tag,row in audit(args.root, args.write)["comparisons"].items():
+        for tag,row in audit(args.root, args.write, parent)["comparisons"].items():
             print(tag, row["mean_gain"], row["intervals"]["168"], row["origins"])

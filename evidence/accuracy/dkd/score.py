@@ -12,21 +12,22 @@ import numpy as np
 from paperflow.catalog import ROOT, read, sha
 from .. import pairs
 from ..pairs import need
+from ..provenance import lineage
 
 HERE = Path(__file__).parent
-PARENT = ROOT/"evidence/p0_live/dkd"
 CODE = ROOT/"paperflow/quality"
 PAIRINGS = ("AB", "BC", "AC")
 ARMS = ("A", "B", "C")
 
 
-def check_training(root, epoch):
+def check_training(root, epoch, origin=None):
+    origin = origin or lineage("dkd")
     s = read(root/"study.json")
-    original = read(PARENT/"training/inputs.json")
-    frozen = read(PARENT/"training/frozen.json")
-    need(s["profile"] == "dkd" and s["base_permit"] == original["permit"] == sha(PARENT/"permit.json")
-         and s["model"] == sha(PARENT/"r1.py") == original["candidate"]
-         and s["result"] == sha(PARENT/"result.json") and s["first_epoch"] == frozen["final_student"]
+    original = read(origin.training/"inputs.json")
+    frozen = read(origin.training/"frozen.json")
+    need(s["profile"] == "dkd" and s["base_permit"] == original["permit"] == origin.permit
+         and s["model"] == origin.model == original["candidate"]
+         and s["result"] == origin.result and s["first_epoch"] == frozen["final_student"]
          and s["teacher"] == original["teacher"] and s["data"] == original["train"]
          and s["config_sha256"] == original["config"] == sha(ROOT/"examples/reproducebench/dkd/step.json")
          and s["seed"] == original["seed"] and s["observations"] == [5, 20] and s["decay"] == .995
@@ -62,11 +63,11 @@ def check_training(root, epoch):
     return checkpoint
 
 
-def check_plans(folder, ckpt):
+def check_plans(folder, ckpt, origin):
     raw, flip = folder/"test", folder/"flip"
     plans = read(raw/"plan.json")
     other = read(flip/"plan.json")
-    test_pin = read(PARENT/"training/inputs.json")["test"]
+    test_pin = read(origin.training/"inputs.json")["test"]
     indices = np.random.default_rng(30091).choice(50000, 8192, replace=False).astype("<i8")
     need(plans["epoch"] == ckpt["epoch"] == other["epoch"] and plans["freeze"] == sha(folder/"freeze.json")
          and plans["study"] == ckpt["study"] and plans["model"] == ckpt["model"]
@@ -111,10 +112,11 @@ def predictions(folder, truth):
     return doc, outputs
 
 
-def audit(root, epoch, official=False, write=False):
+def audit(root, epoch, official=False, write=False, origin=None):
     folder = root/f"at-{epoch:02d}"
-    ckpt = check_training(root, epoch)
-    data_id = check_plans(folder, ckpt)
+    origin = origin or lineage("dkd")
+    ckpt = check_training(root, epoch, origin)
+    data_id = check_plans(folder, ckpt, origin)
     truth = None
     if official:
         from verify_dkd_cpu import load_test
@@ -163,14 +165,16 @@ def audit(root, epoch, official=False, write=False):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--root", type=Path, default=HERE)
+    ap.add_argument("--base", type=Path, help="An optional completed and locally verified DKD task")
     ap.add_argument("--epoch", type=int, choices=[5, 20], action="append")
     ap.add_argument("--official", action="store_true", help="Use the hash-checked local test file")
     ap.add_argument("--write", action="store_true", help="Create missing paired reports, requires --official")
     args = ap.parse_args()
     if args.write and not args.official:
         ap.error("Writing requires --official")
+    parent = lineage("dkd", args.base)
     for n in args.epoch or [5, 20]:
-        record = audit(args.root, n, args.official, args.write)
+        record = audit(args.root, n, args.official, args.write, parent)
         print(n, "labels" if args.official else "counts")
         for tag, row in record["comparisons"].items():
             print(tag, row["pairs"]["delta_pp"], row["interval_pp"], row["classes"])
