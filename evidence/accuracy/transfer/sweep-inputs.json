@@ -1,0 +1,1796 @@
+{
+  "protocol": "3d3fef98fba712eb23eba62a5d13dac87470a61ed0b66e5beeffb079833b0704",
+  "study": "523a09e51bce7a429f49920d6dad5777a19e3939353856b0b2ba1a46688c8573",
+  "score": "a8639a65dc4fa00c8886d98da167e3b4b2a8240ea319a5a529d542426b9d1237",
+  "operator": "f03cf4126b7ea37e763cc551723a1af42cf72976fec59ff63acb018a5d3962bd",
+  "previous": "d2f4665424d1d30f81ebe299eebe19f54e175f2c70f491ae5d235e5f7e006df6",
+  "evidence": "e671a49ec3411c56909d266428e93d314ac0e0577798b04f810d21d7441c2c43",
+  "torch": "2.5.1+cpu",
+  "samples": [
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "action": "identity",
+      "indices": [
+        1
+      ],
+      "coordinate": 28,
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "mode": "control",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "action": "scale_both",
+      "indices": [
+        1
+      ],
+      "coordinate": 28,
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "mode": "control",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "action": "down5",
+      "indices": [
+        1
+      ],
+      "coordinate": 28,
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "action": "down1",
+      "indices": [
+        1
+      ],
+      "coordinate": 28,
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "action": "up1",
+      "indices": [
+        1
+      ],
+      "coordinate": 28,
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "action": "down04",
+      "indices": [
+        1
+      ],
+      "coordinate": 28,
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "action": "one",
+      "indices": [
+        1
+      ],
+      "coordinate": 28,
+      "n": 28,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "action": "pair",
+      "indices": [
+        1,
+        3
+      ],
+      "coordinate": 28,
+      "n": 28,
+      "sizes": [
+        32,
+        96
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "action": "identity",
+      "indices": [
+        14
+      ],
+      "coordinate": 742,
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "mode": "control",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "action": "scale_both",
+      "indices": [
+        14
+      ],
+      "coordinate": 742,
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "mode": "control",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "action": "down5",
+      "indices": [
+        14
+      ],
+      "coordinate": 742,
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "action": "down1",
+      "indices": [
+        14
+      ],
+      "coordinate": 742,
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "action": "up1",
+      "indices": [
+        14
+      ],
+      "coordinate": 742,
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "action": "down04",
+      "indices": [
+        14
+      ],
+      "coordinate": 742,
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "action": "one",
+      "indices": [
+        14
+      ],
+      "coordinate": 742,
+      "n": 28,
+      "sizes": [
+        3072
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "action": "pair",
+      "indices": [
+        14,
+        2
+      ],
+      "coordinate": 742,
+      "n": 28,
+      "sizes": [
+        3072,
+        3072
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "action": "identity",
+      "indices": [
+        20
+      ],
+      "coordinate": 1035,
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "mode": "control",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "action": "scale_both",
+      "indices": [
+        20
+      ],
+      "coordinate": 1035,
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "mode": "control",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "action": "down5",
+      "indices": [
+        20
+      ],
+      "coordinate": 1035,
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "action": "down1",
+      "indices": [
+        20
+      ],
+      "coordinate": 1035,
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "action": "up1",
+      "indices": [
+        20
+      ],
+      "coordinate": 1035,
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "action": "down04",
+      "indices": [
+        20
+      ],
+      "coordinate": 1035,
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "action": "one",
+      "indices": [
+        20
+      ],
+      "coordinate": 1035,
+      "n": 28,
+      "sizes": [
+        2048
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "action": "pair",
+      "indices": [
+        20,
+        13
+      ],
+      "coordinate": 1035,
+      "n": 28,
+      "sizes": [
+        2048,
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "action": "identity",
+      "indices": [
+        0
+      ],
+      "coordinate": 26,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "control",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "action": "scale_both",
+      "indices": [
+        0
+      ],
+      "coordinate": 26,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "control",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "action": "down5",
+      "indices": [
+        0
+      ],
+      "coordinate": 26,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "action": "down1",
+      "indices": [
+        0
+      ],
+      "coordinate": 26,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "action": "up1",
+      "indices": [
+        0
+      ],
+      "coordinate": 26,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "action": "down04",
+      "indices": [
+        0
+      ],
+      "coordinate": 26,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "action": "one",
+      "indices": [
+        0
+      ],
+      "coordinate": 26,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "action": "identity",
+      "indices": [
+        0
+      ],
+      "coordinate": 42,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "control",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "action": "scale_both",
+      "indices": [
+        0
+      ],
+      "coordinate": 42,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "control",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "action": "down5",
+      "indices": [
+        0
+      ],
+      "coordinate": 42,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "action": "down1",
+      "indices": [
+        0
+      ],
+      "coordinate": 42,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "action": "up1",
+      "indices": [
+        0
+      ],
+      "coordinate": 42,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "action": "down04",
+      "indices": [
+        0
+      ],
+      "coordinate": 42,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "action": "one",
+      "indices": [
+        0
+      ],
+      "coordinate": 42,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "action": "identity",
+      "indices": [
+        0
+      ],
+      "coordinate": 3,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "control",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "action": "scale_both",
+      "indices": [
+        0
+      ],
+      "coordinate": 3,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "control",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "action": "down5",
+      "indices": [
+        0
+      ],
+      "coordinate": 3,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "action": "down1",
+      "indices": [
+        0
+      ],
+      "coordinate": 3,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "action": "up1",
+      "indices": [
+        0
+      ],
+      "coordinate": 3,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "action": "down04",
+      "indices": [
+        0
+      ],
+      "coordinate": 3,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "action": "one",
+      "indices": [
+        0
+      ],
+      "coordinate": 3,
+      "n": 1,
+      "sizes": [
+        66
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "action": "identity",
+      "indices": [
+        33
+      ],
+      "coordinate": 9,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "control",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "action": "scale_both",
+      "indices": [
+        33
+      ],
+      "coordinate": 9,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "control",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "action": "down5",
+      "indices": [
+        33
+      ],
+      "coordinate": 9,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "action": "down1",
+      "indices": [
+        33
+      ],
+      "coordinate": 9,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "action": "up1",
+      "indices": [
+        33
+      ],
+      "coordinate": 9,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "action": "down04",
+      "indices": [
+        33
+      ],
+      "coordinate": 9,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "action": "one",
+      "indices": [
+        33
+      ],
+      "coordinate": 9,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "action": "pair",
+      "indices": [
+        33,
+        136
+      ],
+      "coordinate": 9,
+      "n": 142,
+      "sizes": [
+        32,
+        1152
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "action": "identity",
+      "indices": [
+        57
+      ],
+      "coordinate": 29,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "control",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "action": "scale_both",
+      "indices": [
+        57
+      ],
+      "coordinate": 29,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "control",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "action": "down5",
+      "indices": [
+        57
+      ],
+      "coordinate": 29,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "action": "down1",
+      "indices": [
+        57
+      ],
+      "coordinate": 29,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "action": "up1",
+      "indices": [
+        57
+      ],
+      "coordinate": 29,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "action": "down04",
+      "indices": [
+        57
+      ],
+      "coordinate": 29,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "action": "one",
+      "indices": [
+        57
+      ],
+      "coordinate": 29,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "action": "pair",
+      "indices": [
+        57,
+        96
+      ],
+      "coordinate": 29,
+      "n": 142,
+      "sizes": [
+        32,
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "action": "identity",
+      "indices": [
+        37
+      ],
+      "coordinate": 30,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "control",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "action": "scale_both",
+      "indices": [
+        37
+      ],
+      "coordinate": 30,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "control",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "action": "down5",
+      "indices": [
+        37
+      ],
+      "coordinate": 30,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "action": "down1",
+      "indices": [
+        37
+      ],
+      "coordinate": 30,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "action": "up1",
+      "indices": [
+        37
+      ],
+      "coordinate": 30,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "action": "down04",
+      "indices": [
+        37
+      ],
+      "coordinate": 30,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "action": "one",
+      "indices": [
+        37
+      ],
+      "coordinate": 30,
+      "n": 142,
+      "sizes": [
+        32
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "action": "pair",
+      "indices": [
+        37,
+        48
+      ],
+      "coordinate": 30,
+      "n": 142,
+      "sizes": [
+        32,
+        15488
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "action": "identity",
+      "indices": [
+        0
+      ],
+      "coordinate": 11,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "control",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "action": "scale_both",
+      "indices": [
+        0
+      ],
+      "coordinate": 11,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "control",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "action": "down5",
+      "indices": [
+        0
+      ],
+      "coordinate": 11,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "action": "down1",
+      "indices": [
+        0
+      ],
+      "coordinate": 11,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "action": "up1",
+      "indices": [
+        0
+      ],
+      "coordinate": 11,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "action": "down04",
+      "indices": [
+        0
+      ],
+      "coordinate": 11,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "action": "one",
+      "indices": [
+        0
+      ],
+      "coordinate": 11,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "action": "pair",
+      "indices": [
+        0,
+        1
+      ],
+      "coordinate": 11,
+      "n": 2,
+      "sizes": [
+        54,
+        4
+      ],
+      "mode": "fault",
+      "seeds": [
+        43154833,
+        58569183
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "action": "identity",
+      "indices": [
+        0
+      ],
+      "coordinate": 38,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "control",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "action": "scale_both",
+      "indices": [
+        0
+      ],
+      "coordinate": 38,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "control",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "action": "down5",
+      "indices": [
+        0
+      ],
+      "coordinate": 38,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "action": "down1",
+      "indices": [
+        0
+      ],
+      "coordinate": 38,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "action": "up1",
+      "indices": [
+        0
+      ],
+      "coordinate": 38,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "action": "down04",
+      "indices": [
+        0
+      ],
+      "coordinate": 38,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "action": "one",
+      "indices": [
+        0
+      ],
+      "coordinate": 38,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "action": "pair",
+      "indices": [
+        0,
+        1
+      ],
+      "coordinate": 38,
+      "n": 2,
+      "sizes": [
+        54,
+        4
+      ],
+      "mode": "fault",
+      "seeds": [
+        43239584,
+        58653934
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "action": "identity",
+      "indices": [
+        0
+      ],
+      "coordinate": 20,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "control",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "action": "scale_both",
+      "indices": [
+        0
+      ],
+      "coordinate": 20,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "control",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "action": "down5",
+      "indices": [
+        0
+      ],
+      "coordinate": 20,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "action": "down1",
+      "indices": [
+        0
+      ],
+      "coordinate": 20,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "action": "up1",
+      "indices": [
+        0
+      ],
+      "coordinate": 20,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "action": "down04",
+      "indices": [
+        0
+      ],
+      "coordinate": 20,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "action": "one",
+      "indices": [
+        0
+      ],
+      "coordinate": 20,
+      "n": 2,
+      "sizes": [
+        54
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "action": "pair",
+      "indices": [
+        0,
+        1
+      ],
+      "coordinate": 20,
+      "n": 2,
+      "sizes": [
+        54,
+        4
+      ],
+      "mode": "fault",
+      "seeds": [
+        43324335,
+        58738685
+      ]
+    }
+  ]
+}
