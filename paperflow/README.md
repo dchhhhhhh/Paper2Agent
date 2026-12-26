@@ -23,6 +23,8 @@
 
 若整体验证出现待核，可用 `python -m paperflow diagnose traffic-study --supplement` 进行相同复查，并对有定位线索的情况追加[弱信号局部测量](../evidence/accuracy/transfer/LOCAL_RESULTS.md)。只有两个输入、候选位置和其他张量都提供一致证据才报告新位置。该命令只读，输出保留原判断，不会批准训练。
 
+加深检查可以执行 `python -m paperflow diagnose traffic-study --sweep`。该选项包括前述复查和[同等测量次数下的梯度引导](../evidence/accuracy/transfer/ALIGNMENT_RESULTS.md)。对尚未定位的版本，即使整组测量通过，也会[分别检查各张量](../evidence/accuracy/transfer/SWEEP.md)。这会增加前向计算。已确认位置时跳过扫描。最多报告 4 个同时确认的张量，超过时保留线索供人工核对。查看[八个历史版本的复核记录](../evidence/accuracy/diagnosis-v4/README.md)。
+
 ## 核对材料与规格
 
 请在仓库根目录执行。先按[项目说明](../README.md)准备对应材料。Python 3.12 和 [requirements.txt](../requirements.txt) 是 CPU 环境基础。按选定论文核对 PDF、任务卡、接口、加载器或教师权重、数据集、配置和独立验证程序。已有项目材料以 [releases.json](releases.json) 为准。论文可用 `--paper 路径` 指定同版本的文件。
