@@ -1,0 +1,8 @@
+{
+  "epoch": 1,
+  "samples": 50000,
+  "updates": 782,
+  "total_updates": 782,
+  "seconds": 1482.891,
+  "lr": 0.05
+}

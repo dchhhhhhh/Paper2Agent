@@ -20,7 +20,7 @@ python -B -X utf8 -m evidence.course_bridge.trial
 
 两个任务共用 `train-cpu` 和 `status`。先按[材料准备、断点恢复和核验指南](evidence/cpu_training/README.md)放好文件，再任选一组运行。每次新任务使用空目录。首次尝试可在训练命令末尾加 `--pause-after 4`，恢复时将这个选项换成 `--resume`。
 
-**DKD / CIFAR-100** 先跑一轮全部训练图片并测试。多轮训练另用 `cpu_240.json` 和全新目录。
+**DKD / CIFAR-100** 本机已完成 1 轮全部 50,000 张图片训练，测试答对 1,686 / 10,000，Top-1 为 **16.86%**。[从权重重放](evidence/cpu_training/dkd/audit.json)与原始输出逐项一致。240 轮长程实验需另用 `cpu_240.json` 和全新目录。
 
 ```powershell
 python prepare_dkd_cpu.py
@@ -29,7 +29,7 @@ python run_experiment.py status --run ../dkd-one
 python verify_dkd_cpu.py --run ../dkd-one --replay
 ```
 
-**Traffic-96** 用 4 层、8 头、宽度 512 和全部 862 个变量，先分段跑 2 步。本机[小批量计时](evidence/traffic_cpu_probe/README.md)推算 10 轮训练和验证约 25.5 小时，机器负载会影响估算。实际耗时以本机进度为准。
+**Traffic-96** 用 4 层、8 头、宽度 512 和全部 862 个变量，先分段跑 2 步。本机已在[第 32 步保存断点](evidence/cpu_training/traffic/receipt.json)，尚无全规模测试 MSE。短时计时推算 10 轮训练和验证约 25.5 小时，与 DKD 并行时仅训练就预计约 31.8 小时。详见[计时与恢复记录](evidence/cpu_training/README.md)。
 
 ```powershell
 python -u run_experiment.py train-cpu --card examples/itransformer_traffic/task.json --config examples/itransformer_traffic/cpu_full.json --run ../traffic-full --pause-after 2

@@ -1,0 +1,69 @@
+{
+  "updates": 782,
+  "seconds": 1482.8909999999996,
+  "hits": 0,
+  "loss_sum": 0.0,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_samples": 50000,
+      "batches": 782,
+      "train_loss": 4.84607502822876,
+      "train_top1_percent": 12.126,
+      "lr": 0.05,
+      "warmup": 0.05,
+      "order_sha256": "ccade6a2c990a03a0fce162047ee23bf4b75d0227fb8957e560def28c133c5ed"
+    }
+  ],
+  "initial_student": {
+    "parameters": "3cd40b8bf71cc1eb0904097617d3f8de4db2a45f19fba439414676fa336fd68a",
+    "buffers": "df7d2bebf4ccfa39c815527a2ffb73be18e2d93886a6a01334ae6fc10935c374",
+    "parameter_count": 1233540
+  },
+  "teacher": {
+    "parameters": "c0b36718817eabb9115730742092a4b8a6f96bcddd71eb58dd600470c037ce43",
+    "buffers": "4a206fa419d84fda863a5a4203da78aa860e0caa881c79ebb7f2ebc535a4a890",
+    "parameter_count": 7433860
+  },
+  "first_step": {
+    "oracle": {
+      "passed": true,
+      "tckd": {
+        "passed": true,
+        "reference": 9.836143856049398,
+        "actual": 9.836143493652344,
+        "value_abs_error": 3.6239705458740445e-07,
+        "gradient_max_abs_error": 1.1077936044943774e-08,
+        "value_passed": true,
+        "gradient_passed": true
+      },
+      "nckd": {
+        "passed": true,
+        "reference": 1.9601798132703687,
+        "actual": 1.9601798057556152,
+        "value_abs_error": 7.514753486148606e-09,
+        "gradient_max_abs_error": 9.96416375190906e-10,
+        "value_passed": true,
+        "gradient_passed": true
+      },
+      "tolerances": {
+        "value_atol": 9.6e-06,
+        "gradient_atol": 1.5e-07,
+        "rtol": 3e-05
+      }
+    },
+    "sgd": {
+      "changed_tensors": 32,
+      "parameter_tensors": 32,
+      "update_l2": 0.10568789179408358,
+      "max_sgd_error": 5.94841316203798e-08
+    }
+  },
+  "final_student": {
+    "parameters": "2ab1fcb7ebbf72f134e730dabe791ab78d895cefeb263422ca0197dfc6f9eab4",
+    "buffers": "6fbfafe626d290929f9a00eebad2a23568b12651000b739669f80532a6439a17",
+    "parameter_count": 1233540
+  },
+  "teacher_unchanged": true,
+  "student_sha256": "94a5e154f26d56cdbdd3d9f70909b366e46ee7ce939e361f1cb08bf79daacf69"
+}

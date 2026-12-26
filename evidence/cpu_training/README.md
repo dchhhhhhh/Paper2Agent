@@ -9,6 +9,26 @@
 
 ## DKD 训练
 
+### 本机单轮结果
+
+**测试 Top-1 为 16.86%，共答对 1,686 / 10,000 张图片。** 本轮在第 4 步主动暂停，随后从该断点恢复。完成 782 次更新，覆盖全部 50,000 张训练图片。冻结学生后对 157 个测试批次计分。单轮试验的蒸馏预热权重仅为 0.05，不据此判断 240 轮复现的性能。
+
+| 检查 | 可复核的结果 |
+| --- | --- |
+| 训练是否生效 | [冻结记录](dkd/frozen.json)显示首步两个蒸馏分量的值与梯度均通过独立检查，32/32 个学生参数张量更新。教师参数和缓冲区指纹保持不变。 |
+| 是否按原计划恢复 | [输入与环境](dkd/inputs.json)、[逐次事件](dkd/workflow.jsonl)和[进度](dkd/progress.json)记录了第 4 步暂停、恢复和第 782 步冻结。 |
+| 是否能复算 | [原始计分](dkd/verification.json)与[独立核验](dkd/audit.json)均为 1,686 张正确。重新加载本地学生权重，全部 10,000 × 100 个类别分值的最大绝对差为 0。 |
+
+累计训练 1,482.891 秒，约 24 分 43 秒，不含最终测试。其间有其他 CPU 任务并行。按此速度线性外推，240 轮约需 98.9 小时，实际耗时会随机器负载变化。单轮与长程任务使用独立目录。
+
+只复算归档分数时，准备下方官方测试文件即可。下列命令从已上传的 [10,000 个预测类别](dkd/classes.npy)重数正确数，文件只含预测类别。仓库未包含图像、真实标签、完整分值或本次学生权重。
+
+```powershell
+python verify_dkd_cpu.py --run evidence/cpu_training/dkd
+```
+
+### 准备数据并从头运行
+
 执行 `python check_task.py examples/reproducebench/dkd/task.json --plan` 可查看材料缺口和 `reviewed_cpu`。通用论文分析只产出计划，故 `plan.training_supported` 仍为 false。仅与已审核记录逐字节匹配的 DKD 卡会另列可用 CPU 配置。预检材料通过后才能实际训练。
 
 下载 [DKD 论文](https://arxiv.org/pdf/2203.08679)、[CIFAR-100 Python 版](https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz)和[教师权重](https://shape2prog.csail.mit.edu/repo/resnet32x4_vanilla/ckpt_epoch_240.pth)。也可从 [mdistiller 的 cifar_teachers.tar](https://github.com/megvii-research/mdistiller/releases/download/checkpoints/cifar_teachers.tar) 取 `cifar_teachers/resnet32x4_vanilla/ckpt_epoch_240.pth`。示例假设三个文件已按下列名称放在上级目录。已有材料只需执行第二条命令。

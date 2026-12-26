@@ -1,0 +1,13 @@
+{
+  "mode": "local_logits",
+  "epochs": 1,
+  "updates": 782,
+  "correct": 1686,
+  "count": 10000,
+  "top1_percent": 16.86,
+  "replayed_student": {
+    "rows": 10000,
+    "max_abs_difference": 0.0
+  },
+  "classes_sha256": "7320d715452c47f6272da37061c791ea1acac0221cfc711911706e6d3943adb3"
+}
