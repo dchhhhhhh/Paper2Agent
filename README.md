@@ -15,6 +15,8 @@ python -m paperflow.web
 
 [任务操作与命令行说明](paperflow/README.md) · [生成与修复](paperflow/generation.py) · [训练准入与证据](paperflow/validation.py) · [CPU 训练与审计](paperflow/training.py)
 
+两项[真实运行与完整验收证据](evidence/p0_live/README.md)记录了正常实现、受控错误、修复前后检查及最终 CPU 结果。无需模型服务或原始数据即可运行 `python -B -X utf8 -m evidence.p0_live.check`，从提交的计算图重建实现，并检查准入判断及计分算术。原始预测复算和独立训练需要完整材料。
+
 [课程要求与分工](evidence/course_bridge/COURSE.md) · [训练前诊断演示](evidence/course_bridge/README.md) · [三轮研究汇总](evidence/RESULTS.md) · [验证器离线重放](evidence/matched_controls/REPLAY.md)
 
 ## 环境与快速检查

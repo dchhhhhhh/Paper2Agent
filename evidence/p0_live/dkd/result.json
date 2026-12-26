@@ -1,0 +1,34 @@
+{
+  "metric": "Top-1",
+  "unit": "%",
+  "value": 17.84,
+  "reported": 17.84,
+  "test_count": 10000,
+  "epochs": 1,
+  "audit": {
+    "status": "verified",
+    "correct": 1784,
+    "count": 10000,
+    "top1_percent": 17.84,
+    "replayed_rows": 10000,
+    "logits_max_abs": 0.0,
+    "updates": 782,
+    "teacher_unchanged": true,
+    "student_changed": true,
+    "train_samples": 50000
+  },
+  "folder": "cpu",
+  "files": {
+    "frozen.json": "5aa86635ce13fba35dc8a050336c4551863004cfef5475baffee68f6048358de",
+    "student.pt": "eb4db1373b1fac7296ac959d6fa21f654db394cba93d8672829f19726dd0e82e",
+    "logits.npy": "215561c6f2b18660f014324071ae3af1a954a910ba7732e32612300d62a55c29",
+    "inputs.json": "f0d993602303343cba2e92706e8a70dd249a1a4c6564f9e9f79a582ae88e3198",
+    "progress.json": "670bcb7c83dd79099241b316ce5e03167c68f87c271dee413135aed7ed89c266",
+    "workflow.jsonl": "4fd087ed54778cffe901054cbe2c8ac317d869bb034307d90c4b612b15565c2a",
+    "verification.json": "09b9b55c0b36e583c05307ba263cd21b82aa125adfdfb8cb8d8cf4f86397201a"
+  },
+  "status": "verified",
+  "model_sha256": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+  "scope": "ResNet32×4 → ResNet8×4，1 轮 CPU",
+  "permit_sha256": "656457445820c8f88dd97b15383fc8efebfecd02f3ebf6346046795e114a24d4"
+}

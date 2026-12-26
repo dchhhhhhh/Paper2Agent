@@ -1,5 +1,10 @@
 # These files are inputs to the recorded SHA-256 checks. Preserve their exact bytes.
 /paperflow/** text eol=lf
+/evidence/p0_live/** -text whitespace=cr-at-eol
+# Context lines in a unified diff include a single space for an empty source line.
+/evidence/p0_live/*/*.diff -text whitespace=-blank-at-eol,cr-at-eol
+/evidence/p0_live/*.py text eol=lf
+/evidence/p0_live/README.md text eol=lf
 /dkd_cpu.py -text
 /traffic_cpu.py -text
 /traffic_cpu_probe.py -text

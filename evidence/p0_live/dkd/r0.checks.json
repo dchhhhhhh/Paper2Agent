@@ -1,0 +1,734 @@
+{
+  "decision": "repair",
+  "reason": "独立探针与另一组实测对同一机制给出失败证据",
+  "independent_status": "failed",
+  "control_status": "failed",
+  "confirmed": [
+    "other"
+  ],
+  "missing": [
+    "N_target_zero",
+    "edge_N_target_zero"
+  ],
+  "mechanisms": [
+    {
+      "id": "target",
+      "status": "passed",
+      "checks": [
+        "TCKD",
+        "grad_TCKD",
+        "T_mass",
+        "edge_TCKD",
+        "edge_grad_TCKD"
+      ],
+      "corroborated": false,
+      "independent_failures": [],
+      "control_failures": []
+    },
+    {
+      "id": "other",
+      "status": "failed",
+      "checks": [
+        "NCKD",
+        "grad_NCKD",
+        "N_target_zero",
+        "student_exclude",
+        "edge_NCKD",
+        "edge_grad_NCKD",
+        "edge_N_target_zero",
+        "edge_exclusion"
+      ],
+      "corroborated": true,
+      "independent_failures": [
+        "grad_NCKD"
+      ],
+      "control_failures": [
+        "nckd"
+      ]
+    },
+    {
+      "id": "separate",
+      "status": "failed",
+      "checks": [
+        "teacher_decouple",
+        "KD_chain",
+        "grad_KD_chain"
+      ],
+      "corroborated": false,
+      "independent_failures": [],
+      "control_failures": []
+    },
+    {
+      "id": "temperature",
+      "status": "inconclusive",
+      "checks": [
+        "temperature",
+        "row_shift"
+      ],
+      "corroborated": false,
+      "independent_failures": [],
+      "control_failures": []
+    },
+    {
+      "id": "direction",
+      "status": "failed",
+      "checks": [
+        "interface",
+        "TCKD",
+        "NCKD",
+        "grad_TCKD",
+        "grad_NCKD",
+        "row_mean",
+        "batch_repeat",
+        "edge_KD_chain",
+        "edge_grad_KD_chain"
+      ],
+      "corroborated": false,
+      "independent_failures": [],
+      "control_failures": []
+    }
+  ],
+  "checks": [
+    {
+      "check": "interface",
+      "status": "passed",
+      "detail": "n=32，base 1x3 τ=1 T 为零维 torch.float64 张量"
+    },
+    {
+      "check": "TCKD",
+      "status": "passed",
+      "detail": "n=14，float32 3x100 τ=4 [0] 实测 4.0962949，参考 4.096296，误差 1.2e-06，限 0.00011"
+    },
+    {
+      "check": "grad_TCKD",
+      "status": "passed",
+      "detail": "n=14，float32 3x100 τ=4 [100] 实测 -0.32074809，参考 -0.32074813，误差 4.3e-08，限 1.4e-05"
+    },
+    {
+      "check": "NCKD",
+      "status": "passed",
+      "detail": "n=14，float32 3x100 τ=4 [0] 实测 5.6147828，参考 5.6147806，误差 2.2e-06，限 0.00014"
+    },
+    {
+      "check": "grad_NCKD",
+      "status": "failed",
+      "detail": "n=14，base 1x3 τ=1 无学生梯度连接，参考最大梯度 0.5"
+    },
+    {
+      "check": "KD_chain",
+      "status": "passed",
+      "detail": "n=9，redistribute 1x3 τ=1 [0] 实测 0.12429754，参考 0.12429754，误差 4.2e-16，限 3e-06"
+    },
+    {
+      "check": "grad_KD_chain",
+      "status": "failed",
+      "detail": "n=9，redistribute 1x3 τ=1 [1] 实测 0.083333333，参考 -0.041666667，误差 0.12，限 1.3e-06"
+    },
+    {
+      "check": "T_mass",
+      "status": "passed",
+      "detail": "n=2，T [0] 实测 0.058891518，参考 0.058891518，误差 0，限 4.2e-06"
+    },
+    {
+      "check": "teacher_decouple",
+      "status": "inconclusive",
+      "detail": "n=2，dN 缺少可比较的观测量"
+    },
+    {
+      "check": "student_exclude",
+      "status": "inconclusive",
+      "detail": "n=2，dN 缺少可比较的观测量"
+    },
+    {
+      "check": "temperature",
+      "status": "inconclusive",
+      "detail": "n=4，dN 缺少可比较的观测量"
+    },
+    {
+      "check": "row_mean",
+      "status": "inconclusive",
+      "detail": "n=4，dN 缺少可比较的观测量"
+    },
+    {
+      "check": "batch_repeat",
+      "status": "inconclusive",
+      "detail": "n=4，dN 缺少可比较的观测量"
+    },
+    {
+      "check": "row_shift",
+      "status": "inconclusive",
+      "detail": "n=4，dN 缺少可比较的观测量"
+    },
+    {
+      "check": "edge_TCKD",
+      "status": "passed",
+      "detail": "n=2，teacher 1x3 τ=1 [0] 实测 1.0986123，参考 1.0986123，误差 4.4e-16，限 2.2e-05"
+    },
+    {
+      "check": "edge_grad_TCKD",
+      "status": "passed",
+      "detail": "n=2，student 1x3 τ=1 [0] 实测 0.5，参考 0.5，误差 2.2e-16，限 1.1e-05"
+    },
+    {
+      "check": "edge_NCKD",
+      "status": "passed",
+      "detail": "n=2，student 1x3 τ=1 [0] 实测 0.54930614，参考 0.54930614，误差 2.2e-16，限 1.1e-05"
+    },
+    {
+      "check": "edge_grad_NCKD",
+      "status": "failed",
+      "detail": "n=2，student 1x3 τ=1 无学生梯度连接，参考最大梯度 0.5"
+    },
+    {
+      "check": "edge_KD_chain",
+      "status": "passed",
+      "detail": "n=2，student 1x3 τ=1 [0] 实测 498.88836，参考 498.88836，误差 1.1e-13，限 0.01"
+    },
+    {
+      "check": "edge_grad_KD_chain",
+      "status": "failed",
+      "detail": "n=2，student 1x3 τ=1 [2] 实测 -0.375，参考 -0.125，误差 0.25，限 3e-06"
+    },
+    {
+      "check": "edge_exclusion",
+      "status": "inconclusive",
+      "detail": "n=4，dN 缺少可比较的观测量"
+    }
+  ],
+  "control": {
+    "checks": [
+      {
+        "check": "tckd",
+        "status": "passed",
+        "detail": "实测 8.63343334197998，独立复算 8.63343276531478，最大梯度差 5.254657521602812e-09 "
+      },
+      {
+        "check": "nckd",
+        "status": "failed",
+        "detail": "实测 1.8908175230026245，独立复算 1.8908174157898423，最大梯度差 None Loss is detached"
+      }
+    ],
+    "status": "failed",
+    "report": {
+      "status": "failed",
+      "batch": {
+        "split": "train",
+        "shape": [
+          64,
+          3,
+          32,
+          32
+        ],
+        "indices": [
+          29316,
+          36643,
+          9564,
+          29844,
+          41138,
+          17500,
+          48550,
+          31371,
+          4304,
+          13658,
+          18948,
+          14899,
+          14297,
+          40677,
+          643,
+          28301,
+          48443,
+          2591,
+          4857,
+          5917,
+          47902,
+          15337,
+          27649,
+          24118,
+          43639,
+          23422,
+          13637,
+          23760,
+          4510,
+          10977,
+          11917,
+          10029,
+          8629,
+          28932,
+          9626,
+          4866,
+          42993,
+          48284,
+          10509,
+          31953,
+          40281,
+          10197,
+          15850,
+          26005,
+          2453,
+          27498,
+          37080,
+          46766,
+          27794,
+          25684,
+          4327,
+          42182,
+          33748,
+          10490,
+          8242,
+          45524,
+          29251,
+          36575,
+          5875,
+          39126,
+          30853,
+          15757,
+          48619,
+          2653
+        ],
+        "crop_yx": [
+          [
+            3,
+            4
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            6,
+            5
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            8,
+            6
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            4,
+            3
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            7,
+            6
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            3,
+            8
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            7,
+            2
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            5,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            7,
+            4
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            7,
+            5
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "flip": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          false,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false,
+          true,
+          true,
+          false,
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        "labels": [
+          12,
+          49,
+          54,
+          91,
+          12,
+          89,
+          68,
+          60,
+          4,
+          37,
+          10,
+          92,
+          58,
+          38,
+          1,
+          1,
+          98,
+          1,
+          56,
+          64,
+          57,
+          31,
+          20,
+          92,
+          28,
+          21,
+          84,
+          91,
+          70,
+          77,
+          83,
+          72,
+          72,
+          15,
+          63,
+          64,
+          30,
+          52,
+          16,
+          68,
+          41,
+          47,
+          95,
+          3,
+          57,
+          98,
+          2,
+          23,
+          72,
+          32,
+          9,
+          19,
+          0,
+          76,
+          98,
+          11,
+          92,
+          71,
+          77,
+          90,
+          4,
+          35,
+          69,
+          20
+        ],
+        "input_sha256": "a05dff10ea185a3d281aa0dfaa29882bd9950fa0a9234d23fa62bfad0ba0e30e"
+      },
+      "updates": 0,
+      "seed": 20261218,
+      "checkpoint": {
+        "epoch": 240,
+        "source_tensors": 172,
+        "legacy_bn_counters": 34,
+        "sha256": "22aa12e2b632b19ddde155ccf2388671842ddd304824b3095e0a7fff364beb4f",
+        "strict_load": true
+      },
+      "forward": {
+        "logits_shape": [
+          64,
+          100
+        ],
+        "teacher_train_hits": 64,
+        "student_initial_train_hits": 1
+      },
+      "phase": "loss_checks",
+      "oracle": {
+        "passed": false,
+        "tckd": {
+          "passed": true,
+          "reference": 8.63343276531478,
+          "actual": 8.63343334197998,
+          "value_abs_error": 5.766652009242534e-07,
+          "gradient_max_abs_error": 5.254657521602812e-09,
+          "value_passed": true,
+          "gradient_passed": true
+        },
+        "nckd": {
+          "passed": false,
+          "reference": 1.8908174157898423,
+          "actual": 1.8908175230026245,
+          "value_abs_error": 1.0721278220771069e-07,
+          "gradient_max_abs_error": null,
+          "value_passed": true,
+          "gradient_passed": false,
+          "error": "Loss is detached"
+        },
+        "tolerances": {
+          "value_atol": 9.6e-06,
+          "gradient_atol": 1.5e-07,
+          "rtol": 3e-05
+        }
+      },
+      "error": "Independent value or gradient check failed"
+    }
+  },
+  "seed": 2701,
+  "torch": "2.5.1+cpu",
+  "revision": 0,
+  "model_sha256": "679f385c735305277576dca5064181b402eb472e842985f037ca192bfbf2418d",
+  "spec_sha256": "3d691ae4661842399de7353dcf6549e41755f93545278d4bb1c486693d9b3eb4",
+  "verifier_sha256": "e6a9c3a2dfdb8eeb01fd3d6b5c8024e5a2cda4041afb5f7097e5900804372429"
+}

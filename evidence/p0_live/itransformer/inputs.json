@@ -1,0 +1,63 @@
+{
+  "issues": [],
+  "files": {
+    "task": {
+      "file": "examples/reproducebench/forecast/task.json",
+      "sha256": "1f2fe55373f380f6b9de977b94845dc8b39e4c0caae60aa1e2fd663cc634d032"
+    },
+    "paper": {
+      "file": "examples/itransformer_traffic/materials/paper.pdf",
+      "sha256": "83e889795af52c672090255493266e3ea93e7b2a32c528f58074f2f9f757ffc5"
+    },
+    "api": {
+      "file": "examples/reproducebench/forecast/verification_api.json",
+      "sha256": "8b9cc09f860dd77d305352498b59ba90f8b3223323e44f8af06dbb3ffd4533be"
+    },
+    "config": {
+      "file": "examples/itransformer_traffic/cpu_first_run.json",
+      "sha256": "ac04467e31fc27dfc43485bc0bf6604d63d426b4f06e25c86397e2224f1361f1"
+    },
+    "verifier": {
+      "file": "evidence/auto_verification/itransformer/mechanisms/verifier.py",
+      "sha256": "3398a82ca1b1abd64d7429d15517f94a575e5c7ec79da84f014193906f3fa788"
+    },
+    "mechanisms": {
+      "file": "evidence/auto_verification/itransformer/extract/mechanisms.json",
+      "sha256": "6e7b7b2bcaa93de21d6372453321a81276ce3809876c469a9b2b07a9c6e55cda"
+    },
+    "base": {
+      "file": "runs/quality_reviewed_01/model.py",
+      "sha256": "f5d2560ef3ab04d6bb2705cf3f1d4950fc7b89b32b025a357c87ffde55df673d"
+    },
+    "extract_freeze": {
+      "file": "evidence/auto_verification/itransformer/extract/freeze.json",
+      "sha256": "c13d5229cdf1f9ace7d24371669e6719b186d26eeb49e18b059aa97a8c6a8243"
+    },
+    "verifier_freeze": {
+      "file": "evidence/auto_verification/itransformer/mechanisms/freeze.json",
+      "sha256": "f57aad87dc7218994d2d72e04371bcdd49e6fd335075ad93597bc6e6fddfd2d0"
+    },
+    "series": {
+      "file": "examples/itransformer_traffic/materials/traffic.csv",
+      "sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16"
+    },
+    "dataloader": {
+      "file": "examples/itransformer_traffic/materials/itransformer_loader/data_provider/data_factory.py",
+      "sha256": "767842dd13738391e0b850dc4b6d869350946fe8f0382ccf04bf472889c8b6e5"
+    },
+    "execution_card": {
+      "file": "examples/itransformer_traffic/task.json",
+      "sha256": "6ecdc56f40c9ad0a37f3bc51d70e36f70cc359df99c7aa4d51dfae34bdfa35e9"
+    },
+    "loader_data": {
+      "file": "examples/itransformer_traffic/materials/itransformer_loader/data_provider/data_loader.py",
+      "sha256": "8e68d2d9ed29f74a7645a96cebe6aee20d53722f4ca993a8f1e6d4b5a997193c"
+    },
+    "loader_time": {
+      "file": "examples/itransformer_traffic/materials/itransformer_loader/utils/timefeatures.py",
+      "sha256": "319b3da2ef15ccae95162b1b4f4a9a0b0da63fa0062a7f6006a06dd567258d85"
+    }
+  },
+  "scope": "宽度 32，2 层 2 头，10 轮 CPU",
+  "paper_source": "card"
+}

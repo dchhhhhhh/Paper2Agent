@@ -1,0 +1,55 @@
+{
+  "metric": "MSE",
+  "unit": "standardized",
+  "value": 0.48807391010105955,
+  "reported": 0.48807391010105966,
+  "test_count": 282432576,
+  "epochs": 10,
+  "audit": {
+    "status": "verified",
+    "task_id": "reproducebench-itransformer-traffic-96",
+    "epochs_checked": 10,
+    "best_epoch": 10,
+    "best_validation_mse": 0.4369258275504859,
+    "train_windows_per_epoch": 12089,
+    "validation_windows_per_epoch": 1661,
+    "test_windows": 3413,
+    "checkpoint_sha256": "8f3e254ab82bc4121507b2f0d4d74adf9be336b86bd2c48b8134ee9c106eba57",
+    "test_shape": [
+      3413,
+      96,
+      862
+    ],
+    "test_sse": 137847971.70823467,
+    "test_elements": 282432576,
+    "test_mse": 0.48807391010105955,
+    "scale": "per-variable training StandardScaler",
+    "reported_mse": 0.48807391010105966,
+    "absolute_mse_difference": 1.1102230246251565e-16,
+    "raw_data_verification": {
+      "csv_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+      "card_sha256": "6ecdc56f40c9ad0a37f3bc51d70e36f70cc359df99c7aa4d51dfae34bdfa35e9",
+      "standardizer_fit_rows": 12280,
+      "test_rows_reconstructed": 3508,
+      "truth_elements_checked": 3023896,
+      "truth_elementwise_exact": true,
+      "truth_max_abs_difference": 0.0,
+      "truth_rtol": 2e-07,
+      "truth_atol": 2e-07
+    }
+  },
+  "folder": "attempt-001",
+  "files": {
+    "training.jsonl": "64998c80ae67cbef655f75486a245e37b89fd6d1e1883b071a3f006eaf8fae95",
+    "metrics.json": "7798ea2ff7260bdffda365208c978d400821a66cc01c3c82ca9325c2b0722f31",
+    "best.pt": "8f3e254ab82bc4121507b2f0d4d74adf9be336b86bd2c48b8134ee9c106eba57",
+    "predictions.npy": "5f45458b14bc19e213a3b063ec9104fe8a529ce89278026be7c2c7dec011c8fd",
+    "test_truth_series.npy": "6716b3ec6fb876a5d7ab8c651c4421a6c3416ec88f5ca2ef92458f871e2a5873",
+    "candidate.py": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+    "release.json": "1a818b8bea19394ae6eee11abe6557de53c45ce563f6407b0dd5c6b8ad5a0ee3"
+  },
+  "status": "verified",
+  "model_sha256": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+  "scope": "宽度 32，2 层 2 头，10 轮 CPU",
+  "permit_sha256": "1a818b8bea19394ae6eee11abe6557de53c45ce563f6407b0dd5c6b8ad5a0ee3"
+}

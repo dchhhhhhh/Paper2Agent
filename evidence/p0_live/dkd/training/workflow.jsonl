@@ -1,0 +1,29 @@
+{"time": "2026-12-26T03:57:53.512806+00:00", "stage": "cpu_start", "resume": false, "epochs": 1}
+{"time": "2026-12-26T03:58:00.123657+00:00", "stage": "train_progress", "epoch": 1, "samples": 64, "updates": 1, "total_updates": 782, "seconds": 1.922, "lr": 0.05}
+{"time": "2026-12-26T03:59:05.987959+00:00", "stage": "train_progress", "epoch": 1, "samples": 2048, "updates": 32, "total_updates": 782, "seconds": 67.766, "lr": 0.05}
+{"time": "2026-12-26T04:00:15.158308+00:00", "stage": "train_progress", "epoch": 1, "samples": 4096, "updates": 64, "total_updates": 782, "seconds": 136.938, "lr": 0.05}
+{"time": "2026-12-26T04:01:26.678078+00:00", "stage": "train_progress", "epoch": 1, "samples": 6144, "updates": 96, "total_updates": 782, "seconds": 208.453, "lr": 0.05}
+{"time": "2026-12-26T04:02:35.917203+00:00", "stage": "train_progress", "epoch": 1, "samples": 8192, "updates": 128, "total_updates": 782, "seconds": 277.688, "lr": 0.05}
+{"time": "2026-12-26T04:03:45.228141+00:00", "stage": "train_progress", "epoch": 1, "samples": 10240, "updates": 160, "total_updates": 782, "seconds": 347.0, "lr": 0.05}
+{"time": "2026-12-26T04:04:54.106872+00:00", "stage": "train_progress", "epoch": 1, "samples": 12288, "updates": 192, "total_updates": 782, "seconds": 415.875, "lr": 0.05}
+{"time": "2026-12-26T04:06:02.769793+00:00", "stage": "train_progress", "epoch": 1, "samples": 14336, "updates": 224, "total_updates": 782, "seconds": 484.547, "lr": 0.05}
+{"time": "2026-12-26T04:07:11.879518+00:00", "stage": "train_progress", "epoch": 1, "samples": 16384, "updates": 256, "total_updates": 782, "seconds": 553.657, "lr": 0.05}
+{"time": "2026-12-26T04:08:20.253755+00:00", "stage": "train_progress", "epoch": 1, "samples": 18432, "updates": 288, "total_updates": 782, "seconds": 622.032, "lr": 0.05}
+{"time": "2026-12-26T04:09:28.445299+00:00", "stage": "train_progress", "epoch": 1, "samples": 20480, "updates": 320, "total_updates": 782, "seconds": 690.235, "lr": 0.05}
+{"time": "2026-12-26T04:10:36.813480+00:00", "stage": "train_progress", "epoch": 1, "samples": 22528, "updates": 352, "total_updates": 782, "seconds": 758.594, "lr": 0.05}
+{"time": "2026-12-26T04:11:44.093486+00:00", "stage": "train_progress", "epoch": 1, "samples": 24576, "updates": 384, "total_updates": 782, "seconds": 825.875, "lr": 0.05}
+{"time": "2026-12-26T04:12:52.020910+00:00", "stage": "train_progress", "epoch": 1, "samples": 26624, "updates": 416, "total_updates": 782, "seconds": 893.797, "lr": 0.05}
+{"time": "2026-12-26T04:13:59.779998+00:00", "stage": "train_progress", "epoch": 1, "samples": 28672, "updates": 448, "total_updates": 782, "seconds": 961.563, "lr": 0.05}
+{"time": "2026-12-26T04:15:07.184242+00:00", "stage": "train_progress", "epoch": 1, "samples": 30720, "updates": 480, "total_updates": 782, "seconds": 1028.953, "lr": 0.05}
+{"time": "2026-12-26T04:16:14.342199+00:00", "stage": "train_progress", "epoch": 1, "samples": 32768, "updates": 512, "total_updates": 782, "seconds": 1096.125, "lr": 0.05}
+{"time": "2026-12-26T04:17:22.016762+00:00", "stage": "train_progress", "epoch": 1, "samples": 34816, "updates": 544, "total_updates": 782, "seconds": 1163.797, "lr": 0.05}
+{"time": "2026-12-26T04:18:29.326938+00:00", "stage": "train_progress", "epoch": 1, "samples": 36864, "updates": 576, "total_updates": 782, "seconds": 1231.11, "lr": 0.05}
+{"time": "2026-12-26T04:19:35.563293+00:00", "stage": "train_progress", "epoch": 1, "samples": 38912, "updates": 608, "total_updates": 782, "seconds": 1297.344, "lr": 0.05}
+{"time": "2026-12-26T04:20:42.517278+00:00", "stage": "train_progress", "epoch": 1, "samples": 40960, "updates": 640, "total_updates": 782, "seconds": 1364.297, "lr": 0.05}
+{"time": "2026-12-26T04:21:49.757320+00:00", "stage": "train_progress", "epoch": 1, "samples": 43008, "updates": 672, "total_updates": 782, "seconds": 1431.532, "lr": 0.05}
+{"time": "2026-12-26T04:22:56.542247+00:00", "stage": "train_progress", "epoch": 1, "samples": 45056, "updates": 704, "total_updates": 782, "seconds": 1498.328, "lr": 0.05}
+{"time": "2026-12-26T04:24:02.232888+00:00", "stage": "train_progress", "epoch": 1, "samples": 47104, "updates": 736, "total_updates": 782, "seconds": 1564.016, "lr": 0.05}
+{"time": "2026-12-26T04:25:08.080047+00:00", "stage": "train_progress", "epoch": 1, "samples": 49152, "updates": 768, "total_updates": 782, "seconds": 1629.86, "lr": 0.05}
+{"time": "2026-12-26T04:25:35.339465+00:00", "stage": "train_progress", "epoch": 1, "samples": 50000, "updates": 782, "total_updates": 782, "seconds": 1657.125, "lr": 0.05}
+{"time": "2026-12-26T04:25:35.487964+00:00", "stage": "frozen", "updates": 782}
+{"time": "2026-12-26T04:26:11.662104+00:00", "stage": "test_verified", "top1": 17.84}

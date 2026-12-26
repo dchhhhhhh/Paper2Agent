@@ -1,0 +1,41 @@
+{
+  "revision": 1,
+  "model_sha256": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+  "graph_sha256": "8b71224be33cdfb7c5a72b8413eb17081c765509e2d887b45e98c1c0bfa2e8a7",
+  "base_sha256": "6d53a498c59b4da8aa895c5b02db9c1429f30c15b18329d8fc51df395ce3d9bb",
+  "spec_sha256": "3d691ae4661842399de7353dcf6549e41755f93545278d4bb1c486693d9b3eb4",
+  "symbols": {
+    "target": {
+      "symbol": "dkd_components",
+      "first": 87,
+      "last": 108
+    },
+    "other": {
+      "symbol": "dkd_components",
+      "first": 87,
+      "last": 108
+    },
+    "separate": {
+      "symbol": "dkd_components",
+      "first": 87,
+      "last": 108
+    },
+    "temperature": {
+      "symbol": "dkd_components",
+      "first": 87,
+      "last": 108
+    },
+    "direction": {
+      "symbol": "dkd_components",
+      "first": 87,
+      "last": 108
+    }
+  },
+  "origin": "live_repair",
+  "parts": [
+    "loss"
+  ],
+  "evidence_sha256": "fa8d50ce84837ab0f60890e0bbdc1e224a0aba25256eb539458533ec4b1a4875",
+  "diff_sha256": "622a061c06bdf23f7a6aca39c4e2a49e2c8fbc3e3b04a45206edb9f2f4d2f976",
+  "previous_sha256": "679f385c735305277576dca5064181b402eb472e842985f037ca192bfbf2418d"
+}

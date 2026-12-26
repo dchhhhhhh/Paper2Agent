@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "profile": "dkd",
+  "origin": "live",
+  "pages": 13,
+  "inputs_sha256": "30becd974e2b728c8c268fa0a3729dc5e176ed125061b9e203adbad877e76c1f",
+  "requested_experiment": {
+    "method": "DKD",
+    "dataset": "CIFAR-100",
+    "teacher": "resnet32x4",
+    "student": "resnet8x4",
+    "metric": {
+      "name": "accuracy",
+      "reduction": "top1",
+      "unit": "percent",
+      "selection": "all"
+    },
+    "evaluation_split": "test"
+  },
+  "callable": {
+    "kind": "function",
+    "signature": "subject(student_logits, teacher_logits, labels, temperature) -> (scalar tensor, scalar tensor) in paper order. Logits [B,C] with C >= 3, labels [B] int64, positive temperature as float. CPU float32 or float64. Student is trainable. Use small batches.",
+    "scope": "Return the two batch-averaged loss components before applying their individual mixing weights. Include the paper's common temperature factor inside each term. No supervised loss or scheduling inside this interface."
+  },
+  "local_choices": {
+    "training": {
+      "device": "cpu",
+      "threads": 4,
+      "epochs": 1,
+      "checkpoint_batches": 32,
+      "decay_at": [
+        150,
+        180,
+        210
+      ],
+      "eval_batch_size": 64,
+      "selection": "last_epoch"
+    },
+    "step": {
+      "profile": "cifar_resnet_distillation",
+      "symbols": {
+        "teacher": "build_teacher",
+        "student": "build_student",
+        "components": "dkd_components"
+      },
+      "architecture": {
+        "input_channels": 3,
+        "classes": 100,
+        "stem_width": 32,
+        "stage_widths": [
+          64,
+          128,
+          256
+        ],
+        "stage_strides": [
+          1,
+          2,
+          2
+        ],
+        "teacher_blocks": [
+          5,
+          5,
+          5
+        ],
+        "student_blocks": [
+          1,
+          1,
+          1
+        ],
+        "checkpoint_names": "conv1, bn1, layer1..3.<index>.{conv1,bn1,conv2,bn2,downsample.0,downsample.1}, fc",
+        "shortcut": "Conv1x1 + BatchNorm when dimensions change",
+        "pool": "AvgPool2d(8)"
+      },
+      "batch_size": 64,
+      "seed": 20261218,
+      "mean": [
+        0.5071,
+        0.4867,
+        0.4408
+      ],
+      "std": [
+        0.2675,
+        0.2565,
+        0.2761
+      ],
+      "crop_padding": 4,
+      "horizontal_flip_probability": 0.5,
+      "temperature": 4,
+      "alpha": 1,
+      "beta": 8,
+      "epoch": 1,
+      "warmup_epochs": 20,
+      "learning_rate": 0.05,
+      "momentum": 0.9,
+      "weight_decay": 0.0005,
+      "threads": 4
+    }
+  },
+  "mechanisms": [
+    {
+      "id": "target",
+      "title": "目标类蒸馏 TCKD",
+      "page": 3,
+      "anchor": "represents the binary probabilities",
+      "claim": "师生分别逐行计算p_i=exp(z_i/τ)/∑_j exp(z_j/τ)，按真实标签y构造b=(p_y,∑_{i≠y}p_i)，形状为[B,2]。接口第一项为(τ²/B)∑_r KL(b师_r‖b生_r)。",
+      "counterexample": "τ=1，师生取ln(3,1,1)、ln(1,1,3)。y=1时第一项为0，全类散度为0.4ln3。改为y=0时第一项约0.381909，学生目标分数梯度为−0.4。",
+      "anchor_state": "full_text_only",
+      "matching_pages": [
+        3
+      ],
+      "expected_checks": [
+        "TCKD",
+        "grad_TCKD",
+        "T_mass",
+        "edge_TCKD",
+        "edge_grad_TCKD"
+      ]
+    },
+    {
+      "id": "other",
+      "title": "非目标类蒸馏 NCKD",
+      "page": 3,
+      "anchor": "independently model probabilities among",
+      "claim": "师生分别逐行排除真实类别y，按相同类序构造形状为[B,C−1]的q，其中q_i=exp(z_i/τ)/∑_{j≠y}exp(z_j/τ)，i≠y。第二项为(τ²/B)∑_r KL(q师_r‖q生_r)，对学生z_y的偏导为0。",
+      "counterexample": "τ=1，y=1，师生取ln(3,6,1)、ln(1,6,3)。第二项为0.5ln3，学生梯度为(−0.5,0,0.5)。若只删除目标概率而不重新归一化，则得到0.2ln3。",
+      "anchor_state": "full_text_only",
+      "matching_pages": [
+        3
+      ],
+      "expected_checks": [
+        "NCKD",
+        "grad_NCKD",
+        "N_target_zero",
+        "student_exclude",
+        "edge_NCKD",
+        "edge_grad_NCKD",
+        "edge_N_target_zero",
+        "edge_exclusion"
+      ]
+    },
+    {
+      "id": "separate",
+      "title": "两项蒸馏的解耦",
+      "page": 5,
+      "anchor": "independently considers TCKD and NCKD",
+      "claim": "式(6)的经典蒸馏为TCKD+(1−p师_y)NCKD，式(7)改为αTCKD+βNCKD。接口依次返回含τ²的目标类、非目标类批均损失，不乘α、β或教师置信度因子(1−p师_y)。",
+      "counterexample": "τ=1，y=0，学生取ln(4,1,3)，教师从ln(4,3,1)改为ln(36,3,1)。第二项均为0.5ln3，若保留耦合因子则从0.25ln3降至0.05ln3。",
+      "anchor_state": "in_shortlist",
+      "matching_pages": [
+        5
+      ],
+      "expected_checks": [
+        "teacher_decouple",
+        "KD_chain",
+        "grad_KD_chain"
+      ]
+    },
+    {
+      "id": "temperature",
+      "title": "温度和损失尺度",
+      "page": 5,
+      "anchor": "weights of TCKD and NCKD",
+      "claim": "算法1对师生的全类和非目标类分数均先除以同一正温度τ再归一化，组合损失整体乘τ²。题设要求由调用者传入温度，将公共因子分配至两个返回值，各乘τ²一次。",
+      "counterexample": "y=0，τ=1，师生取ln(12,3,1)、ln(4,1,3)。将τ和双方输入同时加倍，两项均变为原来的4倍，约为(0.523248,2.197225)，漏乘τ²则不变。",
+      "anchor_state": "in_shortlist",
+      "matching_pages": [
+        5
+      ],
+      "expected_checks": [
+        "temperature",
+        "row_shift"
+      ]
+    },
+    {
+      "id": "direction",
+      "title": "散度方向与批次归约",
+      "page": 3,
+      "anchor": "The classical KD uses",
+      "claim": "两项均逐行计算D_r=∑_i P_{ri}ln(P_{ri}/Q_{ri})，P为教师分布，Q为学生分布。题设要求分别返回τ²∑_r D_r/B，类别维求和、批次维取均值，两个零维标量张量均保留学生梯度。",
+      "counterexample": "τ=1，标签均为0。首行师生取ln(24,6,1,1)、ln(4,2,1,1)，次行均为零向量。两项各约0.065406，反向各约0.071921，批求和各约0.130812。",
+      "anchor_state": "full_text_only",
+      "matching_pages": [
+        3
+      ],
+      "expected_checks": [
+        "interface",
+        "TCKD",
+        "NCKD",
+        "grad_TCKD",
+        "grad_NCKD",
+        "row_mean",
+        "batch_repeat",
+        "edge_KD_chain",
+        "edge_grad_KD_chain"
+      ]
+    }
+  ],
+  "limitations": "第3页脚注2明确说明推导省略了温度，第5页算法1补充温度处理及平方因子。算法1未明确批次归约方式，也未完整展示布尔索引后如何恢复逐样本维度，其概率构造的式号注释与第3页正文存在错位。可依据正文定义及题设逐行构造掩码、恢复形状并取批均值。题设要求学生可训练，未规定教师是否必须截断梯度。论文将百类图像分类评估集称为验证集，任务指定测试集全部样本的首选类别准确率百分比，所给材料不足以确认两个划分名称是否指向完全相同的样本。上述事项均不阻碍当前两项损失接口的实现。",
+  "review": "仅依据所给13页论文、附录及公开接口复核。草稿五处英文锚点均能在对应页同一行逐字找到，均满足连续3至5个英文单词的限制。温度项锚点定位第5页式(7)附近的权重说明，温度及平方因子的直接依据为同页算法1。草稿的核心数学方向、解耦关系及五组数值预期均成立，修订版补全了维度、批次归约、梯度及各项设置的来源。\n\n第3页式(1)至(6)及第11页附录式(8)至(12)相互印证。目标类蒸馏使用真实类别与其余类别总概率组成的二元分布，非目标类蒸馏使用排除真实类别后的条件分布。两项均计算教师到学生的散度。算法1中学生对数概率作为计算函数的第一个实参，与数学上的教师分布位于散度左侧一致。第5页式(7)允许分别调节两项权重，并去除经典蒸馏对第二项施加的教师置信度因子。\n\n题设规定调用顺序为学生分数、教师分数、标签、温度。双方分数形状均为[B,C]，C≥3，标签为[B]的64位整数张量，温度为正浮点数。可由标签生成[B,C]布尔掩码，每行恰有一个目标位置。目标概率和其余概率总和分别保持[B,1]，拼接为[B,2]，非目标分数按行整理为[B,C−1]。两项分别返回含温度平方因子的批均标量张量，监督损失、混合权重、预热调度及准确率评估均在接口之外。\n\n梯度可由上述公式直接核验。每行第一项对学生目标分数的偏导为(τ/B)(p生_y−p师_y)，对非目标分数z_i的偏导为(τ/B)(p师_y−p生_y)q生_i。第二项对学生目标分数的偏导为0，对非目标分数的偏导为(τ/B)(q生_i−q师_i)。这也说明第一项虽然只比较二元概率，仍可向非目标分数传播梯度。\n\n第6页表6包含题设指定的CIFAR-100教师ResNet32×4与学生ResNet8×4组合。第11页附录A.2给出该数据集完整训练的温度4、批量64、α=1、交叉熵权重1及20轮线性预热，第12页表A.2给出该教师对应的β=8。附录A.4中各损失权重均为1的设置仅适用于第3.2节消融实验。这些训练设置无需硬编码到当前接口。中央处理器、单精度或双精度及小批次来自题设，本地选用双精度、小类别数和批量1或2进行解析核对是合理的验证选择，与论文训练配置相容。\n\n反例采用从0开始的类别编号，ln作用于向量时表示逐元素取自然对数，师生输入按教师、学生顺序叙述，实际调用时学生在前。所有数值均为解析推算的预期结果，未执行实验，也未据此声称复现论文训练表现。",
+  "unresolved": [],
+  "verifier_scope": "ResNet32×4 → ResNet8×4，1 轮 CPU",
+  "verifier_sha256": "e6a9c3a2dfdb8eeb01fd3d6b5c8024e5a2cda4041afb5f7097e5900804372429"
+}

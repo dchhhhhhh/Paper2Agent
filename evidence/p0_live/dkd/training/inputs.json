@@ -1,0 +1,27 @@
+{
+  "task_id": "reproducebench-dkd",
+  "card": "a0a40c8faf2125085b07634c534e3cbb07167070da88db392f1d6a6ec4dec14d",
+  "config": "6d2c3d08a0411ee58413bba15f1aa6604f4952bcd93822a3e471ee933d09fb71",
+  "candidate": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+  "trainer": "b960cd9ce07def89e5240e98f235806836b7c3252601dc575f36b15c7d5a2ea4",
+  "teacher": "22aa12e2b632b19ddde155ccf2388671842ddd304824b3095e0a7fff364beb4f",
+  "train": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+  "test": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864",
+  "plan": {
+    "device": "cpu",
+    "threads": 4,
+    "epochs": 1,
+    "checkpoint_batches": 32,
+    "decay_at": [
+      150,
+      180,
+      210
+    ],
+    "eval_batch_size": 64,
+    "selection": "last_epoch"
+  },
+  "torch": "2.5.1+cpu",
+  "numpy": "2.1.2",
+  "seed": 20261218,
+  "permit": "656457445820c8f88dd97b15383fc8efebfecd02f3ebf6346046795e114a24d4"
+}

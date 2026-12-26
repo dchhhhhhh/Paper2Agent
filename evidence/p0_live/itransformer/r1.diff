@@ -1,0 +1,17 @@
+--- r0.py
++++ r1.py
+@@ -77,12 +77,8 @@
+         q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(dim=0)
+ 
+         drop = self.attention_dropout if self.training else 0.0
+-        v0 = q.transpose(1, 2)
+-        v1 = k.transpose(1, 2)
+-        v2 = v.transpose(1, 2)
+-        v3 = F.scaled_dot_product_attention(v0, v1, v2, dropout_p=drop)
+-        v4 = v3.transpose(1, 2)
+-        attended = v4
++        v0 = F.scaled_dot_product_attention(q, k, v, dropout_p=drop)
++        attended = v0
+         # Concatenate heads: [B, H, N, d_k] -> [B, N, D].
+         attended = attended.transpose(1, 2).contiguous().view(
+             batch, n_variables, d_model

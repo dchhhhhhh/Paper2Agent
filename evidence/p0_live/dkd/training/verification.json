@@ -1,0 +1,21 @@
+{
+  "test": {
+    "metric": {
+      "name": "accuracy",
+      "reduction": "top1",
+      "unit": "percent",
+      "selection": "all"
+    },
+    "value": 17.84,
+    "count": 10000,
+    "count_unit": "example",
+    "numerator": 1784
+  },
+  "test_sha256": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864",
+  "logits_sha256": "215561c6f2b18660f014324071ae3af1a954a910ba7732e32612300d62a55c29",
+  "student_sha256": "eb4db1373b1fac7296ac959d6fa21f654db394cba93d8672829f19726dd0e82e",
+  "batches": 157,
+  "torch_hits": 1784,
+  "status": "verified",
+  "test_used_for_selection": false
+}
