@@ -1,0 +1,74 @@
+{
+  "stage": "confirm",
+  "training": {
+    "papers": 623,
+    "questions": 1869,
+    "labelled": 1514,
+    "complete": 1326,
+    "order": "22040ab13451220b93212f56cba1044d8740f4d66d9695486abd560b70647259"
+  },
+  "initial": {
+    "D": {
+      "params": "eba608367b554a3e81ccb1256b26debf915bf77aacb2ff92a23819f8cd2263a0",
+      "outputs": "3abe95985387c1ca45eebbe3a0665988408dcc7768f5907192ea22955e8de85f"
+    },
+    "U": {
+      "params": "eba608367b554a3e81ccb1256b26debf915bf77aacb2ff92a23819f8cd2263a0",
+      "outputs": "3abe95985387c1ca45eebbe3a0665988408dcc7768f5907192ea22955e8de85f"
+    },
+    "S": {
+      "params": "eba608367b554a3e81ccb1256b26debf915bf77aacb2ff92a23819f8cd2263a0",
+      "outputs": "3abe95985387c1ca45eebbe3a0665988408dcc7768f5907192ea22955e8de85f"
+    }
+  },
+  "arms": {
+    "D": {
+      "epochs": 8,
+      "digest": "7c6b07a9f320b31eb9fe84394e2939cb21366bfc3c9b48b68bc6ae31d2fa0d8d",
+      "losses": [
+        3.1749646014864883,
+        3.1688967790439864,
+        3.166061610180289
+      ],
+      "batches": "33ff2f3120e07d21adc02ae8a92dcb4a5480a95cdc8fd25f2f7a0358caf6cd6c"
+    },
+    "U": {
+      "epochs": 8,
+      "digest": "de09859b38bdfd0e0acb021e6cf71c37dd75e7723ed767a50c0ecc273b586161",
+      "losses": [
+        3.1918789083765553,
+        3.1823908048072926,
+        3.160898189091147
+      ],
+      "batches": "33ff2f3120e07d21adc02ae8a92dcb4a5480a95cdc8fd25f2f7a0358caf6cd6c"
+    },
+    "S": {
+      "epochs": 8,
+      "digest": "4c1d4c1d825958b2f4cb179648cee6464915579280b45d6d2936ce3bf9d4de4e",
+      "losses": [
+        3.185205548096207,
+        3.182875645207918,
+        3.1617954722168897
+      ],
+      "batches": "33ff2f3120e07d21adc02ae8a92dcb4a5480a95cdc8fd25f2f7a0358caf6cd6c"
+    },
+    "L": {
+      "epochs": 4,
+      "digest": "e7c801a9cb6950e64c2f328547c6df9a32b4217af2a3daa963277f18f4e18870",
+      "losses": [
+        3.250154347526822,
+        3.2538387173863037,
+        3.249457044677029
+      ],
+      "batches": "a067a527057dd18273ed91ed72d2582f53d00150415bc4765b562f38fe824426"
+    }
+  },
+  "local": "e375313b563283e665c98d72ba9054a2e6dc12517a7e259add94a957b74e5fb1",
+  "main": "c535094d25300bad294ea0df4ae35758dd1be57d77a4a04c54a71ddc36df5b86",
+  "code": {
+    "ABLATION.md": "944e12c78c3167fb414750bfcf2fcc9569d487941f2c813d0c890953dcb77eaa",
+    "ablation.py": "79c3c2fb43667a3361ef97d1ce22cd35c9aa8c99341e8292d6fe0a5151561b05",
+    "ablation_check.py": "bd1f2c382528057ae07e4ea412fcfdf58ad0e822aebd008db4175c69a3524f1f"
+  },
+  "linear_order_matches": true
+}
