@@ -48,6 +48,7 @@ def main():
     commands.add_parser("audit").add_argument("task")
     diagnostic = commands.add_parser("diagnose", help="对每个实现版本只读复查梯度，不更改准入")
     diagnostic.add_argument("task")
+    diagnostic.add_argument("--isolate", action="store_true", help="用新方向逐一确认可疑张量，并检查其余张量")
     diagnostic.add_argument("--out", type=Path, help="输出到任务目录之外的新 JSON 文件")
     package = commands.add_parser("export")
     package.add_argument("task")
@@ -71,7 +72,10 @@ def main():
             output.write(data)
         print(args.out.resolve(), len(data))
     elif args.action == "diagnose":
-        from .quality.diagnose import investigate
+        if args.isolate:
+            from .quality.local_diagnosis import investigate
+        else:
+            from .quality.diagnose import investigate
         from .store import canonical
         if args.out and (args.out.exists() or args.out.resolve().is_relative_to(args.root.resolve())):
             parser.error("请指定任务根目录之外的新文件")
@@ -85,6 +89,17 @@ def main():
             print("版本",r["revision"],"梯度一致性",r["status"],"原流程判断",r["earlier_gate"])
             for key,row in r["directions"].items():
                 print(" ",key,row["status"],", ".join(row.get("tensors",[])))
+            if args.isolate:
+                local = r["isolation"]
+                print("  独立复查",local["status"],"额外方向",local.get("extra","未完成"),
+                      "确认位置",", ".join(local.get("tensors",[])) or "无")
+                if "reason" in local:
+                    print("  待核原因", local["reason"])
+                previous = r["prior_evidence"]
+                if previous and previous["mechanisms"]:
+                    print("  原记录确认的机制",", ".join(previous["mechanisms"]),previous["artifact"])
+                if previous and previous["edges"]:
+                    print("  原计算图的局部证据",previous["edges"])
         print("此诊断只检查前向与反向是否一致，不改变任务或训练许可。")
     elif args.action == "audit":
         from .training import train
