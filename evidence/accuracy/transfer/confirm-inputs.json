@@ -1,0 +1,1531 @@
+{
+  "original": "be5a9b95909703b4f1eb715e49db9a1b98f3ef7bf05d82fa5dd1d14976066d05",
+  "torch": "2.5.1+cpu",
+  "seeds": [
+    1373159,
+    1543741
+  ],
+  "plan": "193b06f1a330f6bc9ea714010157341bc3e04ddf546cb768294686b0cd308277",
+  "policy": "7a08c6ff381e5c933fe9b39c93c5577611cd293fb1f53c91964420e5bb906a85",
+  "experiment": "b6eead3528eb75b9e1c9c6787d54cf97bfaab110013d9d3508343b765d723481",
+  "samples": [
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "n": 28,
+      "indices": [
+        19
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "n": 28,
+      "indices": [
+        19
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "n": 28,
+      "indices": [
+        19
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "n": 28,
+      "indices": [
+        19
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 0,
+      "n": 28,
+      "indices": [
+        17,
+        19
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "n": 28,
+      "indices": [
+        10
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "n": 28,
+      "indices": [
+        10
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "n": 28,
+      "indices": [
+        10
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "n": 28,
+      "indices": [
+        10
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 1,
+      "n": 28,
+      "indices": [
+        11,
+        10
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "n": 28,
+      "indices": [
+        11
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "n": 28,
+      "indices": [
+        11
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "n": 28,
+      "indices": [
+        11
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "n": 28,
+      "indices": [
+        11
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 2,
+      "n": 28,
+      "indices": [
+        1,
+        11
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 3,
+      "n": 28,
+      "indices": [
+        6
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 3,
+      "n": 28,
+      "indices": [
+        6
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 3,
+      "n": 28,
+      "indices": [
+        6
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 3,
+      "n": 28,
+      "indices": [
+        6
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 3,
+      "n": 28,
+      "indices": [
+        16,
+        6
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 4,
+      "n": 28,
+      "indices": [
+        12
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 4,
+      "n": 28,
+      "indices": [
+        12
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 4,
+      "n": 28,
+      "indices": [
+        12
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 4,
+      "n": 28,
+      "indices": [
+        12
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 4,
+      "n": 28,
+      "indices": [
+        24,
+        12
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 5,
+      "n": 28,
+      "indices": [
+        21
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 5,
+      "n": 28,
+      "indices": [
+        21
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 5,
+      "n": 28,
+      "indices": [
+        21
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 5,
+      "n": 28,
+      "indices": [
+        21
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "itransformer",
+      "case": "original",
+      "group": 5,
+      "n": 28,
+      "indices": [
+        15,
+        21
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 0,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 1,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 2,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 3,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 3,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 3,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 3,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 4,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 4,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 4,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 4,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 5,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 5,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 5,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "dkd",
+      "case": "original",
+      "group": 5,
+      "n": 1,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "n": 142,
+      "indices": [
+        123
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "n": 142,
+      "indices": [
+        123
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "n": 142,
+      "indices": [
+        123
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "n": 142,
+      "indices": [
+        123
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 0,
+      "n": 142,
+      "indices": [
+        75,
+        123
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "n": 142,
+      "indices": [
+        124
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "n": 142,
+      "indices": [
+        124
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "n": 142,
+      "indices": [
+        124
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "n": 142,
+      "indices": [
+        124
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 1,
+      "n": 142,
+      "indices": [
+        91,
+        124
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "n": 142,
+      "indices": [
+        44
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "n": 142,
+      "indices": [
+        44
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "n": 142,
+      "indices": [
+        44
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "n": 142,
+      "indices": [
+        44
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 2,
+      "n": 142,
+      "indices": [
+        9,
+        44
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 3,
+      "n": 142,
+      "indices": [
+        19
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 3,
+      "n": 142,
+      "indices": [
+        19
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 3,
+      "n": 142,
+      "indices": [
+        19
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 3,
+      "n": 142,
+      "indices": [
+        19
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 3,
+      "n": 142,
+      "indices": [
+        8,
+        19
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 4,
+      "n": 142,
+      "indices": [
+        48
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 4,
+      "n": 142,
+      "indices": [
+        48
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 4,
+      "n": 142,
+      "indices": [
+        48
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 4,
+      "n": 142,
+      "indices": [
+        48
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 4,
+      "n": 142,
+      "indices": [
+        87,
+        48
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 5,
+      "n": 142,
+      "indices": [
+        60
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 5,
+      "n": 142,
+      "indices": [
+        60
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 5,
+      "n": 142,
+      "indices": [
+        60
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 5,
+      "n": 142,
+      "indices": [
+        60
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "simvp",
+      "case": "v38",
+      "group": 5,
+      "n": 142,
+      "indices": [
+        127,
+        60
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 0,
+      "n": 2,
+      "indices": [
+        1,
+        0
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 1,
+      "n": 2,
+      "indices": [
+        0,
+        1
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 2,
+      "n": 2,
+      "indices": [
+        0,
+        1
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 3,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 3,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 3,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 3,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 3,
+      "n": 2,
+      "indices": [
+        1,
+        0
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 4,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 4,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 4,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 4,
+      "n": 2,
+      "indices": [
+        1
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 4,
+      "n": 2,
+      "indices": [
+        0,
+        1
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 5,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        1.0
+      ],
+      "kind": "control"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 5,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.0
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 5,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        -0.5
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 5,
+      "n": 2,
+      "indices": [
+        0
+      ],
+      "scales": [
+        0.75
+      ],
+      "kind": "one"
+    },
+    {
+      "task": "tdgnn",
+      "case": "baseline",
+      "group": 5,
+      "n": 2,
+      "indices": [
+        1,
+        0
+      ],
+      "scales": [
+        -0.5,
+        0.75
+      ],
+      "kind": "two"
+    }
+  ]
+}
