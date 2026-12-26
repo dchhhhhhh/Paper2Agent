@@ -1,0 +1,195 @@
+{
+  "inputs": {
+    "files": {
+      "train.py": "eff79a55b8f825b4a145ae2925b57f27abcb83d90008f7a045745d73843691c2",
+      "cache.py": "255558aa1b1d5c17c62640c43d579e1ddae6f144307ecefd032cd77dc90b3489",
+      "metrics.py": "d33ce0180e89a808589f5ebf4b146eeeb1ddb793ff2506a62687f114e00c3edb",
+      "evaluate.py": "cb4d3ae361be1ea62402798870f8b48aa77c6866c0a6d6477312eac2b4642d8b",
+      "METHOD.md": "e15e6c762d7a3976566a0a85cb3dfa7f914d9043c5e189f891c866d3cdec6d24",
+      "PROTOCOL.md": "ffff9d586f09982c1a1cc41068374dffd25c6ba630c10a917bc41eb325d39d9a"
+    },
+    "encoder": "cb91460717304276bf754514a94f980c65d56b81a0813c6ad34706370a2b0cdb",
+    "train": "c1f4ec5553b75071707d75a5adc954088b801ddc20649f149cc522820516d1d5",
+    "ranker": "b68433ecaf47632ed501455d05b82538c96b0d0bba3ac42cb33355a06b25db91",
+    "torch": "2.5.1+cpu",
+    "seeds": [
+      20261226,
+      20261227,
+      20261228
+    ]
+  },
+  "fit": {
+    "papers": 623,
+    "questions": 1869,
+    "labelled": 1514,
+    "complete": 1326,
+    "order": "22040ab13451220b93212f56cba1044d8740f4d66d9695486abd560b70647259"
+  },
+  "validate": {
+    "papers": 82,
+    "questions": 219,
+    "labelled": 179,
+    "complete": 164,
+    "order": "dd7b6393a52edb42f17d297a4f46afe595bbd2048a1c416405f097799babd6a8"
+  },
+  "candidates": [
+    {
+      "kind": "linear",
+      "epoch": 1,
+      "loss": [
+        3.3978524044293867,
+        3.400950370723064,
+        3.3967076821875226
+      ],
+      "hits": 111,
+      "complete": 79,
+      "digest": "e0d96ddb1f9dc2f90e4b84533971fd8b01c09891e7e1f38d870cdd83c479b29f"
+    },
+    {
+      "kind": "linear",
+      "epoch": 2,
+      "loss": [
+        3.2756469221379674,
+        3.2741061258505013,
+        3.274394272813079
+      ],
+      "hits": 111,
+      "complete": 78,
+      "digest": "b5ba6105e7583e09cfd7b7346cc1844b9a097991b8e928f35cd4031d75ff80b9"
+    },
+    {
+      "kind": "linear",
+      "epoch": 4,
+      "loss": [
+        3.250154347526822,
+        3.2538387173863037,
+        3.249457044677029
+      ],
+      "hits": 112,
+      "complete": 79,
+      "digest": "e7c801a9cb6950e64c2f328547c6df9a32b4217af2a3daa963277f18f4e18870"
+    },
+    {
+      "kind": "linear",
+      "epoch": 8,
+      "loss": [
+        3.250415649565239,
+        3.245167093831293,
+        3.2497961854997683
+      ],
+      "hits": 111,
+      "complete": 79,
+      "digest": "a8c264f28297c1b980a511e9d365f40389e895670de49056e7fcedc6351bfc78"
+    },
+    {
+      "kind": "linear",
+      "epoch": 12,
+      "loss": [
+        3.2513468923782893,
+        3.253084028412833,
+        3.2442764070578893
+      ],
+      "hits": 109,
+      "complete": 80,
+      "digest": "32cf2c9f0224cf7f8aaca6309385f34d43f7e6e5fb9deb4962b94ad46ec710cb"
+    },
+    {
+      "kind": "linear",
+      "epoch": 18,
+      "loss": [
+        3.2503937679678794,
+        3.2519591008971203,
+        3.2514006924597716
+      ],
+      "hits": 109,
+      "complete": 80,
+      "digest": "90032306f7510afd1ef31d631e0342e7778f55927870e3749535ce238d7092f0"
+    },
+    {
+      "kind": "attention",
+      "epoch": 1,
+      "loss": [
+        3.5076690772093113,
+        3.5059510474160924,
+        3.504395192019061
+      ],
+      "hits": 110,
+      "complete": 79,
+      "digest": "316e7bbae28b579c281d40c1600903911706fba30640e9561b4099adb34957f9"
+    },
+    {
+      "kind": "attention",
+      "epoch": 2,
+      "loss": [
+        3.2713251164283905,
+        3.2714675383019793,
+        3.275091857859764
+      ],
+      "hits": 110,
+      "complete": 78,
+      "digest": "a9c0d9aa1b94d4a8d3f7565e00b6096ef977d6e62231a457ae3bc675c5e224b6"
+    },
+    {
+      "kind": "attention",
+      "epoch": 4,
+      "loss": [
+        3.22185402092877,
+        3.219349556586544,
+        3.2223561843131305
+      ],
+      "hits": 111,
+      "complete": 80,
+      "digest": "7cece9f347aa1bacf96bea210d9f13beb416c553777c33232d7c4f360de4113c"
+    },
+    {
+      "kind": "attention",
+      "epoch": 8,
+      "loss": [
+        3.1749646014864883,
+        3.1688967790439864,
+        3.166061610180289
+      ],
+      "hits": 114,
+      "complete": 82,
+      "digest": "7c6b07a9f320b31eb9fe84394e2939cb21366bfc3c9b48b68bc6ae31d2fa0d8d"
+    },
+    {
+      "kind": "attention",
+      "epoch": 12,
+      "loss": [
+        3.159652548705571,
+        3.129044932134873,
+        3.127656916488587
+      ],
+      "hits": 114,
+      "complete": 82,
+      "digest": "917a33f176dfff808f7faca6bae15e301608952b96edb1d845e0aef6d726c274"
+    },
+    {
+      "kind": "attention",
+      "epoch": 18,
+      "loss": [
+        3.1040399861934165,
+        3.0733223679516084,
+        3.0858167257145186
+      ],
+      "hits": 113,
+      "complete": 79,
+      "digest": "87b23381e443ff1ac15870a47ee6936fe2fa6564a26ab05c08f24ad616c91abc"
+    }
+  ],
+  "choice": {
+    "kind": "attention",
+    "epoch": 8,
+    "loss": [
+      3.1749646014864883,
+      3.1688967790439864,
+      3.166061610180289
+    ],
+    "hits": 114,
+    "complete": 82,
+    "digest": "7c6b07a9f320b31eb9fe84394e2939cb21366bfc3c9b48b68bc6ae31d2fa0d8d"
+  },
+  "model": "be4b32d5d71f90913f0e3e2708ec0fca8d77c4a3fc182d93f36137bddd371189",
+  "validation": "026caad4bca898706eb9f5d95bc1ae5afefa67d69f3eaedfc388b2c0eab5f370"
+}
