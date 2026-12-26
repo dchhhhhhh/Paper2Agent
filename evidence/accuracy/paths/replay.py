@@ -32,7 +32,7 @@ def checked(job, revision):
     return evidence
 
 
-def run_case(parent,graph,root):
+def run_case(parent,graph,root,protocol=1):
     name="case-"+signature(graph)[:18]
     path=root/name
     if path.exists():
@@ -42,8 +42,8 @@ def run_case(parent,graph,root):
     if not j.has("r0.source.json"):
         j.put("inputs.json",parent.get("inputs.json"))
         j.put("spec.json",parent.get("spec.json"))
-        publish(j,graph,0,PARTS[parent.profile.key],origin="paired_study")
-    if j.get("r0.json")!=graph:
+        publish(j,graph,0,PARTS[parent.profile.key],origin="paired_study",protocol=protocol)
+    if j.get("r0.json")!=graph or j.get("r0.source.json")["gradient_protocol"]!=protocol:
         raise ValueError("Graph identity collision")
     row=checked(j,0)
     legacy=decide(j.profile,row["checks"],row["control"])
@@ -53,6 +53,9 @@ def run_case(parent,graph,root):
                 proof=row["gradient_check"], trials=row["gradients"],
                 independent={v["check"]:v["status"] for v in row["checks"]},
                 control={v["check"]:v["status"] for v in row["control"]["checks"]})
+    if protocol==2:
+        report["path_patch"]=row.get("path_patch")
+        report["protocol"]=protocol
     for i in (1,2):
         if row["decision"]!="repair":
             break
@@ -63,6 +66,9 @@ def run_case(parent,graph,root):
         changed={part for part,v in j.get(f"r{i}.json").items() if v!=j.get(f"r{i-1}.json")[part]}
         report["repairs"].append(dict(parts=parts,changed=sorted(changed),decision=row["decision"],
                                       model=j.token(f"r{i}.py"),gradient=row["gradient_check"]["status"]))
+        if protocol==2:
+            patch=j.get(f"r{i}.source.json")
+            report["repairs"][-1].update(origin=patch["origin"],graph=signature(j.get(f"r{i}.json")))
     report["final"]=row["decision"]
     if row["decision"]=="pass":
         j.put("permit.json",permit(j))
@@ -71,13 +77,13 @@ def run_case(parent,graph,root):
     return report
 
 
-def evaluate(root):
+def evaluate(root,protocol=1):
     with exclusive_run(root):
         result=[]
         for key,profile in PROFILES.items():
             parent=stage(key,root)
             for case in cases(profile):
-                observations=run_case(parent,case.programs,root)
+                observations=run_case(parent,case.programs,root,protocol)
                 record=dict(profile=key,key=case.key,family=case.family,target=case.target,**observations)
                 result.append(record)
                 save(root/"evaluation.json",result)
@@ -88,4 +94,6 @@ def evaluate(root):
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",required=True,type=Path)
-    evaluate(parser.parse_args().out)
+    parser.add_argument("--protocol",type=int,choices=(1,2),default=1)
+    args=parser.parse_args()
+    evaluate(args.out,args.protocol)

@@ -103,6 +103,12 @@ def forecast_control(file, profile):
     return {"checks": rows, "status": verdict(rows), "report": result}
 
 
+def required_controls(profile):
+    return ({"real_training_window", "output_contract", "variable_attention", "encoder_residual_order",
+             "sensor_permutation", "batch_independence", "cross_sensor_effect", "history_scale_restore"}
+            if profile.key == "itransformer" else {"tckd", "nckd", "teacher_student"})
+
+
 def decide(profile, independent, control, gradients=None):
     """Require full coverage for pass, and two specific observations for auto-repair."""
     a = verdict(independent)
@@ -111,9 +117,7 @@ def decide(profile, independent, control, gradients=None):
     other = {c["check"]: c["status"] for c in control["checks"]}
     required = {k for _, _, checks in profile.topics for k in checks.split()}
     missing = sorted(required-set(actual))
-    real = ({"real_training_window", "output_contract", "variable_attention", "encoder_residual_order",
-             "sensor_permutation", "batch_independence", "cross_sensor_effect", "history_scale_restore"}
-            if profile.key == "itransformer" else {"tckd", "nckd", "teacher_student"})
+    real = required_controls(profile)
     if control["status"] != b:
         raise ValueError("控制检查汇总与明细不符")
     confirmed, topics, downstream = [], [], set()
@@ -174,10 +178,17 @@ def decide(profile, independent, control, gradients=None):
 
 def verify_record(job, revision, record):
     metadata = job.get(f"r{revision}.source.json")
-    if metadata.get("gradient_protocol") is not None:
-        if metadata["gradient_protocol"] != 1 or not record.get("gradients"):
+    protocol = metadata.get("gradient_protocol")
+    if protocol is not None:
+        if type(protocol) is not int or protocol not in (1,2) or not record.get("gradients"):
             raise ValueError("缺少已登记的训练路径验证")
     expected = decide(job.profile, record["checks"], record["control"], record.get("gradients"))
+    if protocol == 2:
+        from .reconnect import propose
+        expected = propose(job.profile, job.get(f"r{revision}.json"), expected, record["control"],
+                           required_controls(job.profile), record=record)
+    elif "path_patch" in record:
+        raise ValueError("旧版记录不得混用重连方案")
     if (record["revision"] != revision or record["model_sha256"] != job.token(f"r{revision}.py")
             or record["spec_sha256"] != job.token("spec.json")
             or record["verifier_sha256"] != job.get("spec.json")["verifier_sha256"]
@@ -209,8 +220,13 @@ def measure(job: Job):
     subject = getattr(module_from(code, "_subject"), profile.entry)
     rows = module_from(verifier, "_independent").verify(subject)
     from .differential import exercise
-    gradients = exercise(profile, job.get(f"r{revision}.json"))
-    return {**decide(profile, rows, control, gradients), "checks": rows, "control": control,
+    graph = job.get(f"r{revision}.json")
+    gradients = exercise(profile, graph)
+    result = decide(profile, rows, control, gradients)
+    if job.get(f"r{revision}.source.json").get("gradient_protocol") == 2:
+        from .reconnect import propose
+        result = propose(profile, graph, result, control, required_controls(profile))
+    return {**result, "checks": rows, "control": control,
             "gradients": gradients,
             "seed": SEED, "torch": str(torch.__version__), "revision": revision,
             "model_sha256": job.token(f"r{revision}.py"), "spec_sha256": job.token("spec.json"),
@@ -234,6 +250,14 @@ def permit(job):
                   or record["evidence_sha256"] != job.token(f"r{i-1}.checks.json")
                   or record["diff_sha256"] != job.token(prefix+".diff")):
             raise ValueError("修复与历史证据失去关联")
+        if i:
+            from .store import signature
+            prev = job.get(f"r{i-1}.checks.json").get("path_patch")
+            if prev or record.get("origin") == "path_repair":
+                if (not prev or prev["status"] != "ready" or record.get("origin") != "path_repair"
+                        or record["parts"] != prev["parts"] or record.get("gradient_protocol") != 2
+                        or signature(job.get(prefix+".json")) != prev["result"]):
+                    raise ValueError("实际修改超出已验证的局部干预范围")
         expected = "pass" if i == rev else "repair"
         if verify_record(job, i, checks) != expected:
             raise ValueError("当前源码与准入证据不符")

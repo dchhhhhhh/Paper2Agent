@@ -100,16 +100,20 @@ def locations(profile, source):
     return result
 
 
-def publish(job, programs, revision, parts, *, origin, evidence=None):
+def publish(job, programs, revision, parts, *, origin, evidence=None, protocol=2):
     """Bind a fully assembled module to the chosen source recipe and immutable specification."""
     code = lower(job.profile, programs)
     if not 0 <= revision <= MAX_REPAIRS:
         raise ValueError("修复次数超过上限")
+    if revision:
+        protocol = job.get(f"r{revision-1}.source.json").get("gradient_protocol", 1)
+    if type(protocol) is not int or protocol not in (1,2):
+        raise ValueError("无效的验证协议")
     prefix = f"r{revision}"
     source = job.put(prefix+".py", code.encode())
     graph = job.put(prefix+".json", programs)
     record = {"revision": revision, "model_sha256": source, "graph_sha256": graph,
-              "gradient_protocol": 1,
+              "gradient_protocol": protocol,
               "base_sha256": job.get("inputs.json")["files"]["base"]["sha256"],
               "spec_sha256": job.token("spec.json"), "symbols": locations(job.profile, code),
               "origin": origin, "parts": list(parts), "evidence_sha256": evidence}
@@ -154,6 +158,16 @@ def repair(job, report):
             or report["model_sha256"] != job.token(f"r{rev}.py")):
         raise ValueError("修复缺少一致证据或超出上限")
     verify_record(job, rev, report)
+    if report.get("path_patch"):
+        from .reconnect import plan
+        updated, trial = plan(job.profile, job.get(f"r{rev}.json"), report["gradient_check"],
+                              recorded=report["path_patch"])
+        if trial["status"] != "ready":
+            raise ValueError("数值证据不足以重连")
+        job.event("repair", "running", "保留前向计算，只重连证据指向的梯度路径",
+                  revision=rev+1, parts=trial["parts"])
+        publish(job, updated, rev+1, trial["parts"], origin="path_repair", evidence=job.token(key))
+        return
     parts = sorted({TARGETS[k] for k in report["confirmed"]})
     if not parts or set(parts) - set(PARTS[job.profile.key]):
         raise ValueError("未定位到可修复的计算部件")
