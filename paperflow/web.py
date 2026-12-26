@@ -112,7 +112,7 @@ class Desk:
         return {"id": name}
 
 
-def build_app(root=RUNS):
+def build_app(root=RUNS, *, studies=None):
     desk = Desk(root)
     token = secrets.token_urlsafe(32)
 
@@ -167,6 +167,11 @@ def build_app(root=RUNS):
     @app.get("/api/desk")
     def overview():
         return {"token": token, "profiles": [p.public() for p in PROFILES.values()], "tasks": desk.jobs()}
+
+    @app.get("/api/quality")
+    def quality():
+        from .quality.dashboard import overview as study_overview
+        return study_overview(studies)
 
     @app.get("/api/tasks/{name}")
     def task(name: str):
@@ -263,14 +268,16 @@ def build_app(root=RUNS):
     return app
 
 
-def serve(root, port):
+def serve(root, port, *, studies=None):
     import uvicorn
-    uvicorn.run(build_app(root), host="127.0.0.1", port=port, log_level="warning", access_log=False)
+    uvicorn.run(build_app(root, studies=studies), host="127.0.0.1", port=port,
+                log_level="warning", access_log=False)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=RUNS)
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--studies", type=Path, help="Optional local read-only quality study directory")
     args = parser.parse_args()
-    serve(args.root, args.port)
+    serve(args.root, args.port, studies=args.studies)

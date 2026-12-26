@@ -6,6 +6,7 @@
   <title>Paper2Agent · 论文复现工作台</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/app.css">
+  <link rel="stylesheet" href="/assets/quality.css">
   <script type="module" src="/assets/app.js"></script>
 </head>
 <body>
@@ -13,6 +14,7 @@
     <aside id="sidebar" aria-label="复现任务">
       <a class="brand" href="#new"><img src="/assets/mark.svg" alt="" width="34" height="34">Paper2Agent</a>
       <button id="new-task" class="primary wide" data-action="new">＋　新建复现任务</button>
+      <a id="quality-nav" class="btn" href="#research/quality">质量对照实验</a>
       <div class="group-heading"><span>本地任务</span><span id="count"></span></div>
       <nav id="tasks" aria-label="本地任务"></nav>
       <div class="side-footer">

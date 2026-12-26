@@ -1,4 +1,5 @@
 import {esc,icon,asset,api,code,link,btn,status,tone,form,summary,banner} from './ui.js'
+import {qualityPage} from './quality.js'
 import {mechanisms,sources,results,logs,selected,firstIssue} from './panels.js'
 
 const el=s=>document.querySelector(s)
@@ -46,6 +47,9 @@ function move(command){
   return post(api(state.job)+'/action',data)
 }
 function updateSidebar(name){
+  const nav=el('#quality-nav')
+  if(name.startsWith('research/quality'))nav.setAttribute('aria-current','page')
+  else nav.removeAttribute('aria-current')
   const tasks=state.desk.tasks
   el('#count').textContent=tasks.length
   el('#tasks').innerHTML=tasks.map(t=>`<a class="task-row ${t.id===name?'selected':''}" href="#${esc(t.id)}" ${t.id===name?'aria-current="page"':''}>
@@ -149,6 +153,23 @@ async function refresh(force=false){
     history.replaceState(null,'','#'+name)
   }
   updateSidebar(name)
+  if(/^research\/quality(?:\/(?:agent|traffic(?:\/202[678]-(?:32|128|256)-(?:constant|late))?|dkd))?$/.test(name)){
+    const data=await(await get('/api/quality')).json()
+    if(seq!==state.seq||location.hash!=='#'+name)return
+    const tab=name.split('/')[2]||'agent'
+    const signature=name+JSON.stringify(data)
+    if(!force&&el('#quality-view')&&state.quality===signature)return
+    const changed=state.tab!==tab||!el('#quality-view')
+    Object.assign(state,{job:null,tab,which:null,id:null,quality:signature,focus:null})
+    updateHeader(null)
+    el('#crumb span:last-child').textContent='质量对照实验'
+    document.title='质量对照实验 · Paper2Agent'
+    const focus=document.activeElement?.closest('#quality-view a')?.hash
+    el('#view').innerHTML=qualityPage(data,tab,list.tasks,name.split('/')[3])
+    if(changed)window.scrollTo(0,0)
+    if(focus&&!changed)Array.from(document.querySelectorAll('#quality-view a')).find(a=>a.hash===focus)?.focus({preventScroll:true})
+    return
+  }
   if(name==='new'){
     if(force||!el('#new-form')){
       Object.assign(state,{job:null,tab:'evidence',which:null,focus:null,id:null})
@@ -237,6 +258,7 @@ document.addEventListener('change',e=>{
   post(api(state.job)+'/material',data)
 })
 el('#new-task').innerHTML=icon('plus',18)+' 新建复现任务'
+el('#quality-nav').innerHTML=icon('sliders',16)+' 质量对照实验'
 el('#help').innerHTML=icon('manual',17)+' 使用指南'
 window.addEventListener('hashchange',()=>reload(true))
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)reload()})

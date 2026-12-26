@@ -1,0 +1,40 @@
+{
+  "revision": 0,
+  "model_sha256": "c688aa224ce9b61ef0f0cfeb8510d7e72dac4a9afebfb58b2c54567289d80a31",
+  "graph_sha256": "4f7459be91492c84bbe599bbc369a1b0316f84812da5287e3837ba313797f62c",
+  "gradient_protocol": 2,
+  "base_sha256": "6d53a498c59b4da8aa895c5b02db9c1429f30c15b18329d8fc51df395ce3d9bb",
+  "spec_sha256": "3d691ae4661842399de7353dcf6549e41755f93545278d4bb1c486693d9b3eb4",
+  "symbols": {
+    "target": {
+      "symbol": "dkd_components",
+      "first": 87,
+      "last": 109
+    },
+    "other": {
+      "symbol": "dkd_components",
+      "first": 87,
+      "last": 109
+    },
+    "separate": {
+      "symbol": "dkd_components",
+      "first": 87,
+      "last": 109
+    },
+    "temperature": {
+      "symbol": "dkd_components",
+      "first": 87,
+      "last": 109
+    },
+    "direction": {
+      "symbol": "dkd_components",
+      "first": 87,
+      "last": 109
+    }
+  },
+  "origin": "controlled_negative",
+  "parts": [
+    "loss"
+  ],
+  "evidence_sha256": null
+}

@@ -167,6 +167,15 @@ def markdown(job):
                     w = trial["whole"]
                     text.append(f"| {trial['seed']} | {w['analytic']:.8g} | {w['coarse']:.8g} | "
                                 f"{w['fine']:.8g} | {', '.join(g['parts']) or '—'} |")
+                patch = verification.get("path_patch")
+                if patch:
+                    text += ["", "### 梯度重连的局部试验", ""]
+                    for index,item in enumerate(patch["rounds"],1):
+                        removed = "、".join(k + " 第 " + "、".join(str(i+1) for i in slots) + " 步"
+                                           for k,slots in item["removed"].items())
+                        text.append(f"- 第 {index} 轮移除 {removed} 的梯度截断，"
+                                    f"重测结论为{OUTCOMES[item['proof']['status']]}。")
+                    text.append("局部试验只决定是否提交修订。训练仍以新版的全部检查和许可为准。")
             text.append("")
     text += ["## 过程记录", ""]
     for event in d["events"]:

@@ -83,14 +83,14 @@ export function mechanisms(d,id){
         </div>
       </section>
       ${control?`<section class="panel"><div class="row"><h3>训练前检查</h3>${tag(last.verification.decision==='pass'?'passed':'inconclusive',last.verification.decision==='pass'?'可进入训练':'暂停训练')}</div>
-      ${pathDetails(last.verification)}
+      ${pathDetails(last.verification,d)}
       <details data-block="all"><summary>独立验证器　${last.verification.checks.filter(c=>c.status==='passed').length} / ${new Set(all.flatMap(x=>x.expected_checks)).size} 通过</summary>${records(last.verification.checks)}</details>
       <details data-block="controls"><summary>真实小批次与对照检查　${control.checks.filter(c=>c.status==='passed').length} / ${control.checks.length} 通过</summary>
       ${records(control.checks)}${link(asset(d,'r'+last.revision+'.checks.json'),'下载完整检查记录','download','text-btn')}</details></section>`:''}
     </div></div>`
 }
 
-function pathDetails(r){
+function pathDetails(r,d){
   if(!r?.gradient_check)return ''
   const g=r.gradient_check
   const data=r.gradients.map(t=>{
@@ -98,8 +98,22 @@ function pathDetails(r){
     const lines=t.local.map(m=>'局部 '+m.edge[0]+' · 第 '+(m.edge[1]+1)+' 步 · 自动微分 '+m.analytic.toPrecision(5)+'，数值导数 '+m.fine.toPrecision(5))
     return {status:w.status, check:'输入种子 '+t.seed,detail:['自动微分 '+w.analytic.toPrecision(6)+'，两种步长的数值导数为 '+w.coarse.toPrecision(6)+' 和 '+w.fine.toPrecision(6),...lines].join('。')}
   })
-  return `<details data-block="gradients"><summary>训练梯度核对　${tag(g.status)}</summary>
-    <p class="muted">固定每次前向计算的随机性，改变可训练参数或学生输入。若两种步长和两组输入均确认差异，再结合局部干预定位。</p>${records(data)}</details>`
+  const patch=r.path_patch
+  const prior=d.history.filter(h=>h.revision<r.revision&&h.verification?.gradient_check?.status==='failed').map(h=>{
+    const failed=h.verification
+    const plan=failed.path_patch
+    const changes=plan?.rounds?.flatMap(round=>Object.entries(round.removed).map(([part,steps])=>
+        part+' 第 '+steps.map(i=>i+1).join('、')+' 步')).join('，')
+    const action=changes?'局部重连 · '+changes:'重新生成或替换相关计算部件'
+    const data=failed.gradients.map(t=>({status:t.whole.status,check:'修复前 · 输入种子 '+t.seed,
+      detail:'自动微分 '+t.whole.analytic.toPrecision(6)+'，数值导数 '+t.whole.fine.toPrecision(6)+'。局部证据涉及 '+failed.gradient_check.parts.join('、')+'。'}))
+    return `<div class="section"><h4>修复前 r${h.revision}　${tag('failed')}</h4><p>${esc(action)}</p>
+       ${records(data)}${link(asset(d,'r'+h.revision+'.checks.json'),'查看修复前的数值记录','download','text-btn')}</div>`
+  }).join('')
+  const repair=patch?`<p>局部重连 · ${patch.rounds.length} 轮干预 · ${patch.status==='ready'?'候选梯度已恢复，仍须完整复测':'证据不足，暂停更改'}。只允许删除已验证的梯度断点。</p>`:''
+  return `<details data-block="gradients"><summary>训练梯度核对　${tag(g.status)}</summary>${repair}
+    <p class="muted">固定每次前向计算的随机性，改变可训练参数或学生输入。若两种步长和两组输入均确认差异，再结合局部干预定位。</p>
+    ${prior}${prior?`<h4 class="section">修复后 r${r.revision}　${tag(g.status)}</h4>`:''}${records(data)}</details>`
 }
 
 export function sources(d,which){
@@ -158,7 +172,7 @@ export function results(d){
 export function logs(d){
   const calls=d.calls
   const label={extract:'提取',review:'复审',generation:'生成',repair:'修复'}
-  const name=e=>({live:'新生成',live_repair:'在线修复',reviewed:'本地复核',controlled_negative:'受控错例',reviewed_replacement:'本地替换'})[e.origin]||''
+  const name=e=>({live:'新生成',live_repair:'在线修复',reviewed:'本地复核',controlled_negative:'受控错例',reviewed_replacement:'本地替换',path_repair:'梯度重连'})[e.origin]||''
   return `<div class="panel"><div class="row-title"><h3>运行时间线</h3><span class="mono">${esc(d.id)}</span></div>
     ${d.parent?note('沿用对照任务的已核对规格','本次单独记录错误注入、修复与后续运行。',link('#'+d.parent.id,'查看对照','branch','text-btn')):''}
     <div class="timeline">${d.events.slice().reverse().map(e=>`<time>${time(e.time)}</time><article><h4>${esc(d.stages[e.stage])} ${e.revision!=null?'· r'+e.revision:''} <small>${esc(name(e))}</small></h4><p>${esc(e.message)}</p></article>`).join('')}</div></div>

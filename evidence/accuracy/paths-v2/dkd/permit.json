@@ -1,0 +1,18 @@
+{
+  "profile": "dkd",
+  "inputs_sha256": "30becd974e2b728c8c268fa0a3729dc5e176ed125061b9e203adbad877e76c1f",
+  "spec_sha256": "3d691ae4661842399de7353dcf6549e41755f93545278d4bb1c486693d9b3eb4",
+  "model_sha256": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+  "revision": 1,
+  "chain": [
+    {
+      "source": "560cf55a2a01400d59151e0793ee44814617d2017acfeb73bdb7ee8d64dc9256",
+      "checks": "acbbc923de8d6b77057e0596b994e321e78749425a10fb77704a02c3c6a38743"
+    },
+    {
+      "source": "a5b55979d2683c52db10787725f3d591ce7d2ea94d99bdb683196733eb63dcaf",
+      "checks": "9778f26cc9fd90ee7e355aafb16e70891b431b2d559292d83563e82e53387f32"
+    }
+  ],
+  "scope": "ResNet32×4 → ResNet8×4，1 轮 CPU"
+}

@@ -1,0 +1,42 @@
+{
+  "revision": 1,
+  "model_sha256": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+  "graph_sha256": "bb604793ff04dc584899ca2602c46720a53928e1aeb8d687d0474dcdda4f694d",
+  "gradient_protocol": 2,
+  "base_sha256": "f5d2560ef3ab04d6bb2705cf3f1d4950fc7b89b32b025a357c87ffde55df673d",
+  "spec_sha256": "688132345e2134d1764a572a5df0298cd65809b19fdea931966854141dfa2813",
+  "symbols": {
+    "scale": {
+      "symbol": "Forecaster.forward",
+      "first": 177,
+      "last": 215
+    },
+    "tokens": {
+      "symbol": "Forecaster.forward",
+      "first": 177,
+      "last": 215
+    },
+    "attention": {
+      "symbol": "_VariableSelfAttention.forward",
+      "first": 71,
+      "last": 86
+    },
+    "block": {
+      "symbol": "_EncoderBlock.forward",
+      "first": 119,
+      "last": 127
+    },
+    "forecast": {
+      "symbol": "Forecaster.forward",
+      "first": 177,
+      "last": 215
+    }
+  },
+  "origin": "path_repair",
+  "parts": [
+    "attention"
+  ],
+  "evidence_sha256": "5eb90276a42cfb177613efa94f5ac505a5245bcebd781427793087a74894c0d4",
+  "diff_sha256": "9c377dece35f224b2f0b01cc03c20c69f9d1ca8086810937cf8f536df3f73ee8",
+  "previous_sha256": "612eaf0659ef48898d7715ae00dbe302cd1ae09956ba3c421f941126e60520f7"
+}
