@@ -59,6 +59,8 @@ function transfers(d){
   const results=d.trials.map(x=>[kind[x.kind],x.B.n,x.B.failed,x.C.failed,x.kind==='control'?'—':x.B.exact,x.kind==='control'?'—':x.C.exact,x.C.inconclusive])
   const rows=d.balanced.map(x=>[name[x.key],x.C.n,x.C.exact,x.D.exact,x.D.inconclusive,x.D.passed,ratio(x.controls.D.passed,x.controls.D.n)])
   const extra=d.isolation||[]
+  const weak=(d.weak||[]).map(x=>[name[x.key],x.E.n,x.E.failed,x.E.exact,x.F.failed,x.F.exact,
+    x.triggered,x.extra,ratio(x.clean.F.passed,x.clean.F.n)])
   const separated=extra.map(x=>[x.fresh?'新条件':'历史回归',x.E.n,x.C.exact,x.D.exact,x.E.exact,x.E.failed,x.E.inconclusive,x.E.passed,ratio(x.clean.passed,x.clean.n)])
   const live=d.live.map(r=>[cases[r.task],status[r.steps[0].status],status[r.steps[0].gate],status[r.steps[1].status],status[r.steps[1].gate]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
@@ -73,6 +75,9 @@ function transfers(d){
       table(['样本','故障数','多方向定位','平衡定位','复查定位','检出','待核','放行','正常通过'],separated)+
       extra.map(x=>note((x.fresh?'新条件':'历史回归')+'相对平衡方法，完整定位新增 '+x.gain+' 个，丢失 '+x.loss+' 个。额外测量 '+numeral(x.extra)+' 个方向。')).join('')+
       note('复查时单独扰动可疑位置，再检查剩余张量。检出包含确认有异常但未找全位置的条件。最后四列均为复查后的结果。')):'')+
+    (weak.length?panel('只改一个坐标，整组检查能看出来吗？','新测 64 个微小故障和 32 个正常对照',
+      table(['模型','故障数','原检出','原定位','补查后检出','补查后定位','补查数','附加方向','正常通过'],weak)+
+      note('把一个张量的梯度缩小，或屏蔽一部分坐标。只有整组结果待核且留下定位线索时才追加测量。定位指找全对应张量，不要求指出具体元素。DKD 有一处已检出，但两个输入的局部证据不足，未计为定位成功。')):'')+
     panel('回到实际任务核对','四条已有记录',table(['原任务','修复前梯度','原流程','修复后梯度','复测流程'],live)+
       note('注意力轴用错时，梯度仍然与前向一致。公式检查可以发现这类错误。这里是已有任务的只读复查，两条 DKD 记录包含相同类别的故障。'))+
     note('在已研究论文中人为改变实现，只能测出这些条件下的表现。尚无法由此估计全新论文的错误率。'))

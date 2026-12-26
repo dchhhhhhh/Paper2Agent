@@ -4,13 +4,14 @@
 
 在仓库根目录按[工作台说明](../../paperflow/README.md)安装依赖，执行 `python -m paperflow.web`。打开[质量对照实验](http://127.0.0.1:8765/#research/quality)可以浏览随 Git 发布的记录。使用 `--studies ../study` 可切换到自己生成的本机数据。空缺项不计作零分。每项以冻结文件和已复算的测试记录为准。
 
-## 用四个例子理解判断依据
+## 用五个例子理解判断依据
 
 | 问题 | 看什么 | 怎么读 |
 | --- | --- | --- |
 | 能运行就能训练吗 | [梯度回归](paths-v2/README.md)与[初始样本](paths/PAIRED.md) | 有些代码能算出正确的数值，却切断学生或某个分支的训练信号。23 个这类已知错误中，原流程放行 14 个。新流程在原位置重连 23 个，全部复测通过。10 个正确对照保留。 |
 | 直接换成一整段正常代码不就好了吗 | [另外 40 个组合样本](paths/COMPOSITION.md) | 在预算内 24 个错误上两种修复都能通过。局部重连保留了 24 份原写法，整段替换保留 0 份。超出局部预算的 8 例暂停。这是保留改写的能力，不能算作多修对 24 例。 |
 | 换模型还能用吗 | [多方向](transfer/CONFIRMATION.md)、[方向平衡](transfer/BALANCED_RESULTS.md)、[候选位置独立复查](transfer/ISOLATION_RESULTS.md) | 四种模型接口上的 125 个新增故障，完整定位由 113 个增至 123 个。新增的 10 个都来自 SimVP。20 个正常对照均通过。四篇都已参与开发，不能据此预测对陌生论文的错误率。 |
+| 更微弱的错也能发现吗 | [局部复查的 96 个新条件](transfer/LOCAL_RESULTS.md) | 64 个故障中，原方法能检出 58 个、准确定位到张量 57 个。只对待核项增加局部测量后，分别为 64 个和 63 个。两种方法各通过全部 32 个正常对照。 |
 | 真实任务怎么查错 | [四条任务的八个实现版本](diagnosis-v2/README.md) | 新方向确认过两个 DKD 记录的学生分数失配。Traffic 同一断点可影响很多上游参数，回到原计算图看局部干预。注意力轴写反也可以有自洽导数，仍须核对原文公式。 |
 
 **可自动执行的范围。** 现在工作流只会对有充分证据、符合受限算子契约的断路作局部改动。独立验证和真实小批量都要重跑。新诊断命令及四接口挑战单独报告，不签发训练许可。对新论文仍须准备任务接口、独立审核生成的验证程序、确认可执行范围。
@@ -35,5 +36,6 @@ python -B -X utf8 -m evidence.accuracy.transfer.score
 python -B -X utf8 -m evidence.accuracy.transfer.confirm_score
 python -B -X utf8 -m evidence.accuracy.transfer.challenge_score
 python -B -X utf8 -m evidence.accuracy.transfer.isolate_score
+python -B -X utf8 -m evidence.accuracy.transfer.local_score
 python -B -X utf8 -m evidence.accuracy.local_check
 ```

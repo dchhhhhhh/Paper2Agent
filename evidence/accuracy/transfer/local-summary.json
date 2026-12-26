@@ -1,0 +1,1267 @@
+{
+  "all": {
+    "control": {
+      "E": {
+        "n": 32,
+        "passed": 32,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 32,
+        "passed": 32,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 32
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 64,
+        "failed": 58,
+        "exact": 57,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 6
+      },
+      "F": {
+        "n": 64,
+        "failed": 64,
+        "exact": 63,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 48,
+        "triggered": 6
+      },
+      "transitions": {
+        "failed->failed": 58,
+        "inconclusive->failed": 6
+      },
+      "changed_cases": [
+        17,
+        53,
+        57,
+        65,
+        69,
+        71
+      ]
+    }
+  },
+  "itransformer": {
+    "control": {
+      "E": {
+        "n": 8,
+        "passed": 8,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 8,
+        "passed": 8,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 8
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 15,
+        "exact": 15,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 8,
+        "triggered": 1
+      },
+      "transitions": {
+        "failed->failed": 15,
+        "inconclusive->failed": 1
+      },
+      "changed_cases": [
+        17
+      ]
+    }
+  },
+  "identity": {
+    "control": {
+      "E": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 16
+      }
+    }
+  },
+  "itransformer-0": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  },
+  "scale_both": {
+    "control": {
+      "E": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 16
+      }
+    }
+  },
+  "shrink_8": {
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 16
+      }
+    }
+  },
+  "active": {
+    "fault": {
+      "E": {
+        "n": 64,
+        "failed": 58,
+        "exact": 57,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 6
+      },
+      "F": {
+        "n": 64,
+        "failed": 64,
+        "exact": 63,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 48,
+        "triggered": 6
+      },
+      "transitions": {
+        "failed->failed": 58,
+        "inconclusive->failed": 6
+      },
+      "changed_cases": [
+        17,
+        53,
+        57,
+        65,
+        69,
+        71
+      ]
+    }
+  },
+  "shrink_8-active": {
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 16
+      }
+    }
+  },
+  "shrink_half_pct": {
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 14,
+        "exact": 13,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 2
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 15,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 16,
+        "triggered": 2
+      },
+      "transitions": {
+        "failed->failed": 14,
+        "inconclusive->failed": 2
+      },
+      "changed_cases": [
+        57,
+        69
+      ]
+    }
+  },
+  "shrink_half_pct-active": {
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 14,
+        "exact": 13,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 2
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 15,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 16,
+        "triggered": 2
+      },
+      "transitions": {
+        "failed->failed": 14,
+        "inconclusive->failed": 2
+      },
+      "changed_cases": [
+        57,
+        69
+      ]
+    }
+  },
+  "stride": {
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 16
+      }
+    }
+  },
+  "stride-active": {
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 16
+      }
+    }
+  },
+  "one": {
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 12,
+        "exact": 12,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 4
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 32,
+        "triggered": 4
+      },
+      "transitions": {
+        "failed->failed": 12,
+        "inconclusive->failed": 4
+      },
+      "changed_cases": [
+        17,
+        53,
+        65,
+        71
+      ]
+    }
+  },
+  "one-active": {
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 12,
+        "exact": 12,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 4
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 32,
+        "triggered": 4
+      },
+      "transitions": {
+        "failed->failed": 12,
+        "inconclusive->failed": 4
+      },
+      "changed_cases": [
+        17,
+        53,
+        65,
+        71
+      ]
+    }
+  },
+  "itransformer-1": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  },
+  "itransformer-2": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 3,
+        "exact": 3,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 8,
+        "triggered": 1
+      },
+      "transitions": {
+        "failed->failed": 3,
+        "inconclusive->failed": 1
+      },
+      "changed_cases": [
+        17
+      ]
+    }
+  },
+  "itransformer-3": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  },
+  "dkd": {
+    "control": {
+      "E": {
+        "n": 8,
+        "passed": 8,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 8,
+        "passed": 8,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 8
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 15,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 15,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 16
+      }
+    }
+  },
+  "dkd-0": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  },
+  "dkd-1": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  },
+  "dkd-2": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  },
+  "dkd-3": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 3,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 3,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  },
+  "simvp": {
+    "control": {
+      "E": {
+        "n": 8,
+        "passed": 8,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 8,
+        "passed": 8,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 8
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 11,
+        "exact": 11,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 5
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 40,
+        "triggered": 5
+      },
+      "transitions": {
+        "failed->failed": 11,
+        "inconclusive->failed": 5
+      },
+      "changed_cases": [
+        53,
+        57,
+        65,
+        69,
+        71
+      ]
+    }
+  },
+  "simvp-0": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 3,
+        "exact": 3,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 8,
+        "triggered": 1
+      },
+      "transitions": {
+        "failed->failed": 3,
+        "inconclusive->failed": 1
+      },
+      "changed_cases": [
+        53
+      ]
+    }
+  },
+  "simvp-1": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 3,
+        "exact": 3,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 8,
+        "triggered": 1
+      },
+      "transitions": {
+        "failed->failed": 3,
+        "inconclusive->failed": 1
+      },
+      "changed_cases": [
+        57
+      ]
+    }
+  },
+  "simvp-2": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 3,
+        "exact": 3,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 8,
+        "triggered": 1
+      },
+      "transitions": {
+        "failed->failed": 3,
+        "inconclusive->failed": 1
+      },
+      "changed_cases": [
+        65
+      ]
+    }
+  },
+  "simvp-3": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 2,
+        "exact": 2,
+        "wrong": 0,
+        "inactive": 0,
+        "inconclusive": 2
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 16,
+        "triggered": 2
+      },
+      "transitions": {
+        "failed->failed": 2,
+        "inconclusive->failed": 2
+      },
+      "changed_cases": [
+        69,
+        71
+      ]
+    }
+  },
+  "tdgnn": {
+    "control": {
+      "E": {
+        "n": 8,
+        "passed": 8,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 8,
+        "passed": 8,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 8
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 16
+      }
+    }
+  },
+  "tdgnn-0": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  },
+  "tdgnn-1": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  },
+  "tdgnn-2": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  },
+  "tdgnn-3": {
+    "control": {
+      "E": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 2,
+        "passed": 2,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "E": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "F": {
+        "n": 4,
+        "failed": 4,
+        "exact": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "extra": 0,
+        "triggered": 0
+      },
+      "transitions": {
+        "failed->failed": 4
+      }
+    }
+  }
+}

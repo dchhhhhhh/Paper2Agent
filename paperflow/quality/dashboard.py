@@ -240,7 +240,32 @@ def transfers():
         isolation.append(dict(fresh=key=="isolation",gain=gain,loss=loss,**stats,
                          extra=count(outcomes["E"]["local_probes"],n*30),
                          clean=counts(data["all"]["control"]["E"],clean)))
-    return dict(trials=trials,balanced=rows,live=live,isolation=isolation)
+    weak=[]
+    local=source(ARCHIVE,"transfer/local-summary.json")
+    if local:
+        for key in ("itransformer","dkd","simvp","tdgnn","all"):
+            n=64 if key=="all" else 16
+            faults=local[key]["fault"]
+            stats={m:counts(faults[m],n) for m in "EF"}
+            clean={m:counts(local[key]["control"][m],n//2) for m in "EF"}
+            triggered=count(faults["F"].get("triggered",0),stats["E"]["inconclusive"])
+            moves=count(faults["transitions"].get("inconclusive->failed",0),triggered)
+            if (any(t["exact"]+t["wrong"]>t["failed"] for t in stats.values())
+                    or stats["F"]["passed"]!=stats["E"]["passed"]
+                    or stats["F"]["failed"]-stats["E"]["failed"]!=moves
+                    or stats["F"]["exact"]-stats["E"]["exact"]!=moves):
+                raise ValueError("局部确认和原诊断之间的变化不一致")
+            weak.append(dict(key=key,**stats,clean=clean,triggered=triggered,
+                             extra=count(faults["F"].get("extra",0),triggered*30)))
+        for field in ("extra","triggered"):
+            if sum(r[field] for r in weak[:-1])!=weak[-1][field]:
+                raise ValueError("复查次数不匹配")
+        for arm in "EF":
+            for field in weak[-1][arm]:
+                for figures in (weak,[r["clean"] for r in weak]):
+                    if sum(r[arm][field] for r in figures[:-1])!=figures[-1][arm][field]:
+                        raise ValueError("弱梯度分组计分不完整")
+    return dict(trials=trials,balanced=rows,live=live,isolation=isolation,weak=weak)
 
 
 def retrieval(root):

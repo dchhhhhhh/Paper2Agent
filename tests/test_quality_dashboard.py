@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 from paperflow.quality.dashboard import overview
 
@@ -37,6 +38,20 @@ class QualityDashboard(unittest.TestCase):
         self.assertEqual(doc["traffic"]["curves"][0]["raw"],[.52])
         self.assertNotIn("PRIVATE",json.dumps(doc))
         self.assertNotIn("SECRET",json.dumps(doc))
+
+    def test_weak_faults_keep_detection_and_location_distinct(self):
+        rows=overview()["transfer"]["weak"]
+        self.assertEqual([r["key"] for r in rows],["itransformer","dkd","simvp","tdgnn","all"])
+        last=rows[-1]
+        self.assertEqual((last["E"]["exact"],last["F"]["failed"],last["F"]["exact"]),(57,64,63))
+        self.assertEqual((last["triggered"],last["extra"],last["clean"]["F"]["passed"]),(6,48,32))
+        path=Path("evidence/accuracy/transfer/local-summary.json")
+        broken=json.loads(path.read_bytes())
+        broken["all"]["fault"]["F"]["exact"]+=1
+        self.write("transfer/local-summary.json",broken)
+        with patch("paperflow.quality.dashboard.ARCHIVE",self.root):
+            with self.assertRaisesRegex(ValueError,"局部确认"):
+                overview(self.root)
 
     def test_changed_receipt_or_invalid_progress_is_not_silently_published(self):
         self.write("dkd/progress.json",dict(updates=16000))
