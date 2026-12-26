@@ -1,6 +1,6 @@
 import {icon} from './ui.js'
 
-const tabs=[['agent','验证与修复'],['traffic','Traffic 预测'],['dkd','DKD 分类']]
+const tabs=[['agent','验证与修复'],['transfer','跨论文诊断'],['retrieval','论文检索'],['traffic','Traffic 预测'],['dkd','DKD 分类']]
 const labels={cut:'梯度断路',forward:'前向错误',control:'正确对照',permutation:'交换投影'}
 const n=(x,d=5)=>Number.isFinite(x)?x.toFixed(d):'—'
 const pct=(x)=>Number.isFinite(x)?n(x,2)+'%':'—'
@@ -50,6 +50,51 @@ function curvePlot(row){
   return `<div class="q-legend"><span>普通参数</span><span>指数平均参数</span></div><svg class="q-chart" role="img" aria-label="${description}" viewBox="0 0 735 186">${[max,(min+max)/2,min].map(v=>`<text x="43" y="${y(v)+4}" text-anchor="end">${n(v,3)}</text><line x1="58" x2="702" y1="${y(v)}" y2="${y(v)}"/>`).join('')}${Array.from({length:10},(_,i)=>`<text x="${x(i)}" y="177" text-anchor="middle">${i+1}</text>`).join('')}${plot(row.raw,'q-raw')}${plot(row.ema,'q-ema')}</svg>`
 }
 
+function transfers(d){
+  if(!d?.trials?.length)return section('不同模型能共用一种诊断方法吗？','未找到已复核的数值记录。','')
+  const name={itransformer:'iTransformer',dkd:'DKD',simvp:'SimVP',tdgnn:'TDGNN-w',all:'合计'}
+  const cases={'traffic-reconnect':'Traffic · 查询断路','dkd-reconnect':'DKD · 损失断路','traffic-repair':'Traffic · 注意力轴','dkd-recovery':'DKD · 早期复现'}
+  const status={passed:'一致',failed:'失配',inconclusive:'待核',repair:'要求修复',pass:'放行',hold:'待核'}
+  const kind={one:'单一故障',two:'双故障',control:'正常对照'}
+  const results=d.trials.map(x=>[kind[x.kind],x.B.n,x.B.failed,x.C.failed,x.kind==='control'?'—':x.B.exact,x.kind==='control'?'—':x.C.exact,x.C.inconclusive])
+  const rows=d.balanced.map(x=>[name[x.key],x.C.n,x.C.exact,x.D.exact,x.D.inconclusive,x.D.passed,ratio(x.controls.D.passed,x.controls.D.n)])
+  const live=d.live.map(r=>[cases[r.task],status[r.steps[0].status],status[r.steps[0].gate],status[r.steps[1].status],status[r.steps[1].gate]])
+  const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
+  return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。以下三组实验分开计数。',
+    stats([['多方向完整定位',ratio(a.exact+b.exact,a.n+b.n),'第一组 · 单故障和双故障'],['双故障全部找全',ratio(b.exact,b.n),'第一组 · 同时定位两处'],['正常对照通过',ratio(c.passed,c.n),'第一组 · 恒等变换']])+
+    panel('多方向能找出两处故障吗？','第一组 · 114 个条件',table(['条件','数量','单方向检出','多方向检出','单方向定位','多方向定位','多方向待核'],results)+
+      note('原方法至多返回一个位置。多方向检查允许沿两侧继续查找。发现异常但没有找全位置，不计入完整定位。'))+
+    (rows.length?panel('平衡各组参数的影响','第二组 · 108 个新条件',
+      table(['模型','故障数','原定位','平衡后定位','待核','错误放行','正常通过'],rows)+
+      note('和多方向检查相比，仅改变选取扰动向量的方法。新条件包含局部清零和元素错位。之前用于开发的 3 个待核案例不计入此处。')):'')+
+    panel('回到实际任务核对','第三组 · 四条已有记录',table(['原任务','修复前梯度','原流程','修复后梯度','复测流程'],live)+
+      note('注意力轴用错时，梯度仍然与前向一致。公式检查可以发现这类错误。这里是已有任务的只读复查，两条 DKD 记录包含相同类别的故障。'))+
+    note('在已研究论文中人为改变实现，只能测出这些条件下的表现。尚无法由此估计全新论文的错误率。'))
+}
+
+function retrieval(d){
+  if(!d)return ''
+  const dev=d.scores.find(x=>x.split==='dev')
+  const labels={A:'关键词',B:'前 12 段重排',C:'全文重排',D:'学习排序',D12:'学习排序 · 限 12',E:'名次融合',F:'融合后去重',G:'学习后去重'}
+  const show=(row,key)=>row?ratio(row[key].hits.D,row[key].n):'待评测'
+  const title=d.choice?(d.choice.architecture==='linear'?'线性校正':'跨段落注意力'):'待选型'
+  const blocks=d.scores.map(s=>{
+    const hits=s.any_of,complete=s.sets
+    const lines=['A','B','C','D','D12'].map(k=>[labels[k],ratio(hits.hits[k],hits.n),pct(hits.hits[k]*100/hits.n),ratio(complete.hits[k],complete.n),pct(complete.hits[k]*100/complete.n)])
+    return panel(s.split==='dev'?'公开开发集':'训练集内的独立确认',s.papers+' 篇论文',
+      table(['检索方式','任一命中','命中率','完整覆盖','覆盖率'],lines)+
+      note('从前 12 段重排扩展到全文，命中数变化 '+(hits.hits.C-hits.hits.B)+' 题。相同全文候选下，学习排序再变化 '+(hits.hits.D-hits.hits.C)+' 题。'))
+  }).join('')
+  const extra=d.coverage?panel('换成课程里的四篇论文','20 条已知原文短语',
+    '<div class="q-compare">'+Object.entries(d.coverage).map(([k,v])=>
+      '<div class="q-score '+(k==='D'?'q-emphasis':'')+'"><span>'+labels[k]+'</span><div><i style="width:'+v*5+'%"></i></div><strong>'+ratio(v,20)+'</strong></div>').join('')+'</div>'+
+    note('每篇提五个固定问题，每问展示三段。去重会把重复位置分给其他候选。命中以指定页中的完整短语为准，其他位置也可能有充分依据。')):''
+  return section('能在前三段中找到论文证据吗？','对同一篇英文论文中的候选段落排序。任一命中要求展示的三段中至少出现一处标注，完整覆盖要求找齐至少一套可定位证据。',
+    stats([['本机拟合',title,d.choice?'固定训练 '+d.choice.epoch+' 轮 · 3 个种子':'按论文划分选型'],['任一命中',show(dev,'any_of'),'公开开发集 · 学习排序'],['完整覆盖',show(dev,'sets'),'公开开发集 · 学习排序']])+
+    (!dev?panel('本地编码进度','问题与段落配对',finish(d.pairs,184122)+note(numeral(d.pairs)+' / 184,122 对。完整缓存通过核对后，模型才进入选型与评价。')):'')+
+    blocks+extra+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
+}
+
 function traffic(d,chosen){
   const dev=d.curves.filter(x=>x.seed===2026)
   const w=d.winner
@@ -64,6 +109,11 @@ function traffic(d,chosen){
     (current?panel('验证 MSE 随轮次变化',current.seed+' · '+label(current),curvePlot(current)):'')+
     panel('验证集比较','点击模型名称切换曲线 · 最低 MSE',rows.length?table(['种子','模型与学习率','轮次','普通参数','指数平均','状态'],rows):note('尚无训练记录。'))+
     panel('独立测试结果','按种子配对',results.length?table(['种子','基线 MSE','所选 MSE','误差降幅','改善窗口'],results):note('尚无通过核验的配对测试结果。验证集分数不会填入测试栏。'))+
+    (d.results.length&&d.results.every(r=>r.bands)?panel('误差出现在多远的预测步？','每 24 步汇总一次',
+       table(['种子','比较组','1–24','25–48','49–72','73–96'],d.results.flatMap(r=>['baseline','selected'].map(k=>[r.seed,k==='selected'?'所选':'基线',...r.bands[k].map(x=>n(x))])))):'')+
+    (d.ensemble?panel('三次独立训练的预测取平均','补充实验 · 包含开发种子',
+       table(['方案','测试 MSE'],[['窄模型平均',n(d.ensemble.scores.baseline,7)],['所选方案平均',n(d.ensemble.scores.selected,7)],['再用验证集校准',n(d.ensemble.scores.corrected,7)]])+
+       note('全局修正强度为 '+d.ensemble.scale+'。校准额外使用了验证集标签，单独报告。')):'')+
     note('D 表示隐藏宽度。后期减半从第 7 轮开始。每个窗口保留全部 862 个变量用于验证和测试，按训练集统计量标准化。重叠窗口不视为独立重复实验。'))
 }
 
@@ -75,12 +125,16 @@ function dkd(d){
      panel('学生模型训练',numeral(d.updates)+' / 15,640 次更新',finish(d.updates,15640)+note('从第 1 轮状态继续，教师参数保持冻结。这里仅覆盖原方案 240 轮中的前 20 轮。'))+
      panel('全量测试 Top-1','每组 10,000 张图片',rows.length?table(['冻结位置','A · 原始','B · 重新校准','C · 平均后校准','C 相对 B'],rows):note('第 5 轮和第 20 轮分别固定三个版本的权重，重放全部分类分数后才显示结果。'))+
      (v?panel('同一批图片对照','第 '+v.epoch+' 轮',note('和 B 相比，C 多答对 '+numeral(v.gained)+' 张，同时有 '+numeral(v.lost)+' 张从正确变为错误。净变化 '+(v.gained-v.lost)+' 张。')):'')+
+     (d.results.some(r=>r.flip)?panel('原图与水平翻转后的分类分数取平均','额外一次前向',
+        table(['轮次','A · 两视图','B · 两视图','C · 两视图','C 相对单视图'],d.results.filter(r=>r.flip).map(r=>[r.epoch,pct(r.flip.A),pct(r.flip.B),pct(r.flip.C),n(r.flip.C-r.C,2)+' 个百分点']))):'')+
+     (d.curve?.length?panel('逐轮训练记录','训练集 · 每轮 50,000 张',
+        '<div class="q-compare">'+d.curve.map((x,i)=>'<div class="q-score"><span>第 '+(i+1)+' 轮</span><div><i style="width:'+x+'%"></i></div><strong>'+pct(x)+'</strong></div>').join('')+'</div>'+note('条形图显示训练集 Top-1。每个批次按当时的学生参数记录，不代表独立测试成绩。')):'')+
      note('B 和 C 使用相同的 8,192 张未增强训练图片重新估计批归一化统计量。测试分数不参与选轮或调整参数。这里只观察一条训练轨迹。'))
 }
 
 export function qualityPage(data,tab,tasks,chosen){
-  const body=tab==='traffic'?traffic(data.traffic,chosen):tab==='dkd'?dkd(data.dkd):agent(data.agent)
-  const links=local(tab==='agent'?[['traffic-reconnect','注意力重连'],['dkd-reconnect','损失梯度重连'],['traffic-gradient','注意力在线修复'],['dkd-gradient','损失在线修复']]:tab==='traffic'?[['traffic-repair','查看原始 Traffic 任务']]:[['dkd-recovery','查看原始 DKD 任务']],tasks)
+  const body=tab==='traffic'?traffic(data.traffic,chosen):tab==='dkd'?dkd(data.dkd):tab==='retrieval'?retrieval(data.retrieval):tab==='transfer'?transfers(data.transfer):agent(data.agent)
+  const links=local(['agent','transfer'].includes(tab)?[['traffic-reconnect','注意力重连'],['dkd-reconnect','损失梯度重连'],['traffic-gradient','注意力在线修复'],['dkd-gradient','损失在线修复']]:tab==='traffic'?[['traffic-repair','查看原始 Traffic 任务']]:tab==='retrieval'?[['traffic-repair','核对 Traffic 原文'],['dkd-recovery','核对 DKD 原文']]:[['dkd-recovery','查看原始 DKD 任务']],tasks)
   const nav=tabs.map(([name,title])=>`<a href="#research/quality/${name}" ${tab===name?'aria-current="page"':''}>${title}</a>`).join('')
   return `<article id="quality-view"><div class="q-switch"><nav aria-label="实验类型">${nav}</nav><span>${data.mode==='local'?'本机记录':'随仓库发布的记录'} · CPU</span></div>${body}<div class="q-links">${links}<a href="/api/quality" download="quality-overview.json">下载实验摘要 ${icon('download',15)}</a></div></article>`
 }

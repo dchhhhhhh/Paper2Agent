@@ -17,6 +17,12 @@ def number(value, low=0, high=1e12):
     raise ValueError("实验摘要有无效数值")
 
 
+def count(value,limit):
+    if type(value) is int and 0<=value<=limit:
+        return value
+    raise ValueError("实验记录的计数超出范围")
+
+
 def source(base, relative):
     path = base/relative
     if not path.is_file():
@@ -77,15 +83,39 @@ def traffic(root):
                     item["elements"]!=282432576 or item["discrepancy"]>1e-11
                     for item in doc["scores"].values())):
             raise ValueError("预测核验记录不完整")
+        if set(doc["scores"])!={"baseline","selected"} or any(len(s["per_24h"])!=4 for s in doc["scores"].values()):
+            raise ValueError("缺少分段误差")
         results.append(dict(seed=seed,baseline=number(doc["scores"]["baseline"]["recalculated_mse"]),
                             selected=number(doc["scores"]["selected"]["recalculated_mse"]),
-                            better=number(doc["pairs"]["better_origins"],0,3413)))
-    return dict(curves=rows,winner=winner,results=results)
+                            bands={k:[number(x) for x in doc["scores"][k]["per_24h"]] for k in ("baseline","selected")},
+                            better=count(doc["pairs"]["better_origins"],3413)))
+    extra=source(root,"traffic/ensemble/verified.json")
+    summary=None
+    if extra is not None:
+        folder=root/"traffic/ensemble"
+        plan=source(folder,"test-plan.json")
+        if (len(results)!=3 or not plan or extra["status"]!="verified" or
+                extra["plan"]!=sha(folder/"test-plan.json") or plan["validation"]!=sha(folder/"calibration.json") or
+                plan["seeds"]!=[sha(root/f"traffic/test-{s}/verified.json") for s in (2026,2027,2028)] or
+                plan["test_used_for_selection"] is not False or not extra["audit"]["truth_elementwise_exact"]):
+            raise ValueError("组合预测与已核验预测不匹配")
+        summary=dict(scale=number(extra["scale"],0,1),
+                     scores={k:number(extra["scores"][k]["mse"]) for k in ("baseline","selected","corrected")})
+    return dict(curves=rows,winner=winner,results=results,ensemble=summary)
 
 
 def dkd(root):
     done = source(root,"dkd/finished.json")
     state = done or source(root,"dkd/progress.json") or {}
+    curve=[]
+    for e in range(1,21):
+        entry=source(root,f"dkd/epoch-{e:02d}.json")
+        if not entry:
+            break
+        if (entry["epoch"]!=e or entry["updates"]!=782*e or entry["train_samples"]!=50000
+                or entry["teacher_unchanged"] is not True):
+            raise ValueError("分类训练记录不完整")
+        curve.append(number(entry["train_top1_percent"],0,100))
     results = []
     for epoch in (5,20):
         complete = finished(root,f"dkd/at-{epoch:02d}/test")
@@ -96,9 +126,91 @@ def dkd(root):
                     for v in doc["scores"].values())):
                 raise ValueError("分类核验记录不完整")
             pair = doc["pairs"]["B->C"]
-            results.append(dict(epoch=epoch, **{k:number(doc["scores"][k]["top1"],0,100) for k in "ABC"},
-                                gained=number(pair["gained"],0,10000),lost=number(pair["lost"],0,10000)))
-    return dict(updates=number(state.get("updates",0),0,15640),complete=bool(done),results=results)
+            row=dict(epoch=epoch, **{k:number(doc["scores"][k]["top1"],0,100) for k in "ABC"},
+                     gained=count(pair["gained"],10000),lost=count(pair["lost"],10000))
+            if abs(row["C"]-row["B"]-(row["gained"]-row["lost"])/100)>1e-10:
+                raise ValueError("分类配对计数不一致")
+            extra=source(root,f"dkd/at-{epoch:02d}/flip/verified.json")
+            if extra:
+                base=root/f"dkd/at-{epoch:02d}"
+                fp=source(base,"flip/plan.json")
+                if (not fp or extra["plan"]!=sha(base/"flip/plan.json") or extra["status"]!="verified"
+                        or fp["test_used_for_selection"] is not False or fp["original"]!=sha(base/"test/verified.json")
+                        or extra["epoch"]!=fp["epoch"] or fp["epoch"]!=epoch or any(s["count"]!=10000 or
+                        s["replay_rows"]!=10000 or s["original"]!=doc["scores"][k]["hits"] or
+                        s["hits"]/100!=s["top1"] for k,s in extra["scores"].items())):
+                    raise ValueError("翻转对照与指定权重的记录不匹配")
+                row["flip"]={k:number(extra["scores"][k]["top1"],0,100) for k in "ABC"}
+            results.append(row)
+    return dict(updates=count(state.get("updates",len(curve)*782),15640),complete=bool(done),results=results,curve=curve)
+
+
+def transfers():
+    confirmed=source(ARCHIVE,"transfer/confirm-summary.json")
+    balanced=source(ARCHIVE,"transfer/balanced-summary.json")
+    def counts(s,n):
+        if s["n"]!=n or sum(s.get(k,0) for k in ("failed","inconclusive","passed"))!=n:
+            raise ValueError("诊断计分缺失")
+        return {k:count(s.get(k,0),n) for k in ("n","exact","failed","inconclusive","passed","wrong")}
+    trials=[]
+    if confirmed:
+        for kind,n in (("control",24),("one",72),("two",18)):
+            trials.append(dict(kind=kind,**{k:counts(confirmed["all"][kind][k],n) for k in "BC"}))
+    rows=[]
+    if balanced:
+        for key,n in (("itransformer",24),("dkd",20),("simvp",24),("tdgnn",24),("all",92)):
+            rows.append(dict(key=key,**{k:counts(balanced[key]["fault"][k],n) for k in "CD"},
+                  controls={k:counts(balanced[key]["control"][k],16 if key=="all" else 4) for k in "CD"}))
+    live=[]
+    for task in ("traffic-reconnect","dkd-reconnect","traffic-repair","dkd-recovery"):
+        doc=source(ARCHIVE,"diagnosis-v2/"+task+".json")
+        if doc:
+            if (doc["training_authorized_by_this_check"] is not False or doc["task"]!=task or
+                    len(doc["revisions"])!=2 or any(x["status"] not in ("passed","failed","inconclusive")
+                    or x["earlier_gate"] not in ("repair","pass","hold") for x in doc["revisions"])):
+                raise ValueError("复现任务诊断不可用")
+            live.append(dict(task=task,steps=[dict(status=x["status"],gate=x["earlier_gate"]) for x in doc["revisions"]]))
+    return dict(trials=trials,balanced=rows,live=live)
+
+
+def retrieval(root):
+    progress=source(root,"retrieval/progress.json")
+    pairs=0
+    if progress:
+        if progress["split"] not in ("train","dev"):
+            raise ValueError("检索语料划分无效")
+        dev=progress["split"]=="dev"
+        pairs=(137835 if dev else 0)+count(progress["pairs"],46287 if dev else 137835)
+    output=[]
+    folder=ARCHIVE/"retrieval"
+    selection=source(folder,"selection.json")
+    choice=None
+    if selection:
+        x=selection["choice"]
+        if x["kind"] not in ("linear","attention") or x["epoch"] not in (1,2,4,8,12,18):
+            raise ValueError("段落排序配置无效")
+        choice=dict(architecture=x["kind"],epoch=x["epoch"])
+    for split in ("confirm","dev"):
+        locked=source(folder,split+"-freeze.json")
+        if not locked:
+            continue
+        doc=source(folder,split+"-scores.json")
+        if (not choice or not doc or locked["results"]!=sha(folder/(split+"-scores.json"))
+                or locked["selection"]!=sha(folder/"selection.json") or
+                locked["weights"]!=sha(folder/("final.json" if split=="dev" else "selected.json"))):
+            raise ValueError("排序评测与冻结模型不一致")
+        row=dict(split=split,papers=count(doc["papers"],281))
+        for k in ("any_of","sets"):
+            block=doc[k]
+            n=count(block["questions"],2593)
+            hits={arm:count(block["hits"][arm]["count"],n) for arm in ("A","B","C","D","D12")}
+            row[k]=dict(n=n,hits=hits)
+        output.append(row)
+    course=source(folder,"course.json")
+    coverage=None
+    if course and len(output)==2 and course["model"]==sha(folder/"final.json"):
+        coverage={k:count(course["coverage"][k],20) for k in "ABCDEFG"}
+    return dict(pairs=184122 if len(output)==2 else pairs,scores=output,choice=choice,coverage=coverage)
 
 
 def agent(root):
@@ -137,7 +249,7 @@ def overview(path=None):
     if not root.is_dir():
         raise ValueError("找不到实验记录目录")
     try:
-        return dict(mode="archive" if path is None else "local",
+        return dict(mode="archive" if path is None else "local",transfer=transfers(),retrieval=retrieval(root),
                     agent=agent(root),traffic=traffic(root),dkd=dkd(root))
     except (KeyError,TypeError,IndexError,AttributeError,OSError) as exc:
         raise ValueError("实验摘要不完整，请检查本地实验记录") from exc

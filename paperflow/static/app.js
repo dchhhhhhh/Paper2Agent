@@ -181,7 +181,7 @@ async function refresh(force=false){
     history.replaceState(null,'','#'+name)
   }
   updateSidebar(name)
-  if(/^research\/quality(?:\/(?:agent|traffic(?:\/202[678]-(?:32|128|256)-(?:constant|late))?|dkd))?$/.test(name)){
+  if(/^research\/quality(?:\/(?:agent|transfer|retrieval|traffic(?:\/202[678]-(?:32|128|256)-(?:constant|late))?|dkd))?$/.test(name)){
     const data=await(await get('/api/quality')).json()
     if(seq!==state.seq||location.hash!=='#'+name)return
     const tab=name.split('/')[2]||'agent'

@@ -1,0 +1,434 @@
+{
+  "all": {
+    "control": {
+      "C": {
+        "n": 16,
+        "passed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "D": {
+        "n": 16,
+        "passed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "paired": {
+        "correct/correct": 16
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 92,
+        "failed": 89,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 86,
+        "inconclusive": 3
+      },
+      "D": {
+        "n": 92,
+        "failed": 90,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 89,
+        "inconclusive": 2
+      },
+      "paired": {
+        "correct/correct": 83,
+        "correct/other": 3,
+        "other/correct": 6
+      }
+    }
+  },
+  "itransformer": {
+    "control": {
+      "C": {
+        "n": 4,
+        "passed": 4,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "D": {
+        "n": 4,
+        "passed": 4,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "paired": {
+        "correct/correct": 4
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 24,
+        "failed": 24,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 24
+      },
+      "D": {
+        "n": 24,
+        "failed": 23,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 23,
+        "inconclusive": 1
+      },
+      "paired": {
+        "correct/correct": 23,
+        "correct/other": 1
+      }
+    }
+  },
+  "mode-control": {
+    "control": {
+      "C": {
+        "n": 16,
+        "passed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "D": {
+        "n": 16,
+        "passed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "paired": {
+        "correct/correct": 16
+      }
+    }
+  },
+  "mode-cut": {
+    "fault": {
+      "C": {
+        "n": 16,
+        "failed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 16
+      },
+      "D": {
+        "n": 16,
+        "failed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 16
+      },
+      "paired": {
+        "correct/correct": 16
+      }
+    }
+  },
+  "mode-reverse": {
+    "fault": {
+      "C": {
+        "n": 16,
+        "failed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 16
+      },
+      "D": {
+        "n": 16,
+        "failed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 16
+      },
+      "paired": {
+        "correct/correct": 16
+      }
+    }
+  },
+  "mode-reduce": {
+    "fault": {
+      "C": {
+        "n": 16,
+        "failed": 14,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 13,
+        "inconclusive": 2
+      },
+      "D": {
+        "n": 16,
+        "failed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 16
+      },
+      "paired": {
+        "correct/correct": 13,
+        "other/correct": 3
+      }
+    }
+  },
+  "mode-mask": {
+    "fault": {
+      "C": {
+        "n": 16,
+        "failed": 15,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 15,
+        "inconclusive": 1
+      },
+      "D": {
+        "n": 16,
+        "failed": 14,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 13,
+        "inconclusive": 2
+      },
+      "paired": {
+        "correct/correct": 12,
+        "correct/other": 3,
+        "other/correct": 1
+      }
+    }
+  },
+  "mode-roll": {
+    "fault": {
+      "C": {
+        "n": 16,
+        "failed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 16
+      },
+      "D": {
+        "n": 16,
+        "failed": 16,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 16
+      },
+      "paired": {
+        "correct/correct": 16
+      }
+    }
+  },
+  "mode-two": {
+    "fault": {
+      "C": {
+        "n": 12,
+        "failed": 12,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 10
+      },
+      "D": {
+        "n": 12,
+        "failed": 12,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 12
+      },
+      "paired": {
+        "correct/correct": 10,
+        "other/correct": 2
+      }
+    }
+  },
+  "dkd": {
+    "control": {
+      "C": {
+        "n": 4,
+        "passed": 4,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "D": {
+        "n": 4,
+        "passed": 4,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "paired": {
+        "correct/correct": 4
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 20,
+        "failed": 20,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 20
+      },
+      "D": {
+        "n": 20,
+        "failed": 20,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 20
+      },
+      "paired": {
+        "correct/correct": 20
+      }
+    }
+  },
+  "simvp": {
+    "control": {
+      "C": {
+        "n": 4,
+        "passed": 4,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "D": {
+        "n": 4,
+        "passed": 4,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "paired": {
+        "correct/correct": 4
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 24,
+        "failed": 21,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 18,
+        "inconclusive": 3
+      },
+      "D": {
+        "n": 24,
+        "failed": 23,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 22,
+        "inconclusive": 1
+      },
+      "paired": {
+        "correct/correct": 16,
+        "other/correct": 6,
+        "correct/other": 2
+      }
+    }
+  },
+  "tdgnn": {
+    "control": {
+      "C": {
+        "n": 4,
+        "passed": 4,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "D": {
+        "n": 4,
+        "passed": 4,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "paired": {
+        "correct/correct": 4
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 24,
+        "failed": 24,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 24
+      },
+      "D": {
+        "n": 24,
+        "failed": 24,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 24
+      },
+      "paired": {
+        "correct/correct": 24
+      }
+    }
+  }
+}
