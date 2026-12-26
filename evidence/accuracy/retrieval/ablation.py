@@ -148,7 +148,8 @@ def evaluate(archive, location, out, part):
     chosen = rr.restore(out/("selected.json" if part == "confirm" else "final.json"))
     rows = []
     for ex, r in zip(t.examples(archive, location, part), main, strict=True):
-        m.check(t.infer(ex, chosen) == r, "Other feature inputs, labels or segment order")
+        # The annotator sets contain tuples in memory and arrays on disk.
+        m.check(t.compact(t.infer(ex, chosen)) == t.compact(r), "Other feature inputs, labels or segment order")
         ranks = {key: rr.ranked(ex.lexical, rr.predict(models, ex.x))[:3]
                  for key, models in nets.items()}
         rows.append(dict(id=r["id"], paper=r["paper"], **ranks))

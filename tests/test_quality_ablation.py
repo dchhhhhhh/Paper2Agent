@@ -65,6 +65,15 @@ class MatchedPooling(unittest.TestCase):
 
 
 class Paired(unittest.TestCase):
+    def test_sets_in_memory_and_on_disk(self):
+        import json
+        original = dict(sets=[(2,4)], D=[2,4,0])
+        restored = json.loads(train.compact(original))
+        self.assertNotEqual(original, restored)
+        self.assertEqual(train.compact(original), train.compact(restored))
+        restored["D"].reverse()
+        self.assertNotEqual(train.compact(original), train.compact(restored))
+
     def test_document_clusters_and_pair_direction(self):
         rows, saved = [], []
         for i, (d,u) in enumerate(((1,0),(1,0),(0,1),(1,1),(0,0))):

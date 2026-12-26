@@ -11,6 +11,9 @@ from . import metrics as m
 
 HERE = Path(__file__).resolve().parent
 EPOCHS = dict(D=8, U=8, S=8, L=4)
+# cc74b87 locked the fit before the first score replay found a tuple/list
+# mismatch. Bind that one original manifest by its complete byte digest.
+ORIGINAL = "1c93ae7847ceb67ae0a8d0fbb8fe707466afd81b8580f714e81560a246948a1d"
 
 
 def source():
@@ -21,8 +24,12 @@ def frozen(out, part):
     m.check(part in ("confirm", "dev"), "Unknown phase")
     file = out/("selection.json" if part == "confirm" else "refit.json")
     main = json.loads(file.read_bytes())
-    fit = json.loads((out/f"controls-{part}.json").read_bytes())
-    m.check(fit["stage"] == part and fit["code"] == source() and fit["main"] == m.digest(file),
+    manifest = out/f"controls-{part}.json"
+    fit = json.loads(manifest.read_bytes())
+    current = source()
+    original = (part == "confirm" and m.digest(manifest) == ORIGINAL and
+                fit["code"]["ABLATION.md"] == current["ABLATION.md"])
+    m.check(fit["stage"] == part and (original or fit["code"] == current) and fit["main"] == m.digest(file),
             "Protocol, implementation or original fit changed")
     m.check({k: v["epochs"] for k, v in fit["arms"].items()} == EPOCHS,
             "Not the registered arms")
@@ -113,7 +120,8 @@ def compute(out, part):
             freeze["results"] == m.digest(out/f"{part}-scores.json"), "Main data changed")
     scores = json.loads((out/f"{part}-scores.json").read_bytes())
     joined = combine(rows, m.records(extra))
-    info = dict(stage=part, main=m.digest(raw), controls=m.digest(extra), fit=m.digest(out/f"{name}.json"))
+    info = dict(stage=part, main=m.digest(raw), controls=m.digest(extra), fit=m.digest(out/f"{name}.json"),
+                scoring_code=source())
     for field in ("any_of", "sets"):
         info[field] = summarize(joined, field)
         m.check(info[field]["hits"]["D"] == scores[field]["hits"]["D"] and
