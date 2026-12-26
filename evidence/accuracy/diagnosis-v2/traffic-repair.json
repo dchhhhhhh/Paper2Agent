@@ -1,0 +1,526 @@
+{
+  "task": "traffic-repair",
+  "profile": "itransformer",
+  "original_permit": "1a818b8bea19394ae6eee11abe6557de53c45ce563f6407b0dd5c6b8ad5a0ee3",
+  "inputs": [
+    3080779,
+    3209441
+  ],
+  "torch": "2.5.1+cpu",
+  "training_authorized_by_this_check": false,
+  "version": 1,
+  "sources": {
+    "adaptation": "0e0c95f3b233372fda79105275b8acdd424bed7c58c82605e964ba69b50a759f",
+    "consensus": "7a08c6ff381e5c933fe9b39c93c5577611cd293fb1f53c91964420e5bb906a85",
+    "balanced": "4160ec4e26d6927d0103b704edf329088bbeef39ff3a5e728ce1acca6781377f",
+    "numeric": "dbcd5ea1bdb10f8077a545dc6fac74fa5a79e8b1a65e44365830d10962f6368f"
+  },
+  "revisions": [
+    {
+      "revision": 0,
+      "model": "187a8ced6ff72be45105b9b554abe8028e3f5d39ca9a7455256bbfe36db5ce6f",
+      "source": "3d33cbdd8982ac2164049e82b0c182b58ce63bb83b360efeaed5c538b856543f",
+      "earlier_gate": "repair",
+      "conditions": [
+        {
+          "seed": 3080779,
+          "names": [
+            "embedding.weight",
+            "embedding.bias",
+            "encoder.0.attention.qkv.weight",
+            "encoder.0.attention.qkv.bias",
+            "encoder.0.attention.output_projection.weight",
+            "encoder.0.attention.output_projection.bias",
+            "encoder.0.norm1.weight",
+            "encoder.0.norm1.bias",
+            "encoder.0.ffn.0.weight",
+            "encoder.0.ffn.0.bias",
+            "encoder.0.ffn.3.weight",
+            "encoder.0.ffn.3.bias",
+            "encoder.0.norm2.weight",
+            "encoder.0.norm2.bias",
+            "encoder.1.attention.qkv.weight",
+            "encoder.1.attention.qkv.bias",
+            "encoder.1.attention.output_projection.weight",
+            "encoder.1.attention.output_projection.bias",
+            "encoder.1.norm1.weight",
+            "encoder.1.norm1.bias",
+            "encoder.1.ffn.0.weight",
+            "encoder.1.ffn.0.bias",
+            "encoder.1.ffn.3.weight",
+            "encoder.1.ffn.3.bias",
+            "encoder.1.norm2.weight",
+            "encoder.1.norm2.bias",
+            "projection.weight",
+            "projection.bias"
+          ],
+          "precision_ok": true,
+          "precision_gaps": [
+            3.541088353454392e-08,
+            2.5445577535939748e-08,
+            6.341374595202835e-09,
+            3.541088353454392e-08,
+            2.771990783113266e-09,
+            2.662138331864199e-08,
+            3.541088353454392e-08,
+            3.5822930199807836e-09,
+            1.2950722664097283e-08
+          ],
+          "C": {
+            "root": {
+              "scores": [
+                {
+                  "direction": 3080779,
+                  "state": "passed",
+                  "analytic": 0.0999630646193688,
+                  "numerical": 0.09996306477577653,
+                  "h": 2.5e-06,
+                  "spread": 3.751443600208404e-08
+                },
+                {
+                  "direction": 3086930,
+                  "state": "passed",
+                  "analytic": 0.046234248992383174,
+                  "numerical": 0.04623424917360452,
+                  "h": 2.5e-06,
+                  "spread": 3.907985046680551e-09
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          },
+          "D": {
+            "root": {
+              "tests": [
+                {
+                  "direction": 3080779,
+                  "analytic": 0.943707716041268,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": 0.9437077160140416,
+                      "one_sided_gap": 2.0670132272471162e-07,
+                      "tolerance": 2.8511231481238043e-05
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": 0.9437077160778794,
+                      "one_sided_gap": 5.1725290717286037e-08,
+                      "tolerance": 2.8511231482336383e-05
+                    }
+                  ],
+                  "status": "passed"
+                },
+                {
+                  "direction": 3086930,
+                  "analytic": -0.48553613886788183,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": -0.4855361388611534,
+                      "one_sided_gap": 3.604061493689414e-07,
+                      "tolerance": 1.4766084166036456e-05
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": -0.4855361387556822,
+                      "one_sided_gap": 8.971712261995889e-08,
+                      "tolerance": 1.4766084166036456e-05
+                    }
+                  ],
+                  "status": "passed"
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          }
+        },
+        {
+          "seed": 3209441,
+          "names": [
+            "embedding.weight",
+            "embedding.bias",
+            "encoder.0.attention.qkv.weight",
+            "encoder.0.attention.qkv.bias",
+            "encoder.0.attention.output_projection.weight",
+            "encoder.0.attention.output_projection.bias",
+            "encoder.0.norm1.weight",
+            "encoder.0.norm1.bias",
+            "encoder.0.ffn.0.weight",
+            "encoder.0.ffn.0.bias",
+            "encoder.0.ffn.3.weight",
+            "encoder.0.ffn.3.bias",
+            "encoder.0.norm2.weight",
+            "encoder.0.norm2.bias",
+            "encoder.1.attention.qkv.weight",
+            "encoder.1.attention.qkv.bias",
+            "encoder.1.attention.output_projection.weight",
+            "encoder.1.attention.output_projection.bias",
+            "encoder.1.norm1.weight",
+            "encoder.1.norm1.bias",
+            "encoder.1.ffn.0.weight",
+            "encoder.1.ffn.0.bias",
+            "encoder.1.ffn.3.weight",
+            "encoder.1.ffn.3.bias",
+            "encoder.1.norm2.weight",
+            "encoder.1.norm2.bias",
+            "projection.weight",
+            "projection.bias"
+          ],
+          "precision_ok": true,
+          "precision_gaps": [
+            1.6657682035658534e-07,
+            6.882694677491304e-09,
+            2.356534252567137e-09,
+            1.6657682035658534e-07,
+            2.407479499401573e-08,
+            1.038721814598301e-09,
+            1.6657682035658534e-07,
+            1.3877660267021766e-08,
+            4.1433610223498795e-08
+          ],
+          "C": {
+            "root": {
+              "scores": [
+                {
+                  "direction": 3209441,
+                  "state": "passed",
+                  "analytic": -0.032884735890738453,
+                  "numerical": -0.03288473588991536,
+                  "h": 2.5e-06,
+                  "spread": 9.725553695716371e-09
+                },
+                {
+                  "direction": 3215592,
+                  "state": "passed",
+                  "analytic": -0.09522258338102314,
+                  "numerical": -0.09522258349881073,
+                  "h": 2.5e-06,
+                  "spread": 6.050715484207103e-10
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          },
+          "D": {
+            "root": {
+              "tests": [
+                {
+                  "direction": 3209441,
+                  "analytic": 0.2639741218262223,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": 0.26397412185089064,
+                      "one_sided_gap": 1.3204576321257377e-07,
+                      "tolerance": 8.119223655526719e-06
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": 0.2639741218030123,
+                      "one_sided_gap": 3.322342401190781e-08,
+                      "tolerance": 8.11922365478667e-06
+                    }
+                  ],
+                  "status": "passed"
+                },
+                {
+                  "direction": 3215592,
+                  "analytic": -0.052762745703588784,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": -0.052762745712808805,
+                      "one_sided_gap": 2.3900326162618054e-08,
+                      "tolerance": 1.7828823713842641e-06
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": -0.05276274554766313,
+                      "one_sided_gap": 6.2005955925314985e-09,
+                      "tolerance": 1.7828823711076636e-06
+                    }
+                  ],
+                  "status": "passed"
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          }
+        }
+      ],
+      "status": "passed",
+      "directions": {
+        "C": {
+          "status": "passed",
+          "found": null
+        },
+        "D": {
+          "status": "passed",
+          "found": null
+        }
+      }
+    },
+    {
+      "revision": 1,
+      "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+      "source": "ef9b79f57d08dc0b48a49af1f84815395de010fb93bc57543d1d03c9ff5d5f6a",
+      "earlier_gate": "pass",
+      "conditions": [
+        {
+          "seed": 3080779,
+          "names": [
+            "embedding.weight",
+            "embedding.bias",
+            "encoder.0.attention.qkv.weight",
+            "encoder.0.attention.qkv.bias",
+            "encoder.0.attention.output_projection.weight",
+            "encoder.0.attention.output_projection.bias",
+            "encoder.0.norm1.weight",
+            "encoder.0.norm1.bias",
+            "encoder.0.ffn.0.weight",
+            "encoder.0.ffn.0.bias",
+            "encoder.0.ffn.3.weight",
+            "encoder.0.ffn.3.bias",
+            "encoder.0.norm2.weight",
+            "encoder.0.norm2.bias",
+            "encoder.1.attention.qkv.weight",
+            "encoder.1.attention.qkv.bias",
+            "encoder.1.attention.output_projection.weight",
+            "encoder.1.attention.output_projection.bias",
+            "encoder.1.norm1.weight",
+            "encoder.1.norm1.bias",
+            "encoder.1.ffn.0.weight",
+            "encoder.1.ffn.0.bias",
+            "encoder.1.ffn.3.weight",
+            "encoder.1.ffn.3.bias",
+            "encoder.1.norm2.weight",
+            "encoder.1.norm2.bias",
+            "projection.weight",
+            "projection.bias"
+          ],
+          "precision_ok": true,
+          "precision_gaps": [
+            1.4821331455723447e-07,
+            6.183968524252474e-09,
+            7.202781203641388e-10,
+            1.4821331455723447e-07,
+            1.3237996368233508e-08,
+            1.4463628576735817e-08,
+            1.4821331455723447e-07,
+            1.1622141115709464e-08,
+            3.3506674697207336e-08
+          ],
+          "C": {
+            "root": {
+              "scores": [
+                {
+                  "direction": 3080779,
+                  "state": "passed",
+                  "analytic": 0.12282705558234752,
+                  "numerical": 0.12282705572630447,
+                  "h": 2.5e-06,
+                  "spread": 2.278177646530821e-08
+                },
+                {
+                  "direction": 3086930,
+                  "state": "passed",
+                  "analytic": 0.04188484594596787,
+                  "numerical": 0.04188484605816001,
+                  "h": 2.5e-06,
+                  "spread": 3.410605131648481e-08
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          },
+          "D": {
+            "root": {
+              "tests": [
+                {
+                  "direction": 3080779,
+                  "analytic": 0.9991483718957009,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": 0.9991483718663207,
+                      "one_sided_gap": 3.97415433894821e-07,
+                      "tolerance": 3.017445115687103e-05
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": 0.9991483718385651,
+                      "one_sided_gap": 9.920952948050398e-08,
+                      "tolerance": 3.017445115687103e-05
+                    }
+                  ],
+                  "status": "passed"
+                },
+                {
+                  "direction": 3086930,
+                  "analytic": -0.5175441633924336,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": -0.5175441633975542,
+                      "one_sided_gap": 4.878319970202938e-07,
+                      "tolerance": 1.5726324901926626e-05
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": -0.5175441635030253,
+                      "one_sided_gap": 1.2150280781497713e-07,
+                      "tolerance": 1.5726324905090762e-05
+                    }
+                  ],
+                  "status": "passed"
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          }
+        },
+        {
+          "seed": 3209441,
+          "names": [
+            "embedding.weight",
+            "embedding.bias",
+            "encoder.0.attention.qkv.weight",
+            "encoder.0.attention.qkv.bias",
+            "encoder.0.attention.output_projection.weight",
+            "encoder.0.attention.output_projection.bias",
+            "encoder.0.norm1.weight",
+            "encoder.0.norm1.bias",
+            "encoder.0.ffn.0.weight",
+            "encoder.0.ffn.0.bias",
+            "encoder.0.ffn.3.weight",
+            "encoder.0.ffn.3.bias",
+            "encoder.0.norm2.weight",
+            "encoder.0.norm2.bias",
+            "encoder.1.attention.qkv.weight",
+            "encoder.1.attention.qkv.bias",
+            "encoder.1.attention.output_projection.weight",
+            "encoder.1.attention.output_projection.bias",
+            "encoder.1.norm1.weight",
+            "encoder.1.norm1.bias",
+            "encoder.1.ffn.0.weight",
+            "encoder.1.ffn.0.bias",
+            "encoder.1.ffn.3.weight",
+            "encoder.1.ffn.3.bias",
+            "encoder.1.norm2.weight",
+            "encoder.1.norm2.bias",
+            "projection.weight",
+            "projection.bias"
+          ],
+          "precision_ok": true,
+          "precision_gaps": [
+            2.797096453080993e-07,
+            2.5021133589609514e-09,
+            1.8541897835569735e-08,
+            2.797096453080993e-07,
+            1.5412436195764027e-08,
+            2.3969243961865345e-08,
+            2.797096453080993e-07,
+            4.173034653658129e-09,
+            3.310952164514663e-08
+          ],
+          "C": {
+            "root": {
+              "scores": [
+                {
+                  "direction": 3209441,
+                  "state": "passed",
+                  "analytic": -0.03935119620593754,
+                  "numerical": -0.03935119623210692,
+                  "h": 2.5e-06,
+                  "spread": 4.901634653720066e-09
+                },
+                {
+                  "direction": 3215592,
+                  "state": "passed",
+                  "analytic": -0.08255236092013418,
+                  "numerical": -0.08255236106646802,
+                  "h": 2.5e-06,
+                  "spread": 1.1379786002407855e-09
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          },
+          "D": {
+            "root": {
+              "tests": [
+                {
+                  "direction": 3209441,
+                  "analytic": 0.2269298554263352,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": 0.2269298554194443,
+                      "one_sided_gap": 1.516925474120967e-07,
+                      "tolerance": 7.0078956627900564e-06
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": 0.22692985539585206,
+                      "one_sided_gap": 3.809175197488912e-08,
+                      "tolerance": 7.0078956627900564e-06
+                    }
+                  ],
+                  "status": "passed"
+                },
+                {
+                  "direction": 3215592,
+                  "analytic": -0.08134041202046974,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": -0.08134041203991527,
+                      "one_sided_gap": 4.809347364798099e-08,
+                      "tolerance": 2.6402123611974578e-06
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": -0.08134041191432129,
+                      "one_sided_gap": 1.2007062011321066e-08,
+                      "tolerance": 2.6402123606140918e-06
+                    }
+                  ],
+                  "status": "passed"
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          }
+        }
+      ],
+      "status": "passed",
+      "directions": {
+        "C": {
+          "status": "passed",
+          "found": null
+        },
+        "D": {
+          "status": "passed",
+          "found": null
+        }
+      }
+    }
+  ]
+}

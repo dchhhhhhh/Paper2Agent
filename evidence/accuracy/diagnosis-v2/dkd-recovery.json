@@ -1,0 +1,436 @@
+{
+  "task": "dkd-recovery",
+  "profile": "dkd",
+  "original_permit": "656457445820c8f88dd97b15383fc8efebfecd02f3ebf6346046795e114a24d4",
+  "inputs": [
+    3080779,
+    3209441
+  ],
+  "torch": "2.5.1+cpu",
+  "training_authorized_by_this_check": false,
+  "version": 1,
+  "sources": {
+    "adaptation": "0e0c95f3b233372fda79105275b8acdd424bed7c58c82605e964ba69b50a759f",
+    "consensus": "7a08c6ff381e5c933fe9b39c93c5577611cd293fb1f53c91964420e5bb906a85",
+    "balanced": "4160ec4e26d6927d0103b704edf329088bbeef39ff3a5e728ce1acca6781377f",
+    "numeric": "dbcd5ea1bdb10f8077a545dc6fac74fa5a79e8b1a65e44365830d10962f6368f"
+  },
+  "revisions": [
+    {
+      "revision": 0,
+      "model": "679f385c735305277576dca5064181b402eb472e842985f037ca192bfbf2418d",
+      "source": "8c493f1208a97b9820dcd9f1a65313d0fb4b5d1faba3293b4cc0ccf0a622da25",
+      "earlier_gate": "repair",
+      "conditions": [
+        {
+          "seed": 3080779,
+          "names": [
+            "student_logits"
+          ],
+          "precision_ok": true,
+          "precision_gaps": [
+            9.63684124045753e-08,
+            2.754183027996881e-10,
+            3.117569867196257e-10,
+            9.63684124045753e-08,
+            5.357415234703499e-10,
+            5.095413367196415e-10,
+            9.63684124045753e-08,
+            2.3795981723260434e-10,
+            2.4007326548989316e-10
+          ],
+          "C": {
+            "root": {
+              "scores": [
+                {
+                  "direction": 3080779,
+                  "state": "failed",
+                  "analytic": -0.0002490647315860937,
+                  "numerical": -0.0049107099497902595,
+                  "h": 2.5e-06,
+                  "spread": 1.6653345369377348e-08
+                },
+                {
+                  "direction": 3086930,
+                  "state": "failed",
+                  "analytic": 0.0003569787208872247,
+                  "numerical": -0.008587892041944656,
+                  "h": 2.5e-06,
+                  "spread": 1.1901590823981676e-08
+                }
+              ],
+              "status": "failed"
+            },
+            "trace": [],
+            "found": [
+              0
+            ]
+          },
+          "D": {
+            "root": {
+              "tests": [
+                {
+                  "direction": 3080779,
+                  "analytic": -0.0036687878157465326,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": -0.00561032100776515,
+                      "one_sided_gap": 1.8451906669270102e-08,
+                      "tolerance": 3.683096302329545e-07
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": -0.005610320941151769,
+                      "one_sided_gap": 5.0182080713057076e-09,
+                      "tolerance": 3.683096282345531e-07
+                    }
+                  ],
+                  "status": "failed"
+                },
+                {
+                  "direction": 3086930,
+                  "analytic": 0.0037756085738093453,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": 0.0026089233218229424,
+                      "one_sided_gap": 1.4610535004067058e-08,
+                      "tolerance": 3.1326825721428036e-07
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": 0.002608923344027403,
+                      "one_sided_gap": 3.641531520770513e-09,
+                      "tolerance": 3.1326825721428036e-07
+                    }
+                  ],
+                  "status": "failed"
+                }
+              ],
+              "status": "failed"
+            },
+            "trace": [],
+            "found": [
+              0
+            ]
+          }
+        },
+        {
+          "seed": 3209441,
+          "names": [
+            "student_logits"
+          ],
+          "precision_ok": true,
+          "precision_gaps": [
+            7.115089316010014e-08,
+            4.6231957066523975e-10,
+            1.234287589175414e-08,
+            7.115089316010014e-08,
+            2.6752492275246797e-09,
+            1.3727746794012036e-08,
+            7.115089316010014e-08,
+            3.5750142433683503e-10,
+            1.3530584477418196e-08
+          ],
+          "C": {
+            "root": {
+              "scores": [
+                {
+                  "direction": 3209441,
+                  "state": "failed",
+                  "analytic": 0.0003146533970136867,
+                  "numerical": -0.003919697943999267,
+                  "h": 2.5e-06,
+                  "spread": 2.4247270857813416e-08
+                },
+                {
+                  "direction": 3215592,
+                  "state": "failed",
+                  "analytic": 0.002133857168684251,
+                  "numerical": -0.010886203738458276,
+                  "h": 2.5e-06,
+                  "spread": 2.313704783318826e-08
+                }
+              ],
+              "status": "failed"
+            },
+            "trace": [],
+            "found": [
+              0
+            ]
+          },
+          "D": {
+            "root": {
+              "tests": [
+                {
+                  "direction": 3209441,
+                  "analytic": -0.018351022632820943,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": -0.022973331176290298,
+                      "one_sided_gap": 1.0232925617970067e-07,
+                      "tolerance": 8.891999352887089e-07
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": -0.022973331614828393,
+                      "one_sided_gap": 2.4291679778798422e-08,
+                      "tolerance": 8.891999484448518e-07
+                    }
+                  ],
+                  "status": "failed"
+                },
+                {
+                  "direction": 3215592,
+                  "analytic": 0.020553130827032372,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": 0.02006585920200088,
+                      "one_sided_gap": 1.0359491042777334e-07,
+                      "tolerance": 8.165939248109712e-07
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": 0.020065859218654225,
+                      "one_sided_gap": 2.5091040356528535e-08,
+                      "tolerance": 8.165939248109712e-07
+                    }
+                  ],
+                  "status": "failed"
+                }
+              ],
+              "status": "failed"
+            },
+            "trace": [],
+            "found": [
+              0
+            ]
+          }
+        }
+      ],
+      "status": "failed",
+      "directions": {
+        "C": {
+          "status": "failed",
+          "found": [
+            0
+          ],
+          "tensors": [
+            "student_logits"
+          ]
+        },
+        "D": {
+          "status": "failed",
+          "found": [
+            0
+          ],
+          "tensors": [
+            "student_logits"
+          ]
+        }
+      }
+    },
+    {
+      "revision": 1,
+      "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+      "source": "744f3410b6572804bc00e309398902e1285dc073b907dc1b40f44c52b51599f3",
+      "earlier_gate": "pass",
+      "conditions": [
+        {
+          "seed": 3080779,
+          "names": [
+            "student_logits"
+          ],
+          "precision_ok": true,
+          "precision_gaps": [
+            9.63684124045753e-08,
+            2.6794828498758286e-09,
+            1.941388956177444e-09,
+            9.63684124045753e-08,
+            9.703516943252207e-10,
+            3.04665962871606e-09,
+            9.63684124045753e-08,
+            3.181124357326053e-09,
+            4.023478477655527e-09
+          ],
+          "C": {
+            "root": {
+              "scores": [
+                {
+                  "direction": 3080779,
+                  "state": "passed",
+                  "analytic": -0.004910709938128756,
+                  "numerical": -0.0049107099497902595,
+                  "h": 2.5e-06,
+                  "spread": 1.6653345369377348e-08
+                },
+                {
+                  "direction": 3086930,
+                  "state": "passed",
+                  "analytic": -0.008587891992877125,
+                  "numerical": -0.008587892041944656,
+                  "h": 2.5e-06,
+                  "spread": 1.1901590823981676e-08
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          },
+          "D": {
+            "root": {
+              "tests": [
+                {
+                  "direction": 3080779,
+                  "analytic": -0.08378249674959017,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": -0.08378249676255223,
+                      "one_sided_gap": 6.796785356755208e-08,
+                      "tolerance": 2.7134749028765666e-06
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": -0.083782496607121,
+                      "one_sided_gap": 1.7363888105137448e-08,
+                      "tolerance": 2.713474902487705e-06
+                    }
+                  ],
+                  "status": "passed"
+                },
+                {
+                  "direction": 3086930,
+                  "analytic": 0.08612485259700427,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": 0.08612485258852053,
+                      "one_sided_gap": 6.733502644351574e-08,
+                      "tolerance": 2.783745577910128e-06
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": 0.08612485271619617,
+                      "one_sided_gap": 1.6964207816272392e-08,
+                      "tolerance": 2.7837455814858854e-06
+                    }
+                  ],
+                  "status": "passed"
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          }
+        },
+        {
+          "seed": 3209441,
+          "names": [
+            "student_logits"
+          ],
+          "precision_ok": true,
+          "precision_gaps": [
+            7.115089316010014e-08,
+            5.834660259659702e-09,
+            7.28637926509001e-09,
+            7.115089316010014e-08,
+            2.8588885169611046e-09,
+            6.038173869251705e-09,
+            7.115089316010014e-08,
+            4.5864558966010655e-09,
+            4.972263599779816e-09
+          ],
+          "C": {
+            "root": {
+              "scores": [
+                {
+                  "direction": 3209441,
+                  "state": "passed",
+                  "analytic": -0.003919698203636605,
+                  "numerical": -0.003919697943999267,
+                  "h": 2.5e-06,
+                  "spread": 2.4247270857813416e-08
+                },
+                {
+                  "direction": 3215592,
+                  "state": "passed",
+                  "analytic": -0.010886203699447226,
+                  "numerical": -0.010886203738458276,
+                  "h": 2.5e-06,
+                  "spread": 2.313704783318826e-08
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          },
+          "D": {
+            "root": {
+              "tests": [
+                {
+                  "direction": 3209441,
+                  "analytic": -0.09906534745515816,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": -0.09906534750858674,
+                      "one_sided_gap": 1.1443068714811487e-07,
+                      "tolerance": 3.1719604252576024e-06
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": -0.09906534763626239,
+                      "one_sided_gap": 2.8022029141538948e-08,
+                      "tolerance": 3.171960429087872e-06
+                    }
+                  ],
+                  "status": "passed"
+                },
+                {
+                  "direction": 3215592,
+                  "analytic": 0.10982321992083616,
+                  "history": [
+                    {
+                      "h": 1e-05,
+                      "numerical": 0.10982321997365928,
+                      "one_sided_gap": 1.1881606809538424e-07,
+                      "tolerance": 3.4946965992097785e-06
+                    },
+                    {
+                      "h": 2.5e-06,
+                      "numerical": 0.10982321945185446,
+                      "one_sided_gap": 2.8066438062523954e-08,
+                      "tolerance": 3.494696597625085e-06
+                    }
+                  ],
+                  "status": "passed"
+                }
+              ],
+              "status": "passed"
+            },
+            "trace": [],
+            "found": null
+          }
+        }
+      ],
+      "status": "passed",
+      "directions": {
+        "C": {
+          "status": "passed",
+          "found": null
+        },
+        "D": {
+          "status": "passed",
+          "found": null
+        }
+      }
+    }
+  ]
+}

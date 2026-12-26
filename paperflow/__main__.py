@@ -46,6 +46,9 @@ def main():
     fork.add_argument("--variant", choices=("standard","gradient"), default="standard")
     commands.add_parser("status").add_argument("task")
     commands.add_parser("audit").add_argument("task")
+    diagnostic = commands.add_parser("diagnose", help="对每个实现版本只读复查梯度，不更改准入")
+    diagnostic.add_argument("task")
+    diagnostic.add_argument("--out", type=Path, help="输出到任务目录之外的新 JSON 文件")
     package = commands.add_parser("export")
     package.add_argument("task")
     package.add_argument("--out", type=Path, required=True)
@@ -67,6 +70,22 @@ def main():
         with args.out.open("xb") as output:
             output.write(data)
         print(args.out.resolve(), len(data))
+    elif args.action == "diagnose":
+        from .quality.diagnose import investigate
+        from .store import canonical
+        if args.out and (args.out.exists() or args.out.resolve().is_relative_to(args.root.resolve())):
+            parser.error("请指定任务根目录之外的新文件")
+        with exclusive_run(args.root/args.task):
+            report=investigate(Job(args.root/args.task))
+        if args.out:
+            args.out.parent.mkdir(parents=True,exist_ok=True)
+            with args.out.open("xb") as f:
+                f.write(canonical(report))
+        for r in report["revisions"]:
+            print("版本",r["revision"],"梯度一致性",r["status"],"原流程判断",r["earlier_gate"])
+            for key,row in r["directions"].items():
+                print(" ",key,row["status"],", ".join(row.get("tensors",[])))
+        print("此诊断只检查前向与反向是否一致，不改变任务或训练许可。")
     elif args.action == "audit":
         from .training import train
         with exclusive_run(args.root/args.task):

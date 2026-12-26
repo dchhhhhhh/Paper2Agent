@@ -1,0 +1,102 @@
+{
+  "all": {
+    "fault": {
+      "C": {
+        "n": 3,
+        "inconclusive": 3,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "D": {
+        "n": 3,
+        "failed": 3,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 3
+      },
+      "paired": {
+        "other/correct": 3
+      }
+    }
+  },
+  "simvp": {
+    "fault": {
+      "C": {
+        "n": 3,
+        "inconclusive": 3,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "D": {
+        "n": 3,
+        "failed": 3,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 3
+      },
+      "paired": {
+        "other/correct": 3
+      }
+    }
+  },
+  "mode-old": {
+    "fault": {
+      "C": {
+        "n": 2,
+        "inconclusive": 2,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "D": {
+        "n": 2,
+        "failed": 2,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 2
+      },
+      "paired": {
+        "other/correct": 2
+      }
+    }
+  },
+  "mode-cut": {
+    "fault": {
+      "C": {
+        "n": 1,
+        "inconclusive": 1,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 0
+      },
+      "D": {
+        "n": 1,
+        "failed": 1,
+        "precision_hold": 0,
+        "inactive": 0,
+        "wrong": 0,
+        "partial": 0,
+        "exact": 1
+      },
+      "paired": {
+        "other/correct": 1
+      }
+    }
+  }
+}
