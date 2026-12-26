@@ -1,0 +1,901 @@
+{
+  "frozen": "c9588a0f957e55e56fa8870d3797960aacd42bc9be9bb475c78cd7139b236e91",
+  "locations": "cdfbd7c268799a329bf6c1370b708c0b7bf2398a118276a680e82532f7612e4f",
+  "original": "b5b9cde2194e102b89488b443c640ac85a321d3ccecaccd70980bc792d57842b",
+  "questions": "deca7c43b1c323332b22e52eb227a57008e92cdc4cc5e7dab9214f90ac4fda89",
+  "scoring": "7b52b89e008685adade7b532e3e8ac2c65ba57740b20cbe712e8d43686e865f5",
+  "course": {
+    "records": {
+      "forecast": {
+        "samples": [
+          {
+            "tag": "reference",
+            "hit": [
+              "W",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": []
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "H",
+              "J"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": []
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "W",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "additional",
+            "hit": [
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "H",
+              "J"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": []
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "H",
+              "I",
+              "K"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": []
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "H",
+              "J"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": []
+          },
+          {
+            "tag": "additional",
+            "hit": [
+              "J"
+            ]
+          }
+        ],
+        "distinct": {
+          "W": 15,
+          "G": 15,
+          "H": 15,
+          "I": 15,
+          "J": 15,
+          "K": 15
+        },
+        "sections": {
+          "other": 87,
+          "method": 14,
+          "experiment": 21
+        }
+      },
+      "dkd": {
+        "samples": [
+          {
+            "tag": "reference",
+            "hit": [
+              "I"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "I"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "W",
+              "G"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": []
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "I"
+            ]
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "I"
+            ]
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "additional",
+            "hit": [
+              "H",
+              "J",
+              "K"
+            ]
+          }
+        ],
+        "distinct": {
+          "W": 15,
+          "G": 15,
+          "H": 15,
+          "I": 15,
+          "J": 15,
+          "K": 15
+        },
+        "sections": {
+          "other": 48,
+          "method": 23,
+          "experiment": 20
+        }
+      },
+      "simvp": {
+        "samples": [
+          {
+            "tag": "reference",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "W",
+              "G"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "W",
+              "I"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "W",
+              "G"
+            ]
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "W",
+              "I",
+              "J"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "J",
+              "K"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "W",
+              "G"
+            ]
+          },
+          {
+            "tag": "additional",
+            "hit": []
+          }
+        ],
+        "distinct": {
+          "W": 15,
+          "G": 15,
+          "H": 15,
+          "I": 15,
+          "J": 15,
+          "K": 15
+        },
+        "sections": {
+          "other": 49,
+          "method": 3,
+          "experiment": 33
+        }
+      },
+      "tdgnn": {
+        "samples": [
+          {
+            "tag": "reference",
+            "hit": []
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "J"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "J"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "J"
+            ]
+          },
+          {
+            "tag": "reference",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "K"
+            ]
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "J"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "J"
+            ]
+          },
+          {
+            "tag": "additional",
+            "hit": [
+              "J"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "J"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "K"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": []
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "J"
+            ]
+          },
+          {
+            "tag": "overlap",
+            "hit": [
+              "J"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "J"
+            ]
+          },
+          {
+            "tag": "duplicate",
+            "hit": [
+              "W",
+              "G",
+              "H",
+              "I",
+              "K"
+            ]
+          }
+        ],
+        "distinct": {
+          "W": 15,
+          "G": 15,
+          "H": 15,
+          "I": 15,
+          "J": 15,
+          "K": 15
+        },
+        "sections": {
+          "other": 47,
+          "method": 25,
+          "experiment": 27
+        }
+      }
+    },
+    "counts": {
+      "reference": {
+        "n": 20,
+        "hits": {
+          "W": 8,
+          "G": 7,
+          "H": 8,
+          "I": 10,
+          "J": 10,
+          "K": 7
+        },
+        "comparisons": {
+          "H-G": {
+            "gained": 3,
+            "lost": 2
+          },
+          "I-W": {
+            "gained": 4,
+            "lost": 2
+          },
+          "H-J": {
+            "gained": 1,
+            "lost": 3
+          },
+          "K-G": {
+            "gained": 2,
+            "lost": 2
+          }
+        },
+        "papers": {
+          "forecast": {
+            "n": 5,
+            "hits": {
+              "W": 1,
+              "G": 0,
+              "H": 3,
+              "I": 2,
+              "J": 3,
+              "K": 2
+            }
+          },
+          "dkd": {
+            "n": 5,
+            "hits": {
+              "W": 1,
+              "G": 2,
+              "H": 1,
+              "I": 3,
+              "J": 1,
+              "K": 1
+            }
+          },
+          "simvp": {
+            "n": 5,
+            "hits": {
+              "W": 5,
+              "G": 4,
+              "H": 3,
+              "I": 4,
+              "J": 3,
+              "K": 3
+            }
+          },
+          "tdgnn": {
+            "n": 5,
+            "hits": {
+              "W": 1,
+              "G": 1,
+              "H": 1,
+              "I": 1,
+              "J": 3,
+              "K": 1
+            }
+          }
+        }
+      },
+      "extra": {
+        "n": 35,
+        "hits": {
+          "W": 12,
+          "G": 11,
+          "H": 17,
+          "I": 17,
+          "J": 23,
+          "K": 15
+        },
+        "comparisons": {
+          "H-G": {
+            "gained": 8,
+            "lost": 2
+          },
+          "I-W": {
+            "gained": 7,
+            "lost": 2
+          },
+          "H-J": {
+            "gained": 3,
+            "lost": 9
+          },
+          "K-G": {
+            "gained": 6,
+            "lost": 2
+          }
+        },
+        "papers": {
+          "forecast": {
+            "n": 10,
+            "hits": {
+              "W": 1,
+              "G": 0,
+              "H": 6,
+              "I": 4,
+              "J": 6,
+              "K": 4
+            }
+          },
+          "dkd": {
+            "n": 5,
+            "hits": {
+              "W": 0,
+              "G": 1,
+              "H": 3,
+              "I": 4,
+              "J": 3,
+              "K": 3
+            }
+          },
+          "simvp": {
+            "n": 10,
+            "hits": {
+              "W": 9,
+              "G": 8,
+              "H": 6,
+              "I": 7,
+              "J": 7,
+              "K": 6
+            }
+          },
+          "tdgnn": {
+            "n": 10,
+            "hits": {
+              "W": 2,
+              "G": 2,
+              "H": 2,
+              "I": 2,
+              "J": 7,
+              "K": 2
+            }
+          }
+        }
+      },
+      "additional": {
+        "n": 5,
+        "hits": {
+          "W": 0,
+          "G": 0,
+          "H": 2,
+          "I": 1,
+          "J": 4,
+          "K": 2
+        },
+        "comparisons": {
+          "H-G": {
+            "gained": 2,
+            "lost": 0
+          },
+          "I-W": {
+            "gained": 1,
+            "lost": 0
+          },
+          "H-J": {
+            "gained": 0,
+            "lost": 2
+          },
+          "K-G": {
+            "gained": 2,
+            "lost": 0
+          }
+        },
+        "papers": {
+          "forecast": {
+            "n": 2,
+            "hits": {
+              "W": 0,
+              "G": 0,
+              "H": 1,
+              "I": 1,
+              "J": 2,
+              "K": 1
+            }
+          },
+          "dkd": {
+            "n": 1,
+            "hits": {
+              "W": 0,
+              "G": 0,
+              "H": 1,
+              "I": 0,
+              "J": 1,
+              "K": 1
+            }
+          },
+          "simvp": {
+            "n": 1,
+            "hits": {
+              "W": 0,
+              "G": 0,
+              "H": 0,
+              "I": 0,
+              "J": 0,
+              "K": 0
+            }
+          },
+          "tdgnn": {
+            "n": 1,
+            "hits": {
+              "W": 0,
+              "G": 0,
+              "H": 0,
+              "I": 0,
+              "J": 1,
+              "K": 0
+            }
+          }
+        }
+      }
+    },
+    "tags": {
+      "reference": 20,
+      "overlap": 11,
+      "additional": 5,
+      "duplicate": 19
+    }
+  },
+  "dev": {
+    "all": {
+      "n": 1005,
+      "papers": 281,
+      "changed": {
+        "H": 417,
+        "K": 393
+      },
+      "any_of": {
+        "n": 888,
+        "hits": {
+          "D": 587,
+          "H": 513,
+          "K": 570
+        },
+        "comparisons": {
+          "H": {
+            "gained": 38,
+            "lost": 112
+          },
+          "K": {
+            "gained": 34,
+            "lost": 51
+          }
+        }
+      },
+      "sets": {
+        "n": 800,
+        "hits": {
+          "D": 413,
+          "H": 355,
+          "K": 403
+        },
+        "comparisons": {
+          "H": {
+            "gained": 31,
+            "lost": 89
+          },
+          "K": {
+            "gained": 29,
+            "lost": 39
+          }
+        }
+      }
+    },
+    "active": {
+      "n": 504,
+      "papers": 218,
+      "changed": {
+        "H": 417,
+        "K": 393
+      },
+      "any_of": {
+        "n": 446,
+        "hits": {
+          "D": 300,
+          "H": 226,
+          "K": 283
+        },
+        "comparisons": {
+          "H": {
+            "gained": 38,
+            "lost": 112
+          },
+          "K": {
+            "gained": 34,
+            "lost": 51
+          }
+        }
+      },
+      "sets": {
+        "n": 399,
+        "hits": {
+          "D": 203,
+          "H": 145,
+          "K": 193
+        },
+        "comparisons": {
+          "H": {
+            "gained": 31,
+            "lost": 89
+          },
+          "K": {
+            "gained": 29,
+            "lost": 39
+          }
+        }
+      }
+    },
+    "method": {
+      "n": 116,
+      "papers": 79,
+      "changed": {
+        "H": 109,
+        "K": 105
+      },
+      "any_of": {
+        "n": 106,
+        "hits": {
+          "D": 66,
+          "H": 40,
+          "K": 54
+        },
+        "comparisons": {
+          "H": {
+            "gained": 9,
+            "lost": 35
+          },
+          "K": {
+            "gained": 8,
+            "lost": 20
+          }
+        }
+      },
+      "sets": {
+        "n": 98,
+        "hits": {
+          "D": 44,
+          "H": 22,
+          "K": 31
+        },
+        "comparisons": {
+          "H": {
+            "gained": 5,
+            "lost": 27
+          },
+          "K": {
+            "gained": 4,
+            "lost": 17
+          }
+        }
+      }
+    },
+    "experiment": {
+      "n": 388,
+      "papers": 197,
+      "changed": {
+        "H": 308,
+        "K": 288
+      },
+      "any_of": {
+        "n": 340,
+        "hits": {
+          "D": 234,
+          "H": 186,
+          "K": 229
+        },
+        "comparisons": {
+          "H": {
+            "gained": 29,
+            "lost": 77
+          },
+          "K": {
+            "gained": 26,
+            "lost": 31
+          }
+        }
+      },
+      "sets": {
+        "n": 301,
+        "hits": {
+          "D": 159,
+          "H": 123,
+          "K": 162
+        },
+        "comparisons": {
+          "H": {
+            "gained": 26,
+            "lost": 62
+          },
+          "K": {
+            "gained": 25,
+            "lost": 22
+          }
+        }
+      }
+    }
+  }
+}

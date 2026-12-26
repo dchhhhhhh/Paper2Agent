@@ -23,6 +23,7 @@ GROUPS = {
         ("accuracy.retrieval.metrics", "按论文分组的证据检索与排序选择"),
         ("accuracy.retrieval.ablation_check", "注意力、等权、本段和线性排序的配对差异"),
         ("accuracy.retrieval.course_check", "四篇课程论文的候选顺序与短语覆盖"),
+        ("accuracy.retrieval.section_score", "按章节查找的覆盖变化和普通问题的退步"),
     ],
     "traffic": [
         ("accuracy.traffic.score", "Traffic 选型、测试误差、组合预测和分段波动"),
