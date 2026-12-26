@@ -178,29 +178,105 @@ def locate_draft(draft,pages,retrieved):
     return rows
 
 
-def search(card,questions=None,model_dir=None,review=None):
+def full_rank(index,question,encoder,models=None):
+    """Compare all passages, keeping both source scores for inspection."""
+    if not question.strip() or encoder is None:
+        raise ValueError("Full-paper scoring requires a question and the pinned MiniLM model")
+    if models is not None and len(index.texts)>4096:
+        raise ValueError("Too many passages for the document-level ranker")
+    _,lexical=index.shortlist(question)
+    pool=sorted(range(len(lexical)),key=lambda i:(-lexical[i],i))
+    logits=[encoder.score(question,s) for s in index.texts]
+    if models is None:
+        return pool,sorted(pool,key=lambda i:-logits[i]),lexical,logits,None
+    from paperflow.quality import reranking
+    fusion=reranking.predict(models,reranking.features(index,question,lexical,logits))
+    return pool,reranking.ranked(lexical,fusion),lexical,logits,fusion
+
+
+def combine_orders(lexical,semantic):
+    """Reciprocal rank fusion, using one-based ranks and lexical tie order."""
+    n=len(lexical)
+    if n!=len(semantic) or set(semantic)!=set(lexical) or len(set(lexical))!=n:
+        raise ValueError("RRF expects the same complete candidate set twice")
+    r={j:1/(60+i) for i,j in enumerate(lexical,1)}
+    for i,j in enumerate(semantic,1):
+        r[j]+=1/(60+i)
+    return sorted(lexical,key=lambda j:-r[j])
+
+
+def allocate(orders,k=DISPLAY):
+    """Round-robin allocation for one paper. Reuse only when all windows are exhausted."""
+    seen=set()
+    result=[[] for _ in orders]
+    for _ in range(k):
+        for row,order in zip(result,orders,strict=True):
+            j=next((i for i in order if i not in seen),None)
+            if j is None:
+                j=next((i for i in order if i not in row),None)
+            if j is not None:
+                row.append(j)
+                seen.add(j)
+    return result
+
+
+def search(card,questions=None,model_dir=None,review=None,*,full=False,ranker=None,combine=False,diverse=False):
+    if combine and ranker is not None:
+        raise ValueError("Choose either fixed rank fusion or a trained ranker")
+    full=full or combine
+    if (full or ranker is not None) and model_dir is None:
+        raise ValueError("Provide --model-dir for whole-document ranking")
+    models=None
+    if ranker is not None:
+        from paperflow.quality.reranking import restore
+        models=restore(ranker)
+        full=True
     task = load_plan(card)
     pages = read_paper(task)
     passages = list(windows(pages))
     index = Index(p.text for p in passages)
-    encoder = CrossEncoder(model_dir) if model_dir is not None else None
+    encoder = (CrossEncoder(model_dir,threads=1) if full else
+               CrossEncoder(model_dir) if model_dir is not None else None)
     report = dict(task_id=task.task_id,stage="paper_evidence",status="needs_review",
                   paper_sha256=sha(task.paper_path),card_sha256=sha(card),
                   page_count=len(pages),passage_count=len(passages),training_authorized=False,
                   ranking="bm25_minilm" if encoder else "bm25",model_revision=REVISION if encoder else None,
                   remote_calls=0,questions=[])
+    if full:
+        report["ranking"]="document_"+models[0].kind if models is not None else "minilm_all"
+        if combine:
+            report["ranking"]="rrf"
+        report["reranker_sha256"]=sha(ranker) if models is not None else None
+    if diverse:
+        report["deduplicate_questions"]=True
+    decisions=[]
     for q in questions or default_questions(task.experiment):
         if not terms(q):
             raise ValueError("This pilot expects an English question with content words")
-        pool,order,lexical,logits = rank(index,q,encoder)
+        fusion=None
+        if full:
+            pool,order,lexical,logits,fusion=full_rank(index,q,encoder,models)
+            if combine:
+                order=combine_orders(pool,order)
+        else:
+            pool,order,lexical,logits=rank(index,q,encoder)
+        decisions.append((q,pool,order,lexical,logits,fusion))
+    orders=[d[2] for d in decisions]
+    shown=allocate(orders) if diverse else [o[:DISPLAY] for o in orders]
+    for (q,pool,order,lexical,logits,fusion),chosen in zip(decisions,shown,strict=True):
         def record(i):
             p = passages[i]
-            return dict(page=p.page,start_word=p.offset,text=p.text,
-                        lexical_rank=pool.index(i)+1,final_rank=order.index(i)+1,
+            item=dict(page=p.page,start_word=p.offset,text=p.text,
+                        lexical_rank=pool.index(i)+1,final_rank=chosen.index(i)+1,
                         bm25=round(lexical[i],6),
                         relevance_logit=round(logits[i],6) if logits else None)
+            if fusion is not None:
+                item["fusion_score"]=round(fusion[i],6)
+            if diverse:
+                item["ranking_before_allocation"]=order.index(i)+1
+            return item
         report["questions"].append(dict(question=q,has_term_match=lexical[pool[0]]>0,
-                                         candidates=[record(i) for i in order[:DISPLAY]]))
+                                         candidates=[record(i) for i in chosen]))
     report["local_pairs"] = encoder.pairs if encoder else 0
     report["truncated_pairs"] = encoder.truncated if encoder else 0
     if review is not None:
@@ -214,13 +290,18 @@ def main():
     p.add_argument("--card",required=True,type=Path)
     p.add_argument("--question",action="append",help="English, repeatable. Default: five general questions")
     p.add_argument("--model-dir",type=Path,help="Pinned CPU MiniLM files. Omit for lexical ranking only")
+    p.add_argument("--full",action="store_true",help="Score every passage with pinned MiniLM")
+    p.add_argument("--ranker",type=Path,help="Local JSON ranker, implies --full. Never authorizes training")
+    p.add_argument("--combine",action="store_true",help="Fuse full MiniLM and BM25 rankings with RRF")
+    p.add_argument("--diverse",action="store_true",help="Share display slots across questions without repeats when possible")
     p.add_argument("--review",type=Path,help="Locate a prior draft.json or mechanisms.json after retrieval")
     p.add_argument("--out",required=True,type=Path,help="New local JSON file with excerpts for review")
     args=p.parse_args()
     if args.out.exists():
         p.error("Use a fresh output file")
     try:
-        result=search(args.card,args.question,args.model_dir,args.review)
+        result=search(args.card,args.question,args.model_dir,args.review,full=args.full,ranker=args.ranker,
+                      combine=args.combine,diverse=args.diverse)
         args.out.parent.mkdir(parents=True,exist_ok=True)
         with args.out.open("x",encoding="utf8") as f:
             json.dump(result,f,indent=2,ensure_ascii=False,allow_nan=False)
