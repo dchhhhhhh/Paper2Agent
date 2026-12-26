@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from paperflow.quality.dashboard import overview, pooling, direction_results
+from paperflow.quality.dashboard import overview, pooling, direction_results, coverage_results
 
 
 class QualityDashboard(unittest.TestCase):
@@ -93,6 +93,20 @@ class QualityDashboard(unittest.TestCase):
         self.write("transfer/aligned-fresh-summary.json",doc)
         with self.assertRaises(ValueError):
             direction_results(self.root)
+
+    def test_local_coverage_must_match_by_model_and_by_trial(self):
+        path=Path("evidence/accuracy/transfer/sweep-fresh-summary.json")
+        raw=json.loads(path.read_bytes())
+        self.write("transfer/sweep-fresh-summary.json",raw)
+        d=coverage_results(self.root)["sweep-fresh"]
+        self.assertEqual(d["after"]["failed"],67)
+        self.assertEqual(d["after"]["correct"],66)
+        self.assertEqual(d["clean"]["passed"],24)
+        self.assertEqual(d["forwards"],36870)
+        raw["simvp"]["fault"]["H"]["correct"]-=1
+        self.write("transfer/sweep-fresh-summary.json",raw)
+        with self.assertRaisesRegex(ValueError,"合计"):
+            coverage_results(self.root)
 
     def test_changed_receipt_or_invalid_progress_is_not_silently_published(self):
         self.write("dkd/progress.json",dict(updates=16000))

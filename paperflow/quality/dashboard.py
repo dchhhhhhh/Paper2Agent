@@ -393,6 +393,59 @@ def direction_results(base):
     return result
 
 
+def coverage_results(base):
+    """Do not pool nested regressions into a new denominator."""
+    panels={}
+    for tag,n,clean in (("sweep-fresh",69,24),("sweep-archive",138,48),
+                        ("zero-archive",69,24),("zero-fresh",16,16)):
+        data=source(base,"transfer/"+tag+"-summary.json")
+        if not data:
+            continue
+        def summarize(row,k,expected,fault):
+            raw=row[k]
+            fields={f:count(raw.get(f,0),expected) for f in
+                    ("n","correct","failed","inconclusive","passed","wrong","partial","inactive")}
+            if (fields["n"]!=expected or sum(fields[z] for z in ("failed","passed","inconclusive"))!=expected
+                    or (fault and fields["correct"]+fields["partial"]+fields["wrong"]>fields["failed"])
+                    or (not fault and fields["correct"]!=fields["passed"])):
+                raise ValueError("逐张量对照计数不完整")
+            return fields
+        extension=tag.startswith("zero")
+        left,right=("before","after") if extension else ("G","H")
+        total=data["all"]
+        a=summarize(total["fault"],left,n,True)
+        b=summarize(total["fault"],right,n,True)
+        c=summarize(total["control"],right,clean,False)
+        if b["correct"]<a["correct"] or b["passed"]>a["passed"]:
+            raise ValueError("逐张量复查覆盖了先前结论")
+        key="scan" if extension else right
+        extra={k:sum(count(total[z][key][k],10000000) for z in ("fault","control"))
+               for k in ("probes","forwards")}
+        entry=dict(before=a,after=b,clean=c,**extra)
+        if tag=="sweep-fresh":
+            entry["rows"]=[]
+            for model,size in (("itransformer",18),("dkd",15),("simvp",18),("tdgnn",18)):
+                row=data[model]
+                entry["rows"].append(dict(model=model,before=summarize(row["fault"],left,size,True),
+                        after=summarize(row["fault"],right,size,True),clean=summarize(row["control"],right,6,False)))
+            for stat in ("before","after","clean"):
+                for field,value in entry[stat].items():
+                    if sum(item[stat][field] for item in entry["rows"])!=value:
+                        raise ValueError("逐张量分组和合计不符")
+        if tag=="zero-fresh":
+            for trial in ("cancel","half"):
+                boundary=total[trial]["scan"]
+                value={k:count(boundary.get(k,0),16) for k in ("n","quiet","failed","inconclusive","inactive")}
+                if value["n"]!=16 or value["quiet"]+value["failed"]+value["inconclusive"]!=16:
+                    raise ValueError("零梯度边界对照不完整")
+                entry[trial]=value
+        panels[tag]=entry
+    if ("sweep-fresh" in panels and "zero-archive" in panels
+            and panels["sweep-fresh"]["after"]!=panels["zero-archive"]["before"]):
+        raise ValueError("零坐标历史条件和逐张量诊断不一致")
+    return panels
+
+
 def transfers():
     confirmed=source(ARCHIVE,"transfer/confirm-summary.json")
     balanced=source(ARCHIVE,"transfer/balanced-summary.json")
@@ -460,7 +513,7 @@ def transfers():
                     if sum(r[arm][field] for r in figures[:-1])!=figures[-1][arm][field]:
                         raise ValueError("弱梯度分组计分不完整")
     return dict(trials=trials,balanced=rows,live=live,isolation=isolation,weak=weak,
-                alignment=direction_results(ARCHIVE))
+                alignment=direction_results(ARCHIVE),coverage=coverage_results(ARCHIVE))
 
 
 def pooling(folder, row, locked):

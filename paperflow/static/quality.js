@@ -61,6 +61,34 @@ function equalDirections(data){
     data.map(z=>note((z.historical?'历史回归':'新增条件')+'的正常对照通过数，原方法 '+ratio(z.normal.F,z.controls)+'，随机组 '+ratio(z.normal.R,z.controls)+'，引导组 '+ratio(z.normal.G,z.controls)+'。')).join(''))
 }
 
+function deepResults(data,name){
+  const s=data?.['sweep-fresh']
+  if(!s)return ''
+  const old=data['sweep-archive']
+  const z=data['zero-fresh']
+  const recorded=data['zero-archive']
+  const entry=(r,who)=>[who,r.after.n,r.before.correct,r.after.correct,r.after.failed,r.after.inconclusive,
+    r.after.passed,ratio(r.clean.passed,r.clean.n)]
+  const rows=s.rows.map(v=>entry(v,name[v.model]))
+  rows.push(entry(s,'新测合计'))
+  const sweep=stats([['逐张量检查前',ratio(s.before.correct,s.before.n),'完整定位 · 故障条件'],
+    ['逐张量检查后',ratio(s.after.correct,s.after.n),'完整定位 · 同一批故障'],
+    ['正确实现通过',ratio(s.clean.passed,s.clean.n),'同一批正常对照']])+
+    panel('整组检查通过，局部也正确吗？','逐张量检查 · 93 个新增条件',
+      table(['模型','故障数','原定位','新定位','明确检出','待核','漏过','正常通过'],rows)+
+      note('没有定位就逐个张量测量，包括整组通过的实现。明确检出只需确认异常，完整定位还要恰好找到全部故障张量。新增 '+numeral(s.probes)+' 个方向、'+numeral(s.forwards)+' 次前向计算。')+
+      (old?note('另看上一轮 '+old.after.n+' 个已知故障，漏过 '+old.before.passed+' → '+old.after.passed+'，完整定位 '+old.before.correct+' → '+old.after.correct+'。这批记录不加入上表。'):''))
+  if(!z||!recorded)return sweep
+  function row(k,title){
+    return [title,k.after.n,k.before.correct,k.after.correct,k.after.inconclusive,k.after.passed,ratio(k.clean.passed,k.clean.n)]
+  }
+  return sweep+panel('一个坐标的梯度突然变成零，怎么查？','仅沿零坐标的方向再测',
+    table(['条件','故障数','原定位','补查后定位','待核','漏过','正常通过'],
+      [row(z,'新测 · 单处清零'),row(recorded,'上表回归 · 多类故障')])+
+    note('只改变自动微分声称梯度为零的坐标，检查前向结果是否仍随之变化。两行交代不同样本，第二行沿用上表的 93 个条件。')+
+    note('独立边界测试中，'+z.cancel.n+' 个应当为零的对照发出 '+z.cancel.failed+' 次明确警报。梯度只减半时，'+z.half.n+' 个错误中单靠本项发现 '+z.half.failed+' 个。没有警报不能作为通过依据。'))
+}
+
 function transfers(d){
   if(!d?.trials?.length)return section('不同模型能共用一种诊断方法吗？','未找到已复核的数值记录。','')
   const name={itransformer:'iTransformer',dkd:'DKD',simvp:'SimVP',tdgnn:'TDGNN-w',all:'合计'}
@@ -75,7 +103,9 @@ function transfers(d){
   const separated=extra.map(x=>[x.fresh?'新条件':'历史回归',x.E.n,x.C.exact,x.D.exact,x.E.exact,x.E.failed,x.E.inconclusive,x.E.passed,ratio(x.clean.passed,x.clean.n)])
   const live=d.live.map(r=>[cases[r.task],status[r.steps[0].status],status[r.steps[0].gate],status[r.steps[1].status],status[r.steps[1].gate]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
+  const newest=deepResults(d.coverage,name)
   return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。历史回归和新条件分开计数。',
+    newest+(newest?'<details class="q-more"><summary>查看早期对照与复查方法</summary>':'')+
     stats([['多方向完整定位',ratio(a.exact+b.exact,a.n+b.n),'第一组 · 单故障和双故障'],['双故障全部找全',ratio(b.exact,b.n),'第一组 · 同时定位两处'],['正常对照通过',ratio(c.passed,c.n),'第一组 · 恒等变换']])+
     panel('多方向能找出两处故障吗？','第一组 · 114 个条件',table(['条件','数量','单方向检出','多方向检出','单方向定位','多方向定位','多方向待核'],results)+
       note('原方法至多返回一个位置。多方向检查允许沿两侧继续查找。发现异常但没有找全位置，不计入完整定位。'))+
@@ -89,7 +119,7 @@ function transfers(d){
     (weak.length?panel('只改一个坐标，整组检查能看出来吗？','新测 64 个微小故障和 32 个正常对照',
       table(['模型','故障数','原检出','原定位','补查后检出','补查后定位','补查数','附加方向','正常通过'],weak)+
       note('把一个张量的梯度缩小，或屏蔽一部分坐标。只有整组结果待核且留下定位线索时才追加测量。定位指找全对应张量，不要求指出具体元素。DKD 有一处已检出，但两个输入的局部证据不足，未计为定位成功。')):'')+
-    equalDirections(d.alignment)+
+    equalDirections(d.alignment)+(newest?'</details>':'')+
     panel('回到实际任务核对','四条已有记录',table(['原任务','修复前梯度','原流程','修复后梯度','复测流程'],live)+
       note('注意力轴用错时，梯度仍然与前向一致。公式检查可以发现这类错误。这里是已有任务的只读复查，两条 DKD 记录包含相同类别的故障。'))+
     note('在已研究论文中人为改变实现，只能测出这些条件下的表现。尚无法由此估计全新论文的错误率。'))
