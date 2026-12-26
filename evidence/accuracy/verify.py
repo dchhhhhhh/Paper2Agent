@@ -20,6 +20,7 @@ GROUPS = {
         ("accuracy.transfer.aligned_score", "相同测量次数下随机与梯度引导方向的定位"),
         ("accuracy.local_check", "四条已存任务的八份实现"),
         ("accuracy.sweep_cli", "八份已存实现的逐张量复查及原始许可"),
+        ("accuracy.zeros_cli", "八份已存实现的零坐标测量与位置复查"),
     ],
     "reader": [
         ("accuracy.retrieval.metrics", "按论文分组的证据检索与排序选择"),

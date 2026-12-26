@@ -25,6 +25,8 @@
 
 加深检查可以执行 `python -m paperflow diagnose traffic-study --sweep`。该选项包括前述复查和[同等测量次数下的梯度引导](../evidence/accuracy/transfer/ALIGNMENT_RESULTS.md)。对尚未定位的版本，即使整组测量通过，也会[分别检查各张量](../evidence/accuracy/transfer/SWEEP.md)。这会增加前向计算。已确认位置时跳过扫描。最多报告 4 个同时确认的张量，超过时保留线索供人工核对。查看[八个历史版本的复核记录](../evidence/accuracy/diagnosis-v4/README.md)。
 
+怀疑部分训练信号被截断时，执行 `python -m paperflow diagnose traffic-study --zeros`。它先完成上面的检查，再只扰动自动微分报告为零的坐标。两个输入独立确认位置后才追加失配证据。若未发现新问题，仍须查看已有结论和原文公式。[四个已有任务的实测结果](../evidence/accuracy/diagnosis-v5/README.md)展示了何时能缩小检查范围，何时仍需其他测量。
+
 ## 核对材料与规格
 
 请在仓库根目录执行。先按[项目说明](../README.md)准备对应材料。Python 3.12 和 [requirements.txt](../requirements.txt) 是 CPU 环境基础。按选定论文核对 PDF、任务卡、接口、加载器或教师权重、数据集、配置和独立验证程序。已有项目材料以 [releases.json](releases.json) 为准。论文可用 `--paper 路径` 指定同版本的文件。
