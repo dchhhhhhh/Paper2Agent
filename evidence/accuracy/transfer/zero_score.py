@@ -95,7 +95,7 @@ def summarize(records,history):
             trial=pair["trial"]
             require(trial["input"]==m,"Condition order")
             applied=all(all(p["changed"]) for p in trial["conditions"]) if fault else True
-            _,h=sweep_score.verify(trial,pair["H"])
+            _,h,_=sweep_score.verify(trial,pair["H"])
             new=combine(h["status"],h["found"],data,all(p["precision_ok"] for p in trial["conditions"]))
             require(row["combined"]==new,"Combined decision differs")
         for key in set(["all",m["task"],"condition-"+m["action"],m["task"]+"-"+str(m["group"])]):
