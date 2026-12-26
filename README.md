@@ -1,6 +1,19 @@
 # Paper2Agent
 
-Paper2Agent 根据论文、实验说明和数据位置生成模型代码，检查关键机制并记录实验结果。**本地优先使用 CPU**。目前可用已审核的代码训练 DKD 学生网络和 iTransformer 预测网络。训练过程无需调用大模型。
+Paper2Agent 将论文要求、生成代码、独立检查、定向修复和 CPU 训练放在同一份任务记录中。当前可运行 iTransformer / Traffic-96 窄模型和 DKD / CIFAR-100 单轮实验。两套验证器来自先前按论文独立生成、审核并冻结的版本。
+
+## 打开本地复现工作台
+
+在仓库根目录执行以下命令，用浏览器打开 [本机工作台](http://127.0.0.1:8765)。默认任务保存在本机 `.paperflow`。前端无外部脚本，无需安装 Node。准备数据请向下查看对应实验的材料说明。
+
+```powershell
+python -m pip install -r requirements-web.txt
+python -m paperflow.web
+```
+
+选择“新建复现任务”。初次体验可以使用“本地复核”，勾选注入错误，实际运行独立检查和本地替换复测。选择“重新阅读并生成”时会通过本机已登录的 Codex CLI 从论文提取要求并生成受限的张量程序。启动长训练前请先检查材料、源码、复测证据和运行范围。
+
+[任务操作与命令行说明](paperflow/README.md) · [生成与修复](paperflow/generation.py) · [训练准入与证据](paperflow/validation.py) · [CPU 训练与审计](paperflow/training.py)
 
 [课程要求与分工](evidence/course_bridge/COURSE.md) · [训练前诊断演示](evidence/course_bridge/README.md) · [三轮研究汇总](evidence/RESULTS.md) · [验证器离线重放](evidence/matched_controls/REPLAY.md)
 

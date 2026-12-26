@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Paper2Agent · 论文复现工作台</title>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <div id="layout">
+    <aside id="sidebar" aria-label="复现任务">
+      <a class="brand" href="#new"><img src="/assets/mark.svg" alt="" width="34" height="34">Paper2Agent</a>
+      <button id="new-task" class="primary wide" data-action="new">＋　新建复现任务</button>
+      <div class="group-heading"><span>本地任务</span><span id="count"></span></div>
+      <nav id="tasks" aria-label="本地任务"></nav>
+      <div class="side-footer">
+        <button id="help" data-action="help"></button>
+        <div class="local"><i class="dot"></i><span>本机工作区</span><small>CPU</small></div>
+      </div>
+    </aside>
+    <button id="veil" data-action="menu" aria-label="关闭任务列表"></button>
+    <main>
+      <header><div id="crumb"></div><div id="utilities"></div></header>
+      <div id="view"><div class="waiting">正在读取本机任务…</div></div>
+    </main>
+  </div>
+  <dialog id="dialog"><div id="dialog-content"></div></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

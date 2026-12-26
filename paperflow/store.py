@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import time
 import uuid
 
 from .catalog import PROFILES, read, sha, LIMIT_PDF
@@ -30,7 +31,19 @@ def atomic(path, payload):
         stream.write(payload)
         stream.flush()
         os.fsync(stream.fileno())
-    tmp.replace(path)
+    # Windows briefly denies replacement while another tab is reading task.json.
+    # Keep atomic visibility. Never truncate the old record or suppress a real failure.
+    try:
+        for delay in (0.01, 0.02, 0.04, 0.08, 0.16, 0.24, 0.32, None):
+            try:
+                tmp.replace(path)
+                return
+            except PermissionError:
+                if delay is None:
+                    raise
+                time.sleep(delay)
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def valid_id(name):
