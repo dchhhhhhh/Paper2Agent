@@ -1,0 +1,9 @@
+{
+  "plan": "6cf3d0e85acb1356d2e4ca258b5daeaa1a6c8816ba1009aa79b7f515cf4cf239",
+  "checkpoint": "adf5508ec8da5423a5d40c0e32b3e328fe348b93c8387465b4abf18d2809cdb3",
+  "predictions_sha256": "874467b83a0e1bd5c68315f5ee00bc09f44e86d585086275c9e8bb81b12c80b8",
+  "sse": 114617189.61354128,
+  "elements": 282432576,
+  "windows": 3413,
+  "mse": 0.40582142200742904
+}
