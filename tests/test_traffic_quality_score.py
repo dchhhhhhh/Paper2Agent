@@ -1,11 +1,21 @@
 """Synthetic, exact errors. Does not touch Traffic test arrays."""
 import unittest
 import numpy as np
-from paperflow.quality.traffic_eval import independent_errors, compare, SHAPE
+from paperflow.quality.traffic_eval import independent_errors, compare, receipt, SHAPE, ELEMENTS
 from paperflow.quality.traffic_run import choice, lr, rank, DEV, name
 
 
 class TrafficScoring(unittest.TestCase):
+    def test_prediction_receipt_requires_matching_counts(self):
+        original = dict(elements=ELEMENTS, windows=SHAPE[0], mse=.42)
+        audit = dict(elements=ELEMENTS, forecast_windows=SHAPE[0], recalculated_mse=.42)
+        self.assertEqual(receipt(original,audit),original|audit)
+        for change in (dict(elements=0),dict(forecast_windows=1),dict(mse=.42)):
+            with self.assertRaises(ValueError):
+                receipt(original,audit|change)
+        with self.assertRaises(ValueError):
+            receipt(original|dict(elements=1),audit|dict(elements=1))
+
     def test_windows_and_leads_follow_prediction_origin(self):
         n,h,d = 83,17,9
         rng = np.random.default_rng(915388)

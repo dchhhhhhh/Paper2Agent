@@ -149,6 +149,15 @@ def rescore(rundir,name,issued,truth):
     return stats,origins
 
 
+def receipt(prediction, scores):
+    """The predictor and independent recount must agree before merging the two records."""
+    check(prediction.keys() & scores.keys() == {"elements"}
+          and prediction["elements"] == scores["elements"] == ELEMENTS
+          and prediction["windows"] == scores["forecast_windows"] == SHAPE[0],
+          "Prediction and independent counts disagree or overlap unexpectedly")
+    return {**prediction, **scores}
+
+
 def compare(a,b):
     """Positive gain favors the proposed configuration. Do not treat overlapping windows as iid."""
     check(a.shape==b.shape==(SHAPE[0],) and np.isfinite(a).all() and np.isfinite(b).all()
@@ -192,7 +201,7 @@ def run(job,root,seed,*,plan_only=False):
                 continue
             prediction = predict_all(root,path,name,module,entry,test)
             scores,errors[name] = rescore(path,name,prediction,truth)
-            arms[name] = dict(**prediction,**scores)
+            arms[name] = receipt(prediction,scores)
             print(seed,name,scores["recalculated_mse"],flush=True)
         parent = job.get("result.json")
         checkpoint = arms["baseline"]
