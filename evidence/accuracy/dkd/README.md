@@ -33,3 +33,19 @@ python -m paperflow.quality.dkd_run --base .paperflow/student --out ../long-stud
 ## 恢复有无改变训练
 
 [第 800 次更新核对](continuity.json)使用两个独立目录。第一组由原来的 `dkd_cpu.train` 从第 782 次直接训练到第 800 次。第二组打开参数平均，第 784 次暂停，恢复后继续。两组都使用第 2 轮开头相同的 1,152 张训练图片。用 `torch.equal` 逐一核对，学生的 62 个参数和缓冲区张量、32 份优化器动量和随机数状态相同。累计损失和训练命中数也相同。该对照只检验这 18 步的连续性。
+
+## 独立追加四轮的配对比较
+
+第 20 轮结束且已完成该轮的三组测试后，可以用[预先登记的两种学习率](../BUDGET.md)各自从相同断点继续训练。需要第 20 轮的恢复文件，只有权重的压缩包缺少动量和随机数状态。以下代码接上文的 `$base` 和 `$dest`。两组训练在各自子目录保存进度。要验证中断恢复，可在任一组初次运行时添加 `--pause-after 2`，再对该组去掉暂停选项并使用 `--resume`。
+
+```powershell
+python -m paperflow.quality.budget_run --base $base --out $dest --arm flat
+python -m paperflow.quality.budget_run --base $base --out $dest --arm linear
+python -m evidence.accuracy.dkd.budget --base $base --root $dest --stage train
+python -m paperflow.quality.budget_eval --base $base --out $dest --plan-only
+python -m evidence.accuracy.dkd.budget --base $base --root $dest --stage plan
+python -m paperflow.quality.budget_eval --base $base --out $dest
+python -m evidence.accuracy.dkd.budget --base $base --root $dest --official --write
+```
+
+前三条只训练、核对共同起点与每轮输入，随后两条在读取补充实验测试结果前固定两组的三种权重和校准方式。最后两条执行测试并按图片配对。Git 记录齐备时，`python -m evidence.accuracy.dkd.budget` 可使用已发布的计数复算，加入 `--official` 从本机原始标签重建。
