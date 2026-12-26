@@ -1,0 +1,139 @@
+{
+  "stage": "confirm",
+  "main": "53d4052651e4e1f485efe69f3bfa61454d2d68a292ddcdccb05d4e6c6f502daf",
+  "controls": "770a34b4c297df76bd9b5d08e81765edb4d7b93c461ce8c5578e1248bfc074cf",
+  "fit": "1c93ae7847ceb67ae0a8d0fbb8fe707466afd81b8580f714e81560a246948a1d",
+  "scoring_code": {
+    "ABLATION.md": "944e12c78c3167fb414750bfcf2fcc9569d487941f2c813d0c890953dcb77eaa",
+    "ablation.py": "62f1fc84f0c61b4a7cadb1799c4ad13ec34134989dae39deb7b03a622f453fd7",
+    "ablation_check.py": "dfdc48eb0f58270621ca31bfd59408b1e2c692d9bb95748c42fba7f0521bf0dd"
+  },
+  "any_of": {
+    "questions": 405,
+    "papers": 168,
+    "hits": {
+      "D": {
+        "count": 243,
+        "percent": 60.0,
+        "paper_percent": 59.6958
+      },
+      "U": {
+        "count": 243,
+        "percent": 60.0,
+        "paper_percent": 59.5966
+      },
+      "S": {
+        "count": 241,
+        "percent": 59.5062,
+        "paper_percent": 59.2493
+      },
+      "L": {
+        "count": 234,
+        "percent": 57.7778,
+        "paper_percent": 57.0205
+      }
+    },
+    "comparisons": {
+      "D-U": {
+        "gained": 3,
+        "lost": 3,
+        "both": 240,
+        "neither": 159,
+        "delta_pp": 0.0,
+        "equal_paper_delta_pp": 0.0992,
+        "cluster95_pp": [
+          -1.1766,
+          1.1398
+        ]
+      },
+      "D-S": {
+        "gained": 7,
+        "lost": 5,
+        "both": 236,
+        "neither": 157,
+        "delta_pp": 0.4938,
+        "equal_paper_delta_pp": 0.4464,
+        "cluster95_pp": [
+          -1.1937,
+          2.228
+        ]
+      },
+      "D-L": {
+        "gained": 20,
+        "lost": 11,
+        "both": 223,
+        "neither": 151,
+        "delta_pp": 2.2222,
+        "equal_paper_delta_pp": 2.6753,
+        "cluster95_pp": [
+          -0.4845,
+          4.8909
+        ]
+      }
+    }
+  },
+  "sets": {
+    "questions": 371,
+    "papers": 164,
+    "hits": {
+      "D": {
+        "count": 185,
+        "percent": 49.8652,
+        "paper_percent": 48.2368
+      },
+      "U": {
+        "count": 184,
+        "percent": 49.5957,
+        "paper_percent": 47.9827
+      },
+      "S": {
+        "count": 181,
+        "percent": 48.7871,
+        "paper_percent": 47.373
+      },
+      "L": {
+        "count": 178,
+        "percent": 47.9784,
+        "paper_percent": 46.9106
+      }
+    },
+    "comparisons": {
+      "D-U": {
+        "gained": 4,
+        "lost": 3,
+        "both": 181,
+        "neither": 183,
+        "delta_pp": 0.2695,
+        "equal_paper_delta_pp": 0.2541,
+        "cluster95_pp": [
+          -1.1081,
+          1.6488
+        ]
+      },
+      "D-S": {
+        "gained": 7,
+        "lost": 3,
+        "both": 178,
+        "neither": 183,
+        "delta_pp": 1.0782,
+        "equal_paper_delta_pp": 0.8638,
+        "cluster95_pp": [
+          -0.5377,
+          2.8134
+        ]
+      },
+      "D-L": {
+        "gained": 15,
+        "lost": 8,
+        "both": 170,
+        "neither": 178,
+        "delta_pp": 1.8868,
+        "equal_paper_delta_pp": 1.3262,
+        "cluster95_pp": [
+          -0.5618,
+          4.4623
+        ]
+      }
+    }
+  }
+}
