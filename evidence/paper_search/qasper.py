@@ -33,7 +33,9 @@ def labels(answers, positions):
         if located and len(located)==len(evidence):
             complete.add(tuple(sorted(located)))
     why = None if any_match else ("unlocated" if possible else "unanswerable")
-    return dict(any_of=sorted(any_match),sets=sorted(complete),excluded=why)
+    # Tuples deduplicate complete alternatives in the set above. Expose only
+    # JSON-native lists so live and archived annotations compare identically.
+    return dict(any_of=sorted(any_match),sets=[list(s) for s in sorted(complete)],excluded=why)
 
 
 def collect(papers,model):

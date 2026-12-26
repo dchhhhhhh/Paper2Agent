@@ -74,7 +74,12 @@ class EvidenceSearch(unittest.TestCase):
         positions={"the method":0,"one column":1}
         result=labels([answer(["the   method","figure"]),answer(["one column"])],positions)
         self.assertEqual(result["any_of"],[0,1])
-        self.assertEqual(result["sets"],[(1,)])
+        self.assertEqual(result["sets"],[[1]])
+        import json
+        self.assertEqual(result,json.loads(json.dumps(result)))
+        variants=labels([answer(["one column","the method"]),answer(["the method","one column"]),
+                         answer(["the method"])],positions)
+        self.assertEqual(variants["sets"],[[0],[0,1]])
         self.assertEqual(labels([answer([],True)],positions)["excluded"],"unanswerable")
         self.assertEqual(labels([answer(["chart"])],positions)["excluded"],"unlocated")
 
