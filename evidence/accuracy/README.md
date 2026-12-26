@@ -20,7 +20,7 @@
 
 - [Traffic 预测与复算](traffic/README.md)对照容量、学习率、指数平均。宽度提升到 128 或 256 前先检查[独立验证程序的适用范围](width/README.md)。[组合预测与残差校准](INFERENCE.md)、[单独拟合最后一层](READOUT.md)是不同的补充实验。
 - [DKD 分类与复算](dkd/README.md)在同一条训练轨迹上分开测量延长训练、重新估计批归一化统计量、参数平均、翻转推理。主比较为 20 轮。[补充实验](BUDGET.md)从相同断点各追加 4 轮。作者配置为 240 轮。
-- [论文证据检索](retrieval/PROTOCOL.md)对照局部重排、全文重排和学习排序。[训练细节](retrieval/METHOD.md)、[空正文处理](retrieval/EMPTY.md)和[四份课程资料的迁移回归](retrieval/COURSE_PLAN.md)分别记录。命中参考段落能帮助核对，不能证明后续公式理解正确。
+- [论文证据检索](retrieval/README.md)中，同样只展示三段，QASPER 开发集任一命中由 518/888 增至 587/888。单独换成等权平均也能命中 587 题。在四份课程论文里，关键词命中 7/20 条存档短语，学习排序命中 6/20 条。扩展跨段注意力之前先核对实际材料。[训练细节](retrieval/METHOD.md)、[空正文处理](retrieval/EMPTY.md)和[四份课程资料的迁移回归](retrieval/COURSE_PLAN.md)分别记录。
 - [配对汇总口径](PAIRS.md)保留改对和改错的样本数，按图片类别或连续的时间块检查波动。按论文聚类分析检索结果。重复运行不计入样本总数。
 
 ## 无需训练的复查
