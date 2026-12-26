@@ -81,7 +81,9 @@ class Index:
 
 class CrossEncoder:
     """Fixed, hash-checked MiniLM ONNX model. Run a single pair per CPU call."""
-    def __init__(self,folder):
+    def __init__(self,folder,*,threads=3):
+        if type(threads) is not int or threads not in range(1,17):
+            raise ValueError("Please use 1 to 16 CPU threads")
         for name,expected in FILE_PINS.items():
             if sha(folder/name) != expected:
                 raise ValueError("Incorrect MiniLM file: "+name)
@@ -93,7 +95,7 @@ class CrossEncoder:
         self.tokenizer.no_padding()
         self.tokenizer.enable_truncation(max_length=MAX_LENGTH,strategy="only_second")
         options = ort.SessionOptions()
-        options.intra_op_num_threads = 3
+        options.intra_op_num_threads = threads
         options.inter_op_num_threads = 1
         self.session = ort.InferenceSession(str(folder/"model_quint8_avx2.onnx"),
                                             sess_options=options,providers=["CPUExecutionProvider"])
