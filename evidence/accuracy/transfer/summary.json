@@ -1,0 +1,185 @@
+{
+  "summary": {
+    "control": {
+      "n": 6,
+      "a_passed": 6,
+      "b_passed": 6,
+      "execution_error": 0,
+      "precision_hold": 0
+    },
+    "forward": {
+      "n": 13,
+      "a_inconclusive": 6,
+      "b_passed": 13,
+      "execution_error": 0,
+      "precision_hold": 0,
+      "a_passed": 7
+    },
+    "cut": {
+      "n": 3,
+      "a_failed": 3,
+      "b_failed": 3,
+      "execution_error": 0,
+      "precision_hold": 0
+    },
+    "identity": {
+      "n": 16,
+      "a_passed": 13,
+      "b_passed": 16,
+      "execution_error": 0,
+      "precision_hold": 0,
+      "exact": 0,
+      "wrong": 0,
+      "inactive": 0,
+      "a_inconclusive": 3
+    },
+    "changed": {
+      "n": 48,
+      "a_failed": 39,
+      "b_failed": 47,
+      "execution_error": 0,
+      "precision_hold": 0,
+      "exact": 45,
+      "wrong": 0,
+      "inactive": 0,
+      "a_inconclusive": 9,
+      "b_inconclusive": 1
+    }
+  },
+  "by_task": {
+    "simvp": {
+      "control": {
+        "n": 3,
+        "a_passed": 3,
+        "b_passed": 3,
+        "execution_error": 0,
+        "precision_hold": 0
+      },
+      "forward": {
+        "n": 7,
+        "a_inconclusive": 6,
+        "b_passed": 7,
+        "execution_error": 0,
+        "precision_hold": 0,
+        "a_passed": 1
+      },
+      "cut": {
+        "n": 1,
+        "a_failed": 1,
+        "b_failed": 1,
+        "execution_error": 0,
+        "precision_hold": 0
+      },
+      "identity": {
+        "n": 4,
+        "a_passed": 1,
+        "b_passed": 4,
+        "execution_error": 0,
+        "precision_hold": 0,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "a_inconclusive": 3
+      },
+      "changed": {
+        "n": 12,
+        "a_failed": 3,
+        "b_failed": 11,
+        "execution_error": 0,
+        "precision_hold": 0,
+        "exact": 9,
+        "wrong": 0,
+        "inactive": 0,
+        "a_inconclusive": 9,
+        "b_inconclusive": 1
+      }
+    },
+    "tdgnn": {
+      "control": {
+        "n": 3,
+        "a_passed": 3,
+        "b_passed": 3,
+        "execution_error": 0,
+        "precision_hold": 0
+      },
+      "forward": {
+        "n": 6,
+        "a_passed": 6,
+        "b_passed": 6,
+        "execution_error": 0,
+        "precision_hold": 0
+      },
+      "cut": {
+        "n": 2,
+        "a_failed": 2,
+        "b_failed": 2,
+        "execution_error": 0,
+        "precision_hold": 0
+      },
+      "identity": {
+        "n": 4,
+        "a_passed": 4,
+        "b_passed": 4,
+        "execution_error": 0,
+        "precision_hold": 0,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "changed": {
+        "n": 12,
+        "a_failed": 12,
+        "b_failed": 12,
+        "execution_error": 0,
+        "precision_hold": 0,
+        "exact": 12,
+        "wrong": 0,
+        "inactive": 0
+      }
+    },
+    "itransformer": {
+      "identity": {
+        "n": 4,
+        "a_passed": 4,
+        "b_passed": 4,
+        "execution_error": 0,
+        "precision_hold": 0,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "changed": {
+        "n": 12,
+        "a_failed": 12,
+        "b_failed": 12,
+        "execution_error": 0,
+        "precision_hold": 0,
+        "exact": 12,
+        "wrong": 0,
+        "inactive": 0
+      }
+    },
+    "dkd": {
+      "identity": {
+        "n": 4,
+        "a_passed": 4,
+        "b_passed": 4,
+        "execution_error": 0,
+        "precision_hold": 0,
+        "exact": 0,
+        "wrong": 0,
+        "inactive": 0
+      },
+      "changed": {
+        "n": 12,
+        "a_failed": 12,
+        "b_failed": 12,
+        "execution_error": 0,
+        "precision_hold": 0,
+        "exact": 12,
+        "wrong": 0,
+        "inactive": 0
+      }
+    }
+  }
+}
