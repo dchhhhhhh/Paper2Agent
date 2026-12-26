@@ -1,0 +1,21 @@
+{
+  "parent": "b32da4759e028cd2016bff65b28bc065326b646d166ba06912755c0caa3f7c07",
+  "origin": 782,
+  "breakpoint": 784,
+  "update": 800,
+  "snapshot": {
+    "parameters": "fa5d929ef2c4e3c5501576dad3f0271275448b6e67c49c820fd811e4b327e019",
+    "buffers": "cfc1533a663fc768a4434fe7f9ba0d31f6a038c2c45f40a1958195888ee4666d",
+    "parameter_count": 1233540
+  },
+  "equal_tensors": {
+    "student": 62,
+    "optimizer": 32,
+    "rng": 1
+  },
+  "loss_sum_identical": true,
+  "hits_identical": true,
+  "samples": 1152,
+  "raw_training_calls": 18,
+  "status": "verified"
+}
