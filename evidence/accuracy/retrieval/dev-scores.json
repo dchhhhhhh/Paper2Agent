@@ -1,0 +1,223 @@
+{
+  "papers": 281,
+  "questions": 1005,
+  "excluded": {
+    "unlocated": 57,
+    "unanswerable": 60
+  },
+  "no_complete": 88,
+  "shortlist_pairs": 12031,
+  "full_pairs": 46287,
+  "any_of": {
+    "questions": 888,
+    "papers": 276,
+    "hits": {
+      "A": {
+        "count": 442,
+        "percent": 49.7748,
+        "paper_percent": 49.0286
+      },
+      "B": {
+        "count": 518,
+        "percent": 58.3333,
+        "paper_percent": 56.9725
+      },
+      "C": {
+        "count": 555,
+        "percent": 62.5,
+        "paper_percent": 61.3121
+      },
+      "D": {
+        "count": 587,
+        "percent": 66.1036,
+        "paper_percent": 65.7535
+      },
+      "D12": {
+        "count": 548,
+        "percent": 61.7117,
+        "paper_percent": 61.4657
+      }
+    },
+    "comparisons": {
+      "B-A": {
+        "gained": 123,
+        "lost": 47,
+        "both": 395,
+        "neither": 323,
+        "delta_pp": 8.5586,
+        "equal_paper_delta_pp": 7.9438,
+        "cluster95_pp": [
+          5.7502,
+          11.3815
+        ]
+      },
+      "C-B": {
+        "gained": 56,
+        "lost": 19,
+        "both": 499,
+        "neither": 314,
+        "delta_pp": 4.1667,
+        "equal_paper_delta_pp": 4.3396,
+        "cluster95_pp": [
+          2.2023,
+          6.2653
+        ]
+      },
+      "D-C": {
+        "gained": 66,
+        "lost": 34,
+        "both": 521,
+        "neither": 267,
+        "delta_pp": 3.6036,
+        "equal_paper_delta_pp": 4.4414,
+        "cluster95_pp": [
+          1.5854,
+          5.6292
+        ]
+      },
+      "D-B": {
+        "gained": 105,
+        "lost": 36,
+        "both": 482,
+        "neither": 265,
+        "delta_pp": 7.7703,
+        "equal_paper_delta_pp": 8.7811,
+        "cluster95_pp": [
+          5.2627,
+          10.4706
+        ]
+      },
+      "D12-B": {
+        "gained": 55,
+        "lost": 25,
+        "both": 493,
+        "neither": 315,
+        "delta_pp": 3.3784,
+        "equal_paper_delta_pp": 4.4932,
+        "cluster95_pp": [
+          1.5034,
+          5.2577
+        ]
+      },
+      "D-D12": {
+        "gained": 62,
+        "lost": 23,
+        "both": 525,
+        "neither": 278,
+        "delta_pp": 4.3919,
+        "equal_paper_delta_pp": 4.2879,
+        "cluster95_pp": [
+          2.5385,
+          6.4235
+        ]
+      }
+    },
+    "shortlist_covered": 710
+  },
+  "sets": {
+    "questions": 800,
+    "papers": 272,
+    "hits": {
+      "A": {
+        "count": 298,
+        "percent": 37.25,
+        "paper_percent": 36.2075
+      },
+      "B": {
+        "count": 370,
+        "percent": 46.25,
+        "paper_percent": 44.8201
+      },
+      "C": {
+        "count": 394,
+        "percent": 49.25,
+        "paper_percent": 48.255
+      },
+      "D": {
+        "count": 413,
+        "percent": 51.625,
+        "paper_percent": 51.0001
+      },
+      "D12": {
+        "count": 382,
+        "percent": 47.75,
+        "paper_percent": 46.9494
+      }
+    },
+    "comparisons": {
+      "B-A": {
+        "gained": 102,
+        "lost": 30,
+        "both": 268,
+        "neither": 400,
+        "delta_pp": 9.0,
+        "equal_paper_delta_pp": 8.6126,
+        "cluster95_pp": [
+          6.2193,
+          11.9513
+        ]
+      },
+      "C-B": {
+        "gained": 37,
+        "lost": 13,
+        "both": 357,
+        "neither": 393,
+        "delta_pp": 3.0,
+        "equal_paper_delta_pp": 3.4349,
+        "cluster95_pp": [
+          1.1762,
+          4.9556
+        ]
+      },
+      "D-C": {
+        "gained": 48,
+        "lost": 29,
+        "both": 365,
+        "neither": 358,
+        "delta_pp": 2.375,
+        "equal_paper_delta_pp": 2.7451,
+        "cluster95_pp": [
+          0.2518,
+          4.5161
+        ]
+      },
+      "D-B": {
+        "gained": 75,
+        "lost": 32,
+        "both": 338,
+        "neither": 355,
+        "delta_pp": 5.375,
+        "equal_paper_delta_pp": 6.18,
+        "cluster95_pp": [
+          2.8637,
+          8.0489
+        ]
+      },
+      "D12-B": {
+        "gained": 37,
+        "lost": 25,
+        "both": 345,
+        "neither": 393,
+        "delta_pp": 1.5,
+        "equal_paper_delta_pp": 2.1293,
+        "cluster95_pp": [
+          -0.4627,
+          3.4097
+        ]
+      },
+      "D-D12": {
+        "gained": 45,
+        "lost": 14,
+        "both": 368,
+        "neither": 373,
+        "delta_pp": 3.875,
+        "equal_paper_delta_pp": 4.0507,
+        "cluster95_pp": [
+          1.9059,
+          5.8414
+        ]
+      }
+    },
+    "shortlist_covered": 547
+  }
+}
