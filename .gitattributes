@@ -7,6 +7,8 @@
 # These are raw receipts from Windows. The checkpoint hashes include CRLF.
 /evidence/cpu_training/** -text whitespace=cr-at-eol
 /evidence/traffic_cpu_probe/** -text
+/evidence/paper_search/*.jsonl -text
+/evidence/paper_search/*.json -text
 /examples/itransformer_traffic/cpu_full.json -text
 /examples/itransformer_traffic/task.json -text
 /examples/reproducebench/*/task.json -text

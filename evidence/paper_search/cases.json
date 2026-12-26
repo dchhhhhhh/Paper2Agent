@@ -1,0 +1,342 @@
+{
+  "forecast": {
+    "question": "In iTransformer, how does self-attention compute correlations and which tokens interact?",
+    "paper_sha256": "83e889795af52c672090255493266e3ea93e7b2a32c528f58074f2f9f757ffc5",
+    "card_sha256": "1f2fe55373f380f6b9de977b94845dc8b39e4c0caae60aa1e2fd663cc634d032",
+    "label_sha256": "6e7b7b2bcaa93de21d6372453321a81276ce3809876c469a9b2b07a9c6e55cda",
+    "passages": 122,
+    "page": 5,
+    "anchor": "between paired variate tokens",
+    "lexical_rank": 9,
+    "reranked_rank": 7,
+    "pool": [
+      {
+        "page": 4,
+        "word": 288,
+        "final_rank": 2,
+        "target": false
+      },
+      {
+        "page": 15,
+        "word": 288,
+        "final_rank": 1,
+        "target": false
+      },
+      {
+        "page": 15,
+        "word": 192,
+        "final_rank": 9,
+        "target": false
+      },
+      {
+        "page": 4,
+        "word": 0,
+        "final_rank": 6,
+        "target": false
+      },
+      {
+        "page": 2,
+        "word": 480,
+        "final_rank": 8,
+        "target": false
+      },
+      {
+        "page": 13,
+        "word": 384,
+        "final_rank": 12,
+        "target": false
+      },
+      {
+        "page": 13,
+        "word": 480,
+        "final_rank": 5,
+        "target": false
+      },
+      {
+        "page": 9,
+        "word": 384,
+        "final_rank": 3,
+        "target": false
+      },
+      {
+        "page": 5,
+        "word": 480,
+        "final_rank": 7,
+        "target": true
+      },
+      {
+        "page": 17,
+        "word": 96,
+        "final_rank": 10,
+        "target": false
+      },
+      {
+        "page": 9,
+        "word": 96,
+        "final_rank": 11,
+        "target": false
+      },
+      {
+        "page": 4,
+        "word": 96,
+        "final_rank": 4,
+        "target": false
+      }
+    ]
+  },
+  "dkd": {
+    "question": "How does DKD separate the components of the distillation loss and weight their contributions?",
+    "paper_sha256": "90fb79e5d6d3f17179905bcc34c7d52c11b052b4917ea87fd32191cb9303735a",
+    "card_sha256": "a0a40c8faf2125085b07634c534e3cbb07167070da88db392f1d6a6ec4dec14d",
+    "label_sha256": "e72829dd44ad42a3ee4a6b7f43244dba200d41cd34143378aef2a9f9849ecb71",
+    "passages": 91,
+    "page": 5,
+    "anchor": "in a decoupled formulation",
+    "lexical_rank": 2,
+    "reranked_rank": 4,
+    "pool": [
+      {
+        "page": 2,
+        "word": 480,
+        "final_rank": 1,
+        "target": false
+      },
+      {
+        "page": 5,
+        "word": 480,
+        "final_rank": 4,
+        "target": true
+      },
+      {
+        "page": 2,
+        "word": 384,
+        "final_rank": 2,
+        "target": false
+      },
+      {
+        "page": 5,
+        "word": 192,
+        "final_rank": 5,
+        "target": false
+      },
+      {
+        "page": 3,
+        "word": 96,
+        "final_rank": 9,
+        "target": false
+      },
+      {
+        "page": 11,
+        "word": 384,
+        "final_rank": 11,
+        "target": false
+      },
+      {
+        "page": 3,
+        "word": 672,
+        "final_rank": 7,
+        "target": false
+      },
+      {
+        "page": 2,
+        "word": 576,
+        "final_rank": 3,
+        "target": false
+      },
+      {
+        "page": 12,
+        "word": 192,
+        "final_rank": 10,
+        "target": false
+      },
+      {
+        "page": 3,
+        "word": 480,
+        "final_rank": 8,
+        "target": false
+      },
+      {
+        "page": 8,
+        "word": 384,
+        "final_rank": 6,
+        "target": false
+      },
+      {
+        "page": 11,
+        "word": 288,
+        "final_rank": 12,
+        "target": false
+      }
+    ]
+  },
+  "simvp": {
+    "question": "How is the Inception module in the SimVP translator constructed and how are its convolutions organized?",
+    "paper_sha256": "cd87fb4820c0356f40579a130ac313d0de415ac6f40b35ffc37b2a1fb849b1b2",
+    "card_sha256": "294afe38452c36ab81127c5beb1f8ac0a75c9f51cd5b35cdd5cd152b8ed09b86",
+    "label_sha256": "a8f03e2dfc907155df19c66bfda0af0ac7c8575e53a6dfe816ef3648c606ddfe",
+    "passages": 85,
+    "page": 4,
+    "anchor": "module consists of a bottleneck",
+    "lexical_rank": 2,
+    "reranked_rank": 1,
+    "pool": [
+      {
+        "page": 3,
+        "word": 0,
+        "final_rank": 3,
+        "target": false
+      },
+      {
+        "page": 4,
+        "word": 0,
+        "final_rank": 1,
+        "target": true
+      },
+      {
+        "page": 8,
+        "word": 192,
+        "final_rank": 2,
+        "target": false
+      },
+      {
+        "page": 5,
+        "word": 192,
+        "final_rank": 4,
+        "target": false
+      },
+      {
+        "page": 1,
+        "word": 480,
+        "final_rank": 10,
+        "target": false
+      },
+      {
+        "page": 8,
+        "word": 96,
+        "final_rank": 9,
+        "target": false
+      },
+      {
+        "page": 8,
+        "word": 480,
+        "final_rank": 7,
+        "target": false
+      },
+      {
+        "page": 5,
+        "word": 96,
+        "final_rank": 11,
+        "target": false
+      },
+      {
+        "page": 8,
+        "word": 384,
+        "final_rank": 6,
+        "target": false
+      },
+      {
+        "page": 5,
+        "word": 288,
+        "final_rank": 5,
+        "target": false
+      },
+      {
+        "page": 7,
+        "word": 480,
+        "final_rank": 12,
+        "target": false
+      },
+      {
+        "page": 3,
+        "word": 288,
+        "final_rank": 8,
+        "target": false
+      }
+    ]
+  },
+  "tdgnn": {
+    "question": "How does TDGNN-w combine the representations of different layers compared with TDGNN-s?",
+    "paper_sha256": "3d9fd2d1d55ae7cad358e1b9b2e169c2abf6b228811ab6ed4033ca0524837f0f",
+    "card_sha256": "1773de5684596aaf68d7b7ee8e3ff75713599ae62a1b44db8ab9c23249707aad",
+    "label_sha256": "1f83ca91f5cbf42d968c5dd6f9a7536a782b7a7f315192125672aa91b575e2aa",
+    "passages": 99,
+    "page": 5,
+    "anchor": "to assign learnable weights",
+    "lexical_rank": 1,
+    "reranked_rank": 1,
+    "pool": [
+      {
+        "page": 5,
+        "word": 480,
+        "final_rank": 1,
+        "target": true
+      },
+      {
+        "page": 7,
+        "word": 864,
+        "final_rank": 6,
+        "target": false
+      },
+      {
+        "page": 7,
+        "word": 768,
+        "final_rank": 4,
+        "target": false
+      },
+      {
+        "page": 3,
+        "word": 384,
+        "final_rank": 2,
+        "target": false
+      },
+      {
+        "page": 7,
+        "word": 672,
+        "final_rank": 8,
+        "target": false
+      },
+      {
+        "page": 9,
+        "word": 576,
+        "final_rank": 5,
+        "target": false
+      },
+      {
+        "page": 9,
+        "word": 0,
+        "final_rank": 7,
+        "target": false
+      },
+      {
+        "page": 9,
+        "word": 672,
+        "final_rank": 3,
+        "target": false
+      },
+      {
+        "page": 8,
+        "word": 384,
+        "final_rank": 9,
+        "target": false
+      },
+      {
+        "page": 3,
+        "word": 480,
+        "final_rank": 12,
+        "target": false
+      },
+      {
+        "page": 8,
+        "word": 672,
+        "final_rank": 11,
+        "target": false
+      },
+      {
+        "page": 8,
+        "word": 768,
+        "final_rank": 10,
+        "target": false
+      }
+    ]
+  }
+}

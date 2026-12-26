@@ -1,0 +1,1152 @@
+{
+  "forecast": {
+    "bm25": {
+      "paper_sha256": "83e889795af52c672090255493266e3ea93e7b2a32c528f58074f2f9f757ffc5",
+      "draft_sha256": "6e7b7b2bcaa93de21d6372453321a81276ce3809876c469a9b2b07a9c6e55cda",
+      "queries": [
+        "What is the core mechanism of iTransformer and how does its architecture work?",
+        "How does iTransformer transform the input into the output?",
+        "Which objective and loss functions are used to train iTransformer?",
+        "Which training settings and hyperparameters are used on Traffic?",
+        "How are data split and predictions evaluated on Traffic?"
+      ],
+      "selected": [
+        [
+          {
+            "page": 1,
+            "offset": 96
+          },
+          {
+            "page": 3,
+            "offset": 192
+          },
+          {
+            "page": 10,
+            "offset": 0
+          }
+        ],
+        [
+          {
+            "page": 4,
+            "offset": 0
+          },
+          {
+            "page": 13,
+            "offset": 384
+          },
+          {
+            "page": 8,
+            "offset": 384
+          }
+        ],
+        [
+          {
+            "page": 14,
+            "offset": 288
+          },
+          {
+            "page": 14,
+            "offset": 192
+          },
+          {
+            "page": 7,
+            "offset": 288
+          }
+        ],
+        [
+          {
+            "page": 13,
+            "offset": 288
+          },
+          {
+            "page": 14,
+            "offset": 0
+          },
+          {
+            "page": 17,
+            "offset": 96
+          }
+        ],
+        [
+          {
+            "page": 13,
+            "offset": 192
+          },
+          {
+            "page": 13,
+            "offset": 96
+          },
+          {
+            "page": 14,
+            "offset": 0
+          }
+        ]
+      ],
+      "located": [
+        {
+          "key": "mechanism_1",
+          "page": 4,
+          "state": "in_shortlist",
+          "matched_pages": [
+            4
+          ],
+          "question_and_rank": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "key": "mechanism_2",
+          "page": 2,
+          "state": "full_text_only",
+          "matched_pages": [
+            2
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_3",
+          "page": 5,
+          "state": "full_text_only",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_4",
+          "page": 5,
+          "state": "full_text_only",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_5",
+          "page": 4,
+          "state": "full_text_only",
+          "matched_pages": [
+            4
+          ],
+          "question_and_rank": []
+        }
+      ],
+      "counts": {
+        "in_shortlist": 1,
+        "full_text_only": 4
+      }
+    },
+    "bm25_minilm": {
+      "paper_sha256": "83e889795af52c672090255493266e3ea93e7b2a32c528f58074f2f9f757ffc5",
+      "draft_sha256": "6e7b7b2bcaa93de21d6372453321a81276ce3809876c469a9b2b07a9c6e55cda",
+      "queries": [
+        "What is the core mechanism of iTransformer and how does its architecture work?",
+        "How does iTransformer transform the input into the output?",
+        "Which objective and loss functions are used to train iTransformer?",
+        "Which training settings and hyperparameters are used on Traffic?",
+        "How are data split and predictions evaluated on Traffic?"
+      ],
+      "selected": [
+        [
+          {
+            "page": 1,
+            "offset": 96
+          },
+          {
+            "page": 6,
+            "offset": 192
+          },
+          {
+            "page": 3,
+            "offset": 192
+          }
+        ],
+        [
+          {
+            "page": 18,
+            "offset": 288
+          },
+          {
+            "page": 4,
+            "offset": 0
+          },
+          {
+            "page": 4,
+            "offset": 384
+          }
+        ],
+        [
+          {
+            "page": 14,
+            "offset": 288
+          },
+          {
+            "page": 7,
+            "offset": 480
+          },
+          {
+            "page": 7,
+            "offset": 384
+          }
+        ],
+        [
+          {
+            "page": 17,
+            "offset": 96
+          },
+          {
+            "page": 20,
+            "offset": 0
+          },
+          {
+            "page": 15,
+            "offset": 384
+          }
+        ],
+        [
+          {
+            "page": 13,
+            "offset": 288
+          },
+          {
+            "page": 14,
+            "offset": 0
+          },
+          {
+            "page": 6,
+            "offset": 0
+          }
+        ]
+      ],
+      "located": [
+        {
+          "key": "mechanism_1",
+          "page": 4,
+          "state": "in_shortlist",
+          "matched_pages": [
+            4
+          ],
+          "question_and_rank": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "key": "mechanism_2",
+          "page": 2,
+          "state": "full_text_only",
+          "matched_pages": [
+            2
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_3",
+          "page": 5,
+          "state": "full_text_only",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_4",
+          "page": 5,
+          "state": "full_text_only",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_5",
+          "page": 4,
+          "state": "full_text_only",
+          "matched_pages": [
+            4
+          ],
+          "question_and_rank": []
+        }
+      ],
+      "counts": {
+        "in_shortlist": 1,
+        "full_text_only": 4
+      }
+    }
+  },
+  "dkd": {
+    "bm25": {
+      "paper_sha256": "90fb79e5d6d3f17179905bcc34c7d52c11b052b4917ea87fd32191cb9303735a",
+      "draft_sha256": "e72829dd44ad42a3ee4a6b7f43244dba200d41cd34143378aef2a9f9849ecb71",
+      "queries": [
+        "What is the core mechanism of DKD and how does its architecture work?",
+        "How does DKD transform the input into the output?",
+        "Which objective and loss functions are used to train DKD?",
+        "Which training settings and hyperparameters are used on CIFAR-100?",
+        "How are data split and predictions evaluated on CIFAR-100?"
+      ],
+      "selected": [
+        [
+          {
+            "page": 2,
+            "offset": 576
+          },
+          {
+            "page": 3,
+            "offset": 0
+          },
+          {
+            "page": 11,
+            "offset": 480
+          }
+        ],
+        [
+          {
+            "page": 5,
+            "offset": 384
+          },
+          {
+            "page": 8,
+            "offset": 288
+          },
+          {
+            "page": 11,
+            "offset": 768
+          }
+        ],
+        [
+          {
+            "page": 2,
+            "offset": 576
+          },
+          {
+            "page": 12,
+            "offset": 288
+          },
+          {
+            "page": 11,
+            "offset": 384
+          }
+        ],
+        [
+          {
+            "page": 4,
+            "offset": 192
+          },
+          {
+            "page": 12,
+            "offset": 288
+          },
+          {
+            "page": 4,
+            "offset": 288
+          }
+        ],
+        [
+          {
+            "page": 5,
+            "offset": 0
+          },
+          {
+            "page": 6,
+            "offset": 96
+          },
+          {
+            "page": 4,
+            "offset": 192
+          }
+        ]
+      ],
+      "located": [
+        {
+          "key": "mechanism_1",
+          "page": 3,
+          "state": "full_text_only",
+          "matched_pages": [
+            3
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_2",
+          "page": 3,
+          "state": "full_text_only",
+          "matched_pages": [
+            3
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_3",
+          "page": 5,
+          "state": "full_text_only",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_4",
+          "page": 11,
+          "state": "in_shortlist",
+          "matched_pages": [
+            11,
+            12
+          ],
+          "question_and_rank": [
+            [
+              3,
+              3
+            ]
+          ]
+        },
+        {
+          "key": "mechanism_5",
+          "page": 11,
+          "state": "full_text_only",
+          "matched_pages": [
+            11
+          ],
+          "question_and_rank": []
+        }
+      ],
+      "counts": {
+        "full_text_only": 4,
+        "in_shortlist": 1
+      }
+    },
+    "bm25_minilm": {
+      "paper_sha256": "90fb79e5d6d3f17179905bcc34c7d52c11b052b4917ea87fd32191cb9303735a",
+      "draft_sha256": "e72829dd44ad42a3ee4a6b7f43244dba200d41cd34143378aef2a9f9849ecb71",
+      "queries": [
+        "What is the core mechanism of DKD and how does its architecture work?",
+        "How does DKD transform the input into the output?",
+        "Which objective and loss functions are used to train DKD?",
+        "Which training settings and hyperparameters are used on CIFAR-100?",
+        "How are data split and predictions evaluated on CIFAR-100?"
+      ],
+      "selected": [
+        [
+          {
+            "page": 2,
+            "offset": 672
+          },
+          {
+            "page": 2,
+            "offset": 576
+          },
+          {
+            "page": 7,
+            "offset": 288
+          }
+        ],
+        [
+          {
+            "page": 8,
+            "offset": 288
+          },
+          {
+            "page": 5,
+            "offset": 384
+          },
+          {
+            "page": 6,
+            "offset": 672
+          }
+        ],
+        [
+          {
+            "page": 11,
+            "offset": 576
+          },
+          {
+            "page": 13,
+            "offset": 96
+          },
+          {
+            "page": 2,
+            "offset": 576
+          }
+        ],
+        [
+          {
+            "page": 4,
+            "offset": 480
+          },
+          {
+            "page": 4,
+            "offset": 192
+          },
+          {
+            "page": 5,
+            "offset": 96
+          }
+        ],
+        [
+          {
+            "page": 6,
+            "offset": 96
+          },
+          {
+            "page": 5,
+            "offset": 96
+          },
+          {
+            "page": 5,
+            "offset": 192
+          }
+        ]
+      ],
+      "located": [
+        {
+          "key": "mechanism_1",
+          "page": 3,
+          "state": "full_text_only",
+          "matched_pages": [
+            3
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_2",
+          "page": 3,
+          "state": "full_text_only",
+          "matched_pages": [
+            3
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_3",
+          "page": 5,
+          "state": "full_text_only",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_4",
+          "page": 11,
+          "state": "full_text_only",
+          "matched_pages": [
+            11,
+            12
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_5",
+          "page": 11,
+          "state": "full_text_only",
+          "matched_pages": [
+            11
+          ],
+          "question_and_rank": []
+        }
+      ],
+      "counts": {
+        "full_text_only": 5
+      }
+    }
+  },
+  "simvp": {
+    "bm25": {
+      "paper_sha256": "cd87fb4820c0356f40579a130ac313d0de415ac6f40b35ffc37b2a1fb849b1b2",
+      "draft_sha256": "a8f03e2dfc907155df19c66bfda0af0ac7c8575e53a6dfe816ef3648c606ddfe",
+      "queries": [
+        "What is the core mechanism of SimVP and how does its architecture work?",
+        "How does SimVP transform the input into the output?",
+        "Which objective and loss functions are used to train SimVP?",
+        "Which training settings and hyperparameters are used on Moving MNIST?",
+        "How are data split and predictions evaluated on Moving MNIST?"
+      ],
+      "selected": [
+        [
+          {
+            "page": 5,
+            "offset": 288
+          },
+          {
+            "page": 6,
+            "offset": 384
+          },
+          {
+            "page": 5,
+            "offset": 672
+          }
+        ],
+        [
+          {
+            "page": 3,
+            "offset": 384
+          },
+          {
+            "page": 4,
+            "offset": 0
+          },
+          {
+            "page": 4,
+            "offset": 96
+          }
+        ],
+        [
+          {
+            "page": 3,
+            "offset": 192
+          },
+          {
+            "page": 3,
+            "offset": 288
+          },
+          {
+            "page": 2,
+            "offset": 288
+          }
+        ],
+        [
+          {
+            "page": 5,
+            "offset": 384
+          },
+          {
+            "page": 6,
+            "offset": 384
+          },
+          {
+            "page": 12,
+            "offset": 384
+          }
+        ],
+        [
+          {
+            "page": 12,
+            "offset": 0
+          },
+          {
+            "page": 5,
+            "offset": 480
+          },
+          {
+            "page": 5,
+            "offset": 384
+          }
+        ]
+      ],
+      "located": [
+        {
+          "key": "mechanism_1",
+          "page": 3,
+          "state": "in_shortlist",
+          "matched_pages": [
+            3
+          ],
+          "question_and_rank": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "key": "mechanism_2",
+          "page": 12,
+          "state": "in_shortlist",
+          "matched_pages": [
+            12
+          ],
+          "question_and_rank": [
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "key": "mechanism_3",
+          "page": 4,
+          "state": "in_shortlist",
+          "matched_pages": [
+            4
+          ],
+          "question_and_rank": [
+            [
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "key": "mechanism_4",
+          "page": 8,
+          "state": "full_text_only",
+          "matched_pages": [
+            8
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_5",
+          "page": 4,
+          "state": "in_shortlist",
+          "matched_pages": [
+            3,
+            4
+          ],
+          "question_and_rank": [
+            [
+              2,
+              2
+            ]
+          ]
+        }
+      ],
+      "counts": {
+        "in_shortlist": 4,
+        "full_text_only": 1
+      }
+    },
+    "bm25_minilm": {
+      "paper_sha256": "cd87fb4820c0356f40579a130ac313d0de415ac6f40b35ffc37b2a1fb849b1b2",
+      "draft_sha256": "a8f03e2dfc907155df19c66bfda0af0ac7c8575e53a6dfe816ef3648c606ddfe",
+      "queries": [
+        "What is the core mechanism of SimVP and how does its architecture work?",
+        "How does SimVP transform the input into the output?",
+        "Which objective and loss functions are used to train SimVP?",
+        "Which training settings and hyperparameters are used on Moving MNIST?",
+        "How are data split and predictions evaluated on Moving MNIST?"
+      ],
+      "selected": [
+        [
+          {
+            "page": 3,
+            "offset": 288
+          },
+          {
+            "page": 6,
+            "offset": 384
+          },
+          {
+            "page": 8,
+            "offset": 576
+          }
+        ],
+        [
+          {
+            "page": 4,
+            "offset": 96
+          },
+          {
+            "page": 3,
+            "offset": 384
+          },
+          {
+            "page": 3,
+            "offset": 0
+          }
+        ],
+        [
+          {
+            "page": 3,
+            "offset": 288
+          },
+          {
+            "page": 1,
+            "offset": 96
+          },
+          {
+            "page": 4,
+            "offset": 96
+          }
+        ],
+        [
+          {
+            "page": 5,
+            "offset": 384
+          },
+          {
+            "page": 12,
+            "offset": 384
+          },
+          {
+            "page": 6,
+            "offset": 384
+          }
+        ],
+        [
+          {
+            "page": 12,
+            "offset": 0
+          },
+          {
+            "page": 6,
+            "offset": 96
+          },
+          {
+            "page": 12,
+            "offset": 384
+          }
+        ]
+      ],
+      "located": [
+        {
+          "key": "mechanism_1",
+          "page": 3,
+          "state": "in_shortlist",
+          "matched_pages": [
+            3
+          ],
+          "question_and_rank": [
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "key": "mechanism_2",
+          "page": 12,
+          "state": "in_shortlist",
+          "matched_pages": [
+            12
+          ],
+          "question_and_rank": [
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              3
+            ]
+          ]
+        },
+        {
+          "key": "mechanism_3",
+          "page": 4,
+          "state": "full_text_only",
+          "matched_pages": [
+            4
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_4",
+          "page": 8,
+          "state": "full_text_only",
+          "matched_pages": [
+            8
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_5",
+          "page": 4,
+          "state": "full_text_only",
+          "matched_pages": [
+            3,
+            4
+          ],
+          "question_and_rank": []
+        }
+      ],
+      "counts": {
+        "in_shortlist": 2,
+        "full_text_only": 3
+      }
+    }
+  },
+  "tdgnn": {
+    "bm25": {
+      "paper_sha256": "3d9fd2d1d55ae7cad358e1b9b2e169c2abf6b228811ab6ed4033ca0524837f0f",
+      "draft_sha256": "1f83ca91f5cbf42d968c5dd6f9a7536a782b7a7f315192125672aa91b575e2aa",
+      "queries": [
+        "What is the core mechanism of TDGNN-w and how does its architecture work?",
+        "How does TDGNN-w transform the input into the output?",
+        "Which objective and loss functions are used to train TDGNN-w?",
+        "Which training settings and hyperparameters are used on CiteSeer?",
+        "How are data split and predictions evaluated on CiteSeer?"
+      ],
+      "selected": [
+        [
+          {
+            "page": 9,
+            "offset": 672
+          },
+          {
+            "page": 5,
+            "offset": 480
+          },
+          {
+            "page": 9,
+            "offset": 0
+          }
+        ],
+        [
+          {
+            "page": 7,
+            "offset": 864
+          },
+          {
+            "page": 9,
+            "offset": 0
+          },
+          {
+            "page": 8,
+            "offset": 384
+          }
+        ],
+        [
+          {
+            "page": 9,
+            "offset": 672
+          },
+          {
+            "page": 6,
+            "offset": 0
+          },
+          {
+            "page": 7,
+            "offset": 864
+          }
+        ],
+        [
+          {
+            "page": 7,
+            "offset": 288
+          },
+          {
+            "page": 7,
+            "offset": 384
+          },
+          {
+            "page": 7,
+            "offset": 480
+          }
+        ],
+        [
+          {
+            "page": 8,
+            "offset": 288
+          },
+          {
+            "page": 7,
+            "offset": 480
+          },
+          {
+            "page": 7,
+            "offset": 672
+          }
+        ]
+      ],
+      "located": [
+        {
+          "key": "mechanism_1",
+          "page": 3,
+          "state": "full_text_only",
+          "matched_pages": [
+            3
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_2",
+          "page": 4,
+          "state": "full_text_only",
+          "matched_pages": [
+            4
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_3",
+          "page": 5,
+          "state": "full_text_only",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_4",
+          "page": 5,
+          "state": "full_text_only",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_5",
+          "page": 5,
+          "state": "in_shortlist",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": [
+            [
+              1,
+              2
+            ]
+          ]
+        }
+      ],
+      "counts": {
+        "full_text_only": 4,
+        "in_shortlist": 1
+      }
+    },
+    "bm25_minilm": {
+      "paper_sha256": "3d9fd2d1d55ae7cad358e1b9b2e169c2abf6b228811ab6ed4033ca0524837f0f",
+      "draft_sha256": "1f83ca91f5cbf42d968c5dd6f9a7536a782b7a7f315192125672aa91b575e2aa",
+      "queries": [
+        "What is the core mechanism of TDGNN-w and how does its architecture work?",
+        "How does TDGNN-w transform the input into the output?",
+        "Which objective and loss functions are used to train TDGNN-w?",
+        "Which training settings and hyperparameters are used on CiteSeer?",
+        "How are data split and predictions evaluated on CiteSeer?"
+      ],
+      "selected": [
+        [
+          {
+            "page": 5,
+            "offset": 480
+          },
+          {
+            "page": 9,
+            "offset": 672
+          },
+          {
+            "page": 9,
+            "offset": 576
+          }
+        ],
+        [
+          {
+            "page": 5,
+            "offset": 480
+          },
+          {
+            "page": 5,
+            "offset": 288
+          },
+          {
+            "page": 9,
+            "offset": 672
+          }
+        ],
+        [
+          {
+            "page": 9,
+            "offset": 672
+          },
+          {
+            "page": 6,
+            "offset": 0
+          },
+          {
+            "page": 7,
+            "offset": 768
+          }
+        ],
+        [
+          {
+            "page": 7,
+            "offset": 480
+          },
+          {
+            "page": 8,
+            "offset": 288
+          },
+          {
+            "page": 6,
+            "offset": 576
+          }
+        ],
+        [
+          {
+            "page": 8,
+            "offset": 288
+          },
+          {
+            "page": 8,
+            "offset": 672
+          },
+          {
+            "page": 7,
+            "offset": 768
+          }
+        ]
+      ],
+      "located": [
+        {
+          "key": "mechanism_1",
+          "page": 3,
+          "state": "full_text_only",
+          "matched_pages": [
+            3
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_2",
+          "page": 4,
+          "state": "full_text_only",
+          "matched_pages": [
+            4
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_3",
+          "page": 5,
+          "state": "full_text_only",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_4",
+          "page": 5,
+          "state": "full_text_only",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": []
+        },
+        {
+          "key": "mechanism_5",
+          "page": 5,
+          "state": "in_shortlist",
+          "matched_pages": [
+            5
+          ],
+          "question_and_rank": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "counts": {
+        "full_text_only": 4,
+        "in_shortlist": 1
+      }
+    }
+  }
+}

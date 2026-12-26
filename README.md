@@ -95,6 +95,17 @@ python run_experiment.py repair --card examples/itransformer_traffic/task.json -
 
 使用 `--protocol baseline` 新建对照任务，或运行 `python compare_method_checks.py` 复查历史样例。见[实验方案](evidence/quality_study/PROTOCOL.md)与[修复报告](evidence/quality_study/RESULT.md)。
 
+## 论文里的关键要求如何变成检查
+
+从[课程演示](evidence/paper_search/COURSE.md)可以跟着一个真实例子，核对论文页码、注意力轴错误、内部数值差异和历史修复结果。下面的只读命令用仓库中的 PDF 检索段落，然后回查以前生成的引文。不需要数据集、GPU 或大模型服务，输出文件应为新路径。
+
+```powershell
+python -B -X utf8 paper_search.py --card examples/reproducebench/forecast/task.json --review evidence/auto_verification/itransformer/extract/mechanisms.json --out ../forecast-evidence.json
+python -B -X utf8 -m evidence.paper_search.score
+```
+
+首条命令默认使用 BM25。可选的 CPU 交叉编码器在 QASPER 开发集上提高了明确问题的证据命中率，但也会漏掉本文档中的关键原文。详见[注意力重排对照和应用边界](evidence/paper_search/README.md)。保留全文分析，检索结果仅供复核。
+
 ## 其他论文与验证器研究
 
 新版任务卡可按任务类型检查材料和分析论文。下面两条命令无需训练数据或模型服务。

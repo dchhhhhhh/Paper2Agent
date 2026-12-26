@@ -1,0 +1,49 @@
+{
+  "development_papers": 281,
+  "questions": 1005,
+  "record_sha256": "8a04d03a698a61753d00783081fc099cba88e63aa6a732ce742ea6757b827cd0",
+  "excluded": {
+    "unlocated": 57,
+    "unanswerable": 60
+  },
+  "scored_pairs": 12031,
+  "truncated_pairs": 58,
+  "any_evidence": {
+    "questions": 888,
+    "papers": 276,
+    "bm25_hits": 442,
+    "minilm_hits": 518,
+    "bm25_percent": 49.77,
+    "minilm_percent": 58.33,
+    "both": 395,
+    "neither": 323,
+    "gains": 123,
+    "losses": 47,
+    "candidate_hits": 710,
+    "question_delta_pp": 8.56,
+    "equal_paper_delta_pp": 7.94,
+    "equal_paper_bootstrap95_pp": [
+      4.91,
+      10.97
+    ]
+  },
+  "full_evidence": {
+    "questions": 800,
+    "papers": 272,
+    "bm25_hits": 298,
+    "minilm_hits": 370,
+    "bm25_percent": 37.25,
+    "minilm_percent": 46.25,
+    "both": 268,
+    "neither": 400,
+    "gains": 102,
+    "losses": 30,
+    "candidate_hits": 547,
+    "question_delta_pp": 9.0,
+    "equal_paper_delta_pp": 8.61,
+    "equal_paper_bootstrap95_pp": [
+      5.22,
+      12.07
+    ]
+  }
+}
