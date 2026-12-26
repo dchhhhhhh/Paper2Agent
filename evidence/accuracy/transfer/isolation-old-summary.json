@@ -1,0 +1,2020 @@
+{
+  "all": {
+    "control": {
+      "C": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 16
+      },
+      "E-D": {
+        "both": 16
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 92,
+        "failed": 89,
+        "exact": 86,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 3
+      },
+      "D": {
+        "n": 92,
+        "failed": 90,
+        "exact": 89,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 2
+      },
+      "E": {
+        "n": 92,
+        "failed": 92,
+        "exact": 92,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 688,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 86,
+        "gain": 6
+      },
+      "E-D": {
+        "both": 89,
+        "gain": 3
+      }
+    }
+  },
+  "itransformer": {
+    "control": {
+      "C": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 4
+      },
+      "E-D": {
+        "both": 4
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 24,
+        "failed": 24,
+        "exact": 24,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 24,
+        "failed": 23,
+        "exact": 23,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 1
+      },
+      "E": {
+        "n": 24,
+        "failed": 24,
+        "exact": 24,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 208,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 24
+      },
+      "E-D": {
+        "both": 23,
+        "gain": 1
+      }
+    }
+  },
+  "mode-control": {
+    "control": {
+      "C": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 16
+      },
+      "E-D": {
+        "both": 16
+      }
+    }
+  },
+  "size-0": {
+    "control": {
+      "C": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 16,
+        "passed": 16,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 16
+      },
+      "E-D": {
+        "both": 16
+      }
+    }
+  },
+  "itransformer-0": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 52,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 6
+      },
+      "E-D": {
+        "both": 6
+      }
+    }
+  },
+  "mode-cut": {
+    "fault": {
+      "C": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 112,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 16
+      },
+      "E-D": {
+        "both": 16
+      }
+    }
+  },
+  "size-1": {
+    "fault": {
+      "C": {
+        "n": 80,
+        "failed": 77,
+        "exact": 76,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 3
+      },
+      "D": {
+        "n": 80,
+        "failed": 78,
+        "exact": 77,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 2
+      },
+      "E": {
+        "n": 80,
+        "failed": 80,
+        "exact": 80,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 560,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 76,
+        "gain": 4
+      },
+      "E-D": {
+        "both": 77,
+        "gain": 3
+      }
+    }
+  },
+  "mode-reverse": {
+    "fault": {
+      "C": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 112,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 16
+      },
+      "E-D": {
+        "both": 16
+      }
+    }
+  },
+  "mode-reduce": {
+    "fault": {
+      "C": {
+        "n": 16,
+        "failed": 14,
+        "exact": 13,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 2
+      },
+      "D": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 112,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 13,
+        "gain": 3
+      },
+      "E-D": {
+        "both": 16
+      }
+    }
+  },
+  "mode-mask": {
+    "fault": {
+      "C": {
+        "n": 16,
+        "failed": 15,
+        "exact": 15,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 1
+      },
+      "D": {
+        "n": 16,
+        "failed": 14,
+        "exact": 13,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 2
+      },
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 112,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 15,
+        "gain": 1
+      },
+      "E-D": {
+        "both": 13,
+        "gain": 3
+      }
+    }
+  },
+  "mode-roll": {
+    "fault": {
+      "C": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 16,
+        "failed": 16,
+        "exact": 16,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 112,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 16
+      },
+      "E-D": {
+        "both": 16
+      }
+    }
+  },
+  "mode-two": {
+    "fault": {
+      "C": {
+        "n": 12,
+        "failed": 12,
+        "exact": 10,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 12,
+        "failed": 12,
+        "exact": 12,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 12,
+        "failed": 12,
+        "exact": 12,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 128,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 10,
+        "gain": 2
+      },
+      "E-D": {
+        "both": 12
+      }
+    }
+  },
+  "size-2": {
+    "fault": {
+      "C": {
+        "n": 12,
+        "failed": 12,
+        "exact": 10,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 12,
+        "failed": 12,
+        "exact": 12,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 12,
+        "failed": 12,
+        "exact": 12,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 128,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 10,
+        "gain": 2
+      },
+      "E-D": {
+        "both": 12
+      }
+    }
+  },
+  "itransformer-1": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 52,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 6
+      },
+      "E-D": {
+        "both": 6
+      }
+    }
+  },
+  "itransformer-2": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 52,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 6
+      },
+      "E-D": {
+        "both": 6
+      }
+    }
+  },
+  "itransformer-3": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 6,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 1
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 52,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 6
+      },
+      "E-D": {
+        "both": 5,
+        "gain": 1
+      }
+    }
+  },
+  "dkd": {
+    "control": {
+      "C": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 4
+      },
+      "E-D": {
+        "both": 4
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 20,
+        "failed": 20,
+        "exact": 20,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 20,
+        "failed": 20,
+        "exact": 20,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 20,
+        "failed": 20,
+        "exact": 20,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 80,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 20
+      },
+      "E-D": {
+        "both": 20
+      }
+    }
+  },
+  "dkd-0": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 20,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 5
+      },
+      "E-D": {
+        "both": 5
+      }
+    }
+  },
+  "dkd-1": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 20,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 5
+      },
+      "E-D": {
+        "both": 5
+      }
+    }
+  },
+  "dkd-2": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 20,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 5
+      },
+      "E-D": {
+        "both": 5
+      }
+    }
+  },
+  "dkd-3": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 5,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 20,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 5
+      },
+      "E-D": {
+        "both": 5
+      }
+    }
+  },
+  "simvp": {
+    "control": {
+      "C": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 4
+      },
+      "E-D": {
+        "both": 4
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 24,
+        "failed": 21,
+        "exact": 18,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 3
+      },
+      "D": {
+        "n": 24,
+        "failed": 23,
+        "exact": 22,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 1
+      },
+      "E": {
+        "n": 24,
+        "failed": 24,
+        "exact": 24,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 208,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 18,
+        "gain": 6
+      },
+      "E-D": {
+        "both": 22,
+        "gain": 2
+      }
+    }
+  },
+  "simvp-0": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 5,
+        "exact": 4,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 1
+      },
+      "D": {
+        "n": 6,
+        "failed": 6,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 52,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 4,
+        "gain": 2
+      },
+      "E-D": {
+        "both": 5,
+        "gain": 1
+      }
+    }
+  },
+  "simvp-1": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 4,
+        "exact": 3,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 2
+      },
+      "D": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 52,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 3,
+        "gain": 3
+      },
+      "E-D": {
+        "both": 6
+      }
+    }
+  },
+  "simvp-2": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 6,
+        "failed": 5,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "inconclusive": 1
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 52,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 6
+      },
+      "E-D": {
+        "both": 5,
+        "gain": 1
+      }
+    }
+  },
+  "simvp-3": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "exact": 5,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 52,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 5,
+        "gain": 1
+      },
+      "E-D": {
+        "both": 6
+      }
+    }
+  },
+  "tdgnn": {
+    "control": {
+      "C": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 4,
+        "passed": 4,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 4
+      },
+      "E-D": {
+        "both": 4
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 24,
+        "failed": 24,
+        "exact": 24,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 24,
+        "failed": 24,
+        "exact": 24,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 24,
+        "failed": 24,
+        "exact": 24,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 192,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 24
+      },
+      "E-D": {
+        "both": 24
+      }
+    }
+  },
+  "tdgnn-0": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 48,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 6
+      },
+      "E-D": {
+        "both": 6
+      }
+    }
+  },
+  "tdgnn-1": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 48,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 6
+      },
+      "E-D": {
+        "both": 6
+      }
+    }
+  },
+  "tdgnn-2": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 48,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 6
+      },
+      "E-D": {
+        "both": 6
+      }
+    }
+  },
+  "tdgnn-3": {
+    "control": {
+      "C": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 1,
+        "passed": 1,
+        "exact": 0,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 0,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 1
+      },
+      "E-D": {
+        "both": 1
+      }
+    },
+    "fault": {
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "D": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0
+      },
+      "E": {
+        "n": 6,
+        "failed": 6,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0,
+        "inactive": 0,
+        "precision_hold": 0,
+        "local_probes": 48,
+        "local_errors": 0
+      },
+      "E-C": {
+        "both": 6
+      },
+      "E-D": {
+        "both": 6
+      }
+    }
+  }
+}
