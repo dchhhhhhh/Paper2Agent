@@ -1,0 +1,37 @@
+{
+  "seed": 2026,
+  "selection_sha256": "51ede125ea7432893f936435752edced90cbbc67f406a9f7f94645a52d08a2d5",
+  "arms": {
+    "baseline": {
+      "width": 32,
+      "flat": 10,
+      "mode": "raw",
+      "val_mse": 0.4369258275504859,
+      "epoch": 10,
+      "folder": "s2026-d32-constant",
+      "checkpoint": "ee7fd949f80daa9bb46257291063d350228f82b68fb41c8b486db57b4003fa8c",
+      "freeze": "b1581a54ad82098f39bfcef7549deca19cf9198e8653e035f686e5ea29248da8"
+    },
+    "selected": {
+      "width": 256,
+      "flat": 6,
+      "mode": "ema",
+      "val_mse": 0.377773099837898,
+      "epoch": 10,
+      "folder": "s2026-d256-late",
+      "checkpoint": "46948ae378e0dd94e990d8724448982da5e8c5e15c398dbd1aac9e2abb56529c",
+      "freeze": "2944df0429f8327dc1d071313ef69089fc5ea3dc56c44b259b22443bd3986ac9"
+    }
+  },
+  "comparison": true,
+  "code": "3ea42b826ee6e1b0df0c990d01b0c4c00a69a8e836c7be341659cd6818c5c073",
+  "test_used_for_selection": false,
+  "data_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+  "card_sha256": "6ecdc56f40c9ad0a37f3bc51d70e36f70cc359df99c7aa4d51dfae34bdfa35e9",
+  "shape": [
+    3413,
+    96,
+    862
+  ],
+  "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc"
+}
