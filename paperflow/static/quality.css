@@ -1,4 +1,14 @@
 #new-task{margin-bottom:8px}
+.quote-actions{display:flex;align-items:center;flex-wrap:wrap;column-gap:13px;flex-shrink:0}
+.quote-actions .text-btn{padding:2px 0;font-size:13px}
+.context-source{margin:15px 0 12px;padding:16px 18px;background:#f2f7f3;color:#273d36;border-left:3px solid #74a790;font:17px/1.58 Georgia,serif;overflow-wrap:anywhere}
+.context-source mark{background:#f4df96;color:inherit;box-decoration-break:clone}
+.context-ranks>div{display:grid;grid-template-columns:minmax(100px,32%) 1fr;gap:12px;border-bottom:1px solid var(--line);padding:7px 0}
+.context-ranks b{color:var(--deep);text-align:right;font-weight:570}
+.context-queries{margin:14px 0}
+.context-queries summary{color:var(--deep);cursor:pointer}
+.context-queries ol{margin:10px 0 10px 20px;line-height:1.65}
+@media(max-width:650px){.quote{flex-wrap:wrap}.context-source{font-size:16px}.quote-actions{max-width:100%}}
 #quality-nav{display:flex;margin-bottom:22px;color:var(--deep);font-weight:600;border-color:#ceddd5;background:white}
 #quality-nav:hover,#quality-nav[aria-current]{background:#def0e6;border-color:#b7dacb}
 #quality-view{max-width:1110px;margin:auto;padding:0 0 16px;font-variant-numeric:tabular-nums}

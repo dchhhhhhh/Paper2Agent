@@ -72,7 +72,7 @@ export function mechanisms(d,id){
         <div class="row-title"><div><div class="eyebrow">机制 0${all.indexOf(item)+1}　 /　论文依据</div><h2>${esc(item.title)}</h2></div>
          ${obs?tag(obs.status,outcome):tag('ready','待验证')}</div>
         <div class="prose">${esc(item.claim)}</div>
-        <div class="quote"><q>${esc(item.anchor)}</q><a class="icon-label" target="_blank" rel="noopener" href="${api(d)}/paper#page=${item.page}">PDF 第 ${item.page} 页 ${icon('external',14)}</a></div>
+        <div class="quote"><q>${esc(item.anchor)}</q><div class="quote-actions">${btn('context','核对上下文','','text-btn')}<a class="icon-label" target="_blank" rel="noopener" href="${api(d)}/paper#page=${item.page}">PDF 第 ${item.page} 页 ${icon('external',14)}</a></div></div>
         ${comparison(d,item)}
         <div class="section">
           <div class="row-title"><h3>如何判断实现是否正确</h3><small>阅读阶段提出的检验思路</small></div>

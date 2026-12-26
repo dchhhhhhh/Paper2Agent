@@ -232,6 +232,11 @@ def build_app(root=RUNS, *, studies=None):
             return desk.enqueue(job, through=stop)
         fail(400, "不支持的操作")
 
+    @app.get("/api/tasks/{name}/evidence/{key}")
+    def context(name: str, key: str):
+        from .quality.reading_window import inspect_page
+        return inspect_page(desk.job(name),key)
+
     @app.get("/api/tasks/{name}/paper")
     def paper(name: str):
         job = desk.job(name)

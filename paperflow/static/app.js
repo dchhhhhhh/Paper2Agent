@@ -122,6 +122,34 @@ function render(d,keep=false){
   if(state.tab==='code')loadCode(d).catch(e=>toast(e.message))
   if(position!=null)window.scrollTo(0,position)
 }
+async function openContext(d){
+  const item=selected(d,state.id)
+  if(!item)return
+  const label='第 '+item.page+' 页 · '+item.title
+  show(label,'<p data-wait-context>正在本机核对 PDF 版本和原文位置…</p>')
+  const pending=el('[data-wait-context]')
+  try{
+    const context=await(await get(api(d)+'/evidence/'+encodeURIComponent(item.id))).json()
+    if(!dialog.open||!pending.isConnected||state.job?.id!==d.id||context.id!==item.id)return
+    const t=context.text
+    const titles={A:'关键词',B:'前 12 段重排',C:'全文重排',D:'学习排序',E:'名次融合',F:'融合后去重',G:'学习后去重'}
+    const rows=Object.entries(context.matches).map(([k,found])=>{
+      const matches=found.map(([q,r])=>'问题 '+q+' · 第 '+r+' 段').join('，')
+      return '<div><span>'+esc(titles[k])+'</span><b>'+esc(matches||'未展示')+'</b></div>'
+    }).join('')
+    const extra=context.cache==='verified_inputs'?'关键词在本机重算，其他顺序来自同一份 PDF 的冻结记录。':'当前只显示本机关键词搜索。'
+    const caution=context.in_any_window?'即使某种排序没有展示这条短语，也应以对应页的完整论述为准。':'原文短语横跨窗口或不在单一切片内。请直接核对 PDF。'
+    const qs=context.questions.map(q=>'<li>'+esc(q)+'</li>').join('')
+    show(label,'<h3>核对论文中的说法</h3><p>'+esc(item.claim)+'</p>'+
+      '<blockquote class="context-source" lang="en">'+esc(t.prefix)+'<mark>'+esc(t.match)+'</mark>'+esc(t.suffix)+'</blockquote>'+
+      '<p>本页匹配 '+t.occurrences+' 处，显示首处附近的文字。公式排版请查看 <a target="_blank" rel="noopener" href="'+api(d)+'/paper#page='+context.page+'">PDF 第 '+context.page+' 页</a>。</p>'+
+      '<h3>哪些检索方式能把这条短语放到前三段？</h3><p>每题展示三段。'+extra+'</p><div class="context-ranks">'+rows+'</div>'+
+      '<details class="context-queries"><summary>查看五个检索问题</summary><ol lang="en">'+qs+'</ol></details>'+
+      '<p>'+caution+' 文字命中不能证明代码实现正确。</p>')
+  }catch(e){
+    if(dialog.open&&pending.isConnected)show(label,'<p>'+esc(e.message)+'</p>')
+  }
+}
 async function loadCode(d){
   const box=el('#source-code')
   if(!box)return
@@ -235,6 +263,7 @@ document.addEventListener('click',event=>{
   }
   if(action==='confirm-fork'){const kind=el('#case-kind').value;dialog.close();move(kind)}
   if(action==='close')dialog.close()
+  if(action==='context'&&d)openContext(d)
   if(action==='clear-file'){const p=el('[name=paper]');p.value='';p.dispatchEvent(new Event('change',{bubbles:true}))}
   if(action==='local-paper'){const data=new FormData();data.set('field','paper');post(api(d)+'/material',data)}
   if(action==='settings'){
