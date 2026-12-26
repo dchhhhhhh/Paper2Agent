@@ -1,0 +1,18 @@
+{
+  "sse": 51384999.86518678,
+  "elements": 137451072,
+  "windows": 1661,
+  "mse": 0.3738421179078675,
+  "input": {
+    "width": 256,
+    "flat": 6,
+    "mode": "ema",
+    "val_mse": 0.3738421179078675,
+    "epoch": 10,
+    "folder": "s2028-d256-late",
+    "checkpoint": "adf5508ec8da5423a5d40c0e32b3e328fe348b93c8387465b4abf18d2809cdb3",
+    "freeze": "e9457149ce222deddcc8d7b24607efc0d0a5ab57a312a0d88a3dac13ea9793e7"
+  },
+  "forecast": "2ab70a766e3b393c7860576338e3d84425a6cbbc22b97513cdf02968aa534b38",
+  "selection": "12e342616725c17ba943050cd22438d13797d13dddee1c7f6e9cb8a7dd859ba1"
+}
