@@ -109,9 +109,25 @@ class QualityDashboard(unittest.TestCase):
         self.write("traffic/readout/2026/inputs.json",dict(fit_split="train"))
         view=overview(self.root)
         self.assertIsNone(view["dkd"]["budget"])
+        self.assertEqual(view["dkd"]["continuation"],[])
         self.assertEqual(view["traffic"]["readout"],{"fits":[],"tests":[]})
         self.write("dkd/budget/paired.json",dict(top1={"flat-A":99}))
         with self.assertRaises(ValueError):
+            overview(self.root)
+
+    def test_saved_continuation_masks_payload_and_checks_schedule(self):
+        from paperflow.catalog import sha
+        self.write("dkd/at-20/freeze.json",dict(epoch=20))
+        settings=dict(arm="linear",total_updates=3128,warmup=sha(self.root/"dkd/at-20/freeze.json"),
+                      policy=sha("evidence/accuracy/BUDGET.md"),test_used_for_selection=False)
+        self.write("dkd/budget/linear/study.json",settings)
+        row=dict(epoch=22,updates=784,lr=.05*(3129-784)/3128,samples=128,notes="PRIVATE")
+        self.write("dkd/budget/linear/progress.json",row)
+        d=overview(self.root)["dkd"]
+        self.assertIsNone(d["budget"])
+        self.assertEqual(d["continuation"],[dict(arm="linear",updates=784,frozen=False)])
+        self.write("dkd/budget/linear/progress.json",dict(row,lr=.05))
+        with self.assertRaisesRegex(ValueError,"学习率"):
             overview(self.root)
 
     def test_readout_requires_matched_origins(self):

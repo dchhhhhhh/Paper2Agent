@@ -164,11 +164,17 @@ function traffic(d,chosen){
   const done=dev.filter(x=>x.frozen).length
   const rows=d.curves.map(r=>[r.seed,curveLink(r),ratio(r.raw.length,10),r.raw.length?n(Math.min(...r.raw)):'—',r.ema.length?n(Math.min(...r.ema)):'—',r.frozen?'已冻结':'记录中'])
   const results=d.results.map(r=>[r.seed+(r.seed===2026?' · 开发':' · 确认'),n(r.baseline,7),n(r.selected,7),pct(100*(1-r.selected/r.baseline)),ratio(r.better,3413)])
+  const confirm=d.results.filter(row=>row.seed!==2026)
+  if(confirm.length===2){
+    const a=(confirm[0].baseline+confirm[1].baseline)/2,b=(confirm[0].selected+confirm[1].selected)/2
+    results.push(['确认种子均值',n(a,7),n(b,7),pct(100*(1-b/a)),'—'])
+  }
   return section('哪种配置能降低预测误差？','用过去 96 小时预测未来 96 小时。开发阶段只看验证集，选定配置后再用两个新种子做配对确认。MSE 越低越好。',
-    stats([['开发配置已冻结',ratio(done,5),'每种配置各训练 10 轮'],['验证选定配置',w?'D'+w.width:'待定',w?(w.mode==='raw'?'普通参数':'指数平均')+' · '+(w.schedule==='late'?'后期减半':'恒定学习率'):'所有配置完成后再选择'],['已核对测试结果',ratio(results.length,3),'每组覆盖 3,413 个测试窗口']])+
+    stats([['开发配置已冻结',ratio(done,5),'每种配置各训练 10 轮'],['验证选定配置',w?'D'+w.width:'待定',w?(w.mode==='raw'?'普通参数':'指数平均')+' · '+(w.schedule==='late'?'后期减半':'恒定学习率'):'所有配置完成后再选择'],['已核对测试结果',ratio(d.results.length,3),'每组覆盖 3,413 个测试窗口']])+
     (current?panel('验证 MSE 随轮次变化',current.seed+' · '+label(current),curvePlot(current)):'')+
     panel('验证集比较','点击模型名称切换曲线 · 最低 MSE',rows.length?table(['种子','模型与学习率','轮次','普通参数','指数平均','状态'],rows):note('尚无训练记录。'))+
-    panel('独立测试结果','按种子配对',results.length?table(['种子','基线 MSE','所选 MSE','误差降幅','改善窗口'],results):note('尚无通过核验的配对测试结果。验证集分数不会填入测试栏。'))+
+    panel('独立测试结果','按种子配对',results.length?table(['种子','基线 MSE','所选 MSE','误差降幅','改善窗口'],results)+
+      note('确认只用 2027 和 2028，先计算各自的误差，再取平均。AutoReproduce 表 7 的参考 MSE 为 0.4008。本机保留两层、两头和训练变量抽样，配置与论文有区别。'):note('尚无通过核验的配对测试结果。验证集分数不会填入测试栏。'))+
     (d.results.length&&d.results.every(r=>r.bands)?panel('误差出现在多远的预测步？','每 24 步汇总一次',
        table(['种子','比较组','1–24','25–48','49–72','73–96'],d.results.flatMap(r=>['baseline','selected'].map(k=>[r.seed,k==='selected'?'所选':'基线',...r.bands[k].map(x=>n(x))])))):'')+
     (d.ensemble?panel('三次独立训练的预测取平均','补充实验 · 包含开发种子',
@@ -179,6 +185,13 @@ function traffic(d,chosen){
         note('正值表示误差降低。前四行对照窄模型，后面三行分解预测取平均和校准的作用。按时间块重采样 5,000 次，保留模型和时间顺序，不代表重新训练的波动。')):'')+
     readoutPanels(d.readout)+
     note('D 表示隐藏宽度。后期减半从第 7 轮开始。每个窗口保留全部 862 个变量用于验证和测试，按训练集统计量标准化。重叠窗口不视为独立重复实验。'))
+}
+
+function continuation(arms){
+  if(!arms?.length)return ''
+  return panel('两条学习率分支的保存进度','第 21 至 24 轮',
+    arms.map(row=>note((row.arm==='flat'?'恒定学习率':'线性降低')+' · '+numeral(row.updates)+' / 3,128 次更新'+(row.frozen?' · 权重已冻结':''))+finish(row.updates,3128)).join('')+
+    note('以上是最近一次完整保存的进度。两组都完成训练、核对相同输入并独立测试后才展示对照结果。'))
 }
 
 function budgetPanel(report){
@@ -213,10 +226,10 @@ function dkd(d){
      (sensitivity.length?panel('哪些改动让同一张图从错变对？','变化量与区间均为百分点',
         table(['轮次','改动','改对','改错','净变化','重采样中间 95%','改善 / 持平 / 下降类别'],sensitivity)+
         note('在每个真实类别内抽取相同数量的图片，重复 5,000 次。这只说明对图片组成的敏感程度。最后一列统计 100 个类别中准确率变化的方向。')):'')+
-     budgetPanel(d.budget)+
+     (d.budget?budgetPanel(d.budget):continuation(d.continuation))+
      (d.curve?.length?panel('逐轮训练记录','训练集 · 每轮 50,000 张',
         '<div class="q-compare">'+d.curve.map((x,i)=>'<div class="q-score"><span>第 '+(i+1)+' 轮</span><div><i style="width:'+x+'%"></i></div><strong>'+pct(x)+'</strong></div>').join('')+'</div>'+note('条形图显示训练集 Top-1。每个批次按当时的学生参数记录，不代表独立测试成绩。')):'')+
-     note('B 和 C 使用相同的 8,192 张未增强训练图片重新估计批归一化统计量。测试分数不参与选轮或调整参数。这里只观察一条训练轨迹。'))
+     note('B 和 C 使用相同的 8,192 张未增强训练图片重新估计批归一化统计量。这里只观察一条训练轨迹。AutoReproduce 表 7 的 DKD 参考准确率为 74.56%。原作者设置训练 240 轮，本机的短程成绩另列。'))
 }
 
 export function qualityPage(data,tab,tasks,chosen){

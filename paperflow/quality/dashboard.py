@@ -274,6 +274,36 @@ def budget(root, results):
     return dict(scores=scores,pairs=pairs)
 
 
+def continuation(root):
+    """A last-saved update is not proof that a process is still running."""
+    arms=[]
+    for name in ("flat","linear"):
+        folder=root/"dkd/budget"/name
+        study=source(folder,"study.json")
+        last=source(folder,"progress.json")
+        frozen=source(folder,"freeze.json")
+        if last is None and frozen is None:
+            continue
+        if (not study or study.get("arm")!=name or study.get("total_updates")!=3128 or
+                study.get("test_used_for_selection") is not False or
+                study.get("policy")!=sha(ARCHIVE/"BUDGET.md") or
+                study.get("warmup")!=sha(root/"dkd/at-20/freeze.json")):
+            raise ValueError("追加训练的初始状态或计划不同")
+        steps=count(last.get("updates"),3128) if last is not None else 0
+        if last is not None:
+            expected=.05 if name=="flat" else .05*(3129-steps)/3128
+            if (steps==0 or last["epoch"]!=21+(steps-1)//782 or last["samples"]!=64*(steps%782)
+                    or not math.isclose(number(last["lr"],0,.05),expected,rel_tol=1e-12)):
+                raise ValueError("追加训练的保存步数与学习率不一致")
+        if frozen is not None:
+            if (frozen["study"]!=sha(folder/"study.json") or frozen["updates"]!=3128 or
+                    frozen["teacher_unchanged"] is not True or (last and steps!=3128)):
+                raise ValueError("补充权重与进度不匹配")
+            steps=3128
+        arms.append(dict(arm=name,updates=steps,frozen=bool(frozen)))
+    return arms
+
+
 def dkd(root):
     done = source(root,"dkd/finished.json")
     state = done or source(root,"dkd/progress.json") or {}
@@ -314,7 +344,7 @@ def dkd(root):
                 row["pairs"]=classification_pairs(base,doc,extra)
             results.append(row)
     return dict(updates=count(state.get("updates",len(curve)*782),15640),complete=bool(done),results=results,
-                curve=curve,budget=budget(root,results))
+                curve=curve,budget=budget(root,results),continuation=continuation(root))
 
 
 def direction_results(base):
