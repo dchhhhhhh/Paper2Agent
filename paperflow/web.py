@@ -248,6 +248,17 @@ def build_app(root=RUNS):
         return Response(markdown(desk.job(name)), media_type="text/markdown",
                         headers={"Content-Disposition": f'attachment; filename="{name}.md"'})
 
+    @app.get("/api/tasks/{name}/kit")
+    def kit(name: str):
+        from .handoff import archive
+        job = desk.job(name)
+        desk.idle(job)
+        if not job.has("permit.json"):
+            fail(409, "只有通过验证的实现能导出复现包")
+        with exclusive_run(job.path):
+            return Response(archive(desk.job(name)), media_type="application/zip",
+                            headers={"Content-Disposition": f'attachment; filename="{name}-cpu.zip"'})
+
     return app
 
 

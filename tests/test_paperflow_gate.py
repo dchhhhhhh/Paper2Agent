@@ -1,8 +1,11 @@
 """Local controller and tensor graph tests without datasets or model calls."""
 import hashlib
+import io
+from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from paperflow.catalog import PROFILES, read, sha
 from paperflow.generation import REPLAY, generate, repair, generation_request
@@ -10,6 +13,8 @@ from paperflow.operators import compile_part, inject, lower
 from paperflow.store import Job
 from paperflow.validation import decide, permit
 from paperflow.workflow import authorize, verify
+from paperflow.handoff import archive
+from paperflow.portable import verify as verify_kit
 
 
 def comparator(p):
@@ -47,8 +52,8 @@ def report(job, fail):
 
 def synthetic_task(folder, key, fault=True):
     job = Job.create(folder, key, fault=fault)
-    info = {"files": {"base": {"sha256": sha(job.profile.candidate)},
-                      "paper": {"sha256": read(REPLAY/(key+".json"))["paper"]}}}
+    pins = read(REPLAY.parent/"releases.json")[key]
+    info = {"files": {k: {"sha256": val} for k, val in pins.items()}}
     job.put("inputs.json", info)
     job.put("spec.json", {"mechanisms": [{"id": k, "page": 1} for k, _, _ in job.profile.topics],
                            "profile": key, "verifier_sha256": sha(job.profile.program), "unresolved": [],
@@ -97,6 +102,30 @@ class ProgramTests(unittest.TestCase):
 
 
 class PolicyTests(unittest.TestCase):
+    def test_offline_kit_is_allowlisted_and_tamper_evident(self):
+        for key in PROFILES:
+            with TemporaryDirectory() as d, patch("paperflow.validation.assert_inputs"), \
+                    patch("paperflow.handoff.markdown", return_value="Test report"):
+                job = synthetic_task(d, key, fault=False)
+                (job.path/"calls/private").mkdir(parents=True)
+                (job.path/"calls/private/prompt.txt").write_text("PRIVATE DATA", encoding="utf8")
+                generate(job)
+                job.put("r0.checks.json", report(job, False))
+                job.put("permit.json", permit(job))
+                job.flush()
+                out = Path(d)/"kit"
+                with ZipFile(io.BytesIO(archive(job))) as kit:
+                    self.assertTrue(all(not name.startswith(("/", "\\")) and ".." not in Path(name).parts
+                                        for name in kit.namelist()))
+                    self.assertFalse(any(name.endswith((".pdf",".pt",".pth",".txt")) and
+                                         name != "requirements.txt" for name in kit.namelist()))
+                    self.assertNotIn(b"PRIVATE DATA", b"".join(kit.read(n) for n in kit.namelist()))
+                    kit.extractall(out)
+                self.assertEqual(verify_kit(out)["model_sha256"], job.token("r0.py"))
+                (out/"model.py").write_bytes(b"changed")
+                with self.assertRaises(ValueError):
+                    verify_kit(out)
+
     def test_full_checks_and_evidence_agreement(self):
         for profile in PROFILES.values():
             rows, other = measurements(profile)

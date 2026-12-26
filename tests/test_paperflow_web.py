@@ -109,6 +109,7 @@ class WebTest(unittest.TestCase):
         self.assertEqual(self.client.get(url+"/assets/secret.json").status_code, 404)
         self.assertEqual(self.client.get(url+"/assets/r0.py").content, b"test")
         self.assertEqual(self.client.get(url+"/assets/last_error.json").status_code, 404)
+        self.assertEqual(self.client.get(url+"/kit").status_code, 409)
         self.assertEqual(self.post(url+"/action", {"command": "train"}).status_code, 409)
         self.assertEqual(self.post(url+"/action", {"command": "challenge"}).status_code, 409)
         job.file("r0.py").write_bytes(b"tampered")

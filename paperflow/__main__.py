@@ -45,6 +45,10 @@ def main():
     fork.add_argument("--name")
     commands.add_parser("status").add_argument("task")
     commands.add_parser("audit").add_argument("task")
+    package = commands.add_parser("export")
+    package.add_argument("task")
+    package.add_argument("--out", type=Path, required=True)
+    package.add_argument("--weights", action="store_true")
     args = parser.parse_args()
     if args.action == "new":
         job = Job.create(args.root, args.profile, args.mode, args.fault,
@@ -55,6 +59,13 @@ def main():
         parser.error("本地任务不存在")
     if args.action == "prepare":
         prepare(args.root/args.task)
+    elif args.action == "export":
+        from .handoff import archive
+        with exclusive_run(args.root/args.task):
+            data = archive(Job(args.root/args.task), weights=args.weights)
+        with args.out.open("xb") as output:
+            output.write(data)
+        print(args.out.resolve(), len(data))
     elif args.action == "audit":
         from .training import train
         with exclusive_run(args.root/args.task):

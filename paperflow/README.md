@@ -45,3 +45,9 @@ python -m paperflow audit axis-demo
 4. 默认停在可训练。明确加 `--train` 后可一条命令从已保存的规格运行到训练与测试。DKD 可从上个有效批次断点续跑。窄版 Traffic 没有保存优化器，训练中断后保留原日志，在新尝试目录重新训练。评分时从预测独立重算，Traffic 从原 CSV 重建真值，DKD 从学生权重重放测试。复跑审计用 `audit`。这只验证本轮范围，与课程正式评测分开。
 
 两个任务都支持上面的命令。把 `traffic-study` 和 `axis-demo` 分别换成 `dkd-study` 和 `grad-demo` 即可演练梯度错误。在线生成需要已登录的 Codex CLI。默认离线检查无网络依赖。模型输出是受限的算子图，不能上传任意 Python 执行。子进程用于隔离运行状态和限制时长，未提供操作系统级恶意代码沙箱。
+
+## 给组员独立复核
+
+任务通过训练前复核后，可在网页下载“复现包”，或执行 `python -m paperflow export axis-demo --out ../axis-demo.zip`。如需在本机另存含本次训练权重的包，训练结束后加 `--weights`。包内包含当前实现、输入文件指纹、实验配置、独立检查、训练与复算程序、各版证据及轻量日志。无模型密钥或原始调用记录，不包含外部 PDF、数据集、教师权重和大型预测数组。
+
+解压并进入包内目录。执行 `python reproduce.py inspect` 核对清单。按 README 准备材料，`python reproduce.py stage --materials 材料文件夹` 只接受与清单一致的文件。运行 `python reproduce.py check` 真实复测，`python reproduce.py train` 训练，`python reproduce.py audit` 独立复算。原报告存放在 `record` 与 `report.md`，新任务单独保存在 `replay`。

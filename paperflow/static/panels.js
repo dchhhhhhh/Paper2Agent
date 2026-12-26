@@ -150,5 +150,6 @@ export function logs(d){
     <div class="panel"><div class="row-title"><h3>可下载产物</h3><small>文件名与 SHA-256 前 10 位</small></div>
       <div class="files">${Object.entries(d.files).map(([file,sha])=>`<a href="${asset(d,file)}" title="${sha}">${icon('download',14)} <span>${esc(file)}</span> <small>${esc(sha.slice(0,10))}</small></a>`).join('')}</div>
       <p class="small space">模型原始请求、数据、权重和预测数组保存在本机。测试记录中的文件指纹可用于核验。</p>
+      ${d.approved&&!d.active?link(api(d)+'/kit','下载独立 CPU 复现包','download','text-btn'):''}
     </div>`
 }

@@ -58,6 +58,7 @@ function updateHeader(d){
   el('#crumb').innerHTML=`<button class="square" id="menubtn" data-action="menu" aria-label="打开任务列表">${icon('menu',20)}</button>
     <span class="muted hide-small">复现工作台</span><span class="slash hide-small">/</span><span class="${d?'mono':''}">${esc(d?.id||'新建任务')}</span>`
   el('#utilities').innerHTML=d?`${btn('settings','实验设置','sliders','text-btn hide-small')}
+    ${d.approved&&!d.active?link(api(d)+'/kit','复现包','download','secondary hide-small'):''}
     ${link(api(d)+'/report','导出报告')}`:btn('help','使用指南','manual','text-btn')
   document.title=(d?d.title:'新建复现任务')+' · Paper2Agent'
 }
