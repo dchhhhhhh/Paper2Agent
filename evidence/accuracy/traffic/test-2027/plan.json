@@ -1,0 +1,37 @@
+{
+  "seed": 2027,
+  "selection_sha256": "51ede125ea7432893f936435752edced90cbbc67f406a9f7f94645a52d08a2d5",
+  "arms": {
+    "baseline": {
+      "width": 32,
+      "flat": 10,
+      "mode": "raw",
+      "val_mse": 0.4408037999647505,
+      "epoch": 10,
+      "folder": "s2027-d32-constant",
+      "checkpoint": "984c5303fae5e83b9eabade6d1f2c4bcd8884ed3a41e11c92e9385d0d9e26ca2",
+      "freeze": "fa1d0f8e2dfbb8c786316f9e4eba35d17695512583925f2283c5a81fa1904dc5"
+    },
+    "selected": {
+      "width": 256,
+      "flat": 6,
+      "mode": "ema",
+      "val_mse": 0.3720449729353214,
+      "epoch": 10,
+      "folder": "s2027-d256-late",
+      "checkpoint": "28f0756da062343502df5f7229b964ac49d95d7fba5a9e15ab77ee2c37a7d2cc",
+      "freeze": "58583639f7bbb93c9b75caa63b6839e748cc774dfa9ac0af370dcf30ed4eaaff"
+    }
+  },
+  "comparison": true,
+  "code": "3ea42b826ee6e1b0df0c990d01b0c4c00a69a8e836c7be341659cd6818c5c073",
+  "test_used_for_selection": false,
+  "data_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+  "card_sha256": "6ecdc56f40c9ad0a37f3bc51d70e36f70cc359df99c7aa4d51dfae34bdfa35e9",
+  "shape": [
+    3413,
+    96,
+    862
+  ],
+  "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc"
+}
