@@ -17,3 +17,21 @@ python -m paperflow prepare traffic-study
 - `--mode live` 使用已登录的 Codex CLI，按已发布验证器的五个主题，从论文全文重新提取，再由另一个无工具上下文复审。模型只能看到论文、实验与接口，复审时另有本次提取草稿。独立检查名称、验证器代码、参考成绩、数据、教师权重均不提供给模型。CPU 选择由程序另存。复审出现未决冲突时停止。
 - 例子 `python -m paperflow new dkd --mode live --name dkd-read`。证明复审中断可恢复时，可在草稿存盘后终止进程，再执行 `python -m paperflow prepare dkd-read`。已有草稿会按指纹复用。首轮缺数据停在输入阶段，补齐后也用同一条恢复命令。
 - 任务目录内 `task.json`、`artifacts/inputs.json`、`artifacts/spec.json` 依次保存状态和事件、材料指纹、论文要求与本机设置。训练与测试只能使用通过后续检查的单一源码版本。两篇论文分别只支持宽度 32 的 Traffic-96 和单轮 DKD，完整论文规模需另行审核。
+
+## 实际检查、定向修复与训练
+
+```powershell
+python -m paperflow run traffic-study
+python -m paperflow challenge traffic-study --name axis-demo
+python -m paperflow run axis-demo --first-check
+python -m paperflow run axis-demo
+python -m paperflow run axis-demo --train
+python -m paperflow audit axis-demo
+```
+
+1. 第一次运行普通任务时，程序按规格定位论文页，编译张量计算图。在线模式由模型选择运算和连接顺序。离线模式复用已保存的模型输出，仍然实际运行检查。两个模式共用审核过的模型骨架、算子词表、数据和训练器。iTransformer 生成注意力、编码块和预测流程，DKD 生成完整双分量损失，教师和学生网络沿用以前生成并审核的实现。
+2. `challenge` 仅用于对照实验。在新目录复制通过检查的规格与计算图，交换注意力轴或切断 NCKD 梯度，不改原任务。普通任务不注入错误。也可新建任务时指定 `--fault`，从提取开始演练。线上模型看不到注入标记、代码、分数、日志和验证器。修复只把公开论文选段与相关部件的计算接口交给另一次模型调用。离线模式则替换为已审核的部件，二者在记录中分开标明。
+3. `--first-check` 便于在有证据的错误处暂停。普通 `run` 最多修复两次，每次重跑实际小批次及全部独立检查。候选、改动、判定分别见 `r0.py`、`r1.diff`、`r0.checks.json` 和 `r1.checks.json`。梯度断开会令部分后续探针失去观测，只有两组检查证实同一错误才能尝试修复。全项复测通过才写入 `permit.json`。证据不足或检查器故障不能触发训练。
+4. 默认停在可训练。明确加 `--train` 后可一条命令从已保存的规格运行到训练与测试。DKD 可从上个有效批次断点续跑。窄版 Traffic 没有保存优化器，训练中断后保留原日志，在新尝试目录重新训练。评分时从预测独立重算，Traffic 从原 CSV 重建真值，DKD 从学生权重重放测试。复跑审计用 `audit`。这只验证本轮范围，与课程正式评测分开。
+
+两个任务都支持上面的命令。把 `traffic-study` 和 `axis-demo` 分别换成 `dkd-study` 和 `grad-demo` 即可演练梯度错误。在线生成需要已登录的 Codex CLI。默认离线检查无网络依赖。模型输出是受限的算子图，不能上传任意 Python 执行。子进程用于隔离运行状态和限制时长，未提供操作系统级恶意代码沙箱。

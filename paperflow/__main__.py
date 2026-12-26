@@ -35,7 +35,16 @@ def main():
     create.add_argument("--name")
     create.add_argument("--paper", type=Path)
     commands.add_parser("prepare").add_argument("task")
+    commands.add_parser("generate").add_argument("task")
+    advance = commands.add_parser("run")
+    advance.add_argument("task")
+    advance.add_argument("--train", action="store_true")
+    advance.add_argument("--first-check", action="store_true")
+    fork = commands.add_parser("challenge")
+    fork.add_argument("task")
+    fork.add_argument("--name")
     commands.add_parser("status").add_argument("task")
+    commands.add_parser("audit").add_argument("task")
     args = parser.parse_args()
     if args.action == "new":
         job = Job.create(args.root, args.profile, args.mode, args.fault,
@@ -46,6 +55,20 @@ def main():
         parser.error("本地任务不存在")
     if args.action == "prepare":
         prepare(args.root/args.task)
+    elif args.action == "audit":
+        from .training import train
+        with exclusive_run(args.root/args.task):
+            result = train(Job(args.root/args.task), audit_only=True)
+        print(result["metric"], result["value"], result["unit"], result["audit"]["status"])
+    elif args.action == "challenge":
+        from .workflow import challenge
+        print(challenge(args.root/args.task, args.name).path)
+    elif args.action in ("generate", "run"):
+        from .workflow import run
+        through = ("generation" if args.action == "generate" else
+                   "first_check" if args.first_check else "gate")
+        job = run(args.root/args.task, train=getattr(args, "train", False), through=through)
+        print(job.state["id"], job.state["status"], job.state["events"][-1]["message"])
     else:
         job = Job(args.root/args.task)
         for item in job.state["events"]:

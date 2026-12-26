@@ -1,0 +1,122 @@
+{
+  "paper": "83e889795af52c672090255493266e3ea93e7b2a32c528f58074f2f9f757ffc5",
+  "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+  "digest": "c89fe59d890a4a33d74e149e23a99a3dcd12766895712e89f007b2dd8cf10094",
+  "programs": {
+    "attention": {
+      "steps": [
+        {
+          "op": "sdpa",
+          "args": [
+            "q",
+            "k",
+            "v"
+          ]
+        }
+      ],
+      "outputs": [
+        "v0"
+      ]
+    },
+    "block": {
+      "steps": [
+        {
+          "op": "attention",
+          "args": [
+            "tokens"
+          ]
+        },
+        {
+          "op": "dropout",
+          "args": [
+            "v0"
+          ]
+        },
+        {
+          "op": "sum",
+          "args": [
+            "tokens",
+            "v1"
+          ]
+        },
+        {
+          "op": "norm1",
+          "args": [
+            "v2"
+          ]
+        },
+        {
+          "op": "ff",
+          "args": [
+            "v3"
+          ]
+        },
+        {
+          "op": "sum",
+          "args": [
+            "v3",
+            "v4"
+          ]
+        },
+        {
+          "op": "norm2",
+          "args": [
+            "v5"
+          ]
+        }
+      ],
+      "outputs": [
+        "v6"
+      ]
+    },
+    "forecast": {
+      "steps": [
+        {
+          "op": "normalize",
+          "args": [
+            "x"
+          ]
+        },
+        {
+          "op": "to_vars",
+          "args": [
+            "v0"
+          ]
+        },
+        {
+          "op": "embed",
+          "args": [
+            "v1"
+          ]
+        },
+        {
+          "op": "stack",
+          "args": [
+            "v2"
+          ]
+        },
+        {
+          "op": "readout",
+          "args": [
+            "v3"
+          ]
+        },
+        {
+          "op": "to_time",
+          "args": [
+            "v4"
+          ]
+        },
+        {
+          "op": "restore",
+          "args": [
+            "v5"
+          ]
+        }
+      ],
+      "outputs": [
+        "v6"
+      ]
+    }
+  }
+}

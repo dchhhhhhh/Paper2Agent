@@ -1,4 +1,5 @@
 # These files are inputs to the recorded SHA-256 checks. Preserve their exact bytes.
+/paperflow/** text eol=lf
 /dkd_cpu.py -text
 /traffic_cpu.py -text
 /traffic_cpu_probe.py -text
