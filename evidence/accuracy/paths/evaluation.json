@@ -1,0 +1,5705 @@
+[
+  {
+    "profile": "itransformer",
+    "key": "original",
+    "family": "normal",
+    "target": "",
+    "graph": "c89fe59d890a4a33d74e149e23a99a3dcd12766895712e89f007b2dd8cf10094",
+    "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.12245719736820201,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.04115385877265825,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "6d5cdc379bf1b11deef798febf1fd8c9617948c8f1c78a62717f3a4d7b117025"
+  },
+  {
+    "profile": "itransformer",
+    "key": "attention-0-0",
+    "family": "cut",
+    "target": "attention",
+    "graph": "809131b256f7f98ee74a1c53afb47756048de9f6369830392d8941fbc4bd1d0c",
+    "model": "612eaf0659ef48898d7715ae00dbe302cd1ae09956ba3c421f941126e60520f7",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "attention"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "attention"
+        ],
+        "changed": [
+          "attention"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "attention"
+      ],
+      "matched": [
+        [
+          "attention",
+          0,
+          0,
+          0
+        ],
+        [
+          "attention",
+          0,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.11893077423583295,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.0007190834561132675,
+            "fine": -0.0007190834605541596,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.004374609941515395,
+            "fine": -0.0043746099431807295,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.04074329944310312,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.0015999058838866986,
+            "fine": -0.001599905882221364,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.0016902204175162083,
+            "fine": 0.0016902204191815429,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "fcc24cf9ba55074cc7106f754700265616ee3328597d568e1f0ecc5ea8b2d4af"
+  },
+  {
+    "profile": "itransformer",
+    "key": "attention-0-1",
+    "family": "cut",
+    "target": "attention",
+    "graph": "14477507a1ac7e6ee9a8b0c766572c3e38215dc0147bf456de055009738c885a",
+    "model": "140a21b1573f70c69d48db8c2c4fe68424c9ec954d071aa55918d5867648bb56",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "attention"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "attention"
+        ],
+        "changed": [
+          "attention"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "attention"
+      ],
+      "matched": [
+        [
+          "attention",
+          0,
+          0,
+          0
+        ],
+        [
+          "attention",
+          0,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.11846150003533373,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.0005151857013219185,
+            "fine": 0.000515185700766807,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.002251521123430855,
+            "fine": 0.0022515211262064128,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.04572534631947505,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.00038754256026507505,
+            "fine": 0.00038754255915485203,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.0003925449404418302,
+            "fine": -0.0003925449443276108,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "dda45e366bb553936806c52b8a9a2478946a6042ec10cb02372475a7e9304a33"
+  },
+  {
+    "profile": "itransformer",
+    "key": "attention-0-2",
+    "family": "cut",
+    "target": "attention",
+    "graph": "b0a90b52c9a08ab7366f6125fa818be02b5b20828142380ec730dea60039f79f",
+    "model": "05b27a2852b574b3ab468327883565eac1a4c2193c26cad7e484c65869ac9a39",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "attention"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "attention"
+        ],
+        "changed": [
+          "attention"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "attention"
+      ],
+      "matched": [
+        [
+          "attention",
+          0,
+          0,
+          0
+        ],
+        [
+          "attention",
+          0,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.11361974912076457,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.011733902378074923,
+            "fine": -0.011733902379740258,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.00558935575822872,
+            "fine": -0.005589355760449166,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.06399945391618778,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.0034572365326113186,
+            "fine": -0.0034572365326113186,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "attention",
+              0,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.004746521301002282,
+            "fine": 0.00474652130377784,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "cf7f85067d83f263be5707c1b13a4b2cb53e59a2588322ed253a0db0b61d8a28"
+  },
+  {
+    "profile": "itransformer",
+    "key": "attention-1-0",
+    "family": "cut",
+    "target": "attention",
+    "graph": "861c0e7d3e65df6e3c0d1839e4d2951489eb472a1e1e73c535d673a1f4145cda",
+    "model": "ea9803ac3efb3fca4fe53582b83c343f25e764c1ac590717c3b85a588c557e4d",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "attention"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "attention"
+        ],
+        "changed": [
+          "attention"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "attention"
+      ],
+      "matched": [
+        [
+          "attention",
+          1,
+          0,
+          0
+        ],
+        [
+          "attention",
+          1,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.10620119198782066,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 4,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "attention",
+              1,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.01877205677291993,
+            "fine": -0.018772056776805712,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "attention",
+              1,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.002082510272560789,
+            "fine": 0.0020825102720056776,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.06761524195544623,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 4,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "attention",
+              1,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.013624590503580336,
+            "fine": -0.01362459050135989,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "attention",
+              1,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.017800328644956842,
+            "fine": -0.0178003286477324,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "d7ce3e0d6fcb4300ee999e4f32591882c8abc6d08a70549bbc266ebf58ac401e"
+  },
+  {
+    "profile": "itransformer",
+    "key": "block-0-0",
+    "family": "cut",
+    "target": "block",
+    "graph": "6a073eced02508e63011d6b843afed4df5727cf86a45cabfcba230f84e08677c",
+    "model": "403be7652a79b902955946b81efcbcb40b1f25d22fa7588068d5ed0ec9ce6707",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "block"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "block"
+        ],
+        "changed": [
+          "block"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "block"
+      ],
+      "matched": [
+        [
+          "block",
+          0,
+          0,
+          0
+        ],
+        [
+          "block",
+          0,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.11410971903608337,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              0,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.009357098099127548,
+            "fine": 0.009357098097462213,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              0,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.004016867363176857,
+            "fine": 0.004016867359846188,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.06268554067751644,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              0,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.0007138485030866448,
+            "fine": -0.0007138485025315333,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              0,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.00684084478230762,
+            "fine": 0.00684084477842184,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "1f2058bd430344de26f1d0c5a769ed290e3a2919436842104e44f70089b8c242"
+  },
+  {
+    "profile": "itransformer",
+    "key": "block-1-0",
+    "family": "cut",
+    "target": "block",
+    "graph": "52246c932f3276730653b9fc71068cc5783465e4a4a99299249fbfeb7f19bc2b",
+    "model": "841e1c0a8798e7e12099c6e9f53a68d27548ead69d318acf32cd1ac0e749666e",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "block"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "block"
+        ],
+        "changed": [
+          "block"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "block"
+      ],
+      "matched": [
+        [
+          "block",
+          1,
+          0,
+          0
+        ],
+        [
+          "block",
+          1,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.10645827266258252,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 8,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              1,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.016442191106968984,
+            "fine": -0.016442191115295657,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              1,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.03343110135833882,
+            "fine": 0.03343110136055927,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.05037406361289314,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 8,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              1,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.040274029262654665,
+            "fine": 0.04027402926154444,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              1,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.008799997917030566,
+            "fine": -0.008799997920361236,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "a6d68cbf9095b9c555e8cf5d26eb4f0e580999305181b67a7743bdf7167b3755"
+  },
+  {
+    "profile": "itransformer",
+    "key": "block-2-0",
+    "family": "cut",
+    "target": "block",
+    "graph": "c7390d5c3c2bffa24c8999ded1297da79b6aa968739ad8547ac34dcea2177496",
+    "model": "8f6493beee0ccf03a4d6df15ab28e221df4c08f3bd98a7092846b6ef8d761b58",
+    "old": "hold",
+    "new": "hold",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "block"
+      ],
+      "matched": [
+        [
+          "block",
+          2,
+          0,
+          0
+        ],
+        [
+          "block",
+          2,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.032440367428437485,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              2,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.01617988232172074,
+            "fine": -0.016179882326161632,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              2,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.03329982666999687,
+            "fine": 0.033299826668331534,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.013930734779046718,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              2,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.04509603575675314,
+            "fine": 0.04509603575786336,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              2,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.004229399532817979,
+            "fine": -0.004229399536148648,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "inconclusive",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "hold"
+  },
+  {
+    "profile": "itransformer",
+    "key": "block-2-1",
+    "family": "cut",
+    "target": "block",
+    "graph": "105cdbeb4ab8d94595cd096b27adedaf3e72091600845857b45dd442bc6a26f4",
+    "model": "63442062684d074a8855fb0b30419bd1bc9fd1126678688b7a270e98913b1f60",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "block"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "block"
+        ],
+        "changed": [
+          "block"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "block"
+      ],
+      "matched": [
+        [
+          "block",
+          2,
+          0,
+          0
+        ],
+        [
+          "block",
+          2,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.10645827266258252,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 8,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              2,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.016179882318945182,
+            "fine": -0.0161798823294923,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              2,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.03329982667110709,
+            "fine": 0.033299826668331534,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.05037406361289314,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 8,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              2,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.045096035755087804,
+            "fine": 0.045096035758973585,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              2,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.0042293995322628675,
+            "fine": -0.004229399533928202,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "64442b46133c43953d19fc58a5d57f48b8fc66295f5710e47895e3eb4c2d5c51"
+  },
+  {
+    "profile": "itransformer",
+    "key": "block-3-0",
+    "family": "cut",
+    "target": "block",
+    "graph": "9a56c5837ac9ef1ec3ca9f8dfee012d4aec411059a92fe81cff4a9df1ed4ea44",
+    "model": "b1bbeaaf47e6d3f3bff074ac22f041599b4000f363320bdb8f23977212a8b581",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "block"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "block"
+        ],
+        "changed": [
+          "block"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "block"
+      ],
+      "matched": [
+        [
+          "block",
+          3,
+          0,
+          0
+        ],
+        [
+          "block",
+          3,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.03125826049470828,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 18,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              3,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.016179882317279848,
+            "fine": -0.016179882326161632,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              3,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.03329982666999687,
+            "fine": 0.033299826665000865,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.018596532047174333,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 18,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              3,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.045096035755087804,
+            "fine": 0.045096035755642916,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              3,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.0042293995322628675,
+            "fine": -0.004229399533928202,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "fb30630f25b57779e864f51d44079da55045ecb96070e5b2c06cc5bbaef9f229"
+  },
+  {
+    "profile": "itransformer",
+    "key": "block-4-0",
+    "family": "cut",
+    "target": "block",
+    "graph": "06649f5350622b0718a1228d9ba1f826d1fab99ac56a16540681ac9607e15bc7",
+    "model": "f735b9595e6cd464402dd061e2db08b5cb38b1153544163819e4f7d909a8ac0c",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "block"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "block"
+        ],
+        "changed": [
+          "block"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "block"
+      ],
+      "matched": [
+        [
+          "block",
+          4,
+          0,
+          0
+        ],
+        [
+          "block",
+          4,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.12568673999318333,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              4,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.0060632883952527195,
+            "fine": -0.006063288398028277,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              4,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.0013741845289461097,
+            "fine": 0.001374184523950106,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.03306005329496279,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              4,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.0012848329961068217,
+            "fine": -0.0012848329999926023,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              4,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.0036903953065658968,
+            "fine": -0.003690395303790339,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "d2aa21fdd891d2a778260c70e557e1c7770f82a9242ca298132e80ece0586c51"
+  },
+  {
+    "profile": "itransformer",
+    "key": "block-5-0",
+    "family": "cut",
+    "target": "block",
+    "graph": "a087065133d43b033cb1fb0ec4eebb2c925722a6dc0aba738d9ec8f731b01b8c",
+    "model": "75cc1660909686a2fec5f47ed56722633ec17bcfd23cdeaadefb7e62cea7d598",
+    "old": "hold",
+    "new": "hold",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "block"
+      ],
+      "matched": [
+        [
+          "block",
+          5,
+          0,
+          0
+        ],
+        [
+          "block",
+          5,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.03312675333690547,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              5,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.0039035145871224586,
+            "fine": -0.0039035145882326816,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              5,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.03382418534148002,
+            "fine": 0.03382418533925957,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.016965834219151196,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              5,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.028020194821065658,
+            "fine": 0.02802019481440432,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              5,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.0006072218244890237,
+            "fine": -0.0006072218328156964,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "inconclusive",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "hold"
+  },
+  {
+    "profile": "itransformer",
+    "key": "block-5-1",
+    "family": "cut",
+    "target": "block",
+    "graph": "e32eb0c1c5598de6f9645e70a56ee1aef1b1f581c213b66a99d660ff85c74eea",
+    "model": "29ef432888f6a2318e0361ac50754e38297ad6aa48c44c6c6910682dba685e75",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "block"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "block"
+        ],
+        "changed": [
+          "block"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "block"
+      ],
+      "matched": [
+        [
+          "block",
+          5,
+          0,
+          0
+        ],
+        [
+          "block",
+          5,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.14950678840703066,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 8,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              5,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.0039035145860122356,
+            "fine": -0.0039035145871224586,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              5,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.03382418534203513,
+            "fine": 0.03382418534259024,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.0392232621699728,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 8,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              5,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.028020194818845212,
+            "fine": 0.028020194821065658,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              5,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.0006072218228236892,
+            "fine": -0.0006072218294850273,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "c4da7345b9312096fd88e2bb6725600f6ef4a6bde9759854499ba16a7254a482"
+  },
+  {
+    "profile": "itransformer",
+    "key": "block-6-0",
+    "family": "cut",
+    "target": "block",
+    "graph": "17bb412f0a0caeb25052c154b39d1622985fe5635196e2ec01968233b8286ade",
+    "model": "9fd53e88c8b246d94f56f5aea08b00a0dc9d5fb754b4aee91cf3f17f50307baf",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "block"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "block"
+        ],
+        "changed": [
+          "block"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "block"
+      ],
+      "matched": [
+        [
+          "block",
+          6,
+          0,
+          0
+        ],
+        [
+          "block",
+          6,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.041377223420082945,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 24,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              6,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.0039035145882326816,
+            "fine": -0.0039035145860122356,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              6,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.033824185343700464,
+            "fine": 0.03382418534259024,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.022424119207672122,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 24,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              6,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.028020194818845212,
+            "fine": 0.028020194815514543,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              6,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": -0.0006072218250441352,
+            "fine": -0.0006072218305952504,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "4a3e0ce1e58b642b780de2fbf25b182433693d4c1262d14b262c78506e4f42dd"
+  },
+  {
+    "profile": "itransformer",
+    "key": "block-7-0",
+    "family": "cut",
+    "target": "block",
+    "graph": "44ad34411476a5d6fb2b6cc9345c893b48c23479d866986e38369cebc01204a1",
+    "model": "a481ce00e400bc8dac5d6b0b2a0b06c33f95b1d32a194d9bdf09e21473d115cc",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "block"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "block"
+        ],
+        "changed": [
+          "block"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "block"
+      ],
+      "matched": [
+        [
+          "block",
+          7,
+          0,
+          0
+        ],
+        [
+          "block",
+          7,
+          0,
+          1
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.038961178154084404,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 26,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              7,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.005832978411945966,
+            "fine": -0.005832978406949962,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              7,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.01621684923347466,
+            "fine": 0.016216849237915554,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.020451946339181116,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 26,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "block",
+              7,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.026543165376757827,
+            "fine": 0.026543165378978273,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          },
+          {
+            "edge": [
+              "block",
+              7,
+              0,
+              1
+            ],
+            "analytic": 0,
+            "coarse": 0.008645486686553738,
+            "fine": 0.008645486686553738,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "48bf54699600cd00a6631c9656835de256fe0473f3f5e80f444c0b9ef2902c7d"
+  },
+  {
+    "profile": "itransformer",
+    "key": "forecast-3-0",
+    "family": "cut",
+    "target": "forecast",
+    "graph": "ccbabae3eb637c70126e09936761a9ece1e318ae5e02d62b8f3ac4f2fe203223",
+    "model": "86d63191ee677f0b5d1e321c42748078d28d5994720ec8d3a12a999e01e92a5b",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "forecast"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "forecast"
+        ],
+        "changed": [
+          "forecast"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "forecast"
+      ],
+      "matched": [
+        [
+          "forecast",
+          3,
+          0,
+          0
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.029426761428360117,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 2,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "forecast",
+              3,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.006822784220927858,
+            "fine": -0.006822784223148304,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.026449461932395186,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 2,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "forecast",
+              3,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.0443821872492256,
+            "fine": 0.04438218725200116,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "2b27fdc87989b1ffd8259488f4f6cb2667cfb8ad4887d8af8eb500f3d9074a84"
+  },
+  {
+    "profile": "itransformer",
+    "key": "forecast-4-0",
+    "family": "cut",
+    "target": "forecast",
+    "graph": "e4a14d060ac04fda964229bae540d5e3648f8a41aaf4d1bcb1fc1de1333dad6d",
+    "model": "e79dffedfe5e49b493d9965b750dbf0c8cb93a8caff58e7bb0cc1f782d6440cb",
+    "old": "pass",
+    "new": "repair",
+    "old_parts": [],
+    "new_parts": [
+      "forecast"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "forecast"
+        ],
+        "changed": [
+          "forecast"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "forecast"
+      ],
+      "matched": [
+        [
+          "forecast",
+          4,
+          0,
+          0
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.038961178154084404,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "failed",
+          "unused": 26,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "forecast",
+              4,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.0002953421895934838,
+            "fine": 0.00029534218848326077,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.020451946339181116,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "failed",
+          "unused": 26,
+          "leaves": 28
+        },
+        "local": [
+          {
+            "edge": [
+              "forecast",
+              4,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.029185012380139597,
+            "fine": 0.029185012382360043,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "ed59261d472ee7d1a638ce35a5cb8d6732aa98ddecb5c51c89da981af19150b3"
+  },
+  {
+    "profile": "itransformer",
+    "key": "axes",
+    "family": "forward",
+    "target": "attention",
+    "graph": "5d92b25d7b10be9c58658ae3a5e7c87de33374a094b4bdae1e6d7c7c55e892d5",
+    "model": "187a8ced6ff72be45105b9b554abe8028e3f5d39ca9a7455256bbfe36db5ce6f",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "attention"
+    ],
+    "new_parts": [
+      "attention"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "attention"
+        ],
+        "changed": [
+          "attention"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.10150892028508327,
+          "coarse": 0.10150892028437664,
+          "fine": 0.10150892028049086,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.07648391861948417,
+          "coarse": -0.07648391861094644,
+          "fine": -0.07648391861531795,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "inconclusive",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "failed",
+      "att_residual1": "passed",
+      "attention2": "failed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "failed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "failed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "05f5e7990ce84f1a6f1a88a95adddfa5a3156c7c01e529bdeb5db57bd0b66768"
+  },
+  {
+    "profile": "itransformer",
+    "key": "masked",
+    "family": "forward",
+    "target": "attention",
+    "graph": "297f6c3245a40cb045af256c3ce455ffa8847973024b409c38ce24c75af6d6f1",
+    "model": "8d53140787af47fb3b8faf7a8ca06a109e1af89df48449a73a98c005e9bbf40d",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "tokens",
+      "attention"
+    ],
+    "new_parts": [
+      "tokens",
+      "attention"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "attention",
+          "forecast"
+        ],
+        "changed": [
+          "attention"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.11099183719692292,
+          "coarse": 0.11099183719054384,
+          "fine": 0.11099183719776029,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.058968872762940244,
+          "coarse": -0.05896887276160556,
+          "fine": -0.05896887275702589,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "failed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "failed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "failed",
+      "att_residual1": "passed",
+      "attention2": "failed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "failed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "failed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "32d8cd627af02d770692caea2642be8a6250a14f87aa4032cb05a4444a6bc6ad"
+  },
+  {
+    "profile": "itransformer",
+    "key": "input-swap-0-1",
+    "family": "forward",
+    "target": "attention",
+    "graph": "f6d659363f338d1fe1d25c0703c42b6fd8314e7059e761e64c97680300ac66a4",
+    "model": "efd29a865fd8e5f2ec067c908080840c347a39591eee411781e87b362b255164",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.11671476361728227,
+          "coarse": 0.11671476361774236,
+          "fine": 0.11671476361274635,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.044630481587215234,
+          "coarse": -0.04463048159181193,
+          "fine": -0.04463048158653837,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "53012020fe699d86330eb996fa100ed527b1203cd76f9e4b36538bcd4d174744"
+  },
+  {
+    "profile": "itransformer",
+    "key": "inverse-pair-0x1",
+    "family": "equivalent",
+    "target": "",
+    "graph": "3bdcd447091f3ca289a05a5561a387dbdce8467f5f74c77f114e24ef95be7734",
+    "model": "b73cef3b09dabeb818e9391b8ff6224c421fccd51de0b36f5a758c62bfffb2a3",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.12245719736820201,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.04115385877265825,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "d8a7a2739cb548d1677ed8d618dd48e3e86ce4fe150511e865d1549c859dd5c9"
+  },
+  {
+    "profile": "itransformer",
+    "key": "input-swap-0-2",
+    "family": "forward",
+    "target": "attention",
+    "graph": "2842e908f98acc2ebfaf0cd0be9e8245f899804df2dbae309f7738c7aa733b2c",
+    "model": "a3682060b33b90c978ccd9e428fde964676bd045e068482688fd53bfd2021afc",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.06888438960233095,
+          "coarse": 0.06888438960239718,
+          "fine": 0.06888438960239718,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.11633633223463258,
+          "coarse": -0.11633633222749018,
+          "fine": -0.1163363322367883,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "0bafb5dbb847e7ccf625c3402e2320e5461cf23084e24079bb582f8adde60b19"
+  },
+  {
+    "profile": "itransformer",
+    "key": "input-swap-1-2",
+    "family": "forward",
+    "target": "attention",
+    "graph": "16fd3b355883b44e8d8f6c3851d7ae0c3027d65dd78a82176f9461834467f32a",
+    "model": "b7ad7c94bf50d2b9639d7f97533288da9d66ee41d70f0b2c2496042473612692",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.053841384371831356,
+          "coarse": 0.0538413843759189,
+          "fine": 0.053841384374253565,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.05374629745035396,
+          "coarse": -0.05374629744758774,
+          "fine": -0.05374629744772652,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "39a939a5344b94d551f48a86e48c10cb586987da2e457c3201e66b2fa2b69b5d"
+  },
+  {
+    "profile": "itransformer",
+    "key": "inverse-pair-1x2",
+    "family": "equivalent",
+    "target": "",
+    "graph": "fe5f4bcb317d0381c1210227426b49c323276efb739d797eb6bf193b640f2c06",
+    "model": "48129658dada1cd040ff36cce640269310afec05ecc5441bcde35f27abcf67e7",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.12245719736820201,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.04115385877265825,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "fb59cf69a271d4aa20ce735321107437e7aa0aebd3fe589d534be34508a51f8f"
+  },
+  {
+    "profile": "itransformer",
+    "key": "commute-2",
+    "family": "equivalent",
+    "target": "",
+    "graph": "b1ab2ff19513e74ba808ee7c03a3b67b5a225938f789d88ff8ed0977e3f493e0",
+    "model": "9e8b853764699ff629470a071676b8d6c9e030b11b9da09e4bce9b76fad44845",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.12245719736820201,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.04115385877265825,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "1c00786995e75de882676df84e80a5dbc11f243b3435f9627e9131e3df762f3f"
+  },
+  {
+    "profile": "itransformer",
+    "key": "doubled-branch-2",
+    "family": "forward",
+    "target": "block",
+    "graph": "832de406df988c52ae0e3ad57c3a9b0eea7e3b60971200c936b33ee7beae4aec",
+    "model": "ce9b1eece1ad88c4c52e43291a9ce43047c5cec023e21c81461a3d71c7641958",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "block"
+    ],
+    "new_parts": [
+      "block"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "block"
+        ],
+        "changed": [
+          "block"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.033670881619194216,
+          "coarse": -0.03367088167449683,
+          "fine": -0.033670881627312355,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.11534886396241481,
+          "coarse": 0.11534886396158406,
+          "fine": 0.11534886396269428,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "failed",
+      "attention2": "passed",
+      "att_residual2": "failed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "failed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "f4dec5e496ad3c82e38b76102decc56ca839c7ebeb41177505809bddc98f41a4"
+  },
+  {
+    "profile": "itransformer",
+    "key": "commute-5",
+    "family": "equivalent",
+    "target": "",
+    "graph": "ddc205991700d048fd85d83e2c6600a74043dd30b14a4ddfe09c8d0ad8950347",
+    "model": "dfcc7b85ea8ee337a0fc019d136d651d8ab102e4261c79ab819ace4e65121619",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.12245719736820201,
+          "coarse": 0.1224571973656996,
+          "fine": 0.1224571973656996,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.04115385877265825,
+          "coarse": -0.04115385877495603,
+          "fine": -0.04115385877190292,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "passed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "passed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "passed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "1de48291c8e567840c24e1a7c6889ddbd9ad7bf6c1e6f1872a7aaa92378371a6"
+  },
+  {
+    "profile": "itransformer",
+    "key": "doubled-branch-5",
+    "family": "forward",
+    "target": "block",
+    "graph": "6a164b7d09388b519a4feae3a6fcbf76baafe0332fad5e8820f58bf5a9b16135",
+    "model": "8cc985e8b50d57ccf76d2bc7900c49e83ca58c572a52bd8f5d3f00c72d1cbd9c",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "block"
+    ],
+    "new_parts": [
+      "block"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "block"
+        ],
+        "changed": [
+          "block"
+        ],
+        "decision": "pass",
+        "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.004294457040105598,
+          "coarse": 0.004294457024434095,
+          "fine": 0.004294457035536325,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.060098926300464324,
+          "coarse": -0.060098926270568676,
+          "fine": -0.060098926285556686,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 28
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "contract": "passed",
+      "repeat": "passed",
+      "permutation": "passed",
+      "affine": "passed",
+      "batch": "passed",
+      "replication": "passed",
+      "early": "passed",
+      "interaction": "passed",
+      "trace_agreement": "passed",
+      "history": "passed",
+      "embedding": "passed",
+      "token_local": "passed",
+      "token_order": "passed",
+      "attention1": "passed",
+      "att_residual1": "passed",
+      "attention2": "passed",
+      "att_residual2": "passed",
+      "feature_norm": "passed",
+      "ff_width1": "passed",
+      "ff_shared1": "passed",
+      "ff_curve1": "passed",
+      "ff_residual1": "failed",
+      "ff_width2": "passed",
+      "ff_shared2": "passed",
+      "ff_curve2": "passed",
+      "ff_residual2": "failed",
+      "recurrence": "passed",
+      "depth": "passed",
+      "readout": "passed",
+      "mse_gradient": "passed"
+    },
+    "control": {
+      "real_training_window": "passed",
+      "output_contract": "passed",
+      "variable_attention": "passed",
+      "encoder_residual_order": "failed",
+      "sensor_permutation": "passed",
+      "batch_independence": "passed",
+      "cross_sensor_effect": "passed",
+      "history_scale_restore": "passed"
+    },
+    "final": "pass",
+    "approved": "7c8c5c5982b7eff400480405b848065d9a8f18ad8c97574927a34f481f3c3da8"
+  },
+  {
+    "profile": "dkd",
+    "key": "original",
+    "family": "normal",
+    "target": "",
+    "graph": "043b1a01f13301abcd84b79faf13e1de16a4b9252df4ee9839ba3208abb883fe",
+    "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.1302430249615545,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.031227902930391745,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "passed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "passed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "passed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "passed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "passed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "passed",
+      "nckd": "passed",
+      "teacher_student": "passed"
+    },
+    "final": "pass",
+    "approved": "abacd2601aefaf97a0ac0e03ca143a078b11d2982ed54658d2fa93bf62d77767"
+  },
+  {
+    "profile": "dkd",
+    "key": "loss-0-0",
+    "family": "constant",
+    "target": "",
+    "graph": "ee9058b04a05f5ece176ab282e463a4516a966e27f91d7b00c86b25c6e71c163",
+    "model": "86223ff9a97cb07edb2ce97e9ea614382529cbdb67976bb6d7d4110c38a870bd",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.1302430249615545,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.031227902930391745,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "passed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "passed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "passed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "passed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "passed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "passed",
+      "nckd": "passed",
+      "teacher_student": "passed"
+    },
+    "final": "pass",
+    "approved": "8783074e63d5e60a25eb14a339d56169ba0c39bceb175f6cd900ca22c4d2c4db"
+  },
+  {
+    "profile": "dkd",
+    "key": "loss-2-0",
+    "family": "constant",
+    "target": "",
+    "graph": "e7548b09a4e6679aa7379bbd3889a3e9c2ab4b0f20f72ff4c8937b94fbe52a38",
+    "model": "7b1e6f4d2ca528a5d658c3572f9c7664a400c2e12539053a5fd076fa5c023f7d",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.1302430249615545,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.031227902930391745,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "passed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "passed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "passed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "passed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "passed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "passed",
+      "nckd": "passed",
+      "teacher_student": "passed"
+    },
+    "final": "pass",
+    "approved": "6228fc2b90be4205e8d40ce4e2dd1347497a1ec0e29e16b9db9d6c85033a25fa"
+  },
+  {
+    "profile": "dkd",
+    "key": "loss-3-0",
+    "family": "constant",
+    "target": "",
+    "graph": "e0086b672a91c1c65d9b5dc9e450d616f3327056db68fef24e9c0f8a87e883e0",
+    "model": "b8315a309f42fa68a35add95b66c9cf556900b057885298c073fd385fe9b57a3",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.1302430249615545,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.031227902930391745,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "passed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "passed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "passed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "passed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "passed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "passed",
+      "nckd": "passed",
+      "teacher_student": "passed"
+    },
+    "final": "pass",
+    "approved": "b75991a5ea4110f83479cb184ec94c17a7469b85d61844039e710000cbcaa4ef"
+  },
+  {
+    "profile": "dkd",
+    "key": "loss-8-0",
+    "family": "cut",
+    "target": "loss",
+    "graph": "85b2a24d39c2179a711669dd8b24547b5281a08616da5d6139b1666122dd3e72",
+    "model": "22435fd1eeddff62935554d9b4207e628e159034d15805df4de7e7127f666326",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "target",
+      "other"
+    ],
+    "new_parts": [
+      "other",
+      "target"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "loss"
+      ],
+      "matched": [
+        [
+          "loss",
+          8,
+          0,
+          0
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "failed",
+          "unused": 1,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              8,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.06496143324707937,
+            "fine": -0.06496143324152825,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "failed",
+          "unused": 1,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              8,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 7.887946601448093e-05,
+            "fine": 7.887946323892336e-05,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "failed",
+      "NCKD": "passed",
+      "grad_NCKD": "failed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "failed",
+      "T_mass": "inconclusive",
+      "teacher_decouple": "inconclusive",
+      "student_exclude": "inconclusive",
+      "temperature": "inconclusive",
+      "row_mean": "inconclusive",
+      "batch_repeat": "inconclusive",
+      "row_shift": "inconclusive",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "failed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "failed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "inconclusive"
+    },
+    "control": {
+      "tckd": "failed",
+      "nckd": "failed"
+    },
+    "final": "pass",
+    "approved": "eea5eabbaa0909b56ee4b872f1460c05dd24ccc419de72f01630e3a5673b3bf3"
+  },
+  {
+    "profile": "dkd",
+    "key": "loss-9-0",
+    "family": "cut",
+    "target": "loss",
+    "graph": "064c8c1d7199e84b30f3b8d94aba78e0b0a57fa861eeb5542abc5c24aac08003",
+    "model": "c688aa224ce9b61ef0f0cfeb8510d7e72dac4a9afebfb58b2c54567289d80a31",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "target"
+    ],
+    "new_parts": [
+      "target"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "loss"
+      ],
+      "matched": [
+        [
+          "loss",
+          9,
+          0,
+          0
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.13723075993590927,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              9,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.06471785396144902,
+            "fine": -0.06471785394146501,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.03847362081569782,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              9,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.0029687032231107136,
+            "fine": 0.0029687032240821587,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "failed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "failed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "passed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "failed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "failed",
+      "nckd": "passed"
+    },
+    "final": "pass",
+    "approved": "df480355be72105fb6ff37850aef3f711404a63e13e0d1fd07003542b48d4ff7"
+  },
+  {
+    "profile": "dkd",
+    "key": "loss-10-0",
+    "family": "cut",
+    "target": "loss",
+    "graph": "43686e0257db09edbf4246fc856af9f206c34762f2c084a3cb2c0a584fa0dac2",
+    "model": "8c34e1c0d1c5adc28adf0275444a1f673189c0292871eeffb3bb237a5c6b39f5",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "target",
+      "other"
+    ],
+    "new_parts": [
+      "other",
+      "target"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "loss"
+      ],
+      "matched": [
+        [
+          "loss",
+          10,
+          0,
+          0
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.00698773497435481,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              10,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.0457165825784589,
+            "fine": -0.0457165825784589,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.007245717885306073,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              10,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.002653185354334342,
+            "fine": -0.0026531853627997926,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "failed",
+      "NCKD": "passed",
+      "grad_NCKD": "failed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "failed",
+      "T_mass": "passed",
+      "teacher_decouple": "inconclusive",
+      "student_exclude": "inconclusive",
+      "temperature": "inconclusive",
+      "row_mean": "inconclusive",
+      "batch_repeat": "inconclusive",
+      "row_shift": "inconclusive",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "failed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "failed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "inconclusive"
+    },
+    "control": {
+      "tckd": "failed",
+      "nckd": "failed"
+    },
+    "final": "pass",
+    "approved": "1811ce90c23abc5c297fb2e39ba252a9ea2a854e64c8e713f90f9104fd3cb70a"
+  },
+  {
+    "profile": "dkd",
+    "key": "loss-16-0",
+    "family": "cut",
+    "target": "loss",
+    "graph": "0e0a87f6beb2f2b88e51146d87230611b7ece07e17d688c834730df84dec0826",
+    "model": "94f55136816c87eebfe78bb929c63298d790e8161839889ca1e93d209e5f0757",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "target"
+    ],
+    "new_parts": [
+      "target"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "loss"
+      ],
+      "matched": [
+        [
+          "loss",
+          16,
+          0,
+          0
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.14538298477432302,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              16,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -4.170478723767856,
+            "fine": -4.170478723767301,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.03910035911157125,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              16,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -5.140876239547315,
+            "fine": -5.140876239547176,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "failed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "failed",
+      "T_mass": "inconclusive",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "inconclusive",
+      "row_mean": "inconclusive",
+      "batch_repeat": "inconclusive",
+      "row_shift": "inconclusive",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "failed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "failed",
+      "nckd": "passed"
+    },
+    "final": "pass",
+    "approved": "6ec657ffaa20387a1d2d58b7162d2d53e10c05d035bc81f084cf0cc9c9dd0fea"
+  },
+  {
+    "profile": "dkd",
+    "key": "loss-18-0",
+    "family": "cut",
+    "target": "loss",
+    "graph": "40fa5a442b31de7b291cb715094d541436f2d953dba3b6969e89e1115b02922b",
+    "model": "4a91935bf9888785f0cef7e92dc067b794626cd8529b3e48081945efb05d2e39",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "other"
+    ],
+    "new_parts": [
+      "other"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "loss"
+      ],
+      "matched": [
+        [
+          "loss",
+          18,
+          0,
+          0
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.015139959812768566,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              18,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 2.382858310866487,
+            "fine": 2.382858310866487,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.007872456181179509,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              18,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 4.602950442358644,
+            "fine": 4.602950442358922,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "passed",
+      "NCKD": "passed",
+      "grad_NCKD": "failed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "failed",
+      "T_mass": "passed",
+      "teacher_decouple": "inconclusive",
+      "student_exclude": "inconclusive",
+      "temperature": "inconclusive",
+      "row_mean": "inconclusive",
+      "batch_repeat": "inconclusive",
+      "row_shift": "inconclusive",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "passed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "failed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "inconclusive"
+    },
+    "control": {
+      "tckd": "passed",
+      "nckd": "failed"
+    },
+    "final": "pass",
+    "approved": "812809bf52269857fd4a69d92ce2cbb3eca3184f50819e8f3697dd2ae7a11bdc"
+  },
+  {
+    "profile": "dkd",
+    "key": "loss-19-0",
+    "family": "cut",
+    "target": "loss",
+    "graph": "ce8aa21663df991533475a1334419c3ae10c49048196c6b21ebf9cc0fd2f5711",
+    "model": "aa45c5035ba236d7c7743b422480a571199f7fb901c122a3c6ad8e9430aadb0e",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "target"
+    ],
+    "new_parts": [
+      "target"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "loss"
+      ],
+      "matched": [
+        [
+          "loss",
+          19,
+          0,
+          0
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.14538298477432302,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              19,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -1.4430722227570802,
+            "fine": -1.4430722227565251,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.03910035911157125,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              19,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": -0.3213047649716638,
+            "fine": -0.3213047649716638,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "failed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "failed",
+      "T_mass": "inconclusive",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "inconclusive",
+      "row_mean": "inconclusive",
+      "batch_repeat": "inconclusive",
+      "row_shift": "inconclusive",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "failed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "failed",
+      "nckd": "passed"
+    },
+    "final": "pass",
+    "approved": "e24a587034e7ce1daedf31703e9a9050745cc0d0547d7b8dc6d0ef62b4023fcb"
+  },
+  {
+    "profile": "dkd",
+    "key": "loss-19-1",
+    "family": "cut",
+    "target": "loss",
+    "graph": "6dda08533b402b1dce3147644743032286fc310e1683b9fc64813f8f5ef5bb4d",
+    "model": "679f385c735305277576dca5064181b402eb472e842985f037ca192bfbf2418d",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "other"
+    ],
+    "new_parts": [
+      "other"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "failed",
+      "parts": [
+        "loss"
+      ],
+      "matched": [
+        [
+          "loss",
+          19,
+          0,
+          0
+        ]
+      ],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": 0.015139959812768566,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              19,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.8245184466665334,
+            "fine": 0.8245184466670885,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.007872456181179509,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "failed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": [
+          {
+            "edge": [
+              "loss",
+              19,
+              0,
+              0
+            ],
+            "analytic": 0,
+            "coarse": 0.2876844026475367,
+            "fine": 0.28768440264725914,
+            "status": "failed",
+            "unused": 1,
+            "leaves": 1
+          }
+        ]
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "passed",
+      "NCKD": "passed",
+      "grad_NCKD": "failed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "failed",
+      "T_mass": "passed",
+      "teacher_decouple": "inconclusive",
+      "student_exclude": "inconclusive",
+      "temperature": "inconclusive",
+      "row_mean": "inconclusive",
+      "batch_repeat": "inconclusive",
+      "row_shift": "inconclusive",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "passed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "failed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "inconclusive"
+    },
+    "control": {
+      "tckd": "passed",
+      "nckd": "failed"
+    },
+    "final": "pass",
+    "approved": "82f812184d6ec6102b2feddf2beb2d1603b338fc42219ffa3b0b4e80b7197a7e"
+  },
+  {
+    "profile": "dkd",
+    "key": "reverse-kl-15",
+    "family": "forward",
+    "target": "loss",
+    "graph": "a02a7075853677eb1c3c74b7c4ef7fb336c646f7a2f7441ad0ac30a534dd5618",
+    "model": "110210c68841406b80ea3fec4f107424f05d28524d493837ac1cb3959b7b05e4",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "target"
+    ],
+    "new_parts": [
+      "target"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.12268799169489356,
+          "coarse": -0.12268799169268263,
+          "fine": -0.12268799169490308,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.03297267242317707,
+          "coarse": -0.03297267242227675,
+          "fine": -0.03297267242435842,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "failed",
+      "grad_TCKD": "failed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "failed",
+      "grad_KD_chain": "failed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "passed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "failed",
+      "edge_grad_TCKD": "failed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "failed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "failed",
+      "nckd": "passed"
+    },
+    "final": "pass",
+    "approved": "8debfcfd7d06059aba7edb22b65ce0ac3318f1c9954121232e61cb308c506ae5"
+  },
+  {
+    "profile": "dkd",
+    "key": "reverse-kl-17",
+    "family": "forward",
+    "target": "loss",
+    "graph": "e2452e5485a7d73e985121193fc6e90557de04a73f1066494b9a419c1d74bb1b",
+    "model": "16fdd4f963821ab44152af63fec4e04788790ffe2f1d9dac71f9010877528bc6",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "other"
+    ],
+    "new_parts": [
+      "other"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.1201151277249677,
+          "coarse": -0.12011512771858968,
+          "fine": -0.12011512772525101,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.03167808712259472,
+          "coarse": -0.031678087122760656,
+          "fine": -0.03167808712178921,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "passed",
+      "NCKD": "failed",
+      "grad_NCKD": "failed",
+      "N_target_zero": "passed",
+      "KD_chain": "failed",
+      "grad_KD_chain": "failed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "passed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "passed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "failed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "passed",
+      "nckd": "failed"
+    },
+    "final": "pass",
+    "approved": "5cb198bd63e1fa603d94773b586d52a92f6f11271a0e6edfe459cf96bd1a2902"
+  },
+  {
+    "profile": "dkd",
+    "key": "max-4",
+    "family": "forward",
+    "target": "loss",
+    "graph": "cadb563c3a139f96ebe86d0caa10611add21b56fee424f64ec9becae06dc8924",
+    "model": "e23d3dd5fb48e4cee1660e05759d728354708a97b4730306b98ec7841e762b87",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "target"
+    ],
+    "new_parts": [
+      "target"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.12992334932197866,
+          "coarse": -0.12992334931960503,
+          "fine": -0.1299233493234908,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.018759159822332543,
+          "coarse": 0.018759159823300564,
+          "fine": 0.01875915982552101,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "failed",
+      "grad_TCKD": "failed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "failed",
+      "grad_KD_chain": "failed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "passed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "failed",
+      "edge_grad_TCKD": "failed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "failed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "failed",
+      "nckd": "passed"
+    },
+    "final": "pass",
+    "approved": "9d7fae7ecfb8d267e1b872c7505e21f84fcc0e3c4a9a66a3d751249dfeb3b845"
+  },
+  {
+    "profile": "dkd",
+    "key": "max-11",
+    "family": "forward",
+    "target": "loss",
+    "graph": "5a0d66d83ea39e2836b882ceabfe927d8011f438bfa2192ba0f42b3d0a5d01d6",
+    "model": "d26b5d9d837d4d00b7cf26ee9140d83d837bb17cb945b7b762b9b92d927a8b7c",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "target"
+    ],
+    "new_parts": [
+      "target"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.21131614979563165,
+          "coarse": -0.21131614979685853,
+          "fine": -0.2113161497951932,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.11343060816195902,
+          "coarse": -0.11343060816182415,
+          "fine": -0.11343060816182415,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "failed",
+      "grad_TCKD": "failed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "failed",
+      "grad_KD_chain": "failed",
+      "T_mass": "failed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "passed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "failed",
+      "edge_grad_TCKD": "failed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "failed",
+      "edge_grad_KD_chain": "failed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "failed",
+      "nckd": "passed"
+    },
+    "final": "pass",
+    "approved": "aa8cc758221d688320ca448e4234cfde07bb4ac75206693ba2a587f812d6b8fb"
+  },
+  {
+    "profile": "dkd",
+    "key": "paired-permutation",
+    "family": "equivalent",
+    "target": "",
+    "graph": "64e60246aa4b0e26eca4e51e7fb3136cba50434fc106226e3d3fe9ccdee71c70",
+    "model": "243b7233b9f279c22a473c84a8890148557b61dd0d16ff2799d41629da23182b",
+    "old": "pass",
+    "new": "pass",
+    "old_parts": [],
+    "new_parts": [],
+    "repairs": [],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.1302430249615545,
+          "coarse": -0.13024302495945328,
+          "fine": -0.13024302496389417,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.031227902930391745,
+          "coarse": -0.03122790292978128,
+          "fine": -0.03122790292797717,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "passed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "passed",
+      "grad_KD_chain": "passed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "passed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "passed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "passed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "passed",
+      "nckd": "passed",
+      "teacher_student": "passed"
+    },
+    "final": "pass",
+    "approved": "ba384c39fba2c237c6ac8dbc5535089c508494d1560f5910efcc14e1990e9934"
+  },
+  {
+    "profile": "dkd",
+    "key": "temperature-0",
+    "family": "forward",
+    "target": "loss",
+    "graph": "2a18386ac65d351c2f31d3042ba8755c1640e279f320b59e66dafb10c64f9fc0",
+    "model": "2c48685bebda9347ce4b5c9e5d24c7d875b7bc646fe054a7832a4c9d12ae78f4",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "target"
+    ],
+    "new_parts": [
+      "target"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.10162850091542183,
+          "coarse": -0.10162850091255393,
+          "fine": -0.10162850091866016,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": 0.08685893978730086,
+          "coarse": 0.08685893978510606,
+          "fine": 0.0868589398161923,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "failed",
+      "grad_TCKD": "failed",
+      "NCKD": "passed",
+      "grad_NCKD": "passed",
+      "N_target_zero": "passed",
+      "KD_chain": "failed",
+      "grad_KD_chain": "failed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "failed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "passed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "passed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "failed",
+      "nckd": "passed"
+    },
+    "final": "pass",
+    "approved": "ad1939c985acf5df58b6131136911fb4b78117006f0ba7c483a7d875c730e2c7"
+  },
+  {
+    "profile": "dkd",
+    "key": "temperature-1",
+    "family": "forward",
+    "target": "loss",
+    "graph": "96e00b04ed920025c389b31b6a3f36c3cb46e1ec9956df2db56040a5af48c431",
+    "model": "e9d8cef059c7ca59f97cee840e3078edd3b498cf5f06db6c058af707608c61e9",
+    "old": "repair",
+    "new": "repair",
+    "old_parts": [
+      "other"
+    ],
+    "new_parts": [
+      "other"
+    ],
+    "repairs": [
+      {
+        "parts": [
+          "loss"
+        ],
+        "changed": [
+          "loss"
+        ],
+        "decision": "pass",
+        "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "gradient": "passed"
+      }
+    ],
+    "proof": {
+      "status": "passed",
+      "parts": [],
+      "matched": [],
+      "conditions": 2
+    },
+    "trials": [
+      {
+        "seed": 29819,
+        "whole": {
+          "analytic": -0.4050168661850249,
+          "coarse": -0.40501686617733235,
+          "fine": -0.4050168661851039,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      },
+      {
+        "seed": 64303,
+        "whole": {
+          "analytic": -0.6177332896039606,
+          "coarse": -0.6177332895918042,
+          "fine": -0.6177332895873633,
+          "status": "passed",
+          "unused": 0,
+          "leaves": 1
+        },
+        "local": []
+      }
+    ],
+    "independent": {
+      "interface": "passed",
+      "TCKD": "passed",
+      "grad_TCKD": "passed",
+      "NCKD": "failed",
+      "grad_NCKD": "failed",
+      "N_target_zero": "passed",
+      "KD_chain": "failed",
+      "grad_KD_chain": "failed",
+      "T_mass": "passed",
+      "teacher_decouple": "passed",
+      "student_exclude": "passed",
+      "temperature": "failed",
+      "row_mean": "passed",
+      "batch_repeat": "passed",
+      "row_shift": "passed",
+      "edge_TCKD": "passed",
+      "edge_grad_TCKD": "passed",
+      "edge_NCKD": "passed",
+      "edge_grad_NCKD": "passed",
+      "edge_N_target_zero": "passed",
+      "edge_KD_chain": "passed",
+      "edge_grad_KD_chain": "passed",
+      "edge_exclusion": "passed"
+    },
+    "control": {
+      "tckd": "passed",
+      "nckd": "failed"
+    },
+    "final": "pass",
+    "approved": "273de4c08d7429b5c8ad5c92db83035bbe5cf1c9f70047f2f4a900cb1ce803df"
+  }
+]

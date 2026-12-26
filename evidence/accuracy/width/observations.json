@@ -1,0 +1,3719 @@
+[
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 32,
+    "case": "original",
+    "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=8.14e-07"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=9.53e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.24e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=8.23e-07"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=2.36e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.1e-07, std=1.5e-06, err=1.53e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=4.17e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=5.75e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 32] at entry 0 and [3, 5, 2, 16] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 32,
+    "case": "axes",
+    "model": "187a8ced6ff72be45105b9b554abe8028e3f5d39ca9a7455256bbfe36db5ce6f",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=0"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=9.68e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.04e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=7e-07"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=2.36e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.1e-07, std=1.5e-06, err=1.53e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=5.53e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=5.35e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 32] at entry 0 and [3, 5, 2, 16] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 32,
+    "case": "masked",
+    "model": "8d53140787af47fb3b8faf7a8ca06a109e1af89df48449a73a98c005e9bbf40d",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "failed",
+        "detail": "permuted variates, err=0.865"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.02e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.2e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=9.91e-07"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=2.36e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.1e-07, std=1.5e-06, err=1.53e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=6.4e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=1.52e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 32] at entry 0 and [3, 5, 2, 16] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 32,
+    "case": "doubled-branch-2",
+    "model": "ce9b1eece1ad88c4c52e43291a9ce43047c5cec023e21c81461a3d71c7641958",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=8.94e-07"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.05e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=4.37e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=1.2e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=2.36e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.1e-07, std=1.5e-06, err=1.53e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=5.07e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=1.82e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 32] at entry 0 and [3, 5, 2, 16] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 32,
+    "case": "doubled-branch-5",
+    "model": "8cc985e8b50d57ccf76d2bc7900c49e83ca58c572a52bd8f5d3f00c72d1cbd9c",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=1.28e-06"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.01e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=1.13e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=2.36e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.1e-07, std=1.5e-06, err=1.53e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=5.62e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=2.84e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 32] at entry 0 and [3, 5, 2, 16] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 32,
+    "case": "inverse-pair-0x1",
+    "model": "b73cef3b09dabeb818e9391b8ff6224c421fccd51de0b36f5a758c62bfffb2a3",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=8.14e-07"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=9.53e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.24e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=8.23e-07"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=2.36e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.1e-07, std=1.5e-06, err=1.53e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=4.17e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=5.75e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 32] at entry 0 and [3, 5, 2, 16] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 32,
+    "case": "commute-2",
+    "model": "9e8b853764699ff629470a071676b8d6c9e030b11b9da09e4bce9b76fad44845",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=8.14e-07"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=9.53e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.24e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=8.23e-07"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=2.36e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.1e-07, std=1.5e-06, err=1.53e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=4.17e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=5.75e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 32] at entry 0 and [3, 5, 2, 16] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 128,
+    "case": "original",
+    "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=1.51e-06"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.32e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=2.6e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=9.38e-07"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=4.41e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.4e-07, std=1.3e-06, err=1.33e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=1.23e-06"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=1.11e-05"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 128] at entry 0 and [3, 5, 2, 64] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 128,
+    "case": "axes",
+    "model": "187a8ced6ff72be45105b9b554abe8028e3f5d39ca9a7455256bbfe36db5ce6f",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=0"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.75e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.05e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=1.17e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=4.73e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.4e-07, std=1.3e-06, err=1.33e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=9.69e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=6.69e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 128] at entry 0 and [3, 5, 2, 64] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 128,
+    "case": "masked",
+    "model": "8d53140787af47fb3b8faf7a8ca06a109e1af89df48449a73a98c005e9bbf40d",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "failed",
+        "detail": "permuted variates, err=1.19"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.88e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=4.15e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=1.21e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=4.41e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.4e-07, std=1.3e-06, err=1.33e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=1.08e-06"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=7.57e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 128] at entry 0 and [3, 5, 2, 64] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 128,
+    "case": "doubled-branch-2",
+    "model": "ce9b1eece1ad88c4c52e43291a9ce43047c5cec023e21c81461a3d71c7641958",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=1.41e-06"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.58e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=2.41e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=1.53e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=4.35e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.4e-07, std=1.3e-06, err=1.33e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=1.03e-06"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=4.57e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 128] at entry 0 and [3, 5, 2, 64] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 128,
+    "case": "doubled-branch-5",
+    "model": "8cc985e8b50d57ccf76d2bc7900c49e83ca58c572a52bd8f5d3f00c72d1cbd9c",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=2.02e-06"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=3.26e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.22e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=2.49e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=4.44e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.4e-07, std=1.3e-06, err=1.33e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=1.5e-06"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=2.64e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 128] at entry 0 and [3, 5, 2, 64] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 128,
+    "case": "inverse-pair-0x1",
+    "model": "b73cef3b09dabeb818e9391b8ff6224c421fccd51de0b36f5a758c62bfffb2a3",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=1.51e-06"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.32e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=2.6e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=9.38e-07"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=4.41e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.4e-07, std=1.3e-06, err=1.33e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=1.23e-06"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=1.11e-05"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 128] at entry 0 and [3, 5, 2, 64] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 128,
+    "case": "commute-2",
+    "model": "9e8b853764699ff629470a071676b8d6c9e030b11b9da09e4bce9b76fad44845",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=1.51e-06"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.32e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=2.6e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=9.38e-07"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=4.41e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.4e-07, std=1.3e-06, err=1.33e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=1.23e-06"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=1.11e-05"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 128] at entry 0 and [3, 5, 2, 64] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 256,
+    "case": "original",
+    "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=9.17e-07"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.49e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.31e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=1.14e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=6.1e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.5e-07, std=1.3e-06, err=1.31e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=9.5e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=2.87e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 256] at entry 0 and [3, 5, 2, 128] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 256,
+    "case": "axes",
+    "model": "187a8ced6ff72be45105b9b554abe8028e3f5d39ca9a7455256bbfe36db5ce6f",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=0"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.22e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.72e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=1.2e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=6e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.5e-07, std=1.3e-06, err=1.31e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=1.73e-06"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=3.48e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 256] at entry 0 and [3, 5, 2, 128] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 256,
+    "case": "masked",
+    "model": "8d53140787af47fb3b8faf7a8ca06a109e1af89df48449a73a98c005e9bbf40d",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "failed",
+        "detail": "permuted variates, err=0.94"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.1e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=4.06e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=1.6e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=7.57e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.5e-07, std=1.3e-06, err=1.31e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=1.38e-06"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=3.36e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 256] at entry 0 and [3, 5, 2, 128] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 256,
+    "case": "doubled-branch-2",
+    "model": "ce9b1eece1ad88c4c52e43291a9ce43047c5cec023e21c81461a3d71c7641958",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=1.53e-06"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.59e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.58e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=3.27e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=5.42e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.5e-07, std=1.3e-06, err=1.31e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=9.62e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=2.97e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 256] at entry 0 and [3, 5, 2, 128] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 256,
+    "case": "doubled-branch-5",
+    "model": "8cc985e8b50d57ccf76d2bc7900c49e83ca58c572a52bd8f5d3f00c72d1cbd9c",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=2.65e-06"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=3.2e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=4.49e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=2.97e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=5.04e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.5e-07, std=1.3e-06, err=1.31e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=1.41e-06"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=5.4e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 256] at entry 0 and [3, 5, 2, 128] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 256,
+    "case": "inverse-pair-0x1",
+    "model": "b73cef3b09dabeb818e9391b8ff6224c421fccd51de0b36f5a758c62bfffb2a3",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=9.17e-07"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.49e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.31e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=1.14e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=6.1e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.5e-07, std=1.3e-06, err=1.31e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=9.5e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=2.87e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 256] at entry 0 and [3, 5, 2, 128] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "probe",
+    "pin": "13afd61139638f88bb3efd982c73c184a716c0685422f7b7143ce148d48e86ae",
+    "width": 256,
+    "case": "commute-2",
+    "model": "9e8b853764699ff629470a071676b8d6c9e030b11b9da09e4bce9b76fad44845",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "9 finite CPU predictions, B=3, S=96, N=1,3,5"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "same input and weights in eval, err=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "permuted variates, err=9.17e-07"
+      },
+      {
+        "check": "batch",
+        "status": "passed",
+        "detail": "other samples replaced, err=0"
+      },
+      {
+        "check": "shift",
+        "status": "passed",
+        "detail": "independent history offsets, err=1.49e-06"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive per-series affine change, err=3.31e-06"
+      },
+      {
+        "check": "duplicates",
+        "status": "passed",
+        "detail": "equal histories and repeated singleton, err=1.14e-06"
+      },
+      {
+        "check": "trace_replay",
+        "status": "passed",
+        "detail": "instrumented versus ordinary eval, err=0"
+      },
+      {
+        "check": "dense",
+        "status": "passed",
+        "detail": "10 executed shared affine maps, err=6.1e-07"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "per-series centering=1.5e-07, std=1.3e-06, err=1.31e-06"
+      },
+      {
+        "check": "restore",
+        "status": "passed",
+        "detail": "projection followed by history scale and mean, err=9.5e-07"
+      },
+      {
+        "check": "mse_vjp",
+        "status": "passed",
+        "detail": "element-mean MSE derivatives at projection output and input, err=2.87e-06"
+      },
+      {
+        "check": "exception_block1",
+        "status": "inconclusive",
+        "detail": "block1: stack expects each tensor to be equal size, but got [3, 5, 256] at entry 0 and [3, 5, 2, 128] at entry 6"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 32,
+    "case": "original",
+    "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+    "verdict": "passed",
+    "admitted": true,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=32, FF=64"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=1.76e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.19e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.31e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.7214, central=0.7215, curvature=0.00062, error=3.02e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=0"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=7.37e-07, sample=0.004, error=7.37e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=16, N=3, key=3.62e-08, sqrtD=0.0282, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.486"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=6.06e-08, error=6.06e-08"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=16, N=3, key=2.86e-08, sqrtD=0.0644, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.378"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.15e-07, error=1.15e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 32,
+    "case": "axes",
+    "model": "187a8ced6ff72be45105b9b554abe8028e3f5d39ca9a7455256bbfe36db5ce6f",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=32, FF=64"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=0"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.29e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.43e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.8703, central=0.8703, curvature=0.00059, error=3.91e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=0"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=7.37e-07, sample=0.004, error=7.37e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "inconclusive",
+        "detail": "h=2, d=16, N=3, key=0.523, sqrtD=0.523, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.412"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.25e-07, error=1.25e-07"
+      },
+      {
+        "check": "attention2",
+        "status": "inconclusive",
+        "detail": "h=2, d=16, N=3, key=0.693, axis=0.669, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.364"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.12e-07, error=1.12e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 32,
+    "case": "masked",
+    "model": "8d53140787af47fb3b8faf7a8ca06a109e1af89df48449a73a98c005e9bbf40d",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=32, FF=64"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "failed",
+        "detail": "variable permutation, error=0.327"
+      },
+      {
+        "check": "isolation",
+        "status": "failed",
+        "detail": "batch isolation and equal histories, error=0.0578"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.14e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=1.69e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.6711, central=0.6711, curvature=0.00065, error=9.15e-06"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=0"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=7.37e-07, sample=0.004, error=7.37e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "failed",
+        "detail": "h=2, d=16, N=3, key=0.387, causal=2.69e-08, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.421"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=5.86e-08, error=5.86e-08"
+      },
+      {
+        "check": "attention2",
+        "status": "failed",
+        "detail": "h=2, d=16, N=3, key=0.509, causal=2.67e-08, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.384"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.03e-07, error=1.03e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 32,
+    "case": "doubled-branch-2",
+    "model": "ce9b1eece1ad88c4c52e43291a9ce43047c5cec023e21c81461a3d71c7641958",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=32, FF=64"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=1.38e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=1.89e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.83e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.261, central=0.261, curvature=0.0012, error=5.6e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=0"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=7.37e-07, sample=0.004, error=7.37e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=16, N=3, key=3.62e-08, sqrtD=0.0282, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.3"
+      },
+      {
+        "check": "postnorm1",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=0.898, error=0.898"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=16, N=3, key=5.08e-08, sqrtD=0.000497, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.278"
+      },
+      {
+        "check": "postnorm2",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=1.06, error=1.06"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 32,
+    "case": "doubled-branch-5",
+    "model": "8cc985e8b50d57ccf76d2bc7900c49e83ca58c572a52bd8f5d3f00c72d1cbd9c",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=32, FF=64"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=1.55e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=1.98e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=1.79e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.3384, central=0.3384, curvature=0.0013, error=5.2e-06"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=0"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=7.37e-07, sample=0.004, error=7.37e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=16, N=3, key=3.62e-08, sqrtD=0.0282, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.486"
+      },
+      {
+        "check": "postnorm1",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=0.922, error=0.922"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=16, N=3, key=6.1e-08, sqrtD=0.0527, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.372"
+      },
+      {
+        "check": "postnorm2",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=1.06, error=1.06"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 32,
+    "case": "inverse-pair-0x1",
+    "model": "b73cef3b09dabeb818e9391b8ff6224c421fccd51de0b36f5a758c62bfffb2a3",
+    "verdict": "passed",
+    "admitted": true,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=32, FF=64"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=1.76e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.19e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.31e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.7214, central=0.7215, curvature=0.00062, error=3.02e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=0"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=7.37e-07, sample=0.004, error=7.37e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=16, N=3, key=3.62e-08, sqrtD=0.0282, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.486"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=6.06e-08, error=6.06e-08"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=16, N=3, key=2.86e-08, sqrtD=0.0644, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.378"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.15e-07, error=1.15e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 32,
+    "case": "commute-2",
+    "model": "9e8b853764699ff629470a071676b8d6c9e030b11b9da09e4bce9b76fad44845",
+    "verdict": "passed",
+    "admitted": true,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=32, FF=64"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=1.76e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.19e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.31e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.7214, central=0.7215, curvature=0.00062, error=3.02e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=0"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=7.37e-07, sample=0.004, error=7.37e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=16, N=3, key=3.62e-08, sqrtD=0.0282, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.486"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=6.06e-08, error=6.06e-08"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=16, N=3, key=2.86e-08, sqrtD=0.0644, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=64, shuffle=0, activation=0, nonlinearity=0.378"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.15e-07, error=1.15e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 128,
+    "case": "original",
+    "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+    "verdict": "passed",
+    "admitted": true,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=128, FF=256"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=1.31e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.06e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=3.22e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.5261, central=0.5261, curvature=0.00087, error=1.59e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=3.45e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=1.02e-06, sample=0.00406, error=1.02e-06"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=64, N=3, key=5.21e-08, sqrtD=0.0116, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.35"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.14e-07, error=1.14e-07"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=64, N=3, key=7.87e-08, sqrtD=0.0509, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.398"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.14e-07, error=1.14e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 128,
+    "case": "axes",
+    "model": "187a8ced6ff72be45105b9b554abe8028e3f5d39ca9a7455256bbfe36db5ce6f",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=128, FF=256"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=0"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=1.07e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.53e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.5471, central=0.5471, curvature=0.00085, error=8.5e-06"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=3.51e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=1.02e-06, sample=0.00406, error=1.02e-06"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "inconclusive",
+        "detail": "h=2, d=64, N=3, key=0.462, axis=0.454, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.355"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.15e-07, error=1.15e-07"
+      },
+      {
+        "check": "attention2",
+        "status": "inconclusive",
+        "detail": "h=2, d=64, N=3, key=0.544, causal=0.539, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.376"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.17e-07, error=1.17e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 128,
+    "case": "masked",
+    "model": "8d53140787af47fb3b8faf7a8ca06a109e1af89df48449a73a98c005e9bbf40d",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=128, FF=256"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "failed",
+        "detail": "variable permutation, error=0.192"
+      },
+      {
+        "check": "isolation",
+        "status": "failed",
+        "detail": "batch isolation and equal histories, error=0.0628"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=1.78e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=3.18e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.5547, central=0.5547, curvature=0.00079, error=1.07e-07"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=3.45e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=1.02e-06, sample=0.00406, error=1.02e-06"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "failed",
+        "detail": "h=2, d=64, N=3, key=0.413, causal=3.01e-08, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.348"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=5.45e-08, error=5.45e-08"
+      },
+      {
+        "check": "attention2",
+        "status": "failed",
+        "detail": "h=2, d=64, N=3, key=0.515, causal=8.54e-08, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.403"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.12e-07, error=1.12e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 128,
+    "case": "doubled-branch-2",
+    "model": "ce9b1eece1ad88c4c52e43291a9ce43047c5cec023e21c81461a3d71c7641958",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=128, FF=256"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=2.5e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.77e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.92e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.4949, central=0.4949, curvature=0.0013, error=1.44e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=3.54e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=1.02e-06, sample=0.00406, error=1.02e-06"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=64, N=3, key=5.21e-08, sqrtD=0.0116, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.344"
+      },
+      {
+        "check": "postnorm1",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=1.13, error=1.13"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=64, N=3, key=9.12e-08, sqrtD=0.00034, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.331"
+      },
+      {
+        "check": "postnorm2",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=0.839, error=0.839"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 128,
+    "case": "doubled-branch-5",
+    "model": "8cc985e8b50d57ccf76d2bc7900c49e83ca58c572a52bd8f5d3f00c72d1cbd9c",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=128, FF=256"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=2.77e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=3.28e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.77e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.6241, central=0.6241, curvature=0.0015, error=2.97e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=3.56e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=1.02e-06, sample=0.00406, error=1.02e-06"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=64, N=3, key=5.21e-08, sqrtD=0.0116, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.35"
+      },
+      {
+        "check": "postnorm1",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=0.94, error=0.94"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=64, N=3, key=5.78e-08, sqrtD=0.0278, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.483"
+      },
+      {
+        "check": "postnorm2",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=0.853, error=0.853"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 128,
+    "case": "inverse-pair-0x1",
+    "model": "b73cef3b09dabeb818e9391b8ff6224c421fccd51de0b36f5a758c62bfffb2a3",
+    "verdict": "passed",
+    "admitted": true,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=128, FF=256"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=1.31e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.06e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=3.22e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.5261, central=0.5261, curvature=0.00087, error=1.59e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=3.45e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=1.02e-06, sample=0.00406, error=1.02e-06"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=64, N=3, key=5.21e-08, sqrtD=0.0116, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.35"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.14e-07, error=1.14e-07"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=64, N=3, key=7.87e-08, sqrtD=0.0509, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.398"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.14e-07, error=1.14e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 128,
+    "case": "commute-2",
+    "model": "9e8b853764699ff629470a071676b8d6c9e030b11b9da09e4bce9b76fad44845",
+    "verdict": "passed",
+    "admitted": true,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=128, FF=256"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=1.31e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.06e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=3.22e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.5261, central=0.5261, curvature=0.00087, error=1.59e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=3.45e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=1.02e-06, sample=0.00406, error=1.02e-06"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=64, N=3, key=5.21e-08, sqrtD=0.0116, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.35"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.14e-07, error=1.14e-07"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=64, N=3, key=7.87e-08, sqrtD=0.0509, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.398"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.14e-07, error=1.14e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 256,
+    "case": "original",
+    "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+    "verdict": "passed",
+    "admitted": true,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=256, FF=512"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=2.1e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=1.5e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.29e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.7181, central=0.7181, curvature=0.00077, error=6.81e-06"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=7.87e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=8.39e-07, sample=0.00416, error=8.39e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=128, N=3, key=3.74e-08, sqrtD=0.0132, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.39"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.02e-07, error=1.02e-07"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=128, N=3, key=1.09e-07, sqrtD=0.0464, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.386"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=9.56e-08, error=9.56e-08"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 256,
+    "case": "axes",
+    "model": "187a8ced6ff72be45105b9b554abe8028e3f5d39ca9a7455256bbfe36db5ce6f",
+    "verdict": "inconclusive",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=256, FF=512"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=0"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=1.66e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.34e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.6705, central=0.6705, curvature=0.00081, error=9.87e-06"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=4.94e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=8.39e-07, sample=0.00416, error=8.39e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "inconclusive",
+        "detail": "h=2, d=128, N=3, key=0.529, joint=0.527, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.417"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=9.76e-08, error=9.76e-08"
+      },
+      {
+        "check": "attention2",
+        "status": "inconclusive",
+        "detail": "h=2, d=128, N=3, key=0.603, sqrtD=0.603, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.442"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.06e-07, error=1.06e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 256,
+    "case": "masked",
+    "model": "8d53140787af47fb3b8faf7a8ca06a109e1af89df48449a73a98c005e9bbf40d",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=256, FF=512"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "failed",
+        "detail": "variable permutation, error=0.201"
+      },
+      {
+        "check": "isolation",
+        "status": "failed",
+        "detail": "batch isolation and equal histories, error=0.0909"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.17e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.28e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.7273, central=0.7273, curvature=0.00079, error=1.29e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=4.94e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=8.39e-07, sample=0.00416, error=8.39e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "failed",
+        "detail": "h=2, d=128, N=3, key=0.47, causal=6.32e-08, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.397"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=9.59e-08, error=9.59e-08"
+      },
+      {
+        "check": "attention2",
+        "status": "failed",
+        "detail": "h=2, d=128, N=3, key=0.477, causal=8.26e-08, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.384"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1e-07, error=1e-07"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 256,
+    "case": "doubled-branch-2",
+    "model": "ce9b1eece1ad88c4c52e43291a9ce43047c5cec023e21c81461a3d71c7641958",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=256, FF=512"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=2.38e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=2.18e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.65e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.593, central=0.593, curvature=0.0014, error=5.63e-06"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=7.95e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=8.39e-07, sample=0.00416, error=8.39e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=128, N=3, key=3.74e-08, sqrtD=0.0132, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.448"
+      },
+      {
+        "check": "postnorm1",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=0.989, error=0.989"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=128, N=3, key=1.63e-07, sqrtD=0.00022, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.392"
+      },
+      {
+        "check": "postnorm2",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=1.12, error=1.12"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 256,
+    "case": "doubled-branch-5",
+    "model": "8cc985e8b50d57ccf76d2bc7900c49e83ca58c572a52bd8f5d3f00c72d1cbd9c",
+    "verdict": "failed",
+    "admitted": false,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=256, FF=512"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=3.31e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=3.51e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=3.8e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.8569, central=0.8568, curvature=0.0014, error=3.07e-05"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=7.6e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=8.39e-07, sample=0.00416, error=8.39e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=128, N=3, key=3.74e-08, sqrtD=0.0132, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.39"
+      },
+      {
+        "check": "postnorm1",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=1.14, error=1.14"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=128, N=3, key=1.07e-07, sqrtD=0.0669, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.44"
+      },
+      {
+        "check": "postnorm2",
+        "status": "failed",
+        "detail": "links=0, two residual feature norms=0.891, error=0.891"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 256,
+    "case": "inverse-pair-0x1",
+    "model": "b73cef3b09dabeb818e9391b8ff6224c421fccd51de0b36f5a758c62bfffb2a3",
+    "verdict": "passed",
+    "admitted": true,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=256, FF=512"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=2.1e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=1.5e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.29e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.7181, central=0.7181, curvature=0.00077, error=6.81e-06"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=7.87e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=8.39e-07, sample=0.00416, error=8.39e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=128, N=3, key=3.74e-08, sqrtD=0.0132, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.39"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.02e-07, error=1.02e-07"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=128, N=3, key=1.09e-07, sqrtD=0.0464, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.386"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=9.56e-08, error=9.56e-08"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  },
+  {
+    "stage": "second",
+    "pin": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+    "width": 256,
+    "case": "commute-2",
+    "model": "9e8b853764699ff629470a071676b8d6c9e030b11b9da09e4bce9b76fad44845",
+    "verdict": "passed",
+    "admitted": true,
+    "rows": [
+      {
+        "check": "contract",
+        "status": "passed",
+        "detail": "10 finite forwards, N=1,3,5, D=256, FF=512"
+      },
+      {
+        "check": "repeat",
+        "status": "passed",
+        "detail": "fixed eval weights, error=0"
+      },
+      {
+        "check": "permutation",
+        "status": "passed",
+        "detail": "variable permutation, error=2.1e-07"
+      },
+      {
+        "check": "isolation",
+        "status": "passed",
+        "detail": "batch isolation and equal histories, error=0"
+      },
+      {
+        "check": "translation",
+        "status": "passed",
+        "detail": "independent history offsets, error=1.5e-07"
+      },
+      {
+        "check": "scale",
+        "status": "passed",
+        "detail": "positive affine transformation, error=2.29e-07"
+      },
+      {
+        "check": "participation",
+        "status": "passed",
+        "detail": "14/14 traced outputs have nonzero MSE derivatives"
+      },
+      {
+        "check": "mse_gradient",
+        "status": "passed",
+        "detail": "VJP=0.7181, central=0.7181, curvature=0.00077, error=6.81e-06"
+      },
+      {
+        "check": "shared_affines",
+        "status": "passed",
+        "detail": "10 executed tokenwise maps, error=7.87e-08"
+      },
+      {
+        "check": "history",
+        "status": "passed",
+        "detail": "joint normalize/restore, population=8.39e-07, sample=0.00416, error=8.39e-07"
+      },
+      {
+        "check": "embedding_locality",
+        "status": "passed",
+        "detail": "one changed history and duplicate token, error=0"
+      },
+      {
+        "check": "attention1",
+        "status": "passed",
+        "detail": "h=2, d=128, N=3, key=3.74e-08, sqrtD=0.0132, singleton=True"
+      },
+      {
+        "check": "ffn1",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.39"
+      },
+      {
+        "check": "postnorm1",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=1.02e-07, error=1.02e-07"
+      },
+      {
+        "check": "attention2",
+        "status": "passed",
+        "detail": "h=2, d=128, N=3, key=1.09e-07, sqrtD=0.0464, singleton=True"
+      },
+      {
+        "check": "ffn2",
+        "status": "passed",
+        "detail": "width=512, shuffle=0, activation=0, nonlinearity=0.386"
+      },
+      {
+        "check": "postnorm2",
+        "status": "passed",
+        "detail": "links=0, two residual feature norms=9.56e-08, error=9.56e-08"
+      },
+      {
+        "check": "depth_projection",
+        "status": "passed",
+        "detail": "2/2 blocks linked, final projection input match=True"
+      }
+    ]
+  }
+]

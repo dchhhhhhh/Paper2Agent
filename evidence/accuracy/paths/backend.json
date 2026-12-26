@@ -1,0 +1,26 @@
+{
+  "torch": "2.5.1+cpu",
+  "device": "cpu",
+  "seed": 541,
+  "shape": [
+    3,
+    96,
+    7
+  ],
+  "scores": [
+    {
+      "dtype": "torch.float64",
+      "elements": 2016,
+      "default_finite": 0,
+      "math_finite": 2016,
+      "max_abs": null
+    },
+    {
+      "dtype": "torch.float32",
+      "elements": 2016,
+      "default_finite": 2016,
+      "math_finite": 2016,
+      "max_abs": 4.76837158203125e-07
+    }
+  ]
+}

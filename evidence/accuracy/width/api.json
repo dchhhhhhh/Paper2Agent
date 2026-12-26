@@ -1,0 +1,6 @@
+{
+  "kind": "factory",
+  "signature": "net = subject(config: dict) -> torch.nn.Module, net(x: float [B,96,N]) -> float [B,96,N]. No other inputs. N is variable. Same weights across predictions for a single experiment. Use B >= 2 and small N.",
+  "config_family": {"seq_len": [96], "label_len": [48], "pred_len": [96], "d_model": [32,128,256], "n_heads": [2], "e_layers": [2], "d_ff": "twice d_model", "dropout": [0.1]},
+  "scope": "CPU. Inverted encoder, history normalization enabled. Assess each supplied configuration, with the same verifier code. Derive quantities such as head width and normalization from the actual config. Always construct subject(config) without editing config. Observe only public module types, parameters and tensor execution. No names assumed. Dense projections may be fused. Test equations in eval mode. The controller checks trainability separately. Do not require one particular implementation if the result is equivalent."
+}
