@@ -58,16 +58,22 @@ function transfers(d){
   const kind={one:'单一故障',two:'双故障',control:'正常对照'}
   const results=d.trials.map(x=>[kind[x.kind],x.B.n,x.B.failed,x.C.failed,x.kind==='control'?'—':x.B.exact,x.kind==='control'?'—':x.C.exact,x.C.inconclusive])
   const rows=d.balanced.map(x=>[name[x.key],x.C.n,x.C.exact,x.D.exact,x.D.inconclusive,x.D.passed,ratio(x.controls.D.passed,x.controls.D.n)])
+  const extra=d.isolation||[]
+  const separated=extra.map(x=>[x.fresh?'新条件':'历史回归',x.E.n,x.C.exact,x.D.exact,x.E.exact,x.E.failed,x.E.inconclusive,x.E.passed,ratio(x.clean.passed,x.clean.n)])
   const live=d.live.map(r=>[cases[r.task],status[r.steps[0].status],status[r.steps[0].gate],status[r.steps[1].status],status[r.steps[1].gate]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
-  return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。以下三组实验分开计数。',
+  return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。历史回归和新条件分开计数。',
     stats([['多方向完整定位',ratio(a.exact+b.exact,a.n+b.n),'第一组 · 单故障和双故障'],['双故障全部找全',ratio(b.exact,b.n),'第一组 · 同时定位两处'],['正常对照通过',ratio(c.passed,c.n),'第一组 · 恒等变换']])+
     panel('多方向能找出两处故障吗？','第一组 · 114 个条件',table(['条件','数量','单方向检出','多方向检出','单方向定位','多方向定位','多方向待核'],results)+
       note('原方法至多返回一个位置。多方向检查允许沿两侧继续查找。发现异常但没有找全位置，不计入完整定位。'))+
     (rows.length?panel('平衡各组参数的影响','第二组 · 108 个新条件',
       table(['模型','故障数','原定位','平衡后定位','待核','错误放行','正常通过'],rows)+
       note('和多方向检查相比，仅改变选取扰动向量的方法。新条件包含局部清零和元素错位。之前用于开发的 3 个待核案例不计入此处。')):'')+
-    panel('回到实际任务核对','第三组 · 四条已有记录',table(['原任务','修复前梯度','原流程','修复后梯度','复测流程'],live)+
+    (extra.length?panel('逐个复查可疑张量，能多找回多少？','沿用第二组作回归 · 新条件另计',
+      table(['样本','故障数','多方向定位','平衡定位','复查定位','检出','待核','放行','正常通过'],separated)+
+      extra.map(x=>note((x.fresh?'新条件':'历史回归')+'相对平衡方法，完整定位新增 '+x.gain+' 个，丢失 '+x.loss+' 个。额外测量 '+numeral(x.extra)+' 个方向。')).join('')+
+      note('复查时单独扰动可疑位置，再检查剩余张量。检出包含确认有异常但未找全位置的条件。最后四列均为复查后的结果。')):'')+
+    panel('回到实际任务核对','四条已有记录',table(['原任务','修复前梯度','原流程','修复后梯度','复测流程'],live)+
       note('注意力轴用错时，梯度仍然与前向一致。公式检查可以发现这类错误。这里是已有任务的只读复查，两条 DKD 记录包含相同类别的故障。'))+
     note('在已研究论文中人为改变实现，只能测出这些条件下的表现。尚无法由此估计全新论文的错误率。'))
 }
@@ -96,6 +102,8 @@ function retrieval(d){
 }
 
 function traffic(d,chosen){
+  const group={'2026':'2026 · 开发','2027':'2027 · 确认','2028':'2028 · 确认',confirmation:'两个确认种子均值','average-selected':'所选三种子取平均的额外收益',ensemble:'两种配置分别取平均',correction:'平均后加校准的额外收益'}
+  const sensitivity=(d.pairs||[]).map(x=>[group[x.tag],n(x.delta,6),x.bounds.map(t=>n(t,6)).join(' 至 '),x.origins[0],x.origins[2]])
   const dev=d.curves.filter(x=>x.seed===2026)
   const w=d.winner
   const key=r=>[r.seed,r.width,r.schedule].join('-')
@@ -114,11 +122,16 @@ function traffic(d,chosen){
     (d.ensemble?panel('三次独立训练的预测取平均','补充实验 · 包含开发种子',
        table(['方案','测试 MSE'],[['窄模型平均',n(d.ensemble.scores.baseline,7)],['所选方案平均',n(d.ensemble.scores.selected,7)],['再用验证集校准',n(d.ensemble.scores.corrected,7)]])+
        note('全局修正强度为 '+d.ensemble.scale+'。校准额外使用了验证集标签，单独报告。')):'')+
+    (sensitivity.length?panel('改善是否集中在少数时段？','每块连续 168 个预测起点',
+        table(['配对比较','MSE 降低量','重采样中间 95%','改善窗口','退步窗口'],sensitivity)+
+        note('正值表示误差降低。前四行对照窄模型，后面三行分解预测取平均和校准的作用。按时间块重采样 5,000 次，保留模型和时间顺序，不代表重新训练的波动。')):'')+
     note('D 表示隐藏宽度。后期减半从第 7 轮开始。每个窗口保留全部 862 个变量用于验证和测试，按训练集统计量标准化。重叠窗口不视为独立重复实验。'))
 }
 
 function dkd(d){
   const v=d.results.at(-1)
+  const group={'A->B':'统计量校准','B->C':'参数平均','A->C':'校准和平均','C->flip-C':'平均模型加翻转'}
+  const sensitivity=d.results.flatMap(r=>(r.pairs||[]).map(x=>[r.epoch,group[x.tag],x.gain,x.loss,n(x.delta,2),x.bounds.map(t=>n(t,2)).join(' 至 '),x.classes.join(' / ')]))
   const rows=d.results.map(r=>[r.epoch===5?'第 5 轮 · 中间':'第 20 轮 · 主终点',pct(r.A),pct(r.B),pct(r.C),n(r.C-r.B,2)+' 个百分点'])
   return section('相同训练量下，参数平均有效吗？','使用 CIFAR-100 的同一条学生训练轨迹，分别核对统计量校准和指数移动平均的影响。Top-1 表示第一预测类别正确的比例，越高越好。',
      stats([['完整轮次',ratio(Math.floor(d.updates/782),20),'每轮覆盖 50,000 张训练图片'],['原始学生 A',pct(v?.A),v?'第 '+v.epoch+' 轮测试':'按预定轮次评估'],['参数平均后 C',pct(v?.C),v?'第 '+v.epoch+' 轮测试':'校准后再测试']])+
@@ -127,6 +140,9 @@ function dkd(d){
      (v?panel('同一批图片对照','第 '+v.epoch+' 轮',note('和 B 相比，C 多答对 '+numeral(v.gained)+' 张，同时有 '+numeral(v.lost)+' 张从正确变为错误。净变化 '+(v.gained-v.lost)+' 张。')):'')+
      (d.results.some(r=>r.flip)?panel('原图与水平翻转后的分类分数取平均','额外一次前向',
         table(['轮次','A · 两视图','B · 两视图','C · 两视图','C 相对单视图'],d.results.filter(r=>r.flip).map(r=>[r.epoch,pct(r.flip.A),pct(r.flip.B),pct(r.flip.C),n(r.flip.C-r.C,2)+' 个百分点']))):'')+
+     (sensitivity.length?panel('哪些改动让同一张图从错变对？','变化量与区间均为百分点',
+        table(['轮次','改动','改对','改错','净变化','重采样中间 95%','改善 / 持平 / 下降类别'],sensitivity)+
+        note('在每个真实类别内抽取相同数量的图片，重复 5,000 次。这只说明对图片组成的敏感程度。最后一列统计 100 个类别中准确率变化的方向。')):'')+
      (d.curve?.length?panel('逐轮训练记录','训练集 · 每轮 50,000 张',
         '<div class="q-compare">'+d.curve.map((x,i)=>'<div class="q-score"><span>第 '+(i+1)+' 轮</span><div><i style="width:'+x+'%"></i></div><strong>'+pct(x)+'</strong></div>').join('')+'</div>'+note('条形图显示训练集 Top-1。每个批次按当时的学生参数记录，不代表独立测试成绩。')):'')+
      note('B 和 C 使用相同的 8,192 张未增强训练图片重新估计批归一化统计量。测试分数不参与选轮或调整参数。这里只观察一条训练轨迹。'))

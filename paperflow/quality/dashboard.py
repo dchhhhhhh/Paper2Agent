@@ -47,6 +47,58 @@ def finished(root,folder):
     return rows,plan
 
 
+def interval(bounds):
+    if not isinstance(bounds,list) or len(bounds)!=2 or bounds[0]>bounds[1]:
+        raise ValueError("缺少完整的重采样区间")
+    return [number(x,-1e6,1e6) for x in bounds]
+
+
+def classification_pairs(base,doc,extra):
+    record=source(base,"paired.json")
+    if record is None:
+        return []
+    if (record["scores"]!=[sha(base/t/"verified.json") for t in ("test","flip")]
+            or record["protocol"]!=sha(ARCHIVE/"PAIRS.md")):
+        raise ValueError("分类分组数据与测试结果不匹配")
+    rows=[]
+    for tag in ("A->B","B->C","A->C","C->flip-C"):
+        item=record["comparisons"][tag]
+        scores=item["pairs"]
+        expected=doc["pairs"][tag] if tag in doc["pairs"] else extra["scores"]["C"]["pairs"]
+        by=[count(item["classes"][k],100) for k in ("better","tied","worse")]
+        if (scores!=expected or sum(by)!=100 or sum(count(scores[k],10000) for k in
+                ("both_right","both_wrong","gained","lost"))!=10000 or
+                scores["delta_pp"]!=(scores["gained"]-scores["lost"])/100):
+            raise ValueError("分类改进与退步计数不符")
+        rows.append(dict(tag=tag,delta=number(scores["delta_pp"],-100,100),
+                         gain=scores["gained"],loss=scores["lost"],classes=by,
+                         bounds=interval(item["interval_pp"])))
+    return rows
+
+
+def forecast_pairs(root,results,summary):
+    record=source(root,"traffic/paired.json")
+    if record is None:
+        return []
+    if (len(results)!=3 or not summary or record["sources"]!=
+            [sha(root/f"traffic/test-{s}/verified.json") for s in (2026,2027,2028)] +
+            [sha(root/"traffic/ensemble/verified.json")] or record["policy"]!=sha(ARCHIVE/"PAIRS.md")):
+        raise ValueError("分段计分与预测结果不匹配")
+    deltas=[r["baseline"]-r["selected"] for r in results]
+    value=summary["scores"]
+    gains=[*deltas,(deltas[1]+deltas[2])/2,sum(r["selected"] for r in results)/3-value["selected"],
+           value["baseline"]-value["selected"],value["selected"]-value["corrected"]]
+    tags=("2026","2027","2028","confirmation","average-selected","ensemble","correction")
+    rows=[]
+    for tag,gain in zip(tags,gains,strict=True):
+        item=record["comparisons"][tag]
+        rates=[count(item["origins"][k],3413) for k in ("better","tied","worse")]
+        if sum(rates)!=3413 or abs(number(item["mean_gain"],-1e6,1e6)-gain)>1.e-10:
+            raise ValueError("误差差值与全量窗口不符")
+        rows.append(dict(tag=tag,delta=gain,origins=rates,bounds=interval(item["intervals"]["168"])))
+    return rows
+
+
 def traffic(root):
     rows = []
     for seed in (2026,2027,2028):
@@ -101,7 +153,8 @@ def traffic(root):
             raise ValueError("组合预测与已核验预测不匹配")
         summary=dict(scale=number(extra["scale"],0,1),
                      scores={k:number(extra["scores"][k]["mse"]) for k in ("baseline","selected","corrected")})
-    return dict(curves=rows,winner=winner,results=results,ensemble=summary)
+    return dict(curves=rows,winner=winner,results=results,ensemble=summary,
+                pairs=forecast_pairs(root,results,summary))
 
 
 def dkd(root):
@@ -141,6 +194,7 @@ def dkd(root):
                         s["hits"]/100!=s["top1"] for k,s in extra["scores"].items())):
                     raise ValueError("翻转对照与指定权重的记录不匹配")
                 row["flip"]={k:number(extra["scores"][k]["top1"],0,100) for k in "ABC"}
+                row["pairs"]=classification_pairs(base,doc,extra)
             results.append(row)
     return dict(updates=count(state.get("updates",len(curve)*782),15640),complete=bool(done),results=results,curve=curve)
 
@@ -170,7 +224,23 @@ def transfers():
                     or x["earlier_gate"] not in ("repair","pass","hold") for x in doc["revisions"])):
                 raise ValueError("复现任务诊断不可用")
             live.append(dict(task=task,steps=[dict(status=x["status"],gate=x["earlier_gate"]) for x in doc["revisions"]]))
-    return dict(trials=trials,balanced=rows,live=live)
+    isolation=[]
+    for key,n,clean in (("isolation-old",92,16),("isolation",125,20)):
+        data=source(ARCHIVE,"transfer/"+key+"-summary.json")
+        if not data:
+            continue
+        outcomes=data["all"]["fault"]
+        stats={m:counts(outcomes[m],n) for m in "CDE"}
+        if any(t["exact"]>t["failed"] for t in stats.values()):
+            raise ValueError("定位次数超过发现次数")
+        cross=outcomes["E-D"]
+        gain,loss=[count(cross.get(v,0),n) for v in ("gain","loss")]
+        if gain-loss!=stats["E"]["exact"]-stats["D"]["exact"]:
+            raise ValueError("同一批样本的增减不一致")
+        isolation.append(dict(fresh=key=="isolation",gain=gain,loss=loss,**stats,
+                         extra=count(outcomes["E"]["local_probes"],n*30),
+                         clean=counts(data["all"]["control"]["E"],clean)))
+    return dict(trials=trials,balanced=rows,live=live,isolation=isolation)
 
 
 def retrieval(root):
