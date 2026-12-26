@@ -33,7 +33,7 @@
 
 ## 如何复核
 
-前一条命令只使用仓库内的压缩记录。第二、三条会在另一个目录重新测量并核对结果。
+第一条命令只使用仓库内的压缩记录。第二、三条会在另一个目录重新测量并核对结果。已在本机新目录重放全部 96 个条件，逐次测量和汇总两个 JSON 与首次运行逐字节相同。另见[真实任务中的补查命令](../diagnosis-v2/README.md)。
 
 ```powershell
 python -B -X utf8 -m evidence.accuracy.transfer.local_score

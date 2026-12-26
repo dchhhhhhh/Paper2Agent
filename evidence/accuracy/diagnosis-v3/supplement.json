@@ -1,0 +1,118 @@
+{
+  "traffic-reconnect": {
+    "supplement": [
+      {
+        "status": "failed",
+        "found": null,
+        "extra": 0,
+        "checks": [],
+        "source_status": "failed",
+        "training_authorized": false,
+        "tensors": []
+      },
+      {
+        "status": "passed",
+        "found": null,
+        "extra": 0,
+        "checks": [],
+        "source_status": "passed",
+        "training_authorized": false,
+        "tensors": []
+      }
+    ],
+    "revision": "92944e9bf530bcd2bf5606a20072dbb2e3cdecfa40f0b5d50fcda581d9481207",
+    "sources": {
+      "supplement": "f1285a6457212256c1ea5d7b3ebfd6e1da9dc22332b74dc9f0af77c89fbcc57c",
+      "integration": "349cfb79f9cdbbf9853ae36f13e4752211ba28f58b9388ebb9b050d0d5e358c7"
+    }
+  },
+  "dkd-reconnect": {
+    "supplement": [
+      {
+        "status": "failed",
+        "found": [
+          0
+        ],
+        "extra": 0,
+        "checks": [],
+        "source_status": "failed",
+        "training_authorized": false,
+        "tensors": [
+          "student_logits"
+        ]
+      },
+      {
+        "status": "passed",
+        "found": null,
+        "extra": 0,
+        "checks": [],
+        "source_status": "passed",
+        "training_authorized": false,
+        "tensors": []
+      }
+    ],
+    "revision": "f2f0cbfac4a5824efcab7a338b2f941f90a050f0c3a3ec202b89c7400cdbea0b",
+    "sources": {
+      "supplement": "f1285a6457212256c1ea5d7b3ebfd6e1da9dc22332b74dc9f0af77c89fbcc57c",
+      "integration": "349cfb79f9cdbbf9853ae36f13e4752211ba28f58b9388ebb9b050d0d5e358c7"
+    }
+  },
+  "traffic-repair": {
+    "supplement": [
+      {
+        "status": "passed",
+        "found": null,
+        "extra": 0,
+        "checks": [],
+        "source_status": "passed",
+        "training_authorized": false,
+        "tensors": []
+      },
+      {
+        "status": "passed",
+        "found": null,
+        "extra": 0,
+        "checks": [],
+        "source_status": "passed",
+        "training_authorized": false,
+        "tensors": []
+      }
+    ],
+    "revision": "1a818b8bea19394ae6eee11abe6557de53c45ce563f6407b0dd5c6b8ad5a0ee3",
+    "sources": {
+      "supplement": "f1285a6457212256c1ea5d7b3ebfd6e1da9dc22332b74dc9f0af77c89fbcc57c",
+      "integration": "349cfb79f9cdbbf9853ae36f13e4752211ba28f58b9388ebb9b050d0d5e358c7"
+    }
+  },
+  "dkd-recovery": {
+    "supplement": [
+      {
+        "status": "failed",
+        "found": [
+          0
+        ],
+        "extra": 0,
+        "checks": [],
+        "source_status": "failed",
+        "training_authorized": false,
+        "tensors": [
+          "student_logits"
+        ]
+      },
+      {
+        "status": "passed",
+        "found": null,
+        "extra": 0,
+        "checks": [],
+        "source_status": "passed",
+        "training_authorized": false,
+        "tensors": []
+      }
+    ],
+    "revision": "656457445820c8f88dd97b15383fc8efebfecd02f3ebf6346046795e114a24d4",
+    "sources": {
+      "supplement": "f1285a6457212256c1ea5d7b3ebfd6e1da9dc22332b74dc9f0af77c89fbcc57c",
+      "integration": "349cfb79f9cdbbf9853ae36f13e4752211ba28f58b9388ebb9b050d0d5e358c7"
+    }
+  }
+}

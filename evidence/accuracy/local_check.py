@@ -28,6 +28,33 @@ def extract(folder):
     return doc
 
 
+def supplemental(archived, folder=None):
+    """On the four original runs no isolate verdict was ambiguous. Nothing should be escalated."""
+    new = read(HERE/"diagnosis-v3/supplement.json")
+    require(set(new)==set(FILES), "Missing supplementary runs")
+    for name,src in FILES.items():
+        data = new[name]
+        require(data["revision"] == sha(src/"permit.json") and data["sources"] == {
+            "supplement":sha(ROOT/"paperflow/quality/local_support.py"),
+            "integration":sha(ROOT/"paperflow/quality/weak_diagnosis.py")}, "Different fallback")
+        for row,entry in zip(archived[name]["revisions"], data["supplement"], strict=True):
+            old = row["local"]
+            require(old["status"] in ("passed","failed") and entry==dict(
+                status=old["status"], source_status=old["status"], checks=[], extra=0,
+                found=old["found"], tensors=old["tensors"], training_authorized=False),
+                "Previously clear decision changed")
+        if folder:
+            current = read(folder/(name+".json"))
+            expected = read(HERE/"diagnosis-v2"/(name+".json"))
+            expected.update(version=3)
+            expected["sources"].update(archived[name]["changes"], **data["sources"])
+            for i,row in enumerate(expected["revisions"]):
+                stored = archived[name]["revisions"][i]
+                row.update(isolation=stored["local"],prior_evidence=stored["previous"],
+                           supplement=data["supplement"][i])
+            require(current == expected,"CLI v3 did not preserve the prior evidence")
+
+
 def check(doc):
     require(set(doc) == set(FILES), "Expected four historical tasks")
     for name, path in FILES.items():
@@ -84,12 +111,14 @@ def check(doc):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--compare", type=Path, help="Folder of fresh CLI outputs")
+    ap.add_argument("--supplement", type=Path, help="Folder of four fresh --supplement outputs")
     ap.add_argument("--export", type=Path, help="Create a new supplement, only after byte-pinned comparison")
     args = ap.parse_args()
     if args.export and not args.compare:
         ap.error("Provide CLI outputs before export")
     record = extract(args.compare) if args.compare else read(NOTES)
     check(record)
+    supplemental(record, args.supplement)
     if args.export:
         with args.export.open("x", encoding="utf-8", newline="\n") as stream:
             json.dump(record, stream, indent=2, allow_nan=False)
