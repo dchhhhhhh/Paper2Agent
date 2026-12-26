@@ -31,6 +31,41 @@ class EvidenceOrderTests(unittest.TestCase):
     def tearDownClass(cls):
         torch.set_num_threads(cls._old)
 
+    def test_empty_body_keeps_questions_but_never_creates_supervision(self):
+        e=example()
+        none=train.Example(torch.empty(0,len(r.INPUTS)),[],[],
+                           dict(id="empty",paper="missing",n=0,any_of=[],sets=[],excluded="unlocated"))
+        a=train.batches([none,e])
+        b=train.batches([e])
+        self.assertEqual(train.summary([none,e])["questions"],2)
+        self.assertEqual(train.summary([none,e])["labelled"],1)
+        self.assertEqual(len(a),len(b))
+        for first,second in zip(a,b,strict=True):
+            for x,y in zip(first,second,strict=True):
+                self.assertTrue(torch.equal(x,y))
+        with self.assertRaises(ValueError):
+            train.batches([none])
+
+    def test_cache_migration_cannot_hide_changed_encoder_or_finalized_inputs(self):
+        cache=train.cache
+        with tempfile.TemporaryDirectory() as tmp:
+            d=Path(tmp)
+            (d/"train").mkdir()
+            old=dict(script=cache.PRE_EMPTY,scoring="locked")
+            new=dict(old,script="new")
+            cache.bind_features(d,old)
+            with self.assertRaises(ValueError):
+                cache.bind_features(d,dict(new,scoring="different"))
+            cache.bind_features(d,new)
+            self.assertEqual(train.read(d/"features-before-empty.json"),old)
+            self.assertEqual(train.read(d/"features.json"),new)
+            with self.assertRaises(ValueError):
+                cache.bind_features(d,dict(new,script="other"))
+            (d/"features.json").write_bytes(cache.canonical(old))
+            (d/"train/ready.json").write_bytes(b"{}")
+            with self.assertRaises(ValueError):
+                cache.bind_features(d,new)
+
     def test_no_leakage_or_random_tie(self):
         e=example()
         self.assertEqual(r.ranked([0.,2.,3.],[.5]*3),[2,1,0])

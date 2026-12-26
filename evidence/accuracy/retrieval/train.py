@@ -49,6 +49,11 @@ def inputs(archive,location,split):
     m.check((len(papers),sum(len(doc["qas"]) for doc in papers.values()),ready["pairs"])==shape
             and ready["split"]==split and ready["papers"]==len(papers)==len(ready["hashes"])
             and ready["questions"]==shape[1],"Incomplete cache")
+    empty=[dict(index=i,questions=len(doc["qas"]),reason="no_body_paragraphs")
+           for i,doc in enumerate(papers.values(),1) if not cache.texts(doc)]
+    m.check(ready["empty"]==empty and (not empty or split=="train" and
+            all(m.partition(list(papers)[r["index"]-1])=="fit" for r in empty)),
+            "Missing body in an evaluation split or inconsistent manifest")
     return papers,ready
 
 
@@ -73,6 +78,13 @@ def examples(archive,location,part):
         passages=cache.texts(doc)
         queries=[(q["question_id"],q["question"]) for q in doc["qas"]]
         scores=cache.read_rows(f,split,uid,passages,queries)
+        if not passages:
+            for q in doc["qas"]:
+                meta=dict(paper=uid,id=q["question_id"],n=0,pool=[],rerank=[],
+                          **labels(q["answers"],{}))
+                m.check(not meta["any_of"] and not meta["sets"], "Cannot label a missing body")
+                data.append(Example(torch.empty((0,len(rr.INPUTS))),[],[],meta))
+            continue
         index=Index(passages)
         positions={s:j for j,s in enumerate(passages)}
         for q,dense in zip(doc["qas"],scores,strict=True):
