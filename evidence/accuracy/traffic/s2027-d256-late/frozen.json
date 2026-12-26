@@ -1,0 +1,18 @@
+{
+  "history": "acb6892a99d58777d56220f2b2b85ccd1240c6463b02acd71f7df35d4154b3b7",
+  "study": "6148cc5da3a48f664e2a7204dc456165bf35a998cb337be51631c2d4e0b7b899",
+  "best": {
+    "raw": {
+      "epoch": 10,
+      "val_mse": 0.3729100691947015,
+      "file": "raw-10.pt",
+      "sha256": "3d3f43decafa724baf1d58b819e69c1fd8cbb8bf44983c2fa9f1d5387f267820"
+    },
+    "ema": {
+      "epoch": 10,
+      "val_mse": 0.3720449729353214,
+      "file": "ema-10.pt",
+      "sha256": "28f0756da062343502df5f7229b964ac49d95d7fba5a9e15ab77ee2c37a7d2cc"
+    }
+  }
+}
