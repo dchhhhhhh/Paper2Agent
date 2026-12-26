@@ -1,0 +1,14 @@
+{
+  "epoch": 5,
+  "batches": 782,
+  "train_samples": 50000,
+  "train_loss": 5.824754289245606,
+  "train_top1_percent": 47.336,
+  "lr": 0.05,
+  "warmup": 0.25,
+  "order_sha256": "9aeefe2de2fe23f524511fc97fe4401d743eb033008c97bc42f5af4625e75ae1",
+  "updates": 3910,
+  "ema_steps": 3128,
+  "teacher_unchanged": true,
+  "continuation_seconds": 10245.063
+}
