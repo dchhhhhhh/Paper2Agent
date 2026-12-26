@@ -1,0 +1,256 @@
+{
+  "all": {
+    "control": {
+      "B": {
+        "n": 24,
+        "passed": 24,
+        "precision_hold": 0,
+        "inactive": 0
+      },
+      "C": {
+        "n": 24,
+        "passed": 24,
+        "precision_hold": 0,
+        "inactive": 0
+      }
+    },
+    "one": {
+      "B": {
+        "n": 72,
+        "failed": 69,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 69,
+        "partial": 0,
+        "wrong": 0,
+        "inconclusive": 3
+      },
+      "C": {
+        "n": 72,
+        "failed": 69,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 69,
+        "partial": 0,
+        "wrong": 0,
+        "inconclusive": 3
+      }
+    },
+    "two": {
+      "B": {
+        "n": 18,
+        "failed": 17,
+        "precision_hold": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "C": {
+        "n": 18,
+        "failed": 18,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 18,
+        "partial": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "itransformer": {
+    "control": {
+      "B": {
+        "n": 6,
+        "passed": 6,
+        "precision_hold": 0,
+        "inactive": 0
+      },
+      "C": {
+        "n": 6,
+        "passed": 6,
+        "precision_hold": 0,
+        "inactive": 0
+      }
+    },
+    "one": {
+      "B": {
+        "n": 18,
+        "failed": 18,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 18,
+        "partial": 0,
+        "wrong": 0
+      },
+      "C": {
+        "n": 18,
+        "failed": 18,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 18,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "two": {
+      "B": {
+        "n": 6,
+        "failed": 6,
+        "precision_hold": 0,
+        "inactive": 0
+      },
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "dkd": {
+    "control": {
+      "B": {
+        "n": 6,
+        "passed": 6,
+        "precision_hold": 0,
+        "inactive": 0
+      },
+      "C": {
+        "n": 6,
+        "passed": 6,
+        "precision_hold": 0,
+        "inactive": 0
+      }
+    },
+    "one": {
+      "B": {
+        "n": 18,
+        "failed": 18,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 18,
+        "partial": 0,
+        "wrong": 0
+      },
+      "C": {
+        "n": 18,
+        "failed": 18,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 18,
+        "partial": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "simvp": {
+    "control": {
+      "B": {
+        "n": 6,
+        "passed": 6,
+        "precision_hold": 0,
+        "inactive": 0
+      },
+      "C": {
+        "n": 6,
+        "passed": 6,
+        "precision_hold": 0,
+        "inactive": 0
+      }
+    },
+    "one": {
+      "B": {
+        "n": 18,
+        "failed": 15,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 15,
+        "partial": 0,
+        "wrong": 0,
+        "inconclusive": 3
+      },
+      "C": {
+        "n": 18,
+        "failed": 15,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 15,
+        "partial": 0,
+        "wrong": 0,
+        "inconclusive": 3
+      }
+    },
+    "two": {
+      "B": {
+        "n": 6,
+        "failed": 5,
+        "precision_hold": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "tdgnn": {
+    "control": {
+      "B": {
+        "n": 6,
+        "passed": 6,
+        "precision_hold": 0,
+        "inactive": 0
+      },
+      "C": {
+        "n": 6,
+        "passed": 6,
+        "precision_hold": 0,
+        "inactive": 0
+      }
+    },
+    "one": {
+      "B": {
+        "n": 18,
+        "failed": 18,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 18,
+        "partial": 0,
+        "wrong": 0
+      },
+      "C": {
+        "n": 18,
+        "failed": 18,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 18,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "two": {
+      "B": {
+        "n": 6,
+        "failed": 6,
+        "precision_hold": 0,
+        "inactive": 0
+      },
+      "C": {
+        "n": 6,
+        "failed": 6,
+        "precision_hold": 0,
+        "inactive": 0,
+        "exact": 6,
+        "partial": 0,
+        "wrong": 0
+      }
+    }
+  }
+}
