@@ -87,7 +87,8 @@ def label(name,sections,queries,info,ranks):
                   "Original slot locations differ")
         summaries[key]=dict(top=rows,covered=covered,distinct=len(found))
     return dict(**info,focus_locations=target,focus_rank=focus,mechanism_locations=matched,
-                first=ranks[0],general=summaries,anchors=sha(file))
+                first=ranks[0],general=summaries,anchors=sha(file),orders=ranks[1:],
+                positions=[[s.page,s.offset] for s in sections])
 
 
 def compare(local,folder,dest):
@@ -106,7 +107,7 @@ def compare(local,folder,dest):
         results[name]=label(name,sections,queries,info,ranks)
     coverage={k:sum(len(v["general"][k]["covered"]) for v in results.values()) for k in "ABCDEFG"}
     data=dict(program=sha(__file__),policy=sha(HERE/"COURSE_PLAN.md"),model=sha(folder/"final.json"),
-              coverage=coverage,results=results)
+              evaluation=sha(folder/"dev-freeze.json"),coverage=coverage,results=results)
     file=dest/"course.json"
     if file.exists():
         check(read(file)==data,"Changed course results")

@@ -1,0 +1,76 @@
+"""Recompute the published comparisons. This entry point never trains, writes or calls a model API."""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+GROUPS = {
+    "agent": [
+        ("p0_live.check", "两条原始复现任务与训练许可"),
+        ("accuracy.paths.audit", "46 个计算图与训练导数"),
+        ("accuracy.paths.review", "局部重连、等价改写和修改上限"),
+        ("accuracy.transfer.score", "跨接口的方向导数"),
+        ("accuracy.transfer.confirm_score", "多处故障定位"),
+        ("accuracy.transfer.challenge_score", "平衡方向对照"),
+        ("accuracy.transfer.isolate_score", "张量逐个复查"),
+        ("accuracy.transfer.local_score", "弱信号补查"),
+        ("accuracy.local_check", "四条已存任务的八份实现"),
+    ],
+    "reader": [
+        ("accuracy.retrieval.metrics", "按论文分组的证据检索与排序选择"),
+        ("accuracy.retrieval.course_check", "四篇课程论文的候选顺序与短语覆盖"),
+    ],
+    "traffic": [
+        ("accuracy.traffic.score", "Traffic 选型、测试误差、组合预测和分段波动"),
+        ("accuracy.traffic.readout", "训练集输出层拟合和独立测试"),
+    ],
+    "dkd": [
+        ("accuracy.dkd.score", "DKD 第 5、20 轮全部分类比较"),
+        ("accuracy.dkd.budget", "第 24 轮学习率分支与配对计分"),
+    ],
+}
+
+
+def commands(groups, official=False, width=False):
+    for section in groups:
+        for module, label in GROUPS[section]:
+            yield "evidence."+module, label, ["--official"] if official and section=="dkd" else []
+        if width and section=="agent":
+            yield "evidence.accuracy.width.check", "真实执行多宽度验证样例", []
+
+
+def verify(jobs, *, verbose=False):
+    success=total=0
+    for module, label, options in jobs:
+        total+=1
+        command=[sys.executable,"-B","-X","utf8","-m",module,*options]
+        # Execute in fresh interpreters to keep random state, thread settings and
+        # module-level caches from leaking between independent checks.
+        report=subprocess.run(command, cwd=ROOT, capture_output=True, encoding="utf8", errors="replace")
+        passed=report.returncode==0
+        success+=int(passed)
+        print("通过" if passed else "失败",label,flush=True)
+        if verbose or not passed:
+            print(" ".join(["python",*command[1:]]),flush=True)
+            for text in (report.stdout,report.stderr):
+                if text.strip():
+                    print(text.rstrip(),flush=True)
+    print(f"核对通过 {success}/{total} 个检查程序。重复执行不增加实验样本数。")
+    return 0 if total and total==success else 1
+
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--group",choices=tuple(GROUPS),action="append",
+                        help="Only run requested groups. All are required by default.")
+    parser.add_argument("--official",action="store_true",help="Also check locally staged CIFAR-100 labels")
+    parser.add_argument("--width",action="store_true",help="Also replay width verifiers on CPU using PyTorch")
+    parser.add_argument("--verbose",action="store_true")
+    args=parser.parse_args()
+    groups=list(dict.fromkeys(args.group or GROUPS))
+    if args.official and "dkd" not in groups or args.width and "agent" not in groups:
+        parser.error("Include dkd for --official and agent for --width")
+    sys.exit(verify(commands(groups,args.official,args.width),verbose=args.verbose))
