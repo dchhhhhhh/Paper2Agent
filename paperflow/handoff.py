@@ -14,7 +14,7 @@ from .validation import permit
 SHARED = ("task_input", "task_families", "metric_contract", "run_experiment", "paper_analysis",
           "paper_search", "verification_planner", "verification_trial")
 LOCAL = ("__init__", "catalog", "generation", "operators", "reading", "store", "training",
-         "validation", "worker", "workflow", "differential")
+         "validation", "worker", "workflow", "differential", "reconnect")
 EXTERNAL = {"paper", "series", "test_data", "train_data", "teacher_weights"}
 
 

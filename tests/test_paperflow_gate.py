@@ -118,6 +118,10 @@ class PolicyTests(unittest.TestCase):
                 job.flush()
                 out = Path(d)/"kit"
                 with ZipFile(io.BytesIO(archive(job))) as kit:
+                    # Portable replay publishes a fresh v2 graph even for an older permit.
+                    # These dependencies are imported inside measure() and verify_record().
+                    for part in ("differential", "reconnect"):
+                        self.assertIn(f"paperflow/{part}.py", kit.namelist())
                     self.assertTrue(all(not name.startswith(("/", "\\")) and ".." not in Path(name).parts
                                         for name in kit.namelist()))
                     self.assertFalse(any(name.endswith((".pdf",".pt",".pth",".txt")) and
