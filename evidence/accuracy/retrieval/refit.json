@@ -1,0 +1,39 @@
+{
+  "selection": "c535094d25300bad294ea0df4ae35758dd1be57d77a4a04c54a71ddc36df5b86",
+  "inputs": {
+    "files": {
+      "train.py": "eff79a55b8f825b4a145ae2925b57f27abcb83d90008f7a045745d73843691c2",
+      "cache.py": "255558aa1b1d5c17c62640c43d579e1ddae6f144307ecefd032cd77dc90b3489",
+      "metrics.py": "d33ce0180e89a808589f5ebf4b146eeeb1ddb793ff2506a62687f114e00c3edb",
+      "evaluate.py": "cb4d3ae361be1ea62402798870f8b48aa77c6866c0a6d6477312eac2b4642d8b",
+      "METHOD.md": "e15e6c762d7a3976566a0a85cb3dfa7f914d9043c5e189f891c866d3cdec6d24",
+      "PROTOCOL.md": "ffff9d586f09982c1a1cc41068374dffd25c6ba630c10a917bc41eb325d39d9a"
+    },
+    "encoder": "cb91460717304276bf754514a94f980c65d56b81a0813c6ad34706370a2b0cdb",
+    "train": "c1f4ec5553b75071707d75a5adc954088b801ddc20649f149cc522820516d1d5",
+    "ranker": "b68433ecaf47632ed501455d05b82538c96b0d0bba3ac42cb33355a06b25db91",
+    "torch": "2.5.1+cpu",
+    "seeds": [
+      20261226,
+      20261227,
+      20261228
+    ]
+  },
+  "confirmation": "b4b2c33166fb299ba500044ef572144606e019a68c0e1378c0e67a04b88fee32",
+  "kind": "attention",
+  "epoch": 8,
+  "train": {
+    "papers": 888,
+    "questions": 2593,
+    "labelled": 2098,
+    "complete": 1861,
+    "order": "902aa7c0c366f8b2a0031ac5898be29e73513eef5647d602621c5a9f6fa25730"
+  },
+  "losses": [
+    3.126103635738871,
+    3.1224375716610338,
+    3.114420313512404
+  ],
+  "model": "927f1cc56e460fe6ffdc603e567ddbb690e5e90fc2f2b381373ceb9e4cf1829b",
+  "digest": "5164ed81fa4f5b357173837fbd24e58d9a98a6be1798f70d150e778a2ec61909"
+}
