@@ -1,0 +1,276 @@
+{
+  "width": 128,
+  "config": {
+    "seq_len": 96,
+    "label_len": 48,
+    "pred_len": 96,
+    "d_model": 128,
+    "n_heads": 2,
+    "e_layers": 2,
+    "d_ff": 256,
+    "dropout": 0.1
+  },
+  "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+  "checker": "755881a4124a97c117238df2e34708acfb463b6b6d42351e7b3d072a840da8c9",
+  "profile": "itransformer",
+  "gradients": [
+    {
+      "seed": 29819,
+      "whole": {
+        "analytic": -0.04197775774365858,
+        "coarse": -0.04197775774206214,
+        "fine": -0.041977757740951915,
+        "status": "passed",
+        "unused": 0,
+        "leaves": 28
+      },
+      "local": []
+    },
+    {
+      "seed": 64303,
+      "whole": {
+        "analytic": -0.027595130848401647,
+        "coarse": -0.02759513085148768,
+        "fine": -0.02759513084371612,
+        "status": "passed",
+        "unused": 0,
+        "leaves": 28
+      },
+      "local": []
+    }
+  ],
+  "independent": [
+    {
+      "check": "contract",
+      "status": "passed",
+      "detail": "10 finite forwards, N=1,3,5, D=128, FF=256"
+    },
+    {
+      "check": "repeat",
+      "status": "passed",
+      "detail": "fixed eval weights, error=0"
+    },
+    {
+      "check": "permutation",
+      "status": "passed",
+      "detail": "variable permutation, error=1.31e-07"
+    },
+    {
+      "check": "isolation",
+      "status": "passed",
+      "detail": "batch isolation and equal histories, error=0"
+    },
+    {
+      "check": "translation",
+      "status": "passed",
+      "detail": "independent history offsets, error=2.06e-07"
+    },
+    {
+      "check": "scale",
+      "status": "passed",
+      "detail": "positive affine transformation, error=3.22e-07"
+    },
+    {
+      "check": "participation",
+      "status": "passed",
+      "detail": "14/14 traced outputs have nonzero MSE derivatives"
+    },
+    {
+      "check": "mse_gradient",
+      "status": "passed",
+      "detail": "VJP=0.5261, central=0.5261, curvature=0.00087, error=1.59e-05"
+    },
+    {
+      "check": "shared_affines",
+      "status": "passed",
+      "detail": "10 executed tokenwise maps, error=3.45e-08"
+    },
+    {
+      "check": "history",
+      "status": "passed",
+      "detail": "joint normalize/restore, population=1.02e-06, sample=0.00406, error=1.02e-06"
+    },
+    {
+      "check": "embedding_locality",
+      "status": "passed",
+      "detail": "one changed history and duplicate token, error=0"
+    },
+    {
+      "check": "attention1",
+      "status": "passed",
+      "detail": "h=2, d=64, N=3, key=5.21e-08, sqrtD=0.0116, singleton=True"
+    },
+    {
+      "check": "ffn1",
+      "status": "passed",
+      "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.35"
+    },
+    {
+      "check": "postnorm1",
+      "status": "passed",
+      "detail": "links=0, two residual feature norms=1.14e-07, error=1.14e-07"
+    },
+    {
+      "check": "attention2",
+      "status": "passed",
+      "detail": "h=2, d=64, N=3, key=7.87e-08, sqrtD=0.0509, singleton=True"
+    },
+    {
+      "check": "ffn2",
+      "status": "passed",
+      "detail": "width=256, shuffle=0, activation=0, nonlinearity=0.398"
+    },
+    {
+      "check": "postnorm2",
+      "status": "passed",
+      "detail": "links=0, two residual feature norms=1.14e-07, error=1.14e-07"
+    },
+    {
+      "check": "depth_projection",
+      "status": "passed",
+      "detail": "2/2 blocks linked, final projection input match=True"
+    }
+  ],
+  "control": {
+    "passed": true,
+    "status": "passed",
+    "checks": [
+      {
+        "criterion": "real_training_window",
+        "status": "passed",
+        "detail": "Checked forecast dimensions and finiteness on a real training window.",
+        "evidence": {
+          "status": "passed",
+          "input_shape": [
+            1,
+            96,
+            862
+          ],
+          "output_shape": [
+            1,
+            96,
+            862
+          ]
+        }
+      },
+      {
+        "criterion": "output_contract",
+        "status": "passed",
+        "detail": "Checked finite floating forecasts at two supplied sensor counts.",
+        "input_shape": [
+          3,
+          96,
+          7
+        ],
+        "expected_horizon": 96,
+        "sensor_counts": [
+          7,
+          5
+        ]
+      },
+      {
+        "criterion": "variable_attention",
+        "status": "passed",
+        "detail": "The full projection-level numerical reference matched every configured layer.",
+        "expected_layers": 2,
+        "matched_projection_inputs": 2,
+        "builtin_mha": [],
+        "sdpa_calls": [
+          {
+            "query_shape": [
+              3,
+              2,
+              7,
+              64
+            ],
+            "key_shape": [
+              3,
+              2,
+              7,
+              64
+            ],
+            "tokens_ok": true,
+            "width_ok": true,
+            "formula_ok": true,
+            "batch_heads": 6
+          },
+          {
+            "query_shape": [
+              3,
+              2,
+              7,
+              64
+            ],
+            "key_shape": [
+              3,
+              2,
+              7,
+              64
+            ],
+            "tokens_ok": true,
+            "width_ok": true,
+            "formula_ok": true,
+            "batch_heads": 6
+          }
+        ]
+      },
+      {
+        "criterion": "encoder_residual_order",
+        "status": "passed",
+        "layers": [
+          {
+            "attention": {
+              "status": "passed",
+              "detail": "LayerNorm input matches the skip tensor plus the separately traced branch output."
+            },
+            "ffn": {
+              "status": "passed",
+              "detail": "LayerNorm input matches the skip tensor plus the separately traced branch output."
+            }
+          },
+          {
+            "attention": {
+              "status": "passed",
+              "detail": "LayerNorm input matches the skip tensor plus the separately traced branch output."
+            },
+            "ffn": {
+              "status": "passed",
+              "detail": "LayerNorm input matches the skip tensor plus the separately traced branch output."
+            }
+          }
+        ],
+        "observed_token_norms": 4,
+        "detail": "Checked both post-residual normalization inputs in each observed block on a synthetic forward pass."
+      },
+      {
+        "criterion": "sensor_permutation",
+        "status": "passed",
+        "detail": "Reorder the input sensors and require the same reordering in the forecasts.",
+        "max_abs_error": 1.1920928955078125e-06
+      },
+      {
+        "criterion": "batch_independence",
+        "status": "passed",
+        "detail": "Changing one window must leave the other samples' forecasts unchanged.",
+        "max_abs_error": 0.0
+      },
+      {
+        "criterion": "cross_sensor_effect",
+        "status": "passed",
+        "detail": "Changing one sensor's temporal pattern must reach at least one other forecast.",
+        "max_effect_on_other_sensors": 0.19222170114517212
+      },
+      {
+        "criterion": "history_scale_restore",
+        "status": "passed",
+        "detail": "Change each sensor's offset/scale independently and check its restoration.",
+        "max_abs_error": 1.1682510375976562e-05
+      }
+    ],
+    "model_sha256": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+    "seed": 7631,
+    "protocol_version": 2,
+    "input": "real training window and synthetic",
+    "torch": "2.5.1+cpu"
+  }
+}
