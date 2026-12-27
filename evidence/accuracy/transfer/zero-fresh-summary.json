@@ -1,0 +1,1608 @@
+{
+  "all": {
+    "control": {
+      "scan": {
+        "n": 16,
+        "quiet": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 186,
+        "forwards": 962
+      },
+      "before": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 16,
+        "failed": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 276,
+        "forwards": 1412
+      },
+      "before": {
+        "n": 16,
+        "inconclusive": 3,
+        "correct": 13,
+        "partial": 0,
+        "wrong": 0,
+        "failed": 13
+      },
+      "after": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0
+      },
+      "changed": [
+        1,
+        5,
+        41
+      ]
+    },
+    "cancel": {
+      "scan": {
+        "n": 16,
+        "quiet": 16,
+        "wrong": 0,
+        "inactive": 4,
+        "probes": 255,
+        "forwards": 1307
+      },
+      "inactive_items": [
+        50,
+        54,
+        58,
+        62
+      ]
+    },
+    "half": {
+      "scan": {
+        "n": 16,
+        "quiet": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 186,
+        "forwards": 962
+      }
+    }
+  },
+  "condition-identity": {
+    "control": {
+      "scan": {
+        "n": 16,
+        "quiet": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 186,
+        "forwards": 962
+      },
+      "before": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0
+      }
+    }
+  },
+  "itransformer-0": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 9,
+        "forwards": 47
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 15,
+        "forwards": 77
+      },
+      "before": {
+        "n": 1,
+        "inconclusive": 1,
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "changed": [
+        1
+      ]
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 15,
+        "forwards": 77
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 9,
+        "forwards": 47
+      }
+    }
+  },
+  "itransformer": {
+    "control": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 42,
+        "forwards": 218
+      },
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 4,
+        "failed": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 66,
+        "forwards": 338
+      },
+      "before": {
+        "n": 4,
+        "inconclusive": 2,
+        "correct": 2,
+        "partial": 0,
+        "wrong": 0,
+        "failed": 2
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      },
+      "changed": [
+        1,
+        5
+      ]
+    },
+    "cancel": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 66,
+        "forwards": 338
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 42,
+        "forwards": 218
+      }
+    }
+  },
+  "condition-one": {
+    "fault": {
+      "scan": {
+        "n": 16,
+        "failed": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 276,
+        "forwards": 1412
+      },
+      "before": {
+        "n": 16,
+        "inconclusive": 3,
+        "correct": 13,
+        "partial": 0,
+        "wrong": 0,
+        "failed": 13
+      },
+      "after": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "partial": 0,
+        "wrong": 0
+      },
+      "changed": [
+        1,
+        5,
+        41
+      ]
+    }
+  },
+  "condition-cancel": {
+    "cancel": {
+      "scan": {
+        "n": 16,
+        "quiet": 16,
+        "wrong": 0,
+        "inactive": 4,
+        "probes": 255,
+        "forwards": 1307
+      },
+      "inactive_items": [
+        50,
+        54,
+        58,
+        62
+      ]
+    }
+  },
+  "condition-half": {
+    "half": {
+      "scan": {
+        "n": 16,
+        "quiet": 16,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 186,
+        "forwards": 962
+      }
+    }
+  },
+  "itransformer-1": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 12,
+        "forwards": 62
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 18,
+        "forwards": 92
+      },
+      "before": {
+        "n": 1,
+        "inconclusive": 1,
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "changed": [
+        5
+      ]
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 18,
+        "forwards": 92
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 12,
+        "forwards": 62
+      }
+    }
+  },
+  "itransformer-2": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 9,
+        "forwards": 47
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 15,
+        "forwards": 77
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 15,
+        "forwards": 77
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 9,
+        "forwards": 47
+      }
+    }
+  },
+  "itransformer-3": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 12,
+        "forwards": 62
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 18,
+        "forwards": 92
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 18,
+        "forwards": 92
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 12,
+        "forwards": 62
+      }
+    }
+  },
+  "dkd-0": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      }
+    }
+  },
+  "dkd": {
+    "control": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 8
+      },
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 4,
+        "failed": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 24,
+        "forwards": 128
+      },
+      "before": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 24,
+        "forwards": 128
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 8
+      }
+    }
+  },
+  "dkd-1": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      }
+    }
+  },
+  "dkd-2": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      }
+    }
+  },
+  "dkd-3": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      }
+    }
+  },
+  "simvp-0": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 36,
+        "forwards": 182
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 42,
+        "forwards": 212
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 42,
+        "forwards": 212
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 36,
+        "forwards": 182
+      }
+    }
+  },
+  "simvp": {
+    "control": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 144,
+        "forwards": 728
+      },
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 4,
+        "failed": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 162,
+        "forwards": 818
+      },
+      "before": {
+        "n": 4,
+        "failed": 3,
+        "correct": 3,
+        "partial": 0,
+        "wrong": 0,
+        "inconclusive": 1
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      },
+      "changed": [
+        41
+      ]
+    },
+    "cancel": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 162,
+        "forwards": 818
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 144,
+        "forwards": 728
+      }
+    }
+  },
+  "simvp-1": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 36,
+        "forwards": 182
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 42,
+        "forwards": 212
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 42,
+        "forwards": 212
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 36,
+        "forwards": 182
+      }
+    }
+  },
+  "simvp-2": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 36,
+        "forwards": 182
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 36,
+        "forwards": 182
+      },
+      "before": {
+        "n": 1,
+        "inconclusive": 1,
+        "correct": 0,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "changed": [
+        41
+      ]
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 36,
+        "forwards": 182
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 36,
+        "forwards": 182
+      }
+    }
+  },
+  "simvp-3": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 36,
+        "forwards": 182
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 42,
+        "forwards": 212
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 42,
+        "forwards": 212
+      }
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 36,
+        "forwards": 182
+      }
+    }
+  },
+  "tdgnn-0": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 1,
+        "probes": 3,
+        "forwards": 17
+      },
+      "inactive_items": [
+        50
+      ]
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      }
+    }
+  },
+  "tdgnn": {
+    "control": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 8
+      },
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 4,
+        "failed": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 24,
+        "forwards": 128
+      },
+      "before": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 4,
+        "probes": 3,
+        "forwards": 23
+      },
+      "inactive_items": [
+        50,
+        54,
+        58,
+        62
+      ]
+    },
+    "half": {
+      "scan": {
+        "n": 4,
+        "quiet": 4,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 8
+      }
+    }
+  },
+  "tdgnn-1": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 1,
+        "probes": 0,
+        "forwards": 2
+      },
+      "inactive_items": [
+        54
+      ]
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      }
+    }
+  },
+  "tdgnn-2": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 1,
+        "probes": 0,
+        "forwards": 2
+      },
+      "inactive_items": [
+        58
+      ]
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      }
+    }
+  },
+  "tdgnn-3": {
+    "control": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      },
+      "before": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "passed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "fault": {
+      "scan": {
+        "n": 1,
+        "failed": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 32
+      },
+      "before": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      },
+      "after": {
+        "n": 1,
+        "failed": 1,
+        "correct": 1,
+        "partial": 0,
+        "wrong": 0
+      }
+    },
+    "cancel": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 1,
+        "probes": 0,
+        "forwards": 2
+      },
+      "inactive_items": [
+        62
+      ]
+    },
+    "half": {
+      "scan": {
+        "n": 1,
+        "quiet": 1,
+        "wrong": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 2
+      }
+    }
+  }
+}
