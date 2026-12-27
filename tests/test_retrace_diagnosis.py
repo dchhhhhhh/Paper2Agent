@@ -39,3 +39,22 @@ class RetraceJob(TestCase):
         self.item["conditions"][0]["precision_ok"]=False
         with self.assertRaisesRegex(ValueError,"evidence"):
             check.inspect(self.item,self.build)
+
+    def test_fixed_projection_traces_functions_and_module_factories_without_generator(self):
+        seed=diagnose.INPUTS[0]
+        def loss(x,z,y,t):
+            return (x-z).square().mean()/t, x.sum()
+        for api,entry in ((dict(kind="function"),loss),
+                          (dict(kind="factory",config=dict(seq_len=13)),lambda cfg:torch.nn.Linear(7,2))):
+            names,inputs,objective=check.fixed_projection(entry,api,seed)
+            record=check.retrace.scan(objective,inputs,seed)
+            self.assertEqual(record["candidates"],[])
+            self.assertEqual(len(names),len(inputs))
+            self.assertEqual(record["center"],record["replay"])
+
+    def test_projection_does_not_cache_the_forward_response(self):
+        def stopped(x,z,y,t):
+            return x.detach().sum()+x.sum()*0
+        keys,xs,objective=check.fixed_projection(stopped,{"kind":"function"},diagnose.INPUTS[0])
+        record=check.retrace.scan(objective,xs,diagnose.INPUTS[0])
+        self.assertTrue(record["probes"][0]["alarm"])

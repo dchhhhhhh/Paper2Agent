@@ -11,6 +11,56 @@ from ..validation import module_from, source
 from . import diagnose, retrace, zero_diagnosis
 
 
+def fixed_projection(entry, api, seed):
+    """Move only the fixed linear readout out of FX, using the existing public adapter.
+
+    FX in torch 2.5 cannot encode a torch.Generator argument. Record the ordinary
+    public call on a newly built subject and obtain its fixed projection coefficients
+    by differentiating the existing readout against a fresh vector. The actual
+    implementation is called again for every measurement, without a cached output.
+    """
+    calls = []
+    handles = []
+
+    def observe(target,args,answer):
+        calls.append((target,args,answer))
+
+    def capture(*args):
+        response = entry(*args)
+        if api["kind"]=="factory":
+            handles.append(response.register_forward_hook(observe))
+        else:
+            observe(entry,args,response)
+        return response
+
+    with torch.enable_grad(), torch.random.fork_rng(devices=[]):
+        try:
+            names,xs,original = diagnose.adapt(capture,api,seed,torch.double)
+            before,derivs = retrace.balanced.gradient(original,xs,seed)
+        finally:
+            for handle in handles:
+                handle.remove()
+        if len(calls)!=1:
+            raise ValueError("Expected one public model output")
+        target,args,answer = calls.pop()
+
+        def vector(value):
+            arrays = value if isinstance(value,(tuple,list)) else (value,)
+            return torch.cat([a.reshape(-1) for a in arrays])
+
+        sample = vector(answer).detach().requires_grad_(True)
+        weights, = torch.autograd.grad(diagnose.matched_projection(sample,seed+73),sample)
+
+        def objective():
+            return (vector(target(*args))*weights).sum()
+
+        after,stable = retrace.balanced.gradient(objective,xs,seed)
+        if after!=before or any(not (a is b or a is not None and b is not None and torch.equal(a,b))
+                                for a,b in zip(derivs,stable,strict=True)):
+            raise ValueError("Moving the fixed projection changed the objective")
+    return names,xs,objective
+
+
 def inspect(item, build):
     previous = item["zeros"]
     seeds = [c["seed"] for c in item["conditions"]]
@@ -54,7 +104,7 @@ def investigate(job):
 
                 def build(seed):
                     module = module_from(code,"_local_trace")
-                    return diagnose.adapt(getattr(module,job.profile.entry),api,seed,torch.double)
+                    return fixed_projection(getattr(module,job.profile.entry),api,seed)
 
                 try:
                     item["retrace"] = inspect(item,build)
