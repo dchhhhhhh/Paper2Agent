@@ -469,7 +469,7 @@ def duration(root, short, long):
 
 
 def dkd(root):
-    from .comparison_display import classifier
+    from .comparison_display import classifier, deliveries
     done = source(root,"dkd/finished.json")
     state = done or source(root,"dkd/progress.json") or {}
     curve=[]
@@ -512,7 +512,8 @@ def dkd(root):
     long=budget(root,results,48)
     return dict(updates=count(state.get("updates",len(curve)*782),15640),complete=bool(done),results=results,
                 curve=curve,budget=short,continuation=continuation(root),extension=continuation(root,True),
-                extended=long,duration=duration(root,short,long),heads=classifier(root))
+                extended=long,duration=duration(root,short,long),heads=classifier(root),
+                students=deliveries(root,short,long))
 
 
 def direction_results(base):

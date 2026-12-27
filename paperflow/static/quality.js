@@ -352,13 +352,49 @@ function headPanel(rows){
     note('变化量单位为百分点。保留同一张图在两组的对应关系，按类别重采样 5,000 次。不同轮次共享训练过程。')+'</details>')
 }
 
+function studentPanel(records){
+  if(!records?.length)return ''
+  const labels={'A->B':'仅重估统计量','B->C':'再换平均参数','C->A':'直接保留原始学生','A->flipA':'原始学生加翻转','flipC->flipA':'两视图都用 · C 换为 A'}
+  const rows=[]
+  for(const r of records)for(const arm of ['linear','flat']){
+    for(const key of Object.keys(labels)){
+      const x=r.rows[arm][key]
+      if(x)rows.push([r.epoch,arm==='linear'?'降低':'恒定',labels[key],numeral(x.gained),numeral(x.lost),n(x.delta,2),x.bounds.map(t=>n(t,2)).join(' 至 ')])
+    }
+  }
+  return panel('交付原始学生，还是平均后的学生？','末四轮降低学习率 · 测试图 10,000 张',
+     table(['轮次','原始 A','平均并校准 C','A 加翻转','C 加翻转'],records.map(r=>
+        ['第 '+r.epoch+' 轮',pct(r.original),pct(r.averaged),pct(r.twoViews),pct(r.averageViews)]))+
+     note('先比较同一行的前两列，再比较后两列。加翻转时，同一模型对原图和镜像各预测一次，再平均分类分数。每份原始学生都对过 62 个参数和缓冲区张量。')+
+     '<details class="q-more"><summary>分开看校准、参数平均和翻转的影响</summary>'+
+     table(['轮次','学习率','改动','改对','改错','净变化','重采样中间 95%'],rows)+
+     note('重估统计量只使用训练图片。表中“直接保留”比较 C 换回 A，变化量以百分点计。区间反映图片差异，不能衡量换训练种子的波动。')+'</details>')
+}
+
+function studentStats(d,v){
+  const latest=d.duration?.length?d.extended:d.budget
+  if(!latest)return stats([['完整轮次',ratio(Math.floor(d.updates/782),20),'每轮覆盖 50,000 张训练图片'],['原始学生 A',pct(v?.A),v?'第 '+v.epoch+' 轮测试':'按预定轮次评估'],['参数平均后 C',pct(v?.C),v?'第 '+v.epoch+' 轮测试':'校准后再测试']])
+  const epoch=latest===d.extended?48:24
+  const s=latest.scores
+  const delivery=d.students?.find(t=>t.epoch===epoch)
+  return stats([['恒定学习率 · A',pct(s['flat-A']),'第 '+epoch+' 轮 · 只看原图'],
+    ['末四轮降低 · A',pct(s['linear-A']),'第 '+epoch+' 轮 · 只看原图'],
+    delivery?['末四轮降低 · A 加翻转',pct(delivery.twoViews),'同一个学生 · 每张图推理两次']:
+      ['末四轮降低 · C',pct(s['linear-C']),'第 '+epoch+' 轮 · 平均后校准']])
+}
+
 function dkd(d){
   const v=d.results.at(-1)
   const group={'A->B':'统计量校准','B->C':'参数平均','A->C':'校准和平均','C->flip-C':'平均模型加翻转'}
   const sensitivity=d.results.flatMap(r=>(r.pairs||[]).map(x=>[r.epoch,group[x.tag],x.gain,x.loss,n(x.delta,2),x.bounds.map(t=>n(t,2)).join(' 至 '),x.classes.join(' / ')]))
   const rows=d.results.map(r=>[r.epoch===5?'第 5 轮 · 中间':'第 20 轮 · 主终点',pct(r.A),pct(r.B),pct(r.C),n(r.C-r.B,2)+' 个百分点'])
-  return section('相同训练量下，参数平均有效吗？','使用 CIFAR-100 的同一条学生训练轨迹，分别核对统计量校准和指数移动平均的影响。Top-1 表示第一预测类别正确的比例，越高越好。',
-     stats([['完整轮次',ratio(Math.floor(d.updates/782),20),'每轮覆盖 50,000 张训练图片'],['原始学生 A',pct(v?.A),v?'第 '+v.epoch+' 轮测试':'按预定轮次评估'],['参数平均后 C',pct(v?.C),v?'第 '+v.epoch+' 轮测试':'校准后再测试']])+
+  return section(d.budget?'最后四轮怎样训练，学生分得更准？':'相同训练量下，参数平均有效吗？','在 CIFAR-100 上分别观察学习率、训练时长和推理方式的影响。Top-1 是第一预测类别正确的比例，越高越好。主实验和补充实验共享训练起点。每个终点用相同的测试图逐张核对。'+
+     (d.budget?' 下方先列最近一次完成配对核验的训练终点。':''),
+     studentStats(d,v)+
+     studentPanel(d.students)+
+     (d.budget?budgetPanel(d.budget):continuation(d.continuation))+
+     horizonPanels(d)+
+     headPanel(d.heads)+
      panel('学生模型训练',numeral(d.updates)+' / 15,640 次更新',finish(d.updates,15640)+note('从第 1 轮状态继续，教师参数保持冻结。这里仅覆盖原方案 240 轮中的前 20 轮。'))+
      panel('全量测试 Top-1','每组 10,000 张图片',rows.length?table(['冻结位置','A · 原始','B · 重新校准','C · 平均后校准','C 相对 B'],rows):note('第 5 轮和第 20 轮分别固定三个版本的权重，重放全部分类分数后才显示结果。'))+
      (v?panel('同一批图片对照','第 '+v.epoch+' 轮',note('和 B 相比，C 多答对 '+numeral(v.gained)+' 张，同时有 '+numeral(v.lost)+' 张从正确变为错误。净变化 '+(v.gained-v.lost)+' 张。')):'')+
@@ -367,9 +403,6 @@ function dkd(d){
      (sensitivity.length?panel('哪些改动让同一张图从错变对？','变化量与区间均为百分点',
         table(['轮次','改动','改对','改错','净变化','重采样中间 95%','改善 / 持平 / 下降类别'],sensitivity)+
         note('在每个真实类别内抽取相同数量的图片，重复 5,000 次。这只说明对图片组成的敏感程度。最后一列统计 100 个类别中准确率变化的方向。')):'')+
-     (d.budget?budgetPanel(d.budget):continuation(d.continuation))+
-     horizonPanels(d)+
-     headPanel(d.heads)+
      (d.curve?.length?panel('逐轮训练记录','训练集 · 每轮 50,000 张',
         '<div class="q-compare">'+d.curve.map((x,i)=>'<div class="q-score"><span>第 '+(i+1)+' 轮</span><div><i style="width:'+x+'%"></i></div><strong>'+pct(x)+'</strong></div>').join('')+'</div>'+note('条形图显示训练集 Top-1。每个批次按当时的学生参数记录，不代表独立测试成绩。')):'')+
      note('B 和 C 使用相同的 8,192 张未增强训练图片重新估计批归一化统计量。这里只观察一条训练轨迹。AutoReproduce 表 7 的 DKD 参考准确率为 74.56%。原作者设置训练 240 轮，本机的短程成绩另列。'))

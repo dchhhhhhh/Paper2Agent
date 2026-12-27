@@ -80,6 +80,67 @@ def classifier(root):
     return [item for n,path in PARTS if (item:=head(root,n,path)) is not None]
 
 
+def delivered_student(root,epoch,stage,reference):
+    """Match reloaded A to the original comparison before showing either view."""
+    folder=root/"dkd"/f"student-{epoch}-raw"
+    base=root/"dkd"/stage
+    for directory in (folder,base):
+        require(directory.resolve().is_relative_to(root.resolve()))
+    doc=source(folder,"contrasts.json")
+    if doc is None:
+        return None
+    require(reference and doc["epoch"]==epoch and doc["comparison"]==digest(base,"paired.json")
+            and doc["policy"]==sha(ARCHIVE/"dkd/RAW.md")
+            and doc["analysis"]==sha(ARCHIVE/"dkd/raw_score.py")
+            and doc["reweight"]==sha(ARCHIVE/"pairs.py") and doc["weights"]==digest(folder,"weights.json")
+            and doc["student"]==digest(folder,"verified.json"))
+    weights=source(folder,"weights.json")
+    record=source(folder,"verified.json")
+    plan=source(folder,"plan.json")
+    prior=source(base,"linear/test/plan.json")
+    a=prior["arms"]["A"]
+    first=record["original"]
+    both=record["two_views"]
+    require(record["plan"]==digest(folder,"plan.json") and record["status"]=="verified"
+            and plan["epoch"]==record["epoch"]==epoch and record["arm"]=="A"
+            and plan["test_used_for_selection"] is False and plan["calibration_size"]==0
+            and plan["freeze"]==prior["freeze"] and plan["arms"]==dict(A=dict(a,weight=weights["actual"]))
+            and weights["reference"]==a["weight"] and len(weights["state"])==62
+            and a["source"]=="raw" and a["calibrated"] is False
+            and first==source(base,"linear/test/verified.json")["scores"]["A"]
+            and first["classes_sha256"]==digest(folder,"A-classes.npy",11000)
+            and both["classes_sha256"]==digest(folder,"flip/A-classes.npy",11000)
+            and both["replay_rows"]==both["count"]==10000 and both["original"]==first["hits"]
+            and count(both["hits"],10000)/100==both["top1"] and 0<=both["max_abs_error"]<1e-5)
+    scores=reference["scores"]
+    rows={}
+    for arm in ("flat","linear"):
+        hits={k:round(scores[arm+"-"+k]*100) for k in "ABC"}
+        tags=["C->A","A->B","B->C"]
+        if arm=="linear":
+            hits.update(flipA=both["hits"],flipC=round(scores["linear-flip"]*100))
+            tags.extend(("A->flipA","flipC->flipA"))
+        rows[arm]={}
+        classes={}
+        for tag in tags:
+            left,right=tag.split("->")
+            cells=doc["rows"][arm][tag]
+            proof=both["pairs"] if tag=="A->flipA" else cells["pairs"]
+            rows[arm][tag]=compare(cells,hits[left],hits[right],proof)
+            for key,index in ((left,2),(right,1)):
+                counts=[row[0]+row[index] for row in cells["data"]]
+                require(classes.setdefault(key,counts)==counts)
+        if arm=="linear":
+            require(both["correct_by_class"]==dict(original=classes["A"],two_views=classes["flipA"]))
+    return dict(epoch=epoch,original=first["top1"],twoViews=both["top1"],
+                averaged=scores["linear-C"],averageViews=scores["linear-flip"],rows=rows)
+
+
+def deliveries(root,short,long):
+    trials=((24,"budget",short),(48,"horizon",long))
+    return [r for n,stage,ref in trials if (r:=delivered_student(root,n,stage,ref)) is not None]
+
+
 def component(item,n):
     require(count(item["total"],n)==n and not item["inactive"])
     numbers=[]

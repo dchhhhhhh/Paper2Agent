@@ -59,6 +59,42 @@ class ComparisonPanels(unittest.TestCase):
         with patch.object(display,"source",changed),self.assertRaises(ValueError):
             display.classifier(display.ARCHIVE)
 
+    def test_deployed_scores_reuse_the_same_baseline(self):
+        from paperflow.quality.dashboard import dkd
+        record=dkd(display.ARCHIVE)
+        view=record["students"][0]
+        self.assertEqual((view["epoch"],view["original"],view["twoViews"]),(24,71.16,72.05))
+        self.assertEqual(view["original"],record["budget"]["scores"]["linear-A"])
+        self.assertEqual(view["rows"]["linear"]["A->flipA"]["gained"],238)
+        self.assertEqual(view["rows"]["linear"]["flipC->flipA"]["delta"],1.36)
+        self.assertEqual(view["rows"]["flat"]["C->A"]["delta"],-7.53)
+
+    def test_omit_unfinished_delivery_and_reject_different_pairing(self):
+        from paperflow.quality.dashboard import dkd
+        record=dkd(display.ARCHIVE)
+        source=display.source
+        with patch.object(display,"source",return_value=None):
+            self.assertEqual(display.deliveries(display.ARCHIVE,record["budget"],None),[])
+        def incorrect(path,name):
+            doc=source(path,name)
+            if name=="contrasts.json" and doc:
+                doc["rows"]["linear"]["C->A"]["data"][0][0]+=1
+            return doc
+        with patch.object(display,"source",incorrect),self.assertRaises(ValueError):
+            display.delivered_student(display.ARCHIVE,24,"budget",record["budget"])
+
+    def test_mixed_weights_rejected_before_showing_delivery(self):
+        from paperflow.quality.dashboard import dkd
+        record=dkd(display.ARCHIVE)
+        source=display.source
+        def wrong(path,name):
+            data=source(path,name)
+            if name=="weights.json":
+                data["reference"]="0"*64
+            return data
+        with patch.object(display,"source",wrong),self.assertRaises(ValueError):
+            display.delivered_student(display.ARCHIVE,24,"budget",record["budget"])
+
     def test_skip_incomplete_studies(self):
         with patch.object(display,"source",return_value=None):
             self.assertEqual(display.classifier(display.ARCHIVE),[])
