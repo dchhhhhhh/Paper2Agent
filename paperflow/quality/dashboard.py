@@ -155,8 +155,108 @@ def readout(root, results):
             row=paired["comparisons"][key]
             if abs(number(row["mean_gain"],-100,100)-(before-after))>1e-10:
                 raise ValueError("输出层改变量不一致")
-            errors.append(dict(tag=key,before=before,after=after,bounds=interval(row["intervals"]["168"])))
+            changes=[count(row["origins"][name],3413) for name in ("better","tied","worse")]
+            if sum(changes)!=3413:
+                raise ValueError("输出层重拟合的测试起点计数有误")
+            errors.append(dict(tag=key,before=before,after=after,bounds=interval(row["intervals"]["168"]),
+                               origins=changes))
     return dict(fits=fits,tests=errors)
+
+
+def sensors(root):
+    doc=source(root,"traffic/sensors.json")
+    if not doc:
+        return []
+    if (doc["seeds"]!=[2027,2028] or doc["kind"]!="post_hoc" or doc["sources"]!=[
+            sha(root/f"traffic/test-{k}/verified.json") for k in (2027,2028)]
+            or doc["analysis"]!=sha(ARCHIVE/"traffic/sensors.py")):
+        raise ValueError("传感器统计与实验记录不匹配")
+    rows=[]
+    for metric in ("mse","mae"):
+        by=doc["summary"][metric]
+        both=[]
+        means=[]
+        for seed in ("2027","2028"):
+            record=source(root,f"traffic/test-{seed}/verified.json")
+            a,b=[[number(x) for x in doc["values"][seed][style][metric]] for style in ("baseline","selected")]
+            if (len(a)!=862 or len(b)!=862 or record["status"]!="verified" or
+                    metric=="mse" and any(abs(math.fsum(raw)/862-record["scores"][key]["recalculated_mse"])>1e-10
+                                          for key,raw in (("baseline",a),("selected",b)))):
+                raise ValueError("传感器明细与总体误差不符")
+            both.append([x-y for x,y in zip(a,b)])
+            means.append([math.fsum(x)/862 for x in (a,b)])
+        scores=[sum(x)/2 for x in zip(*means)]
+        better=sum(min(pair)>0 for pair in zip(*both))
+        worse=sum(max(pair)<0 for pair in zip(*both))
+        if (by["n"]!=862 or better!=by["both_better"] or worse!=by["both_worse"] or
+                any(abs(number(by[k])-s)>1e-10 for k,s in zip(("baseline","selected"),scores))):
+            raise ValueError("配对传感器计分不符")
+        rows.append(dict(metric=metric,before=scores[0],after=scores[1],better=better,worse=worse))
+    return rows
+
+
+def single_run(root):
+    base=root/"traffic-one"
+    study=source(base,"single.json")
+    gate=source(base,"gate-256.json")
+    admission=source(base,"admission.json")
+    folder=base/"s2026-d256-late"
+    history=source(folder,"validation.json") or []
+    test=source(base,"test/verified.json")
+    refined=source(base,"refinement/verified.json")
+    if not (study and gate and admission):
+        if history or test or refined:
+            raise ValueError("单模型复跑缺少准入依据")
+        return None
+    proof=admission["evidence"]
+    if (admission["setup"]!=sha(base/"single.json") or admission["parent"]!=study["original_permit"]
+            or proof["digest"]!=sha(base/"gate-256.json") or proof["model"]!=study["model"]
+            or proof["status"]!="passed" or study["test_used_for_selection"] is not False
+            or (study["width"],study["flat"],study["mode"],study["seed"])!=(256,6,"ema",2026)
+            or len(history)>10 or proof["checks"]!=18 or proof["control"]!=8 or len(gate["gradients"])!=2):
+        raise ValueError("单模型复跑的准入条件不同")
+    for i,item in enumerate(history,1):
+        if (item["epoch"]!=i or item["train_windows"]!=12089 or item["ema"]["windows"]!=1661
+                or item["raw"]["windows"]!=1661):
+            raise ValueError("训练或验证窗口数有误")
+    result=dict(epochs=len(history),val=min((number(h["ema"]["mse"]) for h in history),default=None))
+    if admission["parent"]==sha(ARCHIVE/"paths-v2/traffic/permit.json"):
+        result["repaired"]=True
+    if not test:
+        if refined:
+            raise ValueError("缺少单模型测试记录")
+        return result
+    frozen=source(folder,"frozen.json")
+    plan=source(base,"test/plan.json")
+    row=test["score"]
+    if (len(history)!=10 or frozen["history"]!=sha(folder/"validation.json")
+            or frozen["study"]!=sha(folder/"study.json") or plan["admission"]!=sha(base/"admission.json")
+            or plan["test_used_for_selection"] is not False or test["plan"]!=sha(base/"test/plan.json")
+            or test["status"]!="verified" or not test["audit"]["truth_elementwise_exact"]
+            or row["elements"]!=282432576 or row["forecast_windows"]!=3413 or number(row["discrepancy"])>1e-11
+            or plan["arms"]["selected"]["checkpoint"]!=frozen["best"]["ema"]["sha256"]
+            or row["by_window_sha256"]!=sha(base/"test/selected-by-window.npy")):
+        raise ValueError("单模型重放不完整")
+    result["mse"]=number(row["recalculated_mse"])
+    previous=source(root,"traffic/test-2026/verified.json")
+    if previous and previous["status"]=="verified":
+        result["same"]=row["predictions_sha256"]==previous["scores"]["selected"]["predictions_sha256"]
+    if refined:
+        dest=base/"refinement"
+        data=refined["score"]
+        fit=source(dest,"fit.json")
+        inputs=source(dest,"inputs.json")
+        if (refined["original"]!=sha(base/"test/verified.json") or refined["fit"]!=sha(dest/"fit.json")
+                or refined["predictions"]!=sha(dest/"predictions.json") or refined["status"]!="verified"
+                or not refined["audit"]["truth_elementwise_exact"] or fit["inputs"]!=sha(dest/"inputs.json")
+                or inputs["original"]!=plan["arms"]["selected"] or inputs["regularization"]!=.01
+                or inputs["fit_split"]!="train" or inputs["test_used_for_selection"] is not False
+                or data["baseline_equal"] is not True or data["elements"]!=282432576
+                or data["forecast_windows"]!=3413 or number(data["discrepancy"])>1e-11
+                or data["by_window_sha256"]!=sha(dest/"refit-by-window.npy")):
+            raise ValueError("单模型输出层修正记录与原预测不一致")
+        result["refit"]=number(data["recalculated_mse"])
+    return result
 
 
 def traffic(root):
@@ -213,7 +313,7 @@ def traffic(root):
             raise ValueError("组合预测与已核验预测不匹配")
         summary=dict(scale=number(extra["scale"],0,1),
                      scores={k:number(extra["scores"][k]["mse"]) for k in ("baseline","selected","corrected")})
-    return dict(curves=rows,winner=winner,results=results,ensemble=summary,
+    return dict(curves=rows,winner=winner,results=results,ensemble=summary,sensors=sensors(root),single=single_run(root),
                 pairs=forecast_pairs(root,results,summary),readout=readout(root,results))
 
 

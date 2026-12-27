@@ -176,6 +176,35 @@ class QualityDashboard(unittest.TestCase):
         with self.assertRaises(ValueError):
             overview(self.root)
 
+    def test_sensor_agreement_is_counted_per_variable(self):
+        from paperflow.quality.dashboard import ARCHIVE, sensors
+        from paperflow.catalog import read
+        records = sensors(ARCHIVE)
+        self.assertEqual([(x["better"],x["worse"]) for x in records],[(861,1),(862,0)])
+        def broken(root,relative):
+            item=read(ARCHIVE/relative)
+            if relative=="traffic/sensors.json":
+                item["summary"]["mse"]["both_better"]=862
+            return item
+        with patch("paperflow.quality.dashboard.source",side_effect=broken),self.assertRaises(ValueError):
+            sensors(ARCHIVE)
+
+    def test_replay_cannot_show_unverified_scores_or_unrelated_payload(self):
+        from paperflow.catalog import sha
+        from paperflow.quality.dashboard import single_run
+        base=self.root/"traffic-one"
+        self.write("traffic-one/single.json",dict(width=256,flat=6,mode="ema",seed=2026,model="model",
+              test_used_for_selection=False,original_permit="token",parent="PRIVATE"))
+        self.write("traffic-one/gate-256.json",dict(gradients=[0,1]))
+        self.write("traffic-one/admission.json",dict(parent="token",setup=sha(base/"single.json"),evidence=dict(
+              digest=sha(base/"gate-256.json"),model="model",status="passed",checks=18,control=8)))
+        self.write("traffic-one/s2026-d256-late/validation.json",[dict(epoch=1,train_windows=12089,
+              raw=dict(windows=1661),ema=dict(windows=1661,mse=.44),comment="SECRET")])
+        self.assertEqual(single_run(self.root),dict(epochs=1,val=.44))
+        self.write("traffic-one/refinement/verified.json",dict(score=0.01))
+        with self.assertRaises(ValueError):
+            single_run(self.root)
+
     def test_completed_epoch_is_50000_not_zero_examples(self):
         from paperflow.catalog import sha
         self.write("dkd/at-20/freeze.json",dict(epoch=20))

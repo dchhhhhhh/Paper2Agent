@@ -187,7 +187,18 @@ function readoutPanels(report){
     table(['种子','正则强度','原验证 MSE','调整后验证 MSE','降低量'],rows)+
     note('固定已训练的特征，对 862 个变量重新拟合最后的线性映射。正则强度仅由开发种子 2026 在验证集上选择。')+
     (tests.length?table(['测试种子','原测试 MSE','调整后测试 MSE','降低量','重采样中间 95%'],tests)+
-      note('正值表示降低误差。比较对象是同一组已选权重，不叠加预测取平均或残差校准。'):note('等待独立测试。')))
+      note('正值表示降低误差。确认组有 '+numeral(report.tests.at(-1).origins[0])+' 个起点改善，'+numeral(report.tests.at(-1).origins[2])+' 个起点变差。对照不叠加预测取平均或残差校准。'):note('等待独立测试。')))
+}
+
+function singlePanel(d){
+  if(!d)return ''
+  const label=d.refit!=null?'已复算原预测和输出层修正':d.mse!=null?'已复算原预测':'最后保存的进度'
+  const proof=d.same===true?'测试预测文件与开发种子逐字节一致。':d.same===false?'预测与开发种子的记录有差别，请检查运行条件。':''
+  return panel(d.repaired?'从自动修复后的任务重新训练':'从已核验的任务重新训练','同一种子 2026 · '+label,
+    finish(d.epochs,10)+
+    table(['完整轮次','当前最低验证 MSE','独立测试 MSE','再拟合输出层后'],
+      [[ratio(d.epochs,10),n(d.val,7),n(d.mse,7),n(d.refit,7)]])+
+    note('重新核验训练许可，宽度 256，前 6 轮学习率恒定，之后减半。'+proof+'同种子重放用于查验执行过程，不增加独立样本。'))
 }
 
 function traffic(d,chosen){
@@ -208,6 +219,7 @@ function traffic(d,chosen){
   }
   return section('哪种配置能降低预测误差？','用过去 96 小时预测未来 96 小时。开发阶段只看验证集，选定配置后再用两个新种子做配对确认。MSE 越低越好。',
     stats([['开发配置已冻结',ratio(done,5),'每种配置各训练 10 轮'],['验证选定配置',w?'D'+w.width:'待定',w?(w.mode==='raw'?'普通参数':'指数平均')+' · '+(w.schedule==='late'?'后期减半':'恒定学习率'):'所有配置完成后再选择'],['已核对测试结果',ratio(d.results.length,3),'每组覆盖 3,413 个测试窗口']])+
+    singlePanel(d.single)+
     (current?panel('验证 MSE 随轮次变化',current.seed+' · '+label(current),curvePlot(current)):'')+
     panel('验证集比较','点击模型名称切换曲线 · 最低 MSE',rows.length?table(['种子','模型与学习率','轮次','普通参数','指数平均','状态'],rows):note('尚无训练记录。'))+
     panel('独立测试结果','按种子配对',results.length?table(['种子','基线 MSE','所选 MSE','误差降幅','改善窗口'],results)+
@@ -220,6 +232,10 @@ function traffic(d,chosen){
     (sensitivity.length?panel('改善是否集中在少数时段？','每块连续 168 个预测起点',
         table(['配对比较','MSE 降低量','重采样中间 95%','改善窗口','退步窗口'],sensitivity)+
         note('正值表示误差降低。前四行对照窄模型，后面三行分解预测取平均和校准的作用。按时间块重采样 5,000 次，保留模型和时间顺序，不代表重新训练的波动。')):'')+
+    (d.sensors?.length?panel('改善覆盖了多少个传感器？','两组确认种子 · 事后分析',
+      table(['误差','宽度 32','宽度 256','两次均改善','两次均变差'],d.sensors.map(x=>
+        [x.metric.toUpperCase(),n(x.before,6),n(x.after,6),ratio(x.better,862),ratio(x.worse,862)]))+
+      note('MSE 为均方误差，MAE 为平均绝对误差。先按同一传感器配对，再统计 2027、2028 两个种子的变化方向。')):'')+
     readoutPanels(d.readout)+
     note('D 表示隐藏宽度。后期减半从第 7 轮开始。每个窗口保留全部 862 个变量用于验证和测试，按训练集统计量标准化。重叠窗口不视为独立重复实验。'))
 }
