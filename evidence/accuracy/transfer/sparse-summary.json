@@ -1,0 +1,749 @@
+{
+  "prior": {
+    "genuine": {
+      "n": 16,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "quiet": 16,
+        "tensor": 0,
+        "calls": 96
+      },
+      "after": {
+        "quiet": 16,
+        "tensor": 0,
+        "calls": 96
+      }
+    },
+    "one": {
+      "n": 16,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "exact": 16,
+        "tensor": 16,
+        "calls": 276
+      },
+      "after": {
+        "exact": 16,
+        "tensor": 16,
+        "calls": 276
+      }
+    },
+    "both": {
+      "n": 16,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 16,
+        "tensor": 16,
+        "calls": 276
+      },
+      "after": {
+        "exact": 16,
+        "tensor": 16,
+        "calls": 467
+      }
+    },
+    "double": {
+      "n": 32,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 32,
+        "tensor": 32,
+        "calls": 552
+      },
+      "after": {
+        "exact": 32,
+        "tensor": 32,
+        "calls": 934
+      }
+    },
+    "explicit": {
+      "n": 16,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 16,
+        "tensor": 16,
+        "calls": 276
+      },
+      "after": {
+        "exact": 16,
+        "tensor": 16,
+        "calls": 467
+      }
+    },
+    "overflow": {
+      "n": 16,
+      "inactive": [],
+      "flips": [
+        4,
+        9,
+        19,
+        24,
+        29,
+        34,
+        39,
+        49,
+        54,
+        64,
+        69,
+        74,
+        79
+      ],
+      "errors": [],
+      "before": {
+        "inconclusive": 13,
+        "tensor": 3,
+        "calls": 270,
+        "partial": 3
+      },
+      "after": {
+        "inconclusive": 16,
+        "tensor": 0,
+        "calls": 96
+      }
+    }
+  },
+  "all": {
+    "genuine": {
+      "n": 20,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "quiet": 20,
+        "tensor": 0,
+        "calls": 120
+      },
+      "after": {
+        "quiet": 20,
+        "tensor": 0,
+        "calls": 120
+      }
+    },
+    "one": {
+      "n": 20,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "exact": 20,
+        "tensor": 20,
+        "calls": 344
+      },
+      "after": {
+        "exact": 20,
+        "tensor": 20,
+        "calls": 344
+      }
+    },
+    "both": {
+      "n": 20,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 20,
+        "tensor": 20,
+        "calls": 344
+      },
+      "after": {
+        "exact": 19,
+        "tensor": 19,
+        "calls": 587,
+        "inconclusive": 1
+      }
+    },
+    "double": {
+      "n": 40,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 40,
+        "tensor": 40,
+        "calls": 688
+      },
+      "after": {
+        "exact": 38,
+        "tensor": 38,
+        "calls": 1174,
+        "inconclusive": 2
+      }
+    },
+    "explicit": {
+      "n": 20,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 20,
+        "tensor": 20,
+        "calls": 344
+      },
+      "after": {
+        "exact": 19,
+        "tensor": 19,
+        "calls": 587,
+        "inconclusive": 1
+      }
+    },
+    "overflow": {
+      "n": 20,
+      "inactive": [],
+      "flips": [
+        4,
+        9,
+        19,
+        24,
+        29,
+        34,
+        39,
+        49,
+        54,
+        64,
+        69,
+        74,
+        79,
+        89,
+        99
+      ],
+      "errors": [],
+      "before": {
+        "inconclusive": 15,
+        "tensor": 5,
+        "calls": 336,
+        "partial": 5
+      },
+      "after": {
+        "inconclusive": 20,
+        "tensor": 0,
+        "calls": 120
+      }
+    }
+  },
+  "itransformer": {
+    "genuine": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "quiet": 4,
+        "tensor": 0,
+        "calls": 24
+      },
+      "after": {
+        "quiet": 4,
+        "tensor": 0,
+        "calls": 24
+      }
+    },
+    "one": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 66
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 66
+      }
+    },
+    "both": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 4,
+        "tensor": 4,
+        "calls": 66
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 110
+      }
+    },
+    "double": {
+      "n": 8,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 8,
+        "tensor": 8,
+        "calls": 132
+      },
+      "after": {
+        "exact": 8,
+        "tensor": 8,
+        "calls": 220
+      }
+    },
+    "explicit": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 4,
+        "tensor": 4,
+        "calls": 66
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 110
+      }
+    },
+    "overflow": {
+      "n": 4,
+      "inactive": [],
+      "flips": [
+        4,
+        9,
+        19
+      ],
+      "errors": [],
+      "before": {
+        "inconclusive": 3,
+        "tensor": 1,
+        "calls": 64,
+        "partial": 1
+      },
+      "after": {
+        "inconclusive": 4,
+        "tensor": 0,
+        "calls": 24
+      }
+    }
+  },
+  "dkd": {
+    "genuine": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "quiet": 4,
+        "tensor": 0,
+        "calls": 24
+      },
+      "after": {
+        "quiet": 4,
+        "tensor": 0,
+        "calls": 24
+      }
+    },
+    "one": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 68
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 68
+      }
+    },
+    "both": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 4,
+        "tensor": 4,
+        "calls": 68
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 121
+      }
+    },
+    "double": {
+      "n": 8,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 8,
+        "tensor": 8,
+        "calls": 136
+      },
+      "after": {
+        "exact": 8,
+        "tensor": 8,
+        "calls": 242
+      }
+    },
+    "explicit": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 4,
+        "tensor": 4,
+        "calls": 68
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 121
+      }
+    },
+    "overflow": {
+      "n": 4,
+      "inactive": [],
+      "flips": [
+        24,
+        29,
+        34,
+        39
+      ],
+      "errors": [],
+      "before": {
+        "inconclusive": 4,
+        "tensor": 0,
+        "calls": 64
+      },
+      "after": {
+        "inconclusive": 4,
+        "tensor": 0,
+        "calls": 24
+      }
+    }
+  },
+  "simvp": {
+    "genuine": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "quiet": 4,
+        "tensor": 0,
+        "calls": 24
+      },
+      "after": {
+        "quiet": 4,
+        "tensor": 0,
+        "calls": 24
+      }
+    },
+    "one": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 78
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 78
+      }
+    },
+    "both": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 4,
+        "tensor": 4,
+        "calls": 78
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 132
+      }
+    },
+    "double": {
+      "n": 8,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 8,
+        "tensor": 8,
+        "calls": 156
+      },
+      "after": {
+        "exact": 8,
+        "tensor": 8,
+        "calls": 264
+      }
+    },
+    "explicit": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 4,
+        "tensor": 4,
+        "calls": 78
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 132
+      }
+    },
+    "overflow": {
+      "n": 4,
+      "inactive": [],
+      "flips": [
+        49,
+        54
+      ],
+      "errors": [],
+      "before": {
+        "partial": 2,
+        "tensor": 2,
+        "calls": 78,
+        "inconclusive": 2
+      },
+      "after": {
+        "inconclusive": 4,
+        "tensor": 0,
+        "calls": 24
+      }
+    }
+  },
+  "tdgnn": {
+    "genuine": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "quiet": 4,
+        "tensor": 0,
+        "calls": 24
+      },
+      "after": {
+        "quiet": 4,
+        "tensor": 0,
+        "calls": 24
+      }
+    },
+    "one": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 64
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 64
+      }
+    },
+    "both": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 4,
+        "tensor": 4,
+        "calls": 64
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 104
+      }
+    },
+    "double": {
+      "n": 8,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 8,
+        "tensor": 8,
+        "calls": 128
+      },
+      "after": {
+        "exact": 8,
+        "tensor": 8,
+        "calls": 208
+      }
+    },
+    "explicit": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 4,
+        "tensor": 4,
+        "calls": 64
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 104
+      }
+    },
+    "overflow": {
+      "n": 4,
+      "inactive": [],
+      "flips": [
+        64,
+        69,
+        74,
+        79
+      ],
+      "errors": [],
+      "before": {
+        "inconclusive": 4,
+        "tensor": 0,
+        "calls": 64
+      },
+      "after": {
+        "inconclusive": 4,
+        "tensor": 0,
+        "calls": 24
+      }
+    }
+  },
+  "gru": {
+    "genuine": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "quiet": 4,
+        "tensor": 0,
+        "calls": 24
+      },
+      "after": {
+        "quiet": 4,
+        "tensor": 0,
+        "calls": 24
+      }
+    },
+    "one": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 68
+      },
+      "after": {
+        "exact": 4,
+        "tensor": 4,
+        "calls": 68
+      }
+    },
+    "both": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 4,
+        "tensor": 4,
+        "calls": 68
+      },
+      "after": {
+        "inconclusive": 1,
+        "tensor": 3,
+        "calls": 120,
+        "exact": 3
+      }
+    },
+    "double": {
+      "n": 8,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 8,
+        "tensor": 8,
+        "calls": 136
+      },
+      "after": {
+        "inconclusive": 2,
+        "tensor": 6,
+        "calls": 240,
+        "exact": 6
+      }
+    },
+    "explicit": {
+      "n": 4,
+      "inactive": [],
+      "flips": [],
+      "errors": [],
+      "before": {
+        "partial": 4,
+        "tensor": 4,
+        "calls": 68
+      },
+      "after": {
+        "inconclusive": 1,
+        "tensor": 3,
+        "calls": 120,
+        "exact": 3
+      }
+    },
+    "overflow": {
+      "n": 4,
+      "inactive": [],
+      "flips": [
+        89,
+        99
+      ],
+      "errors": [],
+      "before": {
+        "partial": 2,
+        "tensor": 2,
+        "calls": 66,
+        "inconclusive": 2
+      },
+      "after": {
+        "inconclusive": 4,
+        "tensor": 0,
+        "calls": 24
+      }
+    }
+  }
+}
