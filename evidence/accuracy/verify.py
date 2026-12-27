@@ -42,6 +42,8 @@ GROUPS = {
         ("accuracy.traffic.readout", "训练集输出层拟合和独立测试"),
         ("accuracy.traffic.single_replay", "自动重连任务的同种子重放"),
         ("accuracy.traffic.single_refit", "重拟合输出层后的单模型预测与逐窗口计分"),
+        ("accuracy.traffic.replay_score", "第六轮共享断点与末四轮验证对照"),
+        ("accuracy.traffic.replay_state", "恢复后逐一核对权重、Adam 和随机状态"),
     ],
     "dkd": [
         ("accuracy.dkd.score", "DKD 第 5、20 轮全部分类比较"),
