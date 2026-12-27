@@ -4,6 +4,17 @@ Paper2Agent 将论文要求、生成代码、独立检查、定向修复和 CPU 
 
 **[查看准确率与质量对照](evidence/accuracy/README.md)**　用同一批实现检查错误能否被发现和修复，再分别对照 [Traffic 的模型宽度](evidence/accuracy/traffic/README.md)、[DKD 的参数平均](evidence/accuracy/dkd/README.md)与[原文证据排序](evidence/accuracy/retrieval/README.md)。扩展训练使用独立的 CPU 命令，沿用工作台已核验的代码和材料。
 
+## 先选要验证的问题
+
+| 要验证什么 | 可复查的结果 | 从哪里开始 |
+| --- | --- | --- |
+| Agent 能否拦下会破坏训练的实现 | 23 份已知梯度断路中，原流程放行 14 份。加入局部重连后 23 份都复测通过，10 份正常对照也通过 | [改动前后与证据](evidence/accuracy/paths-v2/README.md) |
+| 同一套 iTransformer 实现能否预测得更准 | 两个确认种子，单模型测试 MSE 均值从 0.488323 降到 0.405149。用训练数据重拟合输出层后为 0.403028 | [只训练一个模型](evidence/accuracy/traffic/SINGLE.md) · [宽度、学习率和平均的对照](evidence/accuracy/traffic/README.md) |
+| DKD 用 CPU 怎样提高分类准确率 | 在相同 24 轮训练量下，末四轮改变学习率让原始学生 Top-1 从 60.44% 升至 71.16%。另做一次训练内分类层调整后单视图为 72.14%，双视图为 72.83% | [单学生路线](evidence/accuracy/dkd/STUDENT.md) · [调整分类层](evidence/accuracy/dkd/ADJUST_RESULTS.md) |
+| 注意力能否帮忙定位论文依据 | QASPER 开发集前三段任一命中由 518/888 变为 587/888。等权汇总也命中 587 题，无法单独归功于跨段注意力 | [检索对照与迁移边界](evidence/accuracy/retrieval/README.md) |
+
+上表的验收、预测、分类和定位证据分别计分。Traffic 的均值取两次独立训练各自的测试误差。DKD 的两个视图由同一个学生分别读取原图和水平翻转图，需要两次推理。两个任务都保留原始复现结果。这里的扩展训练使用课程项目的 CPU 配置。
+
 ## 打开本地复现工作台
 
 在仓库根目录执行以下命令，用浏览器打开 [本机工作台](http://127.0.0.1:8765)。默认任务保存在本机 `.paperflow`。前端无外部脚本，无需安装 Node。准备数据请向下查看对应实验的材料说明。

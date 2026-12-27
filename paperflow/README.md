@@ -31,6 +31,23 @@
 
 怀疑部分训练信号被截断时，执行 `python -m paperflow diagnose traffic-study --zeros`。它先完成上面的检查，再只扰动自动微分报告为零的坐标。两个输入独立确认位置后才追加失配证据。若未发现新问题，仍须查看已有结论和原文公式。[四个已有任务的实测结果](../evidence/accuracy/diagnosis-v5/README.md)展示了何时能缩小检查范围，何时仍需其他测量。
 
+## 只跑一条经过对照的训练路线
+
+以下命令从工作台已有任务继续。把两个任务名换成自己的。Traffic 任务须通过训练前检查，DKD 任务须已完成并核对一轮训练。输出指定为独立空目录或相同任务的已有长程目录。两条路线都需要本机数据，训练可能持续数小时。
+
+```powershell
+python -B -X utf8 -m paperflow.quality.traffic_refine --base .paperflow/traffic-study --out ../traffic-256
+
+$base = '.paperflow/dkd-study'
+$out = '../long-student'
+$n = 24
+python -B -X utf8 -m paperflow.quality.dkd_student --base $base --out $out --endpoint $n --weights raw
+python -B -X utf8 -m paperflow.quality.student_adjust --base $base --out $out --endpoint $n --action fit
+python -B -X utf8 -m paperflow.quality.student_adjust --base $base --out $out --endpoint $n --action score
+```
+
+Traffic 单模型的误差在 `refinement/verified.json`。DKD 原始学生在 `student-24-raw`，可选的分类层调整写到 `student-24-adjusted`。两个目录都保留 `verified.json`，其中 `original.top1` 是单视图分类准确率，`two_views.top1` 多做一次翻转图推理。原命令默认使用平均学生，故这里显式指定 `--weights raw`。查看[为什么分开比较](../evidence/accuracy/dkd/RAW_RESULTS.md)与[何时调整分类层](../evidence/accuracy/dkd/ADJUST_RESULTS.md)。
+
 ## 核对材料与规格
 
 请在仓库根目录执行。先按[项目说明](../README.md)准备对应材料。Python 3.12 和 [requirements.txt](../requirements.txt) 是 CPU 环境基础。按选定论文核对 PDF、任务卡、接口、加载器或教师权重、数据集、配置和独立验证程序。已有项目材料以 [releases.json](releases.json) 为准。论文可用 `--paper 路径` 指定同版本的文件。
