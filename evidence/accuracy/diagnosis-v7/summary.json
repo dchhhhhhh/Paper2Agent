@@ -1,0 +1,121 @@
+{
+  "prior": "0dd2ddb30ad4860a91074fbd30aabd32059349a3082ab3c7b02762c82c150734",
+  "current": "e653c35adcaf9297c6b7c479f61b03d63f23243a763a6c5e2bb2230c9a535f8f",
+  "tasks": {
+    "traffic-reconnect": [
+      {
+        "revision": 0,
+        "status": "partial",
+        "scope_overflow": true,
+        "confirmed": [
+          {
+            "name": "embedding.weight",
+            "flat_index": 1526
+          },
+          {
+            "name": "encoder.1.attention.qkv.weight",
+            "flat_index": 340
+          },
+          {
+            "name": "embedding.weight",
+            "flat_index": 1399
+          },
+          {
+            "name": "encoder.1.attention.qkv.weight",
+            "flat_index": 720
+          }
+        ],
+        "previously": "failed",
+        "old_coordinates": null,
+        "scan_and_probe_calls": 54
+      },
+      {
+        "revision": 1,
+        "status": "quiet",
+        "scope_overflow": false,
+        "confirmed": [],
+        "previously": "passed",
+        "old_coordinates": null,
+        "scan_and_probe_calls": 0
+      }
+    ],
+    "dkd-reconnect": [
+      {
+        "revision": 0,
+        "status": "partial",
+        "scope_overflow": true,
+        "confirmed": [
+          {
+            "name": "student_logits",
+            "flat_index": 12
+          },
+          {
+            "name": "student_logits",
+            "flat_index": 60
+          }
+        ],
+        "previously": "failed",
+        "old_coordinates": null,
+        "scan_and_probe_calls": 30
+      },
+      {
+        "revision": 1,
+        "status": "quiet",
+        "scope_overflow": false,
+        "confirmed": [],
+        "previously": "passed",
+        "old_coordinates": null,
+        "scan_and_probe_calls": 0
+      }
+    ],
+    "traffic-repair": [
+      {
+        "revision": 0,
+        "status": "quiet",
+        "scope_overflow": false,
+        "confirmed": [],
+        "previously": "passed",
+        "old_coordinates": null,
+        "scan_and_probe_calls": 0
+      },
+      {
+        "revision": 1,
+        "status": "quiet",
+        "scope_overflow": false,
+        "confirmed": [],
+        "previously": "passed",
+        "old_coordinates": null,
+        "scan_and_probe_calls": 0
+      }
+    ],
+    "dkd-recovery": [
+      {
+        "revision": 0,
+        "status": "partial",
+        "scope_overflow": true,
+        "confirmed": [
+          {
+            "name": "student_logits",
+            "flat_index": 54
+          },
+          {
+            "name": "student_logits",
+            "flat_index": 19
+          }
+        ],
+        "previously": "failed",
+        "old_coordinates": null,
+        "scan_and_probe_calls": 26
+      },
+      {
+        "revision": 1,
+        "status": "quiet",
+        "scope_overflow": false,
+        "confirmed": [],
+        "previously": "passed",
+        "old_coordinates": null,
+        "scan_and_probe_calls": 0
+      }
+    ]
+  }
+}
