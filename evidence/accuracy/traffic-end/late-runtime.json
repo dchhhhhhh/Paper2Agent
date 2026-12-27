@@ -1,0 +1,8 @@
+{
+  "parent": "01d910d6d64f1e01d18dd74295a6f69648faf9395db24507b444a6cf38cd2f4d",
+  "run": "4e42e05abf389ecd4858f8ab91942d0fbdd3c67057949645099669982ecb5346",
+  "gate": "293116b3c9a5299c0ef83350031891fb64ce0909ce3488c3755d7a06ea09b29f",
+  "configured": 4,
+  "after_gate": 1,
+  "training": 4
+}
