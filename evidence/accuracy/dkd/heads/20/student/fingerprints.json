@@ -1,0 +1,24 @@
+{
+  "inputs": {
+    "protocol": "2f356c0e41a9f879ba6ea28c338d45f59652811cb6e30469e24f69b776ac0d1b",
+    "program": "3e1370ec6687f1f8d89e9b8b59574d78e6fa23a38d24b491878e1cb05d8a220d",
+    "model": {
+      "parameters": "458a38b61ad8f2563c1c89638fab9dff58b3db5cd32ba969413c9883a3ae1985",
+      "buffers": "44ab063dd3ce191d09980cc68c5197b390fca6172dcb2b9344c2345dda851814",
+      "parameter_count": 1233540
+    },
+    "pins": {
+      "split": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+      "setup": "4ed39227e6550fd8ca10600233756f2c0b8f9c53709a08dff2919ae90ff483bb",
+      "fitting": "1dcfc40f1e8703f751d3158ad46b6483900541ed2246ea64e4239e13a8c3110b",
+      "selection": "51e123e655adf5d312369bb1bcfe85c1a4cf52ff8ab31b130491b95401c215f7"
+    },
+    "split": "train",
+    "images": 50000,
+    "batch": 64
+  },
+  "files": {
+    "scores": "f8671110c074d33c206567594cd14ace0358e660b4fac894662ba0c2c2386790",
+    "features": "6afbaa290d36a49bc0a47ff6b16dd95cc85de6eaa1d4cec1d93b03c308fe102f"
+  }
+}
