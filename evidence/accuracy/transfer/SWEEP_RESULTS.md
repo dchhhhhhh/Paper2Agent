@@ -20,6 +20,22 @@ G 明确检出 47 个故障，21 个待核，放过 1 个。H 保留全部 47 �
 
 **额外工作。** 24 个正常条件和 24 个未定位的故障触发逐张量检查，共增加 6,602 个方向、36,870 次前向计算，其中 9 个方向无法明确判断。额外工作量随张量数增长。只在需要深入诊断时执行，保留原有的公式、小批次和训练许可。小规模合成输入不能覆盖原模型的全部行为，当前实验也没有换成全新的论文。
 
+## 单列上轮 186 个条件的历史回归
+
+此前 G 的 4 个漏检都来自 SimVP。复查保留了原有 G 的全部测量，H 只在没有确认位置时补测。由于这些情况参与过设计，下面的结果只说明历史问题是否仍会发生。它们不增加前表的新样本数。
+
+| 接口 | 故障数 | 原完整定位 | 新完整定位 | 漏过 G → H | 新待核 | 正常通过 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| iTransformer | 36 | 28 | 35 | 0 → 0 | 1 | 12/12 |
+| DKD | 30 | 29 | 30 | 0 → 0 | 0 | 12/12 |
+| SimVP | 36 | 8 | 36 | 4 → 0 | 0 | 12/12 |
+| TDGNN-w | 36 | 33 | 36 | 0 → 0 | 0 | 12/12 |
+| 合计 | 138 | 98 | 137 | 4 → 0 | 1 | 48/48 |
+
+H 保留了原有 99 个明确失配，另把 34 个待核和 4 个原先放行的错误明确检出。18 个双故障全部完整定位。原先漏过的序号为 103、117、118、119。前一项定位到第 61 号张量，后三项共用第 82 号张量和一组输入。四次测量只对应两组位置，不能当成四次独立泛化。唯一待核项是 iTransformer 第 38 项，在一个 3,072 元素的张量上清零一个坐标。两次初测差值只有容差的 0.30 与 0.15 倍。
+
+这轮对照另加 12,746 个方向和 70,720 次前向，其中 43 个方向没有给出确定结论。中断前已写完 125 项，恢复时读取已完成的记录，补完 61 项。逐条复算汇总与执行时一致。[完整记录](sweep-archive.json.gz) · [分组和逐项变化](sweep-archive-summary.json) · [后续专门针对单坐标清零的独立测量](ZERO_RESULTS.md)
+
 ## 独立复核
 
 [汇总与变化明细](sweep-fresh-summary.json) · [只读诊断实现](../../../paperflow/quality/sweep.py) · [独立计分](sweep_score.py) · [用于真实复现任务](../diagnosis-v4/README.md)
@@ -31,3 +47,5 @@ python -B -X utf8 -m evidence.accuracy.transfer.sweep_score --only fresh
 python -B -X utf8 -m evidence.accuracy.transfer.sweep_study --out ../sweep-check --only fresh
 python -B -X utf8 -m evidence.accuracy.transfer.sweep_score --root ../sweep-check --only fresh
 ```
+
+将以上命令中的 `fresh` 换成 `archive` 可以单独复查历史条件。使用 `python -B -X utf8 -m evidence.accuracy.transfer.sweep_score` 一次核对两组存档。

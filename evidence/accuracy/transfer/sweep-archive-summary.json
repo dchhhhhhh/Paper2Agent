@@ -1,0 +1,2226 @@
+{
+  "all": {
+    "control": {
+      "G": {
+        "n": 48,
+        "passed": 48,
+        "correct": 48,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 48,
+        "passed": 48,
+        "correct": 48,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 4152,
+        "forwards": 23004,
+        "undecided": 10,
+        "scans": 48
+      },
+      "transition": {
+        "passed->passed": 48
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 138,
+        "failed": 99,
+        "correct": 98,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 35,
+        "passed": 4
+      },
+      "H": {
+        "n": 138,
+        "failed": 137,
+        "correct": 137,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8594,
+        "forwards": 47716,
+        "undecided": 33,
+        "scans": 40,
+        "inconclusive": 1
+      },
+      "transition": {
+        "failed->failed": 99,
+        "inconclusive->failed": 34,
+        "inconclusive->inconclusive": 1,
+        "passed->failed": 4
+      },
+      "improved": [
+        5,
+        11,
+        12,
+        13,
+        21,
+        29,
+        45,
+        81,
+        95,
+        97,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        116,
+        117,
+        118,
+        119,
+        121,
+        124,
+        125,
+        126,
+        127,
+        129,
+        133,
+        134,
+        135,
+        137,
+        151,
+        167,
+        183
+      ],
+      "missed_before": [
+        103,
+        117,
+        118,
+        119
+      ]
+    }
+  },
+  "itransformer": {
+    "control": {
+      "G": {
+        "n": 12,
+        "passed": 12,
+        "correct": 12,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 12,
+        "passed": 12,
+        "correct": 12,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 672,
+        "forwards": 3432,
+        "undecided": 0,
+        "scans": 12
+      },
+      "transition": {
+        "passed->passed": 12
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 36,
+        "failed": 28,
+        "correct": 28,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 8
+      },
+      "H": {
+        "n": 36,
+        "failed": 35,
+        "correct": 35,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 476,
+        "forwards": 2470,
+        "undecided": 1,
+        "scans": 8,
+        "inconclusive": 1
+      },
+      "transition": {
+        "failed->failed": 28,
+        "inconclusive->failed": 7,
+        "inconclusive->inconclusive": 1
+      },
+      "improved": [
+        5,
+        11,
+        12,
+        13,
+        21,
+        29,
+        45
+      ]
+    }
+  },
+  "identity": {
+    "control": {
+      "G": {
+        "n": 24,
+        "passed": 24,
+        "correct": 24,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 24,
+        "passed": 24,
+        "correct": 24,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 2076,
+        "forwards": 11502,
+        "undecided": 5,
+        "scans": 24
+      },
+      "transition": {
+        "passed->passed": 24
+      }
+    }
+  },
+  "itransformer-0": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 112,
+        "forwards": 572,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 60,
+        "forwards": 312,
+        "undecided": 0,
+        "scans": 1
+      },
+      "transition": {
+        "failed->failed": 5,
+        "inconclusive->failed": 1
+      },
+      "improved": [
+        5
+      ]
+    }
+  },
+  "scale_both": {
+    "control": {
+      "G": {
+        "n": 24,
+        "passed": 24,
+        "correct": 24,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 24,
+        "passed": 24,
+        "correct": 24,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 2076,
+        "forwards": 11502,
+        "undecided": 5,
+        "scans": 24
+      },
+      "transition": {
+        "passed->passed": 24
+      }
+    }
+  },
+  "down5": {
+    "fault": {
+      "G": {
+        "n": 24,
+        "failed": 20,
+        "correct": 20,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 4
+      },
+      "H": {
+        "n": 24,
+        "failed": 24,
+        "correct": 24,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 1152,
+        "forwards": 6336,
+        "undecided": 3,
+        "scans": 4
+      },
+      "transition": {
+        "failed->failed": 20,
+        "inconclusive->failed": 4
+      },
+      "improved": [
+        100,
+        108,
+        116,
+        124
+      ]
+    }
+  },
+  "active": {
+    "fault": {
+      "G": {
+        "n": 138,
+        "failed": 99,
+        "correct": 98,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 35,
+        "passed": 4
+      },
+      "H": {
+        "n": 138,
+        "failed": 137,
+        "correct": 137,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8594,
+        "forwards": 47716,
+        "undecided": 33,
+        "scans": 40,
+        "inconclusive": 1
+      },
+      "transition": {
+        "failed->failed": 99,
+        "inconclusive->failed": 34,
+        "inconclusive->inconclusive": 1,
+        "passed->failed": 4
+      },
+      "improved": [
+        5,
+        11,
+        12,
+        13,
+        21,
+        29,
+        45,
+        81,
+        95,
+        97,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        116,
+        117,
+        118,
+        119,
+        121,
+        124,
+        125,
+        126,
+        127,
+        129,
+        133,
+        134,
+        135,
+        137,
+        151,
+        167,
+        183
+      ],
+      "missed_before": [
+        103,
+        117,
+        118,
+        119
+      ]
+    }
+  },
+  "single": {
+    "fault": {
+      "G": {
+        "n": 120,
+        "failed": 86,
+        "correct": 86,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 30,
+        "passed": 4
+      },
+      "H": {
+        "n": 120,
+        "failed": 119,
+        "correct": 119,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 6842,
+        "forwards": 37890,
+        "undecided": 28,
+        "scans": 34,
+        "inconclusive": 1
+      },
+      "transition": {
+        "failed->failed": 86,
+        "inconclusive->failed": 29,
+        "inconclusive->inconclusive": 1,
+        "passed->failed": 4
+      },
+      "improved": [
+        5,
+        11,
+        12,
+        13,
+        21,
+        29,
+        45,
+        81,
+        95,
+        100,
+        101,
+        102,
+        103,
+        104,
+        108,
+        109,
+        110,
+        111,
+        112,
+        116,
+        117,
+        118,
+        119,
+        124,
+        125,
+        126,
+        127,
+        133,
+        134,
+        135,
+        151,
+        167,
+        183
+      ],
+      "missed_before": [
+        103,
+        117,
+        118,
+        119
+      ]
+    }
+  },
+  "down1": {
+    "fault": {
+      "G": {
+        "n": 24,
+        "failed": 18,
+        "correct": 18,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 5,
+        "passed": 1
+      },
+      "H": {
+        "n": 24,
+        "failed": 24,
+        "correct": 24,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 1500,
+        "forwards": 8340,
+        "undecided": 5,
+        "scans": 6
+      },
+      "transition": {
+        "failed->failed": 18,
+        "inconclusive->failed": 5,
+        "passed->failed": 1
+      },
+      "improved": [
+        11,
+        101,
+        109,
+        117,
+        125,
+        133
+      ],
+      "missed_before": [
+        117
+      ]
+    }
+  },
+  "up1": {
+    "fault": {
+      "G": {
+        "n": 24,
+        "failed": 18,
+        "correct": 18,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 5,
+        "passed": 1
+      },
+      "H": {
+        "n": 24,
+        "failed": 24,
+        "correct": 24,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 1500,
+        "forwards": 8340,
+        "undecided": 5,
+        "scans": 6
+      },
+      "transition": {
+        "failed->failed": 18,
+        "inconclusive->failed": 5,
+        "passed->failed": 1
+      },
+      "improved": [
+        12,
+        102,
+        110,
+        118,
+        126,
+        134
+      ],
+      "missed_before": [
+        118
+      ]
+    }
+  },
+  "down04": {
+    "fault": {
+      "G": {
+        "n": 24,
+        "inconclusive": 13,
+        "correct": 9,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "failed": 9,
+        "passed": 2
+      },
+      "H": {
+        "n": 24,
+        "failed": 24,
+        "correct": 24,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 2058,
+        "forwards": 11458,
+        "undecided": 14,
+        "scans": 15
+      },
+      "transition": {
+        "inconclusive->failed": 13,
+        "failed->failed": 9,
+        "passed->failed": 2
+      },
+      "improved": [
+        5,
+        13,
+        21,
+        29,
+        45,
+        81,
+        95,
+        103,
+        111,
+        119,
+        127,
+        135,
+        151,
+        167,
+        183
+      ],
+      "missed_before": [
+        103,
+        119
+      ]
+    }
+  },
+  "one": {
+    "fault": {
+      "G": {
+        "n": 24,
+        "failed": 21,
+        "correct": 21,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 3
+      },
+      "H": {
+        "n": 24,
+        "failed": 23,
+        "correct": 23,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 632,
+        "forwards": 3416,
+        "undecided": 1,
+        "scans": 3,
+        "inconclusive": 1
+      },
+      "transition": {
+        "failed->failed": 21,
+        "inconclusive->inconclusive": 1,
+        "inconclusive->failed": 2
+      },
+      "improved": [
+        104,
+        112
+      ]
+    }
+  },
+  "pair": {
+    "fault": {
+      "G": {
+        "n": 18,
+        "failed": 13,
+        "correct": 12,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 5
+      },
+      "H": {
+        "n": 18,
+        "failed": 18,
+        "correct": 18,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 1752,
+        "forwards": 9826,
+        "undecided": 5,
+        "scans": 6
+      },
+      "transition": {
+        "failed->failed": 13,
+        "inconclusive->failed": 5
+      },
+      "improved": [
+        97,
+        105,
+        113,
+        121,
+        129,
+        137
+      ]
+    }
+  },
+  "double": {
+    "fault": {
+      "G": {
+        "n": 18,
+        "failed": 13,
+        "correct": 12,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 5
+      },
+      "H": {
+        "n": 18,
+        "failed": 18,
+        "correct": 18,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 1752,
+        "forwards": 9826,
+        "undecided": 5,
+        "scans": 6
+      },
+      "transition": {
+        "failed->failed": 13,
+        "inconclusive->failed": 5
+      },
+      "improved": [
+        97,
+        105,
+        113,
+        121,
+        129,
+        137
+      ]
+    }
+  },
+  "itransformer-1": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 112,
+        "forwards": 572,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 3,
+        "correct": 3,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 3
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 180,
+        "forwards": 936,
+        "undecided": 1,
+        "scans": 3
+      },
+      "transition": {
+        "failed->failed": 3,
+        "inconclusive->failed": 3
+      },
+      "improved": [
+        11,
+        12,
+        13
+      ]
+    }
+  },
+  "itransformer-2": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 112,
+        "forwards": 572,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 60,
+        "forwards": 312,
+        "undecided": 0,
+        "scans": 1
+      },
+      "transition": {
+        "failed->failed": 5,
+        "inconclusive->failed": 1
+      },
+      "improved": [
+        21
+      ]
+    }
+  },
+  "itransformer-3": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 112,
+        "forwards": 572,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 60,
+        "forwards": 312,
+        "undecided": 0,
+        "scans": 1
+      },
+      "transition": {
+        "failed->failed": 5,
+        "inconclusive->failed": 1
+      },
+      "improved": [
+        29
+      ]
+    }
+  },
+  "itransformer-4": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 112,
+        "forwards": 572,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 56,
+        "forwards": 286,
+        "undecided": 0,
+        "scans": 1,
+        "inconclusive": 1
+      },
+      "transition": {
+        "failed->failed": 5,
+        "inconclusive->inconclusive": 1
+      }
+    }
+  },
+  "itransformer-5": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 112,
+        "forwards": 572,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 60,
+        "forwards": 312,
+        "undecided": 0,
+        "scans": 1
+      },
+      "transition": {
+        "failed->failed": 5,
+        "inconclusive->failed": 1
+      },
+      "improved": [
+        45
+      ]
+    }
+  },
+  "dkd": {
+    "control": {
+      "G": {
+        "n": 12,
+        "passed": 12,
+        "correct": 12,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 12,
+        "passed": 12,
+        "correct": 12,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 24,
+        "forwards": 192,
+        "undecided": 0,
+        "scans": 12
+      },
+      "transition": {
+        "passed->passed": 12
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 30,
+        "failed": 29,
+        "correct": 29,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "H": {
+        "n": 30,
+        "failed": 30,
+        "correct": 30,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 42,
+        "undecided": 1,
+        "scans": 1
+      },
+      "transition": {
+        "failed->failed": 29,
+        "inconclusive->failed": 1
+      },
+      "improved": [
+        81
+      ]
+    }
+  },
+  "dkd-0": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 4,
+        "forwards": 32,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 0,
+        "undecided": 0,
+        "scans": 0
+      },
+      "transition": {
+        "failed->failed": 5
+      }
+    }
+  },
+  "dkd-1": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 4,
+        "forwards": 32,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 0,
+        "undecided": 0,
+        "scans": 0
+      },
+      "transition": {
+        "failed->failed": 5
+      }
+    }
+  },
+  "dkd-2": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 4,
+        "forwards": 32,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 0,
+        "undecided": 0,
+        "scans": 0
+      },
+      "transition": {
+        "failed->failed": 5
+      }
+    }
+  },
+  "dkd-3": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 4,
+        "forwards": 32,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 0,
+        "undecided": 0,
+        "scans": 0
+      },
+      "transition": {
+        "failed->failed": 5
+      }
+    }
+  },
+  "dkd-4": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 4,
+        "forwards": 32,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 5,
+        "failed": 4,
+        "correct": 4,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "H": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 6,
+        "forwards": 42,
+        "undecided": 1,
+        "scans": 1
+      },
+      "transition": {
+        "failed->failed": 4,
+        "inconclusive->failed": 1
+      },
+      "improved": [
+        81
+      ]
+    }
+  },
+  "dkd-5": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 4,
+        "forwards": 32,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 5,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 0,
+        "undecided": 0,
+        "scans": 0
+      },
+      "transition": {
+        "failed->failed": 5
+      }
+    }
+  },
+  "simvp": {
+    "control": {
+      "G": {
+        "n": 12,
+        "passed": 12,
+        "correct": 12,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 12,
+        "passed": 12,
+        "correct": 12,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 3408,
+        "forwards": 19068,
+        "undecided": 10,
+        "scans": 12
+      },
+      "transition": {
+        "passed->passed": 12
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 36,
+        "failed": 9,
+        "correct": 8,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 23,
+        "passed": 4
+      },
+      "H": {
+        "n": 36,
+        "failed": 36,
+        "correct": 36,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8088,
+        "forwards": 45048,
+        "undecided": 30,
+        "scans": 28
+      },
+      "transition": {
+        "failed->failed": 9,
+        "inconclusive->failed": 23,
+        "passed->failed": 4
+      },
+      "improved": [
+        95,
+        97,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        116,
+        117,
+        118,
+        119,
+        121,
+        124,
+        125,
+        126,
+        127,
+        129,
+        133,
+        134,
+        135,
+        137
+      ],
+      "missed_before": [
+        103,
+        117,
+        118,
+        119
+      ]
+    }
+  },
+  "simvp-0": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 568,
+        "forwards": 3276,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 4,
+        "correct": 4,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 2
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 580,
+        "forwards": 3366,
+        "undecided": 1,
+        "scans": 2
+      },
+      "transition": {
+        "failed->failed": 4,
+        "inconclusive->failed": 2
+      },
+      "improved": [
+        95,
+        97
+      ]
+    }
+  },
+  "simvp-1": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 568,
+        "forwards": 3124,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "inconclusive": 5,
+        "correct": 0,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "passed": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 1732,
+        "forwards": 9548,
+        "undecided": 1,
+        "scans": 6
+      },
+      "transition": {
+        "inconclusive->failed": 5,
+        "passed->failed": 1
+      },
+      "improved": [
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "missed_before": [
+        103
+      ]
+    }
+  },
+  "simvp-2": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 568,
+        "forwards": 3032,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "inconclusive": 6,
+        "correct": 0,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 1732,
+        "forwards": 9272,
+        "undecided": 2,
+        "scans": 6
+      },
+      "transition": {
+        "inconclusive->failed": 6
+      },
+      "improved": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113
+      ]
+    }
+  },
+  "simvp-3": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 568,
+        "forwards": 3112,
+        "undecided": 6,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "inconclusive": 2,
+        "correct": 1,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "passed": 3,
+        "failed": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 1444,
+        "forwards": 7930,
+        "undecided": 16,
+        "scans": 5
+      },
+      "transition": {
+        "inconclusive->failed": 2,
+        "passed->failed": 3,
+        "failed->failed": 1
+      },
+      "improved": [
+        116,
+        117,
+        118,
+        119,
+        121
+      ],
+      "missed_before": [
+        117,
+        118,
+        119
+      ]
+    }
+  },
+  "simvp-4": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 568,
+        "forwards": 3196,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "inconclusive": 5,
+        "correct": 1,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "failed": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 1444,
+        "forwards": 8140,
+        "undecided": 2,
+        "scans": 5
+      },
+      "transition": {
+        "inconclusive->failed": 5,
+        "failed->failed": 1
+      },
+      "improved": [
+        124,
+        125,
+        126,
+        127,
+        129
+      ]
+    }
+  },
+  "simvp-5": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 568,
+        "forwards": 3328,
+        "undecided": 4,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 3,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 3
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 1156,
+        "forwards": 6792,
+        "undecided": 8,
+        "scans": 4
+      },
+      "transition": {
+        "failed->failed": 3,
+        "inconclusive->failed": 3
+      },
+      "improved": [
+        133,
+        134,
+        135,
+        137
+      ]
+    }
+  },
+  "tdgnn": {
+    "control": {
+      "G": {
+        "n": 12,
+        "passed": 12,
+        "correct": 12,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 12,
+        "passed": 12,
+        "correct": 12,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 48,
+        "forwards": 312,
+        "undecided": 0,
+        "scans": 12
+      },
+      "transition": {
+        "passed->passed": 12
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 36,
+        "failed": 33,
+        "correct": 33,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 3
+      },
+      "H": {
+        "n": 36,
+        "failed": 36,
+        "correct": 36,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 24,
+        "forwards": 156,
+        "undecided": 1,
+        "scans": 3
+      },
+      "transition": {
+        "failed->failed": 33,
+        "inconclusive->failed": 3
+      },
+      "improved": [
+        151,
+        167,
+        183
+      ]
+    }
+  },
+  "tdgnn-0": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8,
+        "forwards": 52,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 0,
+        "undecided": 0,
+        "scans": 0
+      },
+      "transition": {
+        "failed->failed": 6
+      }
+    }
+  },
+  "tdgnn-1": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8,
+        "forwards": 52,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8,
+        "forwards": 52,
+        "undecided": 0,
+        "scans": 1
+      },
+      "transition": {
+        "failed->failed": 5,
+        "inconclusive->failed": 1
+      },
+      "improved": [
+        151
+      ]
+    }
+  },
+  "tdgnn-2": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8,
+        "forwards": 52,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 0,
+        "undecided": 0,
+        "scans": 0
+      },
+      "transition": {
+        "failed->failed": 6
+      }
+    }
+  },
+  "tdgnn-3": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8,
+        "forwards": 52,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8,
+        "forwards": 52,
+        "undecided": 1,
+        "scans": 1
+      },
+      "transition": {
+        "failed->failed": 5,
+        "inconclusive->failed": 1
+      },
+      "improved": [
+        167
+      ]
+    }
+  },
+  "tdgnn-4": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8,
+        "forwards": 52,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 0,
+        "forwards": 0,
+        "undecided": 0,
+        "scans": 0
+      },
+      "transition": {
+        "failed->failed": 6
+      }
+    }
+  },
+  "tdgnn-5": {
+    "control": {
+      "G": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0
+      },
+      "H": {
+        "n": 2,
+        "passed": 2,
+        "correct": 2,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8,
+        "forwards": 52,
+        "undecided": 0,
+        "scans": 2
+      },
+      "transition": {
+        "passed->passed": 2
+      }
+    },
+    "fault": {
+      "G": {
+        "n": 6,
+        "failed": 5,
+        "correct": 5,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "inconclusive": 1
+      },
+      "H": {
+        "n": 6,
+        "failed": 6,
+        "correct": 6,
+        "wrong": 0,
+        "partial": 0,
+        "inactive": 0,
+        "probes": 8,
+        "forwards": 52,
+        "undecided": 0,
+        "scans": 1
+      },
+      "transition": {
+        "failed->failed": 5,
+        "inconclusive->failed": 1
+      },
+      "improved": [
+        183
+      ]
+    }
+  }
+}

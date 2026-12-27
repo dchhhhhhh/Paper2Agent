@@ -18,6 +18,7 @@ GROUPS = {
         ("accuracy.transfer.isolate_score", "张量逐个复查"),
         ("accuracy.transfer.local_score", "弱信号补查"),
         ("accuracy.transfer.aligned_score", "相同测量次数下随机与梯度引导方向的定位"),
+        ("accuracy.transfer.sweep_score", "逐张量筛查和历史回归"),
         ("accuracy.transfer.zero_score", "零坐标复查与真实驻点对照"),
         ("accuracy.local_check", "四条已存任务的八份实现"),
         ("accuracy.sweep_cli", "八份已存实现的逐张量复查及原始许可"),
