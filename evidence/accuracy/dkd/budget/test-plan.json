@@ -1,0 +1,15 @@
+{
+  "policy": "cd8fd9169e461f9db9ea17b42c5d56e9113d5f4e51ca15d88184a7a503f77711",
+  "phase": "before_evaluation",
+  "program": "85b7b5950f3cb65c7ba4d38571c08aa60c2f48d43ca946f931ae45a98fbbcf3c",
+  "plans": [
+    "0d0905d0ff96179b6253a0d9def1071f9947b99f7ab87b1d95b71298c65cee67",
+    "cb2db8c8d7fd8688d1bf4dfe5e1bc9dd01bd003696b3a2626f7650a602cede63"
+  ],
+  "flips": [
+    "C"
+  ],
+  "mean": "logits_float64",
+  "flip_source": "8b1f279ab45dd04483bb54598d4bea02956f0f359aee2530149a55a94971f4b0",
+  "test_used_for_selection": false
+}
