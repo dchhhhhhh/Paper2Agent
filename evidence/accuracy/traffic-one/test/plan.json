@@ -1,0 +1,25 @@
+{
+  "arms": {
+    "selected": {
+      "width": 256,
+      "flat": 6,
+      "mode": "ema",
+      "val_mse": 0.377773099837898,
+      "epoch": 10,
+      "folder": "s2026-d256-late",
+      "checkpoint": "fd46ec933d90c2d0f476fded8c43498d40836253a84cd556405d5c6e273186f0",
+      "freeze": "f01de2e7d25befde678f1ff285e923d7e646a76b9792162c2cfe5d8a581ce0bf"
+    }
+  },
+  "admission": "0b1bedbf01c4a51fcd0d7285d802cdfd3eb78f908a43b7f48e9bc7a5bbf6ab8c",
+  "card_sha256": "6ecdc56f40c9ad0a37f3bc51d70e36f70cc359df99c7aa4d51dfae34bdfa35e9",
+  "data_sha256": "cb06463d56fa17d87f47027cd9389ceae82a69eddee51cdb61480e120dab0b16",
+  "model": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+  "seed": 2026,
+  "shape": [
+    3413,
+    96,
+    862
+  ],
+  "test_used_for_selection": false
+}

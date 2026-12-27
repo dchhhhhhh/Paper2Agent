@@ -37,6 +37,7 @@ GROUPS = {
         ("accuracy.traffic.score", "Traffic 选型、测试误差、组合预测和分段波动"),
         ("accuracy.traffic.sensors", "两个确认种子上全部 862 个传感器的误差分布"),
         ("accuracy.traffic.readout", "训练集输出层拟合和独立测试"),
+        ("accuracy.traffic.single_replay", "自动重连任务的同种子重放"),
     ],
     "dkd": [
         ("accuracy.dkd.score", "DKD 第 5、20 轮全部分类比较"),
