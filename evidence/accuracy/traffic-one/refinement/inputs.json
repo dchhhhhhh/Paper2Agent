@@ -1,0 +1,24 @@
+{
+  "policy": "08dbd7ed67b19f65f2755734c7a3a572be9a29650a55ee8e2046091a2320fe00",
+  "selection": "57a3ea8ed9b4d6e89aba977afd20e20f40f35ea12d998435736f2ceb8faa677a",
+  "regularization": 0.01,
+  "runner": "ce692a6419c9fc9c0803df47515c0baa97830beb25112d6c015a576309651ee5",
+  "fitter": "a945e02becc64b2635b2f86da3308c27b99f2de4d7dd0cfd712046898081d64a",
+  "equations": "ecf34f96337e3b04395a6bfaf807f29cca8e28e4957435460b3d3e8824d82b7f",
+  "evaluation": "1e8240913582f01d88008e45461859939dfe50b5e09860acd58b00e25c993ae2",
+  "original": {
+    "width": 256,
+    "flat": 6,
+    "mode": "ema",
+    "val_mse": 0.377773099837898,
+    "epoch": 10,
+    "folder": "s2026-d256-late",
+    "checkpoint": "fd46ec933d90c2d0f476fded8c43498d40836253a84cd556405d5c6e273186f0",
+    "freeze": "f01de2e7d25befde678f1ff285e923d7e646a76b9792162c2cfe5d8a581ce0bf"
+  },
+  "admission": "0b1bedbf01c4a51fcd0d7285d802cdfd3eb78f908a43b7f48e9bc7a5bbf6ab8c",
+  "seed": 2026,
+  "origins": "43ad160860e6bf748c2ab1468d0818ca5ff267bc8b203e3adde1c282ff8e48f9",
+  "fit_split": "train",
+  "test_used_for_selection": false
+}
