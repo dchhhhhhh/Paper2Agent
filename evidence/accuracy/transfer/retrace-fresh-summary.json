@@ -1,0 +1,897 @@
+{
+  "all": {
+    "control": {
+      "n": 32,
+      "before": {
+        "n": 32,
+        "passed": 32,
+        "correct": 32,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 32,
+        "passed": 32,
+        "correct": 32,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 32,
+        "exact": 0,
+        "measured_calls": 192,
+        "trace_error": 0
+      }
+    },
+    "fault": {
+      "n": 48,
+      "before": {
+        "n": 48,
+        "failed": 33,
+        "correct": 33,
+        "wrong_tensor": 0,
+        "inconclusive": 15
+      },
+      "after": {
+        "n": 48,
+        "failed": 48,
+        "correct": 48,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 48,
+        "exact": 48,
+        "measured_calls": 804,
+        "trace_error": 0
+      },
+      "changed": [
+        4,
+        9,
+        14,
+        19,
+        24,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        72,
+        73,
+        74,
+        79
+      ]
+    }
+  },
+  "itransformer": {
+    "control": {
+      "n": 8,
+      "before": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 8,
+        "exact": 0,
+        "measured_calls": 48,
+        "trace_error": 0
+      }
+    },
+    "fault": {
+      "n": 12,
+      "before": {
+        "n": 12,
+        "failed": 8,
+        "correct": 8,
+        "wrong_tensor": 0,
+        "inconclusive": 4
+      },
+      "after": {
+        "n": 12,
+        "failed": 12,
+        "correct": 12,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 12,
+        "exact": 12,
+        "measured_calls": 192,
+        "trace_error": 0
+      },
+      "changed": [
+        4,
+        9,
+        14,
+        19
+      ]
+    }
+  },
+  "unchanged": {
+    "control": {
+      "n": 16,
+      "before": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 16,
+        "exact": 0,
+        "measured_calls": 96,
+        "trace_error": 0
+      }
+    }
+  },
+  "itransformer-unchanged": {
+    "control": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 4,
+        "exact": 0,
+        "measured_calls": 24,
+        "trace_error": 0
+      }
+    }
+  },
+  "genuine": {
+    "control": {
+      "n": 16,
+      "before": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 16,
+        "passed": 16,
+        "correct": 16,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 16,
+        "exact": 0,
+        "measured_calls": 96,
+        "trace_error": 0
+      }
+    }
+  },
+  "itransformer-genuine": {
+    "control": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 4,
+        "exact": 0,
+        "measured_calls": 24,
+        "trace_error": 0
+      }
+    }
+  },
+  "half": {
+    "fault": {
+      "n": 16,
+      "before": {
+        "n": 16,
+        "failed": 15,
+        "correct": 15,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "after": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 16,
+        "exact": 16,
+        "measured_calls": 268,
+        "trace_error": 0
+      },
+      "changed": [
+        72
+      ]
+    }
+  },
+  "itransformer-half": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 64,
+        "trace_error": 0
+      }
+    }
+  },
+  "stop": {
+    "fault": {
+      "n": 16,
+      "before": {
+        "n": 16,
+        "failed": 15,
+        "correct": 15,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "after": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 16,
+        "exact": 16,
+        "measured_calls": 268,
+        "trace_error": 0
+      },
+      "changed": [
+        73
+      ]
+    }
+  },
+  "itransformer-stop": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 64,
+        "trace_error": 0
+      }
+    }
+  },
+  "small": {
+    "fault": {
+      "n": 16,
+      "before": {
+        "n": 16,
+        "inconclusive": 13,
+        "correct": 3,
+        "wrong_tensor": 0,
+        "failed": 3
+      },
+      "after": {
+        "n": 16,
+        "failed": 16,
+        "correct": 16,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 16,
+        "exact": 16,
+        "measured_calls": 268,
+        "trace_error": 0
+      },
+      "changed": [
+        4,
+        9,
+        14,
+        19,
+        24,
+        39,
+        44,
+        49,
+        54,
+        59,
+        64,
+        74,
+        79
+      ]
+    }
+  },
+  "itransformer-small": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "inconclusive": 4,
+        "correct": 0,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 64,
+        "trace_error": 0
+      },
+      "changed": [
+        4,
+        9,
+        14,
+        19
+      ]
+    }
+  },
+  "dkd": {
+    "control": {
+      "n": 8,
+      "before": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 8,
+        "exact": 0,
+        "measured_calls": 48,
+        "trace_error": 0
+      }
+    },
+    "fault": {
+      "n": 12,
+      "before": {
+        "n": 12,
+        "failed": 10,
+        "correct": 10,
+        "wrong_tensor": 0,
+        "inconclusive": 2
+      },
+      "after": {
+        "n": 12,
+        "failed": 12,
+        "correct": 12,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 12,
+        "exact": 12,
+        "measured_calls": 198,
+        "trace_error": 0
+      },
+      "changed": [
+        24,
+        39
+      ]
+    }
+  },
+  "dkd-unchanged": {
+    "control": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 4,
+        "exact": 0,
+        "measured_calls": 24,
+        "trace_error": 0
+      }
+    }
+  },
+  "dkd-genuine": {
+    "control": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 4,
+        "exact": 0,
+        "measured_calls": 24,
+        "trace_error": 0
+      }
+    }
+  },
+  "dkd-half": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 66,
+        "trace_error": 0
+      }
+    }
+  },
+  "dkd-stop": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 66,
+        "trace_error": 0
+      }
+    }
+  },
+  "dkd-small": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "inconclusive": 2,
+        "correct": 2,
+        "wrong_tensor": 0,
+        "failed": 2
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 66,
+        "trace_error": 0
+      },
+      "changed": [
+        24,
+        39
+      ]
+    }
+  },
+  "simvp": {
+    "control": {
+      "n": 8,
+      "before": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 8,
+        "exact": 0,
+        "measured_calls": 48,
+        "trace_error": 0
+      }
+    },
+    "fault": {
+      "n": 12,
+      "before": {
+        "n": 12,
+        "failed": 8,
+        "correct": 8,
+        "wrong_tensor": 0,
+        "inconclusive": 4
+      },
+      "after": {
+        "n": 12,
+        "failed": 12,
+        "correct": 12,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 12,
+        "exact": 12,
+        "measured_calls": 222,
+        "trace_error": 0
+      },
+      "changed": [
+        44,
+        49,
+        54,
+        59
+      ]
+    }
+  },
+  "simvp-unchanged": {
+    "control": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 4,
+        "exact": 0,
+        "measured_calls": 24,
+        "trace_error": 0
+      }
+    }
+  },
+  "simvp-genuine": {
+    "control": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 4,
+        "exact": 0,
+        "measured_calls": 24,
+        "trace_error": 0
+      }
+    }
+  },
+  "simvp-half": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 74,
+        "trace_error": 0
+      }
+    }
+  },
+  "simvp-stop": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 74,
+        "trace_error": 0
+      }
+    }
+  },
+  "simvp-small": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "inconclusive": 4,
+        "correct": 0,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 74,
+        "trace_error": 0
+      },
+      "changed": [
+        44,
+        49,
+        54,
+        59
+      ]
+    }
+  },
+  "tdgnn": {
+    "control": {
+      "n": 8,
+      "before": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 8,
+        "passed": 8,
+        "correct": 8,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 8,
+        "exact": 0,
+        "measured_calls": 48,
+        "trace_error": 0
+      }
+    },
+    "fault": {
+      "n": 12,
+      "before": {
+        "n": 12,
+        "failed": 7,
+        "correct": 7,
+        "wrong_tensor": 0,
+        "inconclusive": 5
+      },
+      "after": {
+        "n": 12,
+        "failed": 12,
+        "correct": 12,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 12,
+        "exact": 12,
+        "measured_calls": 192,
+        "trace_error": 0
+      },
+      "changed": [
+        64,
+        72,
+        73,
+        74,
+        79
+      ]
+    }
+  },
+  "tdgnn-unchanged": {
+    "control": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 4,
+        "exact": 0,
+        "measured_calls": 24,
+        "trace_error": 0
+      }
+    }
+  },
+  "tdgnn-genuine": {
+    "control": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "passed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "quiet": 4,
+        "exact": 0,
+        "measured_calls": 24,
+        "trace_error": 0
+      }
+    }
+  },
+  "tdgnn-half": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 3,
+        "correct": 3,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 64,
+        "trace_error": 0
+      },
+      "changed": [
+        72
+      ]
+    }
+  },
+  "tdgnn-stop": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 3,
+        "correct": 3,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 64,
+        "trace_error": 0
+      },
+      "changed": [
+        73
+      ]
+    }
+  },
+  "tdgnn-small": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "inconclusive": 3,
+        "correct": 1,
+        "wrong_tensor": 0,
+        "failed": 1
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 64,
+        "trace_error": 0
+      },
+      "changed": [
+        64,
+        74,
+        79
+      ]
+    }
+  }
+}
