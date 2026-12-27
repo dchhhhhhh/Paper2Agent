@@ -1,4 +1,4 @@
-"""Branch twice from the same verified end of DKD warmup, without access to evaluation scores."""
+"""Train the registered CPU branches from verified states, without reading evaluation scores."""
 from __future__ import annotations
 
 import argparse
@@ -19,12 +19,23 @@ from ..training import check, save
 from . import common, dkd_run as warm
 
 POLICY = ROOT / "evidence/accuracy/BUDGET.md"
+HORIZON = POLICY.with_name("HORIZON.md")
 ARMS = ("flat", "linear")
 BATCHES, START, END = 782, 20, 24
 STEPS = (END-START)*BATCHES
+BEGIN = {24: 20, 44: 24, 48: 44}
+
+
+def phase(arm, end):
+    check(end in BEGIN and (arm == "plateau" if end == 44 else arm in ARMS),
+          "Expected flat/linear at 24 or 48, or the shared plateau at 44")
+    return BEGIN[end], (end-BEGIN[end])*BATCHES
 
 
 def rate(arm, k):
+    if arm == "plateau":
+        check(type(k) is int and 0 <= k < 20*BATCHES, "Invalid plateau update")
+        return .05
     check(arm in ARMS and type(k) is int and 0 <= k < STEPS, "Unknown schedule or update")
     return .05 if arm == "flat" else .05*(STEPS-k)/STEPS
 
@@ -95,10 +106,61 @@ def start(job, root):
     return meta, module, cfg, teacher, student, opt, avg, task.resources["train_data"]
 
 
-def update(module, teacher, student, optimizer, avg, cfg, k, arm, data, ids):
+def restore(src, signature, student, opt, avg, begin):
+    ref = common.recover(src, signature)
+    saved = ref["base"]
+    progress = saved["progress"]
+    at = ref["updates"]
+    check(progress["updates"] == at and saved["signature"] == signature
+          and len(progress["epochs"]) == at//BATCHES
+          and progress["partial"]["samples"] == 64*(at%BATCHES), "Bad progress")
+    student.load_state_dict(saved["student"])
+    opt.load_state_dict(saved["optimizer"])
+    avg.restore(ref["average"], (begin-1)*BATCHES+at)
+    torch.set_rng_state(saved["rng"])
+    return progress
+
+
+def advance(root, parent, student, opt, avg, cfg, end):
+    """Load only the constant-rate parent. The 24-epoch decay never feeds the longer run."""
+    check(end in (44, 48), "Unknown continuation")
+    last = BEGIN[end]
+    src = root/("budget/flat" if last == 24 else "horizon/plateau")
+    parent_arm = "flat" if last == 24 else "plateau"
+    signature = dict(parent, arm=parent_arm)
+    check(read(src/"study.json") == signature, "Wrong branch or history")
+    record = read(src/"freeze.json")
+    progress = restore(src, signature, student, opt, avg, BEGIN[last])
+    group, = opt.param_groups
+    rng = hashlib.sha256(torch.get_rng_state().numpy().tobytes()).hexdigest()
+    check(record["epoch"] == last and record["updates"] == (last-BEGIN[last])*BATCHES
+          and record["study"] == sha(src/"study.json") and record["teacher_unchanged"] is True
+          and all(record[k] == v for k,v in progress.items()) and progress["partial"] == empty()
+          and record["checkpoint"] == read(src/"progress.json")["sha256"]
+          and record["ema_steps"] == avg.steps == (last-1)*BATCHES
+          and record["raw_snapshot"] == snapshot(student) and record["ema_snapshot"] == snapshot(avg.model)
+          and all(sha(src/(k+".pt")) == record[k] for k in ("raw","ema"))
+          and record["momentum"] == momentum(opt) and record["rng"] == rng
+          and group["lr"] == .05 and group["momentum"] == cfg["momentum"]
+          and group["weight_decay"] == cfg["weight_decay"], "Inconsistent constant-rate checkpoint")
+    return dict(parent, policy=sha(HORIZON), fork=sha(src/"freeze.json"), start_epoch=last,
+                end_epoch=end, checkpoint=record["checkpoint"], start_student=record["raw_snapshot"],
+                start_average=record["ema_snapshot"], momentum=record["momentum"], rng=rng,
+                total_updates=(end-last)*BATCHES)
+
+
+def origin(job, root, end):
+    base, module, cfg, teacher, student, opt, avg, data_path = start(job, root)
+    for target in (44,48):
+        if end >= target:
+            base = advance(root, base, student, opt, avg, cfg, target)
+    return base, module, cfg, teacher, student, opt, avg, data_path
+
+
+def update(module, teacher, student, optimizer, avg, cfg, k, arm, data, ids, begin=START):
     """Do the same optimizer step in both arms, changing only the scheduled scalar."""
     epoch, j = divmod(k, BATCHES)
-    epoch += START+1
+    epoch += begin+1
     lr = rate(arm, k)
     optimizer.param_groups[0]["lr"] = lr
     x, y = cpu.batch(data, ids, cfg, epoch, j)
@@ -114,11 +176,13 @@ def empty():
     return dict(inputs="", schedule="", loss_sum=0., samples=0, hits=0)
 
 
-def freeze(target, student, avg, opt, progress):
+def freeze(target, student, avg, opt, progress, end=END):
     path = target/"freeze.json"
-    check(progress["updates"] == STEPS and len(progress["epochs"]) == END-START and
-          avg.steps == (END-1)*BATCHES and progress["partial"] == empty(), "Incomplete training")
-    doc = dict(study=sha(target/"study.json"), epoch=END, ema_steps=avg.steps, teacher_unchanged=True,
+    check(progress["updates"] == (end-BEGIN[end])*BATCHES and len(progress["epochs"]) == end-BEGIN[end] and
+          avg.steps == (end-1)*BATCHES and progress["partial"] == empty(), "Incomplete training")
+    doc = dict(study=sha(target/"study.json"), epoch=end, ema_steps=avg.steps, teacher_unchanged=True,
+               checkpoint=read(target/"progress.json")["sha256"],
+               rng=hashlib.sha256(torch.get_rng_state().numpy().tobytes()).hexdigest(),
                raw_snapshot=snapshot(student), ema_snapshot=snapshot(avg.model),
                momentum=momentum(opt), **progress)
     if path.exists():
@@ -131,38 +195,29 @@ def freeze(target, student, avg, opt, progress):
     save(path, doc)
 
 
-def train(job, root, arm, *, resume=False, stop=None):
-    check(arm in ARMS, "Invalid experiment")
+def train(job, root, arm, *, resume=False, stop=None, end=END):
+    start_epoch, steps = phase(arm, end)
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
-    base, module, cfg, teacher, student, opt, avg, data_path = start(job, root)
-    target = root/"budget"/arm
+    base, module, cfg, teacher, student, opt, avg, data_path = origin(job, root, end)
+    target = root/("budget" if end==END else "horizon")/arm
     sig = dict(**base, arm=arm)
     with exclusive_run(target):
         progress = dict(updates=0, first=None, epochs=[], partial=empty(), seconds=0.)
         if common.setup(target, sig, resume):
-            ref = common.recover(target, sig)
-            saved = ref["base"]
-            progress = saved["progress"]
-            check(progress["updates"] == ref["updates"] and saved["signature"] == sig
-                  and len(progress["epochs"]) == ref["updates"]//BATCHES
-                  and progress["partial"]["samples"] == 64*(ref["updates"]%BATCHES), "Bad progress")
-            student.load_state_dict(saved["student"])
-            opt.load_state_dict(saved["optimizer"])
-            avg.restore(ref["average"], (START-1)*BATCHES+ref["updates"])
-            torch.set_rng_state(saved["rng"])
+            progress = restore(target, sig, student, opt, avg, start_epoch)
         begin = progress["updates"]
-        check(0 <= begin <= STEPS and (stop is None or begin < stop < STEPS), "Invalid stop")
+        check(0 <= begin <= steps and (stop is None or begin < stop < steps), "Invalid stop")
         data = cpu.split_data(data_path, True)
         student.train()
-        origin, elapsed = time.monotonic(), progress["seconds"]
-        for k in range(begin, STEPS):
+        started, elapsed = time.monotonic(), progress["seconds"]
+        for k in range(begin, steps):
             off, j = divmod(k, BATCHES)
-            epoch = START+off+1
+            epoch = start_epoch+off+1
             if j == 0 or k == begin:
                 order = cpu.order(cfg["seed"], epoch, 50000)
             ids = order[64*j:64*(j+1)]
-            x, y, lr, loss, hits = update(module, teacher, student, opt, avg, cfg, k, arm, data, ids)
+            x, y, lr, loss, hits = update(module, teacher, student, opt, avg, cfg, k, arm, data, ids, start_epoch)
             part = progress["partial"]
             part["inputs"] = chain(part["inputs"], x.numpy().tobytes(), y.numpy().tobytes())
             part["schedule"] = chain(part["schedule"], struct.pack("<d", lr))
@@ -184,7 +239,7 @@ def train(job, root, arm, *, resume=False, stop=None):
             if j not in (0,BATCHES-1) and at%32 and at != stop:
                 continue
             cpu.frozen(teacher, base["teacher"])
-            progress["seconds"] = elapsed+time.monotonic()-origin
+            progress["seconds"] = elapsed+time.monotonic()-started
             info = dict(epoch=epoch, updates=at, seconds=progress["seconds"], samples=part["samples"], lr=lr)
             state = dict(updates=at, average=avg.state(), base=cpu.state_of(student, opt, progress, sig))
             common.journal(target, state, info, sig)
@@ -192,15 +247,16 @@ def train(job, root, arm, *, resume=False, stop=None):
             if at == stop:
                 return
         cpu.frozen(teacher, base["teacher"])
-        freeze(target, student, avg, opt, progress)
+        freeze(target, student, avg, opt, progress, end)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--base", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True, help="Existing 20-epoch study directory")
-    p.add_argument("--arm", choices=ARMS, required=True)
+    p.add_argument("--arm", choices=(*ARMS,"plateau"), required=True)
+    p.add_argument("--endpoint", type=int, choices=tuple(BEGIN), default=END)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--pause-after", type=int)
     args = p.parse_args()
-    train(Job(args.base), args.out, args.arm, resume=args.resume, stop=args.pause_after)
+    train(Job(args.base), args.out, args.arm, resume=args.resume, stop=args.pause_after, end=args.endpoint)

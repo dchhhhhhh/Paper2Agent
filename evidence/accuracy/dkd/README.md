@@ -65,3 +65,22 @@ python -m evidence.accuracy.dkd.budget --base $base --root $dest --official --wr
 ```
 
 前三条只训练、核对共同起点与每轮输入，随后两条在读取补充实验测试结果前固定两组的三种权重和校准方式。最后两条执行测试并按图片配对。Git 记录齐备时，`python -m evidence.accuracy.dkd.budget` 可使用已发布的计数复算，加入 `--official` 从本机原始标签重建。
+
+## 在同一训练轨迹上延长至第 48 轮
+
+[双时长方案](../HORIZON.md)用完全相同的程序比较两个训练预算。第 24 轮恒定组保留完整的学生、参数平均、优化器与随机数状态。从这里追加 20 轮，再分别运行两个四轮末段。第 44 轮只允许保存断点，不能进入评测。没有开启 GPU。接上文命令执行，若某个训练子目录已有断点，只在对应的 `budget_run` 命令后添加 `--resume`。
+
+```powershell
+python -m paperflow.quality.budget_run --base $base --out $dest --endpoint 44 --arm plateau
+python -m evidence.accuracy.dkd.budget --base $base --root $dest --endpoint 44 --stage train
+python -m paperflow.quality.budget_run --base $base --out $dest --endpoint 48 --arm flat
+python -m paperflow.quality.budget_run --base $base --out $dest --endpoint 48 --arm linear
+python -m evidence.accuracy.dkd.budget --base $base --root $dest --endpoint 48 --stage train
+python -m paperflow.quality.budget_eval --base $base --out $dest --endpoint 48 --plan-only
+python -m evidence.accuracy.dkd.budget --base $base --root $dest --endpoint 48 --stage plan
+python -m paperflow.quality.budget_eval --base $base --out $dest --endpoint 48
+python -m evidence.accuracy.dkd.budget --base $base --root $dest --endpoint 48 --official --write
+python -m evidence.accuracy.dkd.horizon --base $base --root $dest --official --write
+```
+
+最后一条命令对同一张图记录四个判断，依次为第 24 轮恒定、线性和第 48 轮恒定、线性。按真实类别汇总成 100 行，每行 16 种对错组合。以 1 表示分类正确、0 表示错误，逐图计算“第 48 轮线性减恒定”与“第 24 轮线性减恒定”之间的差。一次重采样保留同一张图片上的四个判断，再按类分层计算区间。这样能直接检查末段降学习率的效果是否随训练时长改变。已有完整 Git 记录时，用 `python -m evidence.accuracy.dkd.horizon` 重算，加入 `--official` 时再读取本机的真实标签。

@@ -1,4 +1,4 @@
-"""Evaluate *both* 24-epoch branches, only after paired input and state verification."""
+"""Evaluate both schedules at the same registered endpoint, after matching input and state."""
 from __future__ import annotations
 
 import argparse
@@ -14,11 +14,10 @@ from ..training import check
 from . import budget_run as run, common, dkd_eval as ev, dkd_flip as flip
 
 
-def calibrated(module, cfg, root, name, images, ids):
-    src = root/"budget"/name
+def calibrated(module, cfg, src, name, images, ids, end, policy):
     test = src/"test"
     freeze = read(src/"freeze.json")
-    arm_plan = dict(epoch=run.END, arm=name, program=sha(__file__), policy=sha(run.POLICY),
+    arm_plan = dict(epoch=end, arm=name, program=sha(__file__), policy=sha(policy),
                     scoring=sha(ev.__file__), freeze=sha(src/"freeze.json"),
                     training=ev.cpu.TRAIN_SHA, test=ev.cpu.TEST_SHA, batch_size=ev.SIZE,
                     test_used_for_selection=False, calibration_size=len(ids),
@@ -48,33 +47,36 @@ def calibrated(module, cfg, root, name, images, ids):
     return arm_plan
 
 
-def inputs(root, module, cfg, data_path, base):
+def inputs(root, module, cfg, data_path, base, end, path):
     # Avoid even reading test images while fitting BatchNorm. Check both arms together first.
     from evidence.accuracy.dkd.budget import matched_runs
-    matched_runs(root, current=base)
+    matched_runs(root, current=base, end=end)
+    policy = run.POLICY if end == 24 else run.HORIZON
     check(sha(data_path) == ev.cpu.TRAIN_SHA, "Unverified training images")
     ids = ev.calibration_ids()
     images = ev.cpu.split_data(data_path, True)[0]
     rows = {}
     for name in run.ARMS:
-        directory = root/"budget"/name/"test"
+        directory = path/name/"test"
         with exclusive_run(directory):
-            rows[name] = calibrated(module, cfg, root, name, images, ids)
-    lock = dict(policy=sha(run.POLICY), phase="before_evaluation", program=sha(__file__),
-                plans=[sha(root/"budget"/name/"test/plan.json") for name in run.ARMS],
+            rows[name] = calibrated(module, cfg, directory.parent, name, images, ids, end, policy)
+    lock = dict(policy=sha(policy), phase="before_evaluation", program=sha(__file__),
+                plans=[sha(path/name/"test/plan.json") for name in run.ARMS],
                 flips=["C"], mean="logits_float64", flip_source=sha(flip.__file__),
                 test_used_for_selection=False)
-    flip.freeze(root/"budget/test-plan.json",lock)
+    flip.freeze(path/"test-plan.json",lock)
     return rows
 
 
-def evaluate(job, root, *, plan_only=False):
+def evaluate(job, root, *, plan_only=False, end=run.END):
+    check(end in (24,48), "Only the registered endpoints may be evaluated")
     torch.set_num_threads(4)
     torch.use_deterministic_algorithms(True)
-    base, module, cfg, _, _, _, _, data_path = run.start(job,root)
-    directory = root/"budget"
+    base, module, cfg, _, _, _, _, data_path = run.origin(job,root,end)
+    directory = root/("budget" if end == 24 else "horizon")
     with exclusive_run(directory):
-        plans = inputs(root, module, cfg, data_path, base)
+        check(plan_only or (directory/"test-plan.json").is_file(), "Freeze both arms with --plan-only first")
+        plans = inputs(root, module, cfg, data_path, base, end, directory)
         if plan_only:
             print("Both branches bound before evaluation")
             return
@@ -92,11 +94,11 @@ def evaluate(job, root, *, plan_only=False):
                 else:
                     scores = ev.evaluate(test, module, cfg, test_file, plan)
             with exclusive_run(dest):
-                flip.freeze(dest/"plan.json",dict(epoch=run.END, arm=name, original=sha(test/"verified.json"),
+                flip.freeze(dest/"plan.json",dict(epoch=end, arm=name, original=sha(test/"verified.json"),
                     paired=sha(directory/"test-plan.json"), test_used_for_selection=False, arms=["C"]))
                 subset = dict(plan, arms={"C":plan["arms"]["C"]})
                 arms = flip.score(module,cfg,test_file,test,dest,subset,scores)
-                flip.freeze(dest/"verified.json",dict(status="verified",epoch=run.END,
+                flip.freeze(dest/"verified.json",dict(status="verified",epoch=end,
                     plan=sha(dest/"plan.json"),metric="top1_percent",scores=arms))
             print(name, "verified")
 
@@ -106,5 +108,6 @@ if __name__ == "__main__":
     p.add_argument("--base", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--plan-only", action="store_true")
+    p.add_argument("--endpoint", type=int, choices=(24,48), default=24)
     args = p.parse_args()
-    evaluate(Job(args.base), args.out, plan_only=args.plan_only)
+    evaluate(Job(args.base), args.out, plan_only=args.plan_only, end=args.endpoint)
