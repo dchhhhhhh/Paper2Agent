@@ -35,6 +35,17 @@ python -B -X utf8 -m paperflow.quality.traffic_single --base $base --out $out --
 Get-Content -Encoding utf8 "$out/test/verified.json"
 ```
 
+## 再用训练数据调整输出层
+
+下面的[单模型改进命令](../../../paperflow/quality/traffic_refine.py)包含上文的训练和基线复算，空目录从头开始。已有此任务的单模型记录时自动复用。它使用[开发种子预先确定的正则化强度](readout/2026/fit.json) 0.01，在 3,023 个训练窗口的所有传感器上重拟合最后一层。原有权重和测试不变。不需要训练三份模型，也不要求运行开发阶段的选型实验。若从空目录开始，请至少预留 6 GB。
+
+```powershell
+python -B -X utf8 -m paperflow.quality.traffic_refine --base $base --out $out
+Get-Content -Encoding utf8 "$out/refinement/verified.json"
+```
+
+加 `--fit-only` 会在完成原模型测试、冻结新输出层后暂停。去掉该参数再执行原命令，就能用新权重做全量预测。只有已完成的任务才能用 `--verify-only` 核对参数及重新计分。原始权重继续保存在单模型目录，独立拟合后的完整参数保存在 `refinement/model.pt`，可由该任务的 `Forecaster` 加载。原始数据、模型权重和完整预测只保存在运行电脑上。
+
 ## 这次复跑怎么解释
 
 沿用第一次课程复现的种子 2026，10 轮、两层两头，宽度 256，前馈宽度 512，第 7 轮起每轮学习率减半，指数平均衰减率 0.99。按验证误差选轮。只测一组平均参数，单次前向，没有三模型集成、输出层再拟合或标签校准。训练每窗口随机采样 172 个变量，验证与测试用全部 862 个变量。结果只能作为该 CPU 配置的重放。新数据或新论文上的表现仍需另外验证。
