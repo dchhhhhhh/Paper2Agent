@@ -37,6 +37,7 @@ GROUPS = {
     ],
     "dkd": [
         ("accuracy.dkd.score", "DKD 第 5、20 轮全部分类比较"),
+        ("accuracy.dkd.student_replay", "DKD 交付模型与对照组的逐项重放"),
         ("accuracy.dkd.budget", "第 24 轮学习率分支与配对计分"),
     ],
 }

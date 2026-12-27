@@ -1,0 +1,26 @@
+{
+  "epoch": 20,
+  "branches": [],
+  "arms": {
+    "C": {
+      "snapshot": {
+        "parameters": "458a38b61ad8f2563c1c89638fab9dff58b3db5cd32ba969413c9883a3ae1985",
+        "buffers": "44ab063dd3ce191d09980cc68c5197b390fca6172dcb2b9344c2345dda851814",
+        "parameter_count": 1233540
+      },
+      "weight": "311ee4dc72877d19caca662b23cf92b2c43dc32436e4527eeb7f48753ee28170",
+      "source": "ema",
+      "calibrated": true
+    }
+  },
+  "freeze": "8fdd1db252314ce42d54520e5e7d10eaf707210081717d7c3165e1eeb7fe6d3a",
+  "code": "ef06164cca9faac8a10d8ce021055b3bd9348c7dbd521cd0b7d77761f0335b70",
+  "calibration": "b21a9872aa1837471a46284b1ece0f4806caafc16bc22cfc9fab28fb0ecab68e",
+  "views": "8b1f279ab45dd04483bb54598d4bea02956f0f359aee2530149a55a94971f4b0",
+  "training": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+  "test": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864",
+  "test_used_for_selection": false,
+  "batch_size": 64,
+  "calibration_size": 8192,
+  "ids_sha256": "05791475c7e1d53bfbf29561ee3919eb1b0533139d5a06d15b4156ff6821bf51"
+}
