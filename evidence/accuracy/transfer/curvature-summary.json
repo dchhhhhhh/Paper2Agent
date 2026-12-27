@@ -1,0 +1,822 @@
+{
+  "recurrent": {
+    "control": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "quiet": 12
+      },
+      "after": {
+        "quiet": 12
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "gru-control": {
+      "total": 6,
+      "inactive": [],
+      "before": {
+        "quiet": 6
+      },
+      "after": {
+        "quiet": 6
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "genuine-only": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "quiet": 12
+      },
+      "after": {
+        "quiet": 12
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "fault": {
+      "total": 24,
+      "inactive": [],
+      "before": {
+        "exact": 24
+      },
+      "after": {
+        "exact": 24
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "gru-fault": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "exact": 12
+      },
+      "after": {
+        "exact": 12
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "both-only": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "exact": 12
+      },
+      "after": {
+        "exact": 12
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "explicit-only": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "exact": 12
+      },
+      "after": {
+        "exact": 12
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "lstm-control": {
+      "total": 6,
+      "inactive": [],
+      "before": {
+        "quiet": 6
+      },
+      "after": {
+        "quiet": 6
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "lstm-fault": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "exact": 12
+      },
+      "after": {
+        "exact": 12
+      },
+      "changes": [],
+      "extra": 0
+    }
+  },
+  "stress": {
+    "control": {
+      "total": 24,
+      "inactive": [],
+      "before": {
+        "quiet": 24
+      },
+      "after": {
+        "quiet": 24
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "cubic-control": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "quiet": 12
+      },
+      "after": {
+        "quiet": 12
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "genuine-only": {
+      "total": 24,
+      "inactive": [],
+      "before": {
+        "quiet": 24
+      },
+      "after": {
+        "quiet": 24
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "fault": {
+      "total": 24,
+      "inactive": [],
+      "before": {
+        "exact": 10,
+        "inconclusive": 14
+      },
+      "after": {
+        "exact": 16,
+        "inconclusive": 8
+      },
+      "changes": [
+        7,
+        13,
+        16,
+        43,
+        49,
+        52
+      ],
+      "extra": 768
+    },
+    "cubic-fault": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "exact": 5,
+        "inconclusive": 7
+      },
+      "after": {
+        "exact": 8,
+        "inconclusive": 4
+      },
+      "changes": [
+        7,
+        13,
+        16
+      ],
+      "extra": 380
+    },
+    "explicit-only": {
+      "total": 24,
+      "inactive": [],
+      "before": {
+        "exact": 10,
+        "inconclusive": 14
+      },
+      "after": {
+        "exact": 16,
+        "inconclusive": 8
+      },
+      "changes": [
+        7,
+        13,
+        16,
+        43,
+        49,
+        52
+      ],
+      "extra": 768
+    },
+    "nonsmooth": {
+      "total": 24,
+      "inactive": [],
+      "before": {
+        "inconclusive": 24
+      },
+      "after": {
+        "inconclusive": 24
+      },
+      "changes": [],
+      "extra": 1440
+    },
+    "cubic-nonsmooth": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "inconclusive": 12
+      },
+      "after": {
+        "inconclusive": 12
+      },
+      "changes": [],
+      "extra": 720
+    },
+    "kink-only": {
+      "total": 24,
+      "inactive": [],
+      "before": {
+        "inconclusive": 24
+      },
+      "after": {
+        "inconclusive": 24
+      },
+      "changes": [],
+      "extra": 1440
+    },
+    "sine-control": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "quiet": 12
+      },
+      "after": {
+        "quiet": 12
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "sine-fault": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "exact": 5,
+        "inconclusive": 7
+      },
+      "after": {
+        "exact": 8,
+        "inconclusive": 4
+      },
+      "changes": [
+        43,
+        49,
+        52
+      ],
+      "extra": 388
+    },
+    "sine-nonsmooth": {
+      "total": 12,
+      "inactive": [],
+      "before": {
+        "inconclusive": 12
+      },
+      "after": {
+        "inconclusive": 12
+      },
+      "changes": [],
+      "extra": 720
+    }
+  },
+  "sparse": {
+    "control": {
+      "total": 20,
+      "inactive": [],
+      "before": {
+        "quiet": 20
+      },
+      "after": {
+        "quiet": 20
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "itransformer-control": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "quiet": 4
+      },
+      "after": {
+        "quiet": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "genuine-only": {
+      "total": 20,
+      "inactive": [],
+      "before": {
+        "quiet": 20
+      },
+      "after": {
+        "quiet": 20
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "single": {
+      "total": 20,
+      "inactive": [],
+      "before": {
+        "exact": 20
+      },
+      "after": {
+        "exact": 20
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "itransformer-single": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "exact": 4
+      },
+      "after": {
+        "exact": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "one-only": {
+      "total": 20,
+      "inactive": [],
+      "before": {
+        "exact": 20
+      },
+      "after": {
+        "exact": 20
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "fault": {
+      "total": 40,
+      "inactive": [],
+      "before": {
+        "exact": 38,
+        "inconclusive": 2
+      },
+      "after": {
+        "exact": 40
+      },
+      "changes": [
+        82,
+        83
+      ],
+      "extra": 20
+    },
+    "itransformer-fault": {
+      "total": 8,
+      "inactive": [],
+      "before": {
+        "exact": 8
+      },
+      "after": {
+        "exact": 8
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "both-only": {
+      "total": 20,
+      "inactive": [],
+      "before": {
+        "exact": 19,
+        "inconclusive": 1
+      },
+      "after": {
+        "exact": 20
+      },
+      "changes": [
+        82
+      ],
+      "extra": 10
+    },
+    "explicit-only": {
+      "total": 20,
+      "inactive": [],
+      "before": {
+        "exact": 19,
+        "inconclusive": 1
+      },
+      "after": {
+        "exact": 20
+      },
+      "changes": [
+        83
+      ],
+      "extra": 10
+    },
+    "overflow": {
+      "total": 20,
+      "inactive": [],
+      "before": {
+        "inconclusive": 20
+      },
+      "after": {
+        "inconclusive": 20
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "itransformer-overflow": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "inconclusive": 4
+      },
+      "after": {
+        "inconclusive": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "overflow-only": {
+      "total": 20,
+      "inactive": [],
+      "before": {
+        "inconclusive": 20
+      },
+      "after": {
+        "inconclusive": 20
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "dkd-control": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "quiet": 4
+      },
+      "after": {
+        "quiet": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "dkd-single": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "exact": 4
+      },
+      "after": {
+        "exact": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "dkd-fault": {
+      "total": 8,
+      "inactive": [],
+      "before": {
+        "exact": 8
+      },
+      "after": {
+        "exact": 8
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "dkd-overflow": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "inconclusive": 4
+      },
+      "after": {
+        "inconclusive": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "simvp-control": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "quiet": 4
+      },
+      "after": {
+        "quiet": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "simvp-single": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "exact": 4
+      },
+      "after": {
+        "exact": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "simvp-fault": {
+      "total": 8,
+      "inactive": [],
+      "before": {
+        "exact": 8
+      },
+      "after": {
+        "exact": 8
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "simvp-overflow": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "inconclusive": 4
+      },
+      "after": {
+        "inconclusive": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "tdgnn-control": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "quiet": 4
+      },
+      "after": {
+        "quiet": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "tdgnn-single": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "exact": 4
+      },
+      "after": {
+        "exact": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "tdgnn-fault": {
+      "total": 8,
+      "inactive": [],
+      "before": {
+        "exact": 8
+      },
+      "after": {
+        "exact": 8
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "tdgnn-overflow": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "inconclusive": 4
+      },
+      "after": {
+        "inconclusive": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "gru-control": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "quiet": 4
+      },
+      "after": {
+        "quiet": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "gru-single": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "exact": 4
+      },
+      "after": {
+        "exact": 4
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "gru-fault": {
+      "total": 8,
+      "inactive": [],
+      "before": {
+        "inconclusive": 2,
+        "exact": 6
+      },
+      "after": {
+        "exact": 8
+      },
+      "changes": [
+        82,
+        83
+      ],
+      "extra": 20
+    },
+    "gru-overflow": {
+      "total": 4,
+      "inactive": [],
+      "before": {
+        "inconclusive": 4
+      },
+      "after": {
+        "inconclusive": 4
+      },
+      "changes": [],
+      "extra": 0
+    }
+  },
+  "known": {
+    "control": {
+      "total": 75,
+      "inactive": [],
+      "before": {
+        "quiet": 75
+      },
+      "after": {
+        "quiet": 75
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "analytic-control": {
+      "total": 75,
+      "inactive": [],
+      "before": {
+        "quiet": 75
+      },
+      "after": {
+        "quiet": 75
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "genuine-only": {
+      "total": 75,
+      "inactive": [],
+      "before": {
+        "quiet": 75
+      },
+      "after": {
+        "quiet": 75
+      },
+      "changes": [],
+      "extra": 0
+    },
+    "fault": {
+      "total": 75,
+      "inactive": [],
+      "before": {
+        "exact": 23,
+        "inconclusive": 52
+      },
+      "after": {
+        "exact": 40,
+        "inconclusive": 35
+      },
+      "changes": [
+        13,
+        25,
+        28,
+        40,
+        43,
+        52,
+        55,
+        58,
+        67,
+        70,
+        73,
+        88,
+        97,
+        100,
+        103,
+        160,
+        163
+      ],
+      "extra": 2440
+    },
+    "analytic-fault": {
+      "total": 75,
+      "inactive": [],
+      "before": {
+        "exact": 23,
+        "inconclusive": 52
+      },
+      "after": {
+        "exact": 40,
+        "inconclusive": 35
+      },
+      "changes": [
+        13,
+        25,
+        28,
+        40,
+        43,
+        52,
+        55,
+        58,
+        67,
+        70,
+        73,
+        88,
+        97,
+        100,
+        103,
+        160,
+        163
+      ],
+      "extra": 2440
+    },
+    "stop-only": {
+      "total": 75,
+      "inactive": [],
+      "before": {
+        "exact": 23,
+        "inconclusive": 52
+      },
+      "after": {
+        "exact": 40,
+        "inconclusive": 35
+      },
+      "changes": [
+        13,
+        25,
+        28,
+        40,
+        43,
+        52,
+        55,
+        58,
+        67,
+        70,
+        73,
+        88,
+        97,
+        100,
+        103,
+        160,
+        163
+      ],
+      "extra": 2440
+    },
+    "nonsmooth": {
+      "total": 75,
+      "inactive": [],
+      "before": {
+        "inconclusive": 75
+      },
+      "after": {
+        "inconclusive": 75
+      },
+      "changes": [],
+      "extra": 4500
+    },
+    "analytic-nonsmooth": {
+      "total": 75,
+      "inactive": [],
+      "before": {
+        "inconclusive": 75
+      },
+      "after": {
+        "inconclusive": 75
+      },
+      "changes": [],
+      "extra": 4500
+    },
+    "kink-only": {
+      "total": 75,
+      "inactive": [],
+      "before": {
+        "inconclusive": 75
+      },
+      "after": {
+        "inconclusive": 75
+      },
+      "changes": [],
+      "extra": 4500
+    }
+  }
+}
