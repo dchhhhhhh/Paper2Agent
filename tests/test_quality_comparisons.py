@@ -6,6 +6,24 @@ from paperflow.quality import comparison_display as display
 
 
 class ComparisonPanels(unittest.TestCase):
+    def test_show_examples_only_when_both_inputs_confirm(self):
+        from paperflow.quality.dashboard import transfers
+        study=transfers()
+        examples={r["task"]:r["cases"] for r in study["examples"]}
+        self.assertEqual([r["flat_index"] for r in examples["dkd-recovery"][0]],[54,19])
+        self.assertEqual([r["flat_index"] for r in examples["dkd-reconnect"][0]],[12,60])
+        self.assertEqual(examples["traffic-repair"],[[],[]])
+        self.assertEqual(len(examples["traffic-reconnect"][0]),4)
+        self.assertTrue(all(not second for _,second in examples.values()))
+        source=display.source
+        def inaccurate(path,name):
+            doc=source(path,name)
+            if name=="diagnosis-v7/summary.json":
+                doc["tasks"]["dkd-reconnect"][0]["confirmed"][0]["flat_index"]+=1
+            return doc
+        with patch.object(display,"source",inaccurate),self.assertRaises(ValueError):
+            display.examples(display.ARCHIVE,study["live"])
+
     def test_disjoint_holds_and_unchanged_network_result(self):
         result=display.coordinates(display.ARCHIVE)
         self.assertEqual(result["groups"]["recurrent"]["calls"],0)

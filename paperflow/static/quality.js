@@ -120,6 +120,22 @@ function locationStudy(d){
     note('新网络正常对照 '+ratio(d.clean,12)+' 无警报。新函数正常对照 '+ratio(d.normal,24)+' 无警报，尖点 '+ratio(d.kinks,24)+' 保留待核。候选超过四处时，'+ratio(d.overflow,20)+' 未宣称完整定位。'))
 }
 
+function examplePanel(records,cases){
+  if(!records?.length)return ''
+  const show=list=>{
+    const terms=new Map()
+    for(const {name,flat_index} of list){
+      if(!terms.has(name))terms.set(name,[])
+      terms.get(name).push(flat_index)
+    }
+    return [...terms.entries()].map(([name,ids])=>name+'　'+ids.sort((a,b)=>a-b).join('、')).join('<br>')||'未见梯度警报'
+  }
+  return panel('真实任务上，哪些位置经得起交叉复查？','历史版本 · 只读',
+    table(['复现任务','初稿确认的部分位置','修复后'],records.map(r=>[cases[r.task],...r.cases.map(show)]))+
+    note('每个数字是张量内从 0 开始的扁平位置，两次输入都测到了失配。三份初稿超出完整定位范围，仅列出部分例子。上游参数可能受下游断路影响，不能据此认定出错的代码行。')+
+    note('注意力轴写错时，前向和反向仍可能自洽。该任务靠独立公式检查发现，梯度诊断不改变训练许可。'))
+}
+
 function transfers(d){
   if(!d?.trials?.length)return section('不同模型能共用一种诊断方法吗？','未找到已复核的数值记录。','')
   const name={itransformer:'iTransformer',dkd:'DKD',simvp:'SimVP',tdgnn:'TDGNN-w',all:'合计'}
@@ -137,7 +153,7 @@ function transfers(d){
   const located=(d.locations||[]).map(({task,points:[v0,v1]})=>
     [cases[task],v0.leads??'已定位',v0.before,alarm[v0.alarm],v0.after,alarm[v1.alarm]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
-  const newest=precisionStudy(d.precision,name)+locationStudy(d.positions)+deepResults(d.coverage,name)
+  const newest=precisionStudy(d.precision,name)+locationStudy(d.positions)+examplePanel(d.examples,cases)+deepResults(d.coverage,name)
   return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。历史回归和新条件分开计数。',
     newest+(newest?'<details class="q-more"><summary>查看早期对照与复查方法</summary>':'')+
     stats([['多方向完整定位',ratio(a.exact+b.exact,a.n+b.n),'第一组 · 单故障和双故障'],['双故障全部找全',ratio(b.exact,b.n),'第一组 · 同时定位两处'],['正常对照通过',ratio(c.passed,c.n),'第一组 · 恒等变换']])+

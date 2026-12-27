@@ -1,4 +1,7 @@
-"""Compact course comparisons. Return only checked numbers and a fixed label vocabulary."""
+"""Compact course comparisons. Return checked numbers and bounded tensor names."""
+import gzip
+import json
+import re
 from .dashboard import ARCHIVE,count,interval,number,source,sha
 
 PARTS=((20,"at-20"),(24,"budget/linear"),(48,"horizon/linear"))
@@ -111,3 +114,54 @@ def coordinates(base):
     kink=component(data["stress"]["nonsmooth"],24)
     overflow=component(data["sparse"]["overflow"],20)
     return dict(groups=groups,normal=normal["quiet"],clean=clean["quiet"],kinks=kink["held"],overflow=overflow["held"])
+
+
+def examples(base,live):
+    """Bind every displayed coordinate to its original numbered input and both probes."""
+    board=source(base,"diagnosis-v7/summary.json")
+    if board is None:
+        return []
+    earlier=source(base,"diagnosis-v6/summary.json")
+    path="diagnosis-v7/delta.json.gz"
+    require(board["current"]==digest(base,path) and
+            board["prior"]==earlier["current"]==digest(base,"diagnosis-v6/delta.json.gz"))
+    with gzip.open(base/path) as f:
+        payload=f.read(2000001)
+    require(len(payload)<=2000000)
+    raw=json.loads(payload)
+    require(set(board["tasks"])==set(earlier["tasks"])==set(raw)=={r["task"] for r in live})
+    rows=[]
+    for task in live:
+        key=task["task"]
+        old=source(base,"diagnosis-v2/"+key+".json")
+        cases=[]
+        for row,status,prior,initial,item,i in zip(
+                board["tasks"][key],task["steps"],earlier["tasks"][key],old["revisions"],
+                raw[key]["revisions"],range(2),strict=True):
+            require(row["revision"]==prior["revision"]==i and
+                    row["previously"]==status["status"]==prior["after"] and
+                    row["status"]==item["status"] and item["training_authorized"] is False)
+            names=initial["conditions"][0]["names"]
+            require(names==initial["conditions"][1]["names"])
+            if item["status"]=="quiet":
+                require(row["scope_overflow"] is False and not row["confirmed"] and
+                        not item["confirmed"] and prior["scan"]=="quiet")
+                cases.append([])
+                continue
+            require(item["status"]=="partial" and row["scope_overflow"] is True and
+                    prior["scan"]=="inconclusive" and status["status"]=="failed"
+                    and 0<len(item["confirmed"])<=4 and item["confirmed"]==item["examples"]["confirmed"])
+            tests=item["examples"]["conditions"]
+            require([x["seed"] for x in tests]==[x["seed"] for x in initial["conditions"]])
+            confirmed=[]
+            for j,q in item["confirmed"]:
+                name=names[count(j,len(names)-1)]
+                require(isinstance(name,str) and re.fullmatch(r"[a-zA-Z0-9_.]{1,90}",name))
+                for test in tests:
+                    matching=[v for v in test["checks"] if (v["location"]["index"],v["location"]["coordinate"])==(j,q)]
+                    require(len(matching)==1 and matching[0]["probe"]["alarm"] is True)
+                confirmed.append(dict(name=name,flat_index=count(q,100000000)))
+            require(confirmed==row["confirmed"])
+            cases.append(confirmed)
+        rows.append(dict(task=key,cases=cases))
+    return rows
