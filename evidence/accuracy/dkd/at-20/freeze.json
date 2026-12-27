@@ -1,0 +1,28 @@
+{
+  "epoch": 20,
+  "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+  "study": "4ed39227e6550fd8ca10600233756f2c0b8f9c53709a08dff2919ae90ff483bb",
+  "raw": "15a792ac4c2098e9632b7dec37ee4f4e41a0ac89dc27b04121bbc61138949366",
+  "ema": "ba69b3292065e81c75435e5c739f76e6e0fdb21a03b7e3307f6805b0adecbd04",
+  "raw_snapshot": {
+    "parameters": "0870ea93c2fd54906c5b597212ac39245a3f73ef519ac2bea72a536e933ce8eb",
+    "buffers": "bed8fba014fe16edd5c69e4c7b934bfe44354e22253f21a8334e473d3e7ff533",
+    "parameter_count": 1233540
+  },
+  "ema_snapshot": {
+    "parameters": "458a38b61ad8f2563c1c89638fab9dff58b3db5cd32ba969413c9883a3ae1985",
+    "buffers": "5be58687b531b8dd64c997e97266125ae49b0a79f8332107232532b34184ef04",
+    "parameter_count": 1233540
+  },
+  "batches": 782,
+  "train_samples": 50000,
+  "train_loss": 12.998064564208985,
+  "train_top1_percent": 64.74,
+  "lr": 0.05,
+  "warmup": 1.0,
+  "order_sha256": "e1c92f987a292c140428b5ee132b60873b23eb59d9d9c1ee59ac1e3f1d57631f",
+  "updates": 15640,
+  "ema_steps": 14858,
+  "teacher_unchanged": true,
+  "continuation_seconds": 44501.61
+}

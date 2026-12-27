@@ -1,0 +1,11 @@
+{
+  "epoch": 20,
+  "updates": 15640,
+  "total_updates": 15640,
+  "samples": 50000,
+  "seconds": 44501.61,
+  "lr": 0.05,
+  "ema_steps": 14858,
+  "slot": 1,
+  "sha256": "05d6ba33d2abe48d418e29d06dc8b67e5dfa082a4296ce3199d652cf51e59c64"
+}
