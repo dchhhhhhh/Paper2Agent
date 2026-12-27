@@ -1,0 +1,13 @@
+{
+  "epoch": 20,
+  "policy": "7055bdae8b55e37133edef02182758235a0dea5af8cad0905e5ad3419ca2b450",
+  "code": "8b1f279ab45dd04483bb54598d4bea02956f0f359aee2530149a55a94971f4b0",
+  "base_plan": "c97d1e13debeb822cf0cfcc65e5009e94883f60b0879c2956ff3a924e5dd03cc",
+  "original": "5223a6de9bf0a52010e8f781df78fe4731c4360110ca2d4bbed66ed30da0984a",
+  "types": [
+    "identity",
+    "horizontal"
+  ],
+  "mean": "logits_float64",
+  "test_used_for_selection": false
+}

@@ -1,0 +1,59 @@
+{
+  "status": "verified",
+  "epoch": 20,
+  "test_used_for_selection": false,
+  "plan": "c97d1e13debeb822cf0cfcc65e5009e94883f60b0879c2956ff3a924e5dd03cc",
+  "metric": "top1_percent",
+  "scores": {
+    "A": {
+      "hits": 5634,
+      "count": 10000,
+      "top1": 56.34,
+      "logits_sha256": "9d4e0bdbb35e505f9e08745c22f7f2dc7e8f02cca3c326059be6eaeab0dff3f9",
+      "classes_sha256": "ed332d0331e2e0c1e9b42b0c0b57fdb199bf0d207cb946be6e7411c17e2e9b53",
+      "max_abs_error": 0.0,
+      "replay_rows": 10000
+    },
+    "B": {
+      "hits": 6023,
+      "count": 10000,
+      "top1": 60.23,
+      "logits_sha256": "482dcb97b1f62fcbf2d67feef4f20c18293529fc89fbb0a0ec2ae7a016cf1ca9",
+      "classes_sha256": "c110e6e38c1663accdf08c2c9761c888bdb581c1f60d6f2cba577e3994656f48",
+      "max_abs_error": 0.0,
+      "replay_rows": 10000
+    },
+    "C": {
+      "hits": 6656,
+      "count": 10000,
+      "top1": 66.56,
+      "logits_sha256": "15b609132a25e3249ad4d8beafdf3ca462693d647ce7afad6034326b45b0eb5a",
+      "classes_sha256": "512d3a4542f4846c165d51d2bd5fbfb712b2a3747f17c5e7ca4266aeab4cfd47",
+      "max_abs_error": 0.0,
+      "replay_rows": 10000
+    }
+  },
+  "pairs": {
+    "A->B": {
+      "both_right": 5256,
+      "both_wrong": 3599,
+      "gained": 767,
+      "lost": 378,
+      "delta_pp": 3.89
+    },
+    "B->C": {
+      "both_right": 5593,
+      "both_wrong": 2914,
+      "gained": 1063,
+      "lost": 430,
+      "delta_pp": 6.33
+    },
+    "A->C": {
+      "both_right": 5154,
+      "both_wrong": 2864,
+      "gained": 1502,
+      "lost": 480,
+      "delta_pp": 10.22
+    }
+  }
+}
