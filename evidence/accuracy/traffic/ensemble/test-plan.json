@@ -1,0 +1,16 @@
+{
+  "validation": "1f4087e18da85155aa48db9f9dae0032e1f8ffbe182966d83b99c76385c77e7a",
+  "seeds": [
+    "1bcbb6c04c80cbb25474ce26eb097c5f7242e4bc10cc2bfefbd86d0f45058fae",
+    "7bc60d42e3cf974209412adddb2f80af8e62ac69613cb4262d93d4e14e338af5",
+    "100b344bf79c8f8a23f14a5453663a86941342c0e47ea768a8820ad70b166dc8"
+  ],
+  "code": "a3a11b334ef3215af02222a23ef12f243d7808d49f9229113eb362c28352369d",
+  "policy": "7055bdae8b55e37133edef02182758235a0dea5af8cad0905e5ad3419ca2b450",
+  "test_used_for_selection": false,
+  "shape": [
+    3413,
+    96,
+    862
+  ]
+}
