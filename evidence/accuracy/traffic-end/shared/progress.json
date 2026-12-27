@@ -1,0 +1,22 @@
+{
+  "epoch": 6,
+  "updates": 2268,
+  "total_updates": 3780,
+  "seconds": 2974.906,
+  "best": {
+    "raw": {
+      "epoch": 6,
+      "val_mse": 0.39808296524643455,
+      "file": "raw-06.pt",
+      "sha256": "6735a486fb3e789e050252de818e9cb6242788e583f1678c2c8c47e1cf6af9b3"
+    },
+    "ema": {
+      "epoch": 6,
+      "val_mse": 0.38778330139487394,
+      "file": "ema-06.pt",
+      "sha256": "4f491a226236d7d1aeeaf5d82f6d73114a62fe6576558bfbbc9443382cb7172f"
+    }
+  },
+  "slot": 1,
+  "sha256": "e72f0cd3a50fc5d2c83145566cd7478e200912a91b8d317601a94daa8e870b80"
+}
