@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import time
 
 
 def need(value,message):
@@ -39,9 +40,25 @@ def capture(one,out,epoch=6):
     return now["sha256"]
 
 
+def wait_for_epoch(one,limit):
+    path = one/"s2026-d256-late/progress.json"
+    start = time.monotonic()
+    while True:
+        if path.is_file():
+            n = json.loads(path.read_bytes())["epoch"]
+            need(n<=6,"Epoch 6 has already passed. Keep the completed run and use another directory.")
+            if n==6:
+                return
+        need(time.monotonic()-start<limit,"Epoch 6 was not saved within the requested time")
+        time.sleep(10)
+
+
 if __name__=="__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--single",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--wait",type=int,default=0,help="Seconds to wait for epoch 6, monitoring only")
     args = p.parse_args()
+    if args.wait:
+        wait_for_epoch(args.single,args.wait)
     print(capture(args.single,args.out))
