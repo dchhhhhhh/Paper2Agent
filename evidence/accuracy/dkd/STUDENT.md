@@ -27,6 +27,17 @@ python -B -X utf8 -m paperflow.quality.dkd_student --base $base --out $out --end
 
 若先运行 24 轮线性组，之后改为 48 轮，后者从第 20 轮断点开始补齐恒定部分。它不接在已降低学习率的学生之后。上述路径均在[20 轮](../PROTOCOL.md)、[24 轮](../BUDGET.md)和[48 轮](../HORIZON.md)对照中有明确定义，原作者训练为 240 轮。
 
+## 第 24 轮的单模型选择
+
+同一个训练断点可以交付两种学生。最后四轮已降低学习率时，原始学生 A 在原图上得到 **71.16%**，再加水平翻转是 **72.05%**。参数平均并重估统计量的 C 分别为 69.56% 和 70.69%。两份文件重载后均与各自的配对实验逐张一致。[原始学生与翻转对照](RAW_RESULTS.md)保留每一项变化的改对和改错数。[平均学生重放](student-24-ema/verified.json)可用 `python -m evidence.accuracy.dkd.student_replay --epoch 24` 复核。
+
+在已有通过检查的单轮任务上，显式指定 `raw` 即可保留末轮参数与统计量。下面的第二条命令用于复核，无需再训练。想复核 C 可以把两条命令中的 `raw` 都改为 `ema`。两个模式可以共用训练断点。
+
+```powershell
+python -B -X utf8 -m paperflow.quality.dkd_student --base $base --out $out --endpoint 24 --weights raw
+python -B -X utf8 -m paperflow.quality.dkd_student --base $base --out $out --endpoint 24 --weights raw --verify-only
+```
+
 ## 看结果和重放
 
 默认 `--weights ema` 使用从第 1 轮末开始的指数平均副本。对固定 8,192 张不做增强的训练图片重新估计批归一化统计量。`--weights raw` 直接使用末轮参数和统计量。两个选项独立保存，不会自动挑选测试成绩高的权重。

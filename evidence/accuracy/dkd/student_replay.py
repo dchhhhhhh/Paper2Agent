@@ -51,5 +51,5 @@ if __name__=="__main__":
     p.add_argument("--official",action="store_true")
     p.add_argument("--bind",action="store_true",help="Write or check a local receipt for every parameter")
     args = p.parse_args()
-    for n in args.epoch or [20]:
+    for n in args.epoch or [20,24]:
         print(audit(args.root,n,official=args.official,bind=args.bind))
