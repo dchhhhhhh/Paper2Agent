@@ -1,0 +1,9 @@
+{
+  "sse": 114006271.41660227,
+  "mse": 0.4036583634623021,
+  "predictions_sha256": "973d197a5d44c15ca497cfd3672849f60c7421fedecbbe6f19bf27917d6b005b",
+  "baseline_equal": true,
+  "max_delta_error": 2.6452924822062407e-05,
+  "windows": 3413,
+  "elements": 282432576
+}

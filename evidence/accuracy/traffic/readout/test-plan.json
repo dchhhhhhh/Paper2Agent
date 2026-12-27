@@ -1,0 +1,10 @@
+{
+  "policy": "08dbd7ed67b19f65f2755734c7a3a572be9a29650a55ee8e2046091a2320fe00",
+  "scoring": "1e8240913582f01d88008e45461859939dfe50b5e09860acd58b00e25c993ae2",
+  "test_used_for_selection": false,
+  "fits": [
+    "57a3ea8ed9b4d6e89aba977afd20e20f40f35ea12d998435736f2ceb8faa677a",
+    "4e909be793636ff3f8bd2a86fba1055affc9f8c0f0946ab03b50457f459ef419",
+    "acbc481e49a771c1ff826b4a3efffb43a869f5b89ce81239ab15be66aef76849"
+  ]
+}
