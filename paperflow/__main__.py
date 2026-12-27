@@ -53,6 +53,7 @@ def main():
     diagnostic.add_argument("--sweep", action="store_true", help="增加引导方向，未定位时逐张量复查，包括整组已通过的实现")
     diagnostic.add_argument("--zeros", action="store_true", help="包括逐张量复查，再独立测量报告为零的梯度坐标")
     diagnostic.add_argument("--retrace", action="store_true", help="包括零坐标复查，另用前向重放提出位置，回到原程序测量")
+    diagnostic.add_argument("--coordinates", action="store_true", help="包含前向重放，复查同一张量多个位置，超限时只列已确认示例")
     diagnostic.add_argument("--out", type=Path, help="输出到任务目录之外的新 JSON 文件")
     package = commands.add_parser("export")
     package.add_argument("task")
@@ -76,8 +77,11 @@ def main():
             output.write(data)
         print(args.out.resolve(), len(data))
     elif args.action == "diagnose":
-        use_zeros = args.zeros or args.retrace
-        if args.retrace:
+        use_retrace = args.retrace or args.coordinates
+        use_zeros = args.zeros or use_retrace
+        if args.coordinates:
+            from .quality.coordinate_diagnosis import investigate
+        elif args.retrace:
             from .quality.retrace_diagnosis import investigate
         elif args.zeros:
             from .quality.zero_diagnosis import investigate
@@ -136,7 +140,7 @@ def main():
                         print("  零坐标复查", meaning[scan["status"]], "新增方向", scan["probes"],
                               "额外前向计算", scan["forwards"])
                         print("  合并后判断", final["status"], "确认位置", ", ".join(final["tensors"]) or "无")
-                if args.retrace:
+                if use_retrace:
                     result = r["retrace"]
                     if "reason" in result:
                         print("  前向重放待核",result["reason"])
@@ -150,6 +154,17 @@ def main():
                         print("  综合判断",result["status"],"张量",", ".join(result["tensors"]) or "无")
                         if scan["status"]!="quiet":
                             print("  请对照论文确认该路径是否应当传播梯度。")
+                if args.coordinates:
+                    details = r["locations"]
+                    labels = {"complete":"两次输入中的共同候选均已确认",
+                              "partial":"候选超限，以下仅为已确认示例，其余待核",
+                              "inconclusive":"没有足够的共同位置证据，保留先前判断",
+                              "quiet":"未见需要补查的位置"}
+                    print("  同位置复核",labels[details["status"]],details.get("reason",""))
+                    if details["confirmed"]:
+                        print("  两次输入均确认",", ".join(
+                            r["conditions"][0]["names"][i]+"["+str(j)+"]"
+                            for i,j in details["confirmed"]))
                 previous = r["prior_evidence"]
                 if previous and previous["mechanisms"]:
                     print("  原记录确认的机制",", ".join(previous["mechanisms"]),previous["artifact"])
