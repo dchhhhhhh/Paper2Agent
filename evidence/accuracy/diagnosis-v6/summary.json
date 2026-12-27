@@ -1,0 +1,110 @@
+{
+  "prior": "3160488e5fa768e3dbadb42ee682daf47ae095123491d917135e7c808c1f3ae4",
+  "current": "0dd2ddb30ad4860a91074fbd30aabd32059349a3082ab3c7b02762c82c150734",
+  "tasks": {
+    "traffic-reconnect": [
+      {
+        "revision": 0,
+        "prior": "failed",
+        "after": "failed",
+        "scan": "inconclusive",
+        "confirmed": 0,
+        "calls": 6,
+        "leads": [
+          16,
+          16
+        ]
+      },
+      {
+        "revision": 1,
+        "prior": "passed",
+        "after": "passed",
+        "scan": "quiet",
+        "confirmed": 0,
+        "calls": 6,
+        "leads": [
+          0,
+          0
+        ]
+      }
+    ],
+    "dkd-reconnect": [
+      {
+        "revision": 0,
+        "prior": "failed",
+        "after": "failed",
+        "scan": "inconclusive",
+        "confirmed": 0,
+        "calls": 16,
+        "leads": [
+          1,
+          1
+        ]
+      },
+      {
+        "revision": 1,
+        "prior": "passed",
+        "after": "passed",
+        "scan": "quiet",
+        "confirmed": 0,
+        "calls": 6,
+        "leads": [
+          0,
+          0
+        ]
+      }
+    ],
+    "traffic-repair": [
+      {
+        "revision": 0,
+        "prior": "passed",
+        "after": "passed",
+        "scan": "quiet",
+        "confirmed": 0,
+        "calls": 6,
+        "leads": [
+          0,
+          0
+        ]
+      },
+      {
+        "revision": 1,
+        "prior": "passed",
+        "after": "passed",
+        "scan": "quiet",
+        "confirmed": 0,
+        "calls": 6,
+        "leads": [
+          0,
+          0
+        ]
+      }
+    ],
+    "dkd-recovery": [
+      {
+        "revision": 0,
+        "prior": "failed",
+        "after": "failed",
+        "scan": "inconclusive",
+        "confirmed": 0,
+        "calls": 16,
+        "leads": [
+          1,
+          1
+        ]
+      },
+      {
+        "revision": 1,
+        "prior": "passed",
+        "after": "passed",
+        "scan": "quiet",
+        "confirmed": 0,
+        "calls": 6,
+        "leads": [
+          0,
+          0
+        ]
+      }
+    ]
+  }
+}

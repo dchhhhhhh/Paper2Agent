@@ -27,6 +27,7 @@ GROUPS = {
         ("accuracy.local_check", "四条已存任务的八份实现"),
         ("accuracy.sweep_cli", "八份已存实现的逐张量复查及原始许可"),
         ("accuracy.zeros_cli", "八份已存实现的零坐标测量与位置复查"),
+        ("accuracy.retrace_cli", "前向重放与已存四条任务的逐版本读数"),
     ],
     "reader": [
         ("accuracy.retrieval.metrics", "按论文分组的证据检索与排序选择"),
