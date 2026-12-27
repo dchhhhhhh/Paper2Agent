@@ -1,0 +1,284 @@
+{
+  "all": {
+    "fault": {
+      "n": 16,
+      "before": {
+        "n": 16,
+        "inconclusive": 4,
+        "correct": 12,
+        "wrong_tensor": 0,
+        "failed": 12
+      },
+      "after": {
+        "n": 16,
+        "failed": 15,
+        "correct": 15,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "extra": {
+        "failed": 15,
+        "exact": 15,
+        "measured_calls": 284,
+        "trace_error": 0,
+        "inconclusive": 1
+      },
+      "changed": [
+        0,
+        1,
+        10
+      ],
+      "not_exact": [
+        5
+      ]
+    }
+  },
+  "itransformer": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "inconclusive": 2,
+        "correct": 2,
+        "wrong_tensor": 0,
+        "failed": 2
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 64,
+        "trace_error": 0
+      },
+      "changed": [
+        0,
+        1
+      ]
+    }
+  },
+  "half": {
+    "fault": {
+      "n": 16,
+      "before": {
+        "n": 16,
+        "inconclusive": 4,
+        "correct": 12,
+        "wrong_tensor": 0,
+        "failed": 12
+      },
+      "after": {
+        "n": 16,
+        "failed": 15,
+        "correct": 15,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "extra": {
+        "failed": 15,
+        "exact": 15,
+        "measured_calls": 284,
+        "trace_error": 0,
+        "inconclusive": 1
+      },
+      "changed": [
+        0,
+        1,
+        10
+      ],
+      "not_exact": [
+        5
+      ]
+    }
+  },
+  "itransformer-half": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "inconclusive": 2,
+        "correct": 2,
+        "wrong_tensor": 0,
+        "failed": 2
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 64,
+        "trace_error": 0
+      },
+      "changed": [
+        0,
+        1
+      ]
+    }
+  },
+  "dkd": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 3,
+        "correct": 3,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "after": {
+        "n": 4,
+        "failed": 3,
+        "correct": 3,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "extra": {
+        "failed": 3,
+        "exact": 3,
+        "measured_calls": 82,
+        "trace_error": 0,
+        "inconclusive": 1
+      },
+      "not_exact": [
+        5
+      ]
+    }
+  },
+  "dkd-half": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 3,
+        "correct": 3,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "after": {
+        "n": 4,
+        "failed": 3,
+        "correct": 3,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "extra": {
+        "failed": 3,
+        "exact": 3,
+        "measured_calls": 82,
+        "trace_error": 0,
+        "inconclusive": 1
+      },
+      "not_exact": [
+        5
+      ]
+    }
+  },
+  "simvp": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 3,
+        "correct": 3,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 74,
+        "trace_error": 0
+      },
+      "changed": [
+        10
+      ]
+    }
+  },
+  "simvp-half": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 3,
+        "correct": 3,
+        "wrong_tensor": 0,
+        "inconclusive": 1
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 74,
+        "trace_error": 0
+      },
+      "changed": [
+        10
+      ]
+    }
+  },
+  "tdgnn": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 64,
+        "trace_error": 0
+      }
+    }
+  },
+  "tdgnn-half": {
+    "fault": {
+      "n": 4,
+      "before": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "after": {
+        "n": 4,
+        "failed": 4,
+        "correct": 4,
+        "wrong_tensor": 0
+      },
+      "extra": {
+        "failed": 4,
+        "exact": 4,
+        "measured_calls": 64,
+        "trace_error": 0
+      }
+    }
+  }
+}
