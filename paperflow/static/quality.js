@@ -109,6 +109,17 @@ function precisionStudy(s,name){
     note('两批实验都在已研究的四种接口中改变局部导数。诊断不改源码，也不能单独批准训练。'))
 }
 
+function locationStudy(d){
+  if(!d)return ''
+  const title={sparse:'已知 · 两处失配',recurrent:'新 GRU 与 LSTM',known:'已知 · 二次函数',stress:'新三次与正弦函数'}
+  const s=d.groups
+  return panel('同一张量的两处错误，能同时找全吗？','定位到坐标 · 两次不同输入',
+    table(['测量对象','补查前找全','补查后找全','仍待核','额外求值'],Object.entries(s).map(([k,v])=>
+      [title[k],ratio(v.before,v.n),ratio(v.after,v.n),v.held,numeral(v.calls)]))+
+    note('分别从左、右两侧估算斜率，消除平滑曲线弯曲造成的一部分偏差。已知样本中，补上的两次来自同一个 GRU 位置的两种写法。新网络原本就能找全，新增收益出现在解析函数上。')+
+    note('新网络正常对照 '+ratio(d.clean,12)+' 无警报。新函数正常对照 '+ratio(d.normal,24)+' 无警报，尖点 '+ratio(d.kinks,24)+' 保留待核。候选超过四处时，'+ratio(d.overflow,20)+' 未宣称完整定位。'))
+}
+
 function transfers(d){
   if(!d?.trials?.length)return section('不同模型能共用一种诊断方法吗？','未找到已复核的数值记录。','')
   const name={itransformer:'iTransformer',dkd:'DKD',simvp:'SimVP',tdgnn:'TDGNN-w',all:'合计'}
@@ -126,7 +137,7 @@ function transfers(d){
   const located=(d.locations||[]).map(({task,points:[v0,v1]})=>
     [cases[task],v0.leads??'已定位',v0.before,alarm[v0.alarm],v0.after,alarm[v1.alarm]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
-  const newest=precisionStudy(d.precision,name)+deepResults(d.coverage,name)
+  const newest=precisionStudy(d.precision,name)+locationStudy(d.positions)+deepResults(d.coverage,name)
   return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。历史回归和新条件分开计数。',
     newest+(newest?'<details class="q-more"><summary>查看早期对照与复查方法</summary>':'')+
     stats([['多方向完整定位',ratio(a.exact+b.exact,a.n+b.n),'第一组 · 单故障和双故障'],['双故障全部找全',ratio(b.exact,b.n),'第一组 · 同时定位两处'],['正常对照通过',ratio(c.passed,c.n),'第一组 · 恒等变换']])+
@@ -311,6 +322,20 @@ function horizonPanels(d){
     note('同一图像的四个预测一起重采样。仅一条训练起点，最长 48 轮，占原方案 240 轮的五分之一。'))
 }
 
+function headPanel(rows){
+  if(!rows?.length)return ''
+  const description={'original->label':'C → 标签','original->distilled':'C → 蒸馏','label->distilled':'标签 → 蒸馏'}
+  const samples=rows.flatMap(r=>Object.entries(r.pairs).map(([k,x])=>
+    [r.epoch,description[k],x.gained,x.lost,n(x.delta,2),x.bounds.map(q=>n(q,2)).join(' 至 '),x.better+' / '+x.worse]))
+  return panel('固定同一学生，只调整最后一层有用吗？','补充实验 · 只看原图',
+    table(['训练终点','平均 C','按标签调整','按蒸馏调整','步幅 · 标签 / 蒸馏'],rows.map(r=>
+      [r.epoch+' 轮',pct(r.top1.original),pct(r.top1.label),pct(r.top1.distilled),r.steps.label+' / '+r.steps.distilled]))+
+    note('每次从同一轮的 C 出发。4 万张训练图决定方向，另 1 万张训练图选步幅。用全部测试图核对调整前后，这些成绩不含翻转。第 20 轮用于开发检查，第 24 和 48 轮沿用末段降低学习率的分支。')+
+    '<details class="q-more"><summary>查看逐图改对、改错与变化区间</summary>'+
+    table(['轮次','改动','改对','改错','净变化','中间 95%','进步 / 退步类别'],samples)+
+    note('变化量单位为百分点。保留同一张图在两组的对应关系，按类别重采样 5,000 次。不同轮次共享训练过程。')+'</details>')
+}
+
 function dkd(d){
   const v=d.results.at(-1)
   const group={'A->B':'统计量校准','B->C':'参数平均','A->C':'校准和平均','C->flip-C':'平均模型加翻转'}
@@ -328,6 +353,7 @@ function dkd(d){
         note('在每个真实类别内抽取相同数量的图片，重复 5,000 次。这只说明对图片组成的敏感程度。最后一列统计 100 个类别中准确率变化的方向。')):'')+
      (d.budget?budgetPanel(d.budget):continuation(d.continuation))+
      horizonPanels(d)+
+     headPanel(d.heads)+
      (d.curve?.length?panel('逐轮训练记录','训练集 · 每轮 50,000 张',
         '<div class="q-compare">'+d.curve.map((x,i)=>'<div class="q-score"><span>第 '+(i+1)+' 轮</span><div><i style="width:'+x+'%"></i></div><strong>'+pct(x)+'</strong></div>').join('')+'</div>'+note('条形图显示训练集 Top-1。每个批次按当时的学生参数记录，不代表独立测试成绩。')):'')+
      note('B 和 C 使用相同的 8,192 张未增强训练图片重新估计批归一化统计量。这里只观察一条训练轨迹。AutoReproduce 表 7 的 DKD 参考准确率为 74.56%。原作者设置训练 240 轮，本机的短程成绩另列。'))

@@ -469,6 +469,7 @@ def duration(root, short, long):
 
 
 def dkd(root):
+    from .comparison_display import classifier
     done = source(root,"dkd/finished.json")
     state = done or source(root,"dkd/progress.json") or {}
     curve=[]
@@ -511,7 +512,7 @@ def dkd(root):
     long=budget(root,results,48)
     return dict(updates=count(state.get("updates",len(curve)*782),15640),complete=bool(done),results=results,
                 curve=curve,budget=short,continuation=continuation(root),extension=continuation(root,True),
-                extended=long,duration=duration(root,short,long))
+                extended=long,duration=duration(root,short,long),heads=classifier(root))
 
 
 def direction_results(base):
@@ -645,6 +646,7 @@ def locations(base, live):
 
 
 def transfers():
+    from .comparison_display import coordinates
     from .trace_display import summary as precision_summary
     confirmed=source(ARCHIVE,"transfer/confirm-summary.json")
     balanced=source(ARCHIVE,"transfer/balanced-summary.json")
@@ -713,7 +715,8 @@ def transfers():
                         raise ValueError("弱梯度分组计分不完整")
     return dict(trials=trials,balanced=rows,live=live,isolation=isolation,weak=weak,
                 alignment=direction_results(ARCHIVE),coverage=coverage_results(ARCHIVE),
-                locations=locations(ARCHIVE,live),precision=precision_summary(ARCHIVE))
+                locations=locations(ARCHIVE,live),precision=precision_summary(ARCHIVE),
+                positions=coordinates(ARCHIVE))
 
 
 def pooling(folder, row, locked):
