@@ -1,0 +1,36 @@
+{
+  "parent": "01d910d6d64f1e01d18dd74295a6f69648faf9395db24507b444a6cf38cd2f4d",
+  "run": "4e42e05abf389ecd4858f8ab91942d0fbdd3c67057949645099669982ecb5346",
+  "gate": "293116b3c9a5299c0ef83350031891fb64ce0909ce3488c3755d7a06ea09b29f",
+  "configured": 4,
+  "after_gate": 1,
+  "training": 4,
+  "diagnostic": {
+    "first": {
+      "threads": 1,
+      "inputs": [
+        "e93847b8a6aedfd2770433ae06ccc05a895aefb088d960b1f0a246ac91e4d637",
+        "359652ea541754720be7989c9a03f4bff8d7a36fd964a035ecf221bc1be516d2"
+      ],
+      "rng": "6ae0663e860e1273e7ee0c6ac2ce7a176be48d9fa54d128005123c350f5e7a29",
+      "generator": "f1fd843a1feb58df30c6baab099155545439cd2bc8102f7631f3b3ef7bf73d34",
+      "loss": 0.26728755235671997,
+      "steps": 2269
+    },
+    "restored": {
+      "threads": 4,
+      "inputs": [
+        "e93847b8a6aedfd2770433ae06ccc05a895aefb088d960b1f0a246ac91e4d637",
+        "359652ea541754720be7989c9a03f4bff8d7a36fd964a035ecf221bc1be516d2"
+      ],
+      "rng": "6ae0663e860e1273e7ee0c6ac2ce7a176be48d9fa54d128005123c350f5e7a29",
+      "generator": "f1fd843a1feb58df30c6baab099155545439cd2bc8102f7631f3b3ef7bf73d34",
+      "loss": 0.2672875225543976,
+      "steps": 2269
+    },
+    "tensors": 28,
+    "changed": 4,
+    "max_abs_difference": 3.725290298461914e-09,
+    "repeat_exact": true
+  }
+}
