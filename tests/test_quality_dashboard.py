@@ -175,3 +175,64 @@ class QualityDashboard(unittest.TestCase):
         self.write("traffic/readout/2026/fit.json",dict(selected={"val":0}))
         with self.assertRaises(ValueError):
             overview(self.root)
+
+    def test_completed_epoch_is_50000_not_zero_examples(self):
+        from paperflow.catalog import sha
+        self.write("dkd/at-20/freeze.json",dict(epoch=20))
+        self.write("dkd/budget/flat/study.json",dict(arm="flat",total_updates=3128,
+            warmup=sha(self.root/"dkd/at-20/freeze.json"),policy=sha("evidence/accuracy/BUDGET.md"),
+            test_used_for_selection=False))
+        state = dict(updates=782,epoch=21,samples=50000,lr=.05)
+        self.write("dkd/budget/flat/progress.json",state)
+        self.assertEqual(overview(self.root)["dkd"]["continuation"][0]["updates"],782)
+        self.write("dkd/budget/flat/progress.json",dict(state,samples=0))
+        with self.assertRaises(ValueError):
+            overview(self.root)
+
+    def test_horizon_rejects_mismatched_fork_and_private_fields(self):
+        from paperflow.catalog import sha
+        from paperflow.quality.dashboard import continuation
+        self.write("dkd/at-20/freeze.json",dict(epoch=20))
+        self.write("dkd/budget/flat/freeze.json",dict(epoch=24,raw_snapshot="raw",ema_snapshot="ema",
+            checkpoint="ck",momentum="momentum",rng="rng",teacher_unchanged=True))
+        study = dict(arm="plateau",total_updates=15640,start_epoch=24,end_epoch=44,start_student="raw",
+            start_average="ema",checkpoint="ck",momentum="momentum",rng="rng",private="SECRET",
+            warmup=sha(self.root/"dkd/at-20/freeze.json"),policy=sha("evidence/accuracy/HORIZON.md"),
+            fork=sha(self.root/"dkd/budget/flat/freeze.json"),test_used_for_selection=False)
+        self.write("dkd/horizon/plateau/study.json",study)
+        self.write("dkd/horizon/plateau/progress.json",dict(updates=785,epoch=26,samples=192,lr=.05))
+        self.assertEqual(continuation(self.root,True),[
+            dict(arm="plateau",start=24,end=44,total=15640,updates=785,frozen=False)])
+        self.write("dkd/horizon/plateau/study.json",dict(study,rng="stale"))
+        with self.assertRaises(ValueError):
+            continuation(self.root,True)
+
+    def test_same_joint_cell_must_explain_duration_and_schedule_effects(self):
+        from paperflow.catalog import sha
+        from paperflow.quality.dashboard import duration
+        for d in ("budget","horizon"):
+            self.write("dkd/"+d+"/paired.json",{})
+        columns=["24-flat","24-linear","48-flat","48-linear"]
+        def stats(old,new):
+            return dict(pairs=dict(both_right=old,both_wrong=10000-new,gained=new-old,lost=0,
+                                   delta_pp=(new-old)/100),interval_pp=[0,100])
+        data = [30]+[0]*11+[20,0,10,40]
+        views = {}
+        a,b = {"scores":{}},{"scores":{}}
+        for k in ("A","B","C","flip"):
+            a["scores"].update({"flat-"+k:40,"linear-"+k:50})
+            b["scores"].update({"flat-"+k:70,"linear-"+k:70})
+            views[k]=dict(data=[data]*100,top1=dict(zip(columns,[40,50,70,70])),
+                contrasts=dict(duration_linear=stats(5000,7000),duration_flat=stats(4000,7000),
+                               schedule_24=stats(4000,5000),schedule_48=stats(7000,7000)),
+                interaction=dict(counts=[0,1000,9000,0,0],delta_pp=-10,interval_pp=[-11,-9]))
+        report=dict(policy=sha("evidence/accuracy/HORIZON.md"),pairs=sha("evidence/accuracy/PAIRS.md"),
+            joint_bits=columns,primary="A/duration_linear",views=views,sources=[
+            sha(self.root/"dkd"/d/"paired.json") for d in ("budget","horizon")])
+        path="dkd/horizon/comparison.json"
+        self.write(path,report)
+        self.assertEqual(duration(self.root,a,b)[0]["interaction"]["delta"],-10)
+        views["B"]["contrasts"]["schedule_24"]["pairs"]["gained"]=999
+        self.write(path,report)
+        with self.assertRaises(ValueError):
+            duration(self.root,a,b)

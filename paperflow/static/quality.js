@@ -248,6 +248,33 @@ function budgetPanel(report){
     note('变化量单位为百分点。两个分支共用同一训练起点。包含自定的学习率和推理步骤，单列在主实验外。'))
 }
 
+function horizonPanels(d){
+  const rows=d.duration
+  const arms=d.extension||[]
+  if(!rows?.length){
+    if(!arms.length)return ''
+    const name={plateau:'共同训练 · 第 25 至 44 轮',flat:'恒定 · 第 45 至 48 轮',linear:'线性降低 · 第 45 至 48 轮'}
+    return panel('延长训练后，最后四轮的安排还有影响吗？','第 48 轮补充实验',
+      arms.map(r=>note(name[r.arm]+' · '+numeral(r.updates)+' / '+numeral(r.total)+' 次更新'+(r.frozen?' · 已冻结':''))+finish(r.updates,r.total)).join('')+
+      note('从第 24 轮恒定学习率的断点继续，共享到第 44 轮。显示最近保存的步数，等待两组测试与逐图配对核验。'))
+  }
+  const names={A:'原始 A',B:'校准 B',C:'平均 C',flip:'平均 C 加翻转'}
+  const band=x=>x.bounds.map(t=>n(t,2)).join(' 至 ')
+  const v=rows[0].duration_linear
+  return panel('训练时长加倍带来多少变化？','同一张图 · 24 轮与 48 轮',
+    table(['学生模型','24 轮恒定','24 轮末段降低','48 轮恒定','48 轮末段降低'],
+      rows.map(r=>[names[r.view],...r.top1.map(x=>pct(x))]))+
+    note('预定主对照看第一行的两个末段降低组。原始学生多训练 24 轮，改对 '+numeral(v.gain)+' 张，改错 '+numeral(v.loss)+' 张，净变化 '+n(v.delta,2)+' 个百分点。')+
+    table(['同样降低学习率','改对','改错','时长效应','重采样中间 95%'],rows.map(r=>{
+      const t=r.duration_linear
+      return [names[r.view],t.gain,t.loss,n(t.delta,2),band(t)]
+    }))+
+    note('以下分别计算两个终点最后四轮降低学习率相对恒定的增益，再用 48 轮的增益减去 24 轮的增益。单位为百分点。')+
+    table(['末段降低的增益','24 轮','48 轮','增益之差','差值区间'],rows.map(r=>
+      [names[r.view],n(r.schedule_24.delta,2),n(r.schedule_48.delta,2),n(r.interaction.delta,2),band(r.interaction)]))+
+    note('同一图像的四个预测一起重采样。仅一条训练起点，最长 48 轮，占原方案 240 轮的五分之一。'))
+}
+
 function dkd(d){
   const v=d.results.at(-1)
   const group={'A->B':'统计量校准','B->C':'参数平均','A->C':'校准和平均','C->flip-C':'平均模型加翻转'}
@@ -264,6 +291,7 @@ function dkd(d){
         table(['轮次','改动','改对','改错','净变化','重采样中间 95%','改善 / 持平 / 下降类别'],sensitivity)+
         note('在每个真实类别内抽取相同数量的图片，重复 5,000 次。这只说明对图片组成的敏感程度。最后一列统计 100 个类别中准确率变化的方向。')):'')+
      (d.budget?budgetPanel(d.budget):continuation(d.continuation))+
+     horizonPanels(d)+
      (d.curve?.length?panel('逐轮训练记录','训练集 · 每轮 50,000 张',
         '<div class="q-compare">'+d.curve.map((x,i)=>'<div class="q-score"><span>第 '+(i+1)+' 轮</span><div><i style="width:'+x+'%"></i></div><strong>'+pct(x)+'</strong></div>').join('')+'</div>'+note('条形图显示训练集 Top-1。每个批次按当时的学生参数记录，不代表独立测试成绩。')):'')+
      note('B 和 C 使用相同的 8,192 张未增强训练图片重新估计批归一化统计量。这里只观察一条训练轨迹。AutoReproduce 表 7 的 DKD 参考准确率为 74.56%。原作者设置训练 240 轮，本机的短程成绩另列。'))

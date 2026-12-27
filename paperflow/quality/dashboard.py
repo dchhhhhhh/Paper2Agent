@@ -217,16 +217,17 @@ def traffic(root):
                 pairs=forecast_pairs(root,results,summary),readout=readout(root,results))
 
 
-def budget(root, results):
+def budget(root, results, endpoint=24):
     """Do not expose an arm as a gain before both measured schedules have been matched."""
-    folder=root/"dkd/budget"
+    folder=root/("dkd/budget" if endpoint==24 else "dkd/horizon")
+    policy="BUDGET.md" if endpoint==24 else "HORIZON.md"
     record=source(folder,"paired.json")
     if not record:
         return None
     keys=("flat","linear")
     plan=source(folder,"test-plan.json")
     if (not plan or not results or results[-1]["epoch"]!=20 or plan["test_used_for_selection"] is not False
-            or record["policy"]!=sha(ARCHIVE/"BUDGET.md") or record["policy"]!=plan["policy"]
+            or record["policy"]!=sha(ARCHIVE/policy) or record["policy"]!=plan["policy"]
             or record["pairs"]!=sha(ARCHIVE/"PAIRS.md") or record["plan"]!=sha(folder/"test-plan.json")
             or plan["plans"]!=[sha(folder/k/"test/plan.json") for k in keys]
             or record["sources"]!=[sha(root/"dkd/at-20/test/verified.json")]+[
@@ -245,9 +246,9 @@ def budget(root, results):
             raise ValueError("追加训练与原始权重不一致")
         for subset,items in (("test","ABC"),("flip","C")):
             measured=source(source_dir,subset+"/verified.json")
-            if (not measured or measured["epoch"]!=24 or measured["status"]!="verified"
+            if (not measured or measured["epoch"]!=endpoint or measured["status"]!="verified"
                     or measured["plan"]!=sha(source_dir/subset/"plan.json")):
-                raise ValueError("第 24 轮记录不完整")
+                raise ValueError(f"第 {endpoint} 轮记录不完整")
             for item in items:
                 row=measured["scores"][item]
                 label=key+"-"+(item if subset=="test" else "flip")
@@ -274,34 +275,97 @@ def budget(root, results):
     return dict(scores=scores,pairs=pairs)
 
 
-def continuation(root):
-    """A last-saved update is not proof that a process is still running."""
+def continuation(root, extended=False):
+    """Display only committed checkpoints. The last partial batch has 16 images."""
     arms=[]
-    for name in ("flat","linear"):
-        folder=root/"dkd/budget"/name
+    phases=(("plateau",24,44),("flat",44,48),("linear",44,48)) if extended else (
+            ("flat",20,24),("linear",20,24))
+    policy="HORIZON.md" if extended else "BUDGET.md"
+    for name,start,end in phases:
+        folder=root/("dkd/horizon" if extended else "dkd/budget")/name
         study=source(folder,"study.json")
         last=source(folder,"progress.json")
         frozen=source(folder,"freeze.json")
         if last is None and frozen is None:
             continue
-        if (not study or study.get("arm")!=name or study.get("total_updates")!=3128 or
+        total=(end-start)*782
+        if (not study or study.get("arm")!=name or study.get("total_updates")!=total or
                 study.get("test_used_for_selection") is not False or
-                study.get("policy")!=sha(ARCHIVE/"BUDGET.md") or
+                study.get("policy")!=sha(ARCHIVE/policy) or
                 study.get("warmup")!=sha(root/"dkd/at-20/freeze.json")):
             raise ValueError("追加训练的初始状态或计划不同")
-        steps=count(last.get("updates"),3128) if last is not None else 0
+        if extended:
+            parent=root/("dkd/budget/flat" if start==24 else "dkd/horizon/plateau")
+            prior=source(parent,"freeze.json")
+            if (not prior or study["fork"]!=sha(parent/"freeze.json") or prior["epoch"]!=start
+                    or study["start_epoch"]!=start or study["end_epoch"]!=end
+                    or study["start_student"]!=prior["raw_snapshot"] or study["start_average"]!=prior["ema_snapshot"]
+                    or study["checkpoint"]!=prior["checkpoint"] or study["momentum"]!=prior["momentum"]
+                    or study["rng"]!=prior["rng"] or prior["teacher_unchanged"] is not True):
+                raise ValueError("长程训练的共同起点不匹配")
+        steps=count(last.get("updates"),total) if last is not None else 0
         if last is not None:
-            expected=.05 if name=="flat" else .05*(3129-steps)/3128
-            if (steps==0 or last["epoch"]!=21+(steps-1)//782 or last["samples"]!=64*(steps%782)
+            expected=.05*(3129-steps)/3128 if name=="linear" else .05
+            samples=64*(steps%782) if steps%782 else 50000
+            if (steps==0 or last["epoch"]!=start+1+(steps-1)//782 or last["samples"]!=samples
                     or not math.isclose(number(last["lr"],0,.05),expected,rel_tol=1e-12)):
                 raise ValueError("追加训练的保存步数与学习率不一致")
         if frozen is not None:
-            if (frozen["study"]!=sha(folder/"study.json") or frozen["updates"]!=3128 or
-                    frozen["teacher_unchanged"] is not True or (last and steps!=3128)):
+            if (frozen["study"]!=sha(folder/"study.json") or frozen["updates"]!=total
+                    or frozen["teacher_unchanged"] is not True or frozen["epoch"]!=end
+                    or not last or steps!=total or frozen["checkpoint"]!=last["sha256"]):
                 raise ValueError("补充权重与进度不匹配")
-            steps=3128
-        arms.append(dict(arm=name,updates=steps,frozen=bool(frozen)))
+        item=dict(arm=name,updates=steps,frozen=bool(frozen))
+        if extended:
+            item.update(start=start,end=end,total=total)
+        arms.append(item)
     return arms
+
+
+def duration(root, short, long):
+    """Check public marginals against each joint table before showing an interaction."""
+    report=source(root,"dkd/horizon/comparison.json")
+    if report is None:
+        return None
+    columns=["24-flat","24-linear","48-flat","48-linear"]
+    if (not short or not long or report["policy"]!=sha(ARCHIVE/"HORIZON.md") or
+            report["pairs"]!=sha(ARCHIVE/"PAIRS.md") or report["joint_bits"]!=columns
+            or report["primary"]!="A/duration_linear" or report["sources"]!=[
+            sha(root/"dkd"/phase/"paired.json") for phase in ("budget","horizon")]):
+        raise ValueError("双时长对照与来源不符")
+    rows=[]
+    for key in ("A","B","C","flip"):
+        view=report["views"][key]
+        top=[number(view["top1"][label],0,100) for label in columns]
+        data=view["data"]
+        if (top!=[item["scores"][arm+"-"+key] for item in (short,long) for arm in ("flat","linear")]
+                or len(data)!=100 or any(len(row)!=16 or sum(count(x,100) for x in row)!=100 for row in data)):
+            raise ValueError("四种条件的分类计数不同")
+        counts=[sum(row[q] for row in data) for q in range(16)]
+        hits=[sum(v for q,v in enumerate(counts) if q&(1<<i)) for i in range(4)]
+        if [x/100 for x in hits]!=top:
+            raise ValueError("分类总数不符合原记录")
+        row=dict(view=key,top1=top)
+        for i,j,label in ((1,3,"duration_linear"),(0,2,"duration_flat"),(0,1,"schedule_24"),(2,3,"schedule_48")):
+            obs=view["contrasts"][label]
+            gained=sum(v for q,v in enumerate(counts) if not q&(1<<i) and q&(1<<j))
+            lost=hits[i]+gained-hits[j]
+            both=hits[j]-gained
+            if obs["pairs"]!=dict(both_right=both,both_wrong=10000-both-gained-lost,
+                                   gained=gained,lost=lost,delta_pp=(gained-lost)/100):
+                raise ValueError("双时长配对变化不一致")
+            row[label]=dict(delta=(gained-lost)/100,gain=gained,loss=lost,bounds=interval(obs["interval_pp"]))
+        interaction=view["interaction"]
+        hist=[0]*5
+        for q,v in enumerate(counts):
+            bits=[(q>>i)&1 for i in range(4)]
+            hist[2+bits[3]-bits[2]-bits[1]+bits[0]]+=v
+        delta=(hits[3]-hits[2]-hits[1]+hits[0])/100
+        if hist!=interaction["counts"] or interaction["delta_pp"]!=delta:
+            raise ValueError("训练时长与末段安排的交互结果不符")
+        row["interaction"]=dict(delta=delta,bounds=interval(interaction["interval_pp"]))
+        rows.append(row)
+    return rows
 
 
 def dkd(root):
@@ -343,8 +407,11 @@ def dkd(root):
                 row["flip"]={k:number(extra["scores"][k]["top1"],0,100) for k in "ABC"}
                 row["pairs"]=classification_pairs(base,doc,extra)
             results.append(row)
+    short=budget(root,results)
+    long=budget(root,results,48)
     return dict(updates=count(state.get("updates",len(curve)*782),15640),complete=bool(done),results=results,
-                curve=curve,budget=budget(root,results),continuation=continuation(root))
+                curve=curve,budget=short,continuation=continuation(root),extension=continuation(root,True),
+                extended=long,duration=duration(root,short,long))
 
 
 def direction_results(base):
