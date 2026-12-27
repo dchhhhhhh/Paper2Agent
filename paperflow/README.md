@@ -19,6 +19,8 @@
 
 预测页面分别展示原始的模型对照、组合预测和单独拟合最后一层的效果。分类页面把第 5 轮中间结果、第 20 轮主比较与相同起点追加训练的结果分开。补充实验只在关联的冻结文件、预测结果和配对计数齐全后才显示测试成绩。
 
+**只跑一次较宽的 Traffic 模型**　已有通过训练前检查的任务时，执行 `python -m paperflow.quality.traffic_single --base .paperflow/traffic-study --out ../traffic-256`，把 `traffic-study` 换成本机任务名。它先为宽度 256 重新检查准入，再训练一条 10 轮 CPU 轨迹并复算测试误差。[示例、数据准备和恢复方法](../evidence/accuracy/traffic/SINGLE.md)。
+
 对已有任务执行 `python -m paperflow diagnose traffic-study --isolate`，可以逐版本只读复查反向梯度、可疑参数和原检查定位的机制。可用 `--out ../diagnosis.json` 导出到任务根目录外尚不存在的文件。这项补充诊断保留原有训练许可。
 
 若整体验证出现待核，可用 `python -m paperflow diagnose traffic-study --supplement` 进行相同复查，并对有定位线索的情况追加[弱信号局部测量](../evidence/accuracy/transfer/LOCAL_RESULTS.md)。只有两个输入、候选位置和其他张量都提供一致证据才报告新位置。该命令只读，输出保留原判断，不会批准训练。
