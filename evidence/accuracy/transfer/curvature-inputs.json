@@ -1,0 +1,2636 @@
+{
+  "files": {
+    "retrace": "4a5332bfaee6de97bcc895a24df5fb94694fa98670dcd248750d17cdfa1d2c6f",
+    "balanced": "4160ec4e26d6927d0103b704edf329088bbeef39ff3a5e728ce1acca6781377f",
+    "consensus": "7a08c6ff381e5c933fe9b39c93c5577611cd293fb1f53c91964420e5bb906a85",
+    "sweep": "f03cf4126b7ea37e763cc551723a1af42cf72976fec59ff63acb018a5d3962bd",
+    "gradient_audit": "dbcd5ea1bdb10f8077a545dc6fac74fa5a79e8b1a65e44365830d10962f6368f",
+    "alignment": "60a816db8cd79794bc14586ba2ce951d5b25b0cbff7c07e0fe9d4782e7845799",
+    "zero_support": "ff92c521486c651d60fc5c488e2efd222f9adda4f485bcb5389d872b131d3b39",
+    "isolate": "d0f921c4361c651c42082bc4d4879d66b9e10ac1bc3037d8c3a3da020f776411",
+    "local_support": "f1285a6457212256c1ea5d7b3ebfd6e1da9dc22332b74dc9f0af77c89fbcc57c",
+    "policy": "a2bb8987ef22c040f2b4a5103a3c29588cbd3cfe7b0d3deebefb6c022adea69c",
+    "study": "0fac9ab64b7262b0497c711e44adea59a2e084c7bac9fe0cf561953a887cc857",
+    "score": "026c028f71fe1fb2ebcb52e04d56a748108e50c6f5aa28f8da0a1f10014537d4",
+    "experiment": "f8413590226f3418a84d40f3c2581314796d9db7a59846d8ea12e81d506d3de1",
+    "numeric": "7bc396592092ed9c98d7e4fc0be7d19ce5bcbcb77dc3e413f728345073595ff2",
+    "history": "be162cd1f5f12fce3f3a29fc62d7be70869f68850821f53cd92534961f2703af",
+    "prior": "600b0b149caebabfe2052439e80d1ee9382d43199dc4a01dc8e6dc4213dc790e",
+    "prior_score": "24aabf470043dc64180d0fbc724afb3d255b877ff8872a1d9660948887c5e3bf",
+    "previous": "a8639a65dc4fa00c8886d98da167e3b4b2a8240ea319a5a529d542426b9d1237",
+    "extension": "a079f52a3ea553c576dfc8bd57040773c027967573eb317a01defd3ccbc6c3d3",
+    "baseline": "6bda8325b1b3e8ea1a460173a1bbcbe994401d1554f5e08855e6ee4fdbf61b64",
+    "supplement": "0da8572aafa361021e00c3e466dd793010d6766e59834bc9023763ffb3431f3e",
+    "summary": "3c6b829fe5f3aa5d9d8701c5780b9a53b1390bcaca92c6542821c0661577fb81",
+    "midpoint": "cb87925e5fb80306141adb45e7f37bbc08ae7bd57b4312e26d80d0ef44a7c7d3",
+    "grid": "eebc379651b7e3f82c6a8132b9cb12ac1b8188474e780f165e50a68d82b35aa5",
+    "multiple": "14856cf77e3c9e759ef661e41b70426b1b40d4497721dcf74d472aa22b3ae12e",
+    "independent": "82d48bc7f6015c4bd467d603a1381dfaae3aa9a6e408455ab206b986900bb2dd",
+    "cases": "5937846b03594b677b041fd1d3f7c3d804eb440cacc0f22e2437f4de33c462a3",
+    "sparse": "d502e92e56ea94d135d99dca739e421b054cdf7dc891132b9efdb2ffa4f13763",
+    "curve_plan": "31330e46f5db25244cfc604cf003102e87616802166a2f252b5268315d42e8e4",
+    "audit_curve": "f130185b49e63962224d059ede0571cb212a00c24e7414d6efa7b61a1c4758cf",
+    "study_curve": "4f37017706d928b42580f47858be86ebbfe2aa92f304b70e678a3fa556d3b8f8",
+    "function": "feaf6fdcad138f9666567c903aba85f8ebc4545bd90a4cd83a070c33e624a879",
+    "older": "de0812a16c02d64eae8208047ec4b18322e8baf88912c2af327d32f224dd3903",
+    "double": "c9e8ddf4ea073d81bf3994fbb1b85b4db14ebec10a35bcd471906b23ebf2554f",
+    "paired": "b22824d491542167470e8b9570a1dccdec497314bf4b04a7689c52e7fd36b91f"
+  },
+  "torch": "2.5.1+cpu",
+  "recurrent": [
+    {
+      "task": "gru",
+      "group": 0,
+      "tensor": 1,
+      "coordinates": [
+        63,
+        76
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "genuine",
+      "seeds": [
+        117637201,
+        217635403
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 0,
+      "tensor": 1,
+      "coordinates": [
+        63,
+        76
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "both",
+      "seeds": [
+        117637201,
+        217635403
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 0,
+      "tensor": 1,
+      "coordinates": [
+        63,
+        76
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "explicit",
+      "seeds": [
+        117637201,
+        217635403
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 1,
+      "tensor": 4,
+      "coordinates": [
+        56,
+        19
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "genuine",
+      "seeds": [
+        117648440,
+        217646642
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 1,
+      "tensor": 4,
+      "coordinates": [
+        56,
+        19
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "both",
+      "seeds": [
+        117648440,
+        217646642
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 1,
+      "tensor": 4,
+      "coordinates": [
+        56,
+        19
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "explicit",
+      "seeds": [
+        117648440,
+        217646642
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 2,
+      "tensor": 0,
+      "coordinates": [
+        63,
+        88
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "genuine",
+      "seeds": [
+        117659679,
+        217657881
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 2,
+      "tensor": 0,
+      "coordinates": [
+        63,
+        88
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "both",
+      "seeds": [
+        117659679,
+        217657881
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 2,
+      "tensor": 0,
+      "coordinates": [
+        63,
+        88
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "explicit",
+      "seeds": [
+        117659679,
+        217657881
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 3,
+      "tensor": 5,
+      "coordinates": [
+        57,
+        3
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "genuine",
+      "seeds": [
+        117670918,
+        217669120
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 3,
+      "tensor": 5,
+      "coordinates": [
+        57,
+        3
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "both",
+      "seeds": [
+        117670918,
+        217669120
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 3,
+      "tensor": 5,
+      "coordinates": [
+        57,
+        3
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "explicit",
+      "seeds": [
+        117670918,
+        217669120
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 4,
+      "tensor": 1,
+      "coordinates": [
+        143,
+        10
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "genuine",
+      "seeds": [
+        117682157,
+        217680359
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 4,
+      "tensor": 1,
+      "coordinates": [
+        143,
+        10
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "both",
+      "seeds": [
+        117682157,
+        217680359
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 4,
+      "tensor": 1,
+      "coordinates": [
+        143,
+        10
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "explicit",
+      "seeds": [
+        117682157,
+        217680359
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 5,
+      "tensor": 4,
+      "coordinates": [
+        76,
+        59
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "genuine",
+      "seeds": [
+        117693396,
+        217691598
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 5,
+      "tensor": 4,
+      "coordinates": [
+        76,
+        59
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "both",
+      "seeds": [
+        117693396,
+        217691598
+      ]
+    },
+    {
+      "task": "gru",
+      "group": 5,
+      "tensor": 4,
+      "coordinates": [
+        76,
+        59
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        126,
+        147,
+        21,
+        21,
+        126,
+        147,
+        21,
+        21
+      ],
+      "action": "explicit",
+      "seeds": [
+        117693396,
+        217691598
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 0,
+      "tensor": 0,
+      "coordinates": [
+        98,
+        33
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "genuine",
+      "seeds": [
+        119944382,
+        219942584
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 0,
+      "tensor": 0,
+      "coordinates": [
+        98,
+        33
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "both",
+      "seeds": [
+        119944382,
+        219942584
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 0,
+      "tensor": 0,
+      "coordinates": [
+        98,
+        33
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "explicit",
+      "seeds": [
+        119944382,
+        219942584
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 1,
+      "tensor": 1,
+      "coordinates": [
+        77,
+        42
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "genuine",
+      "seeds": [
+        119955621,
+        219953823
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 1,
+      "tensor": 1,
+      "coordinates": [
+        77,
+        42
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "both",
+      "seeds": [
+        119955621,
+        219953823
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 1,
+      "tensor": 1,
+      "coordinates": [
+        77,
+        42
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "explicit",
+      "seeds": [
+        119955621,
+        219953823
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 2,
+      "tensor": 5,
+      "coordinates": [
+        73,
+        156
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "genuine",
+      "seeds": [
+        119966860,
+        219965062
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 2,
+      "tensor": 5,
+      "coordinates": [
+        73,
+        156
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "both",
+      "seeds": [
+        119966860,
+        219965062
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 2,
+      "tensor": 5,
+      "coordinates": [
+        73,
+        156
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "explicit",
+      "seeds": [
+        119966860,
+        219965062
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 3,
+      "tensor": 4,
+      "coordinates": [
+        40,
+        87
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "genuine",
+      "seeds": [
+        119978099,
+        219976301
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 3,
+      "tensor": 4,
+      "coordinates": [
+        40,
+        87
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "both",
+      "seeds": [
+        119978099,
+        219976301
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 3,
+      "tensor": 4,
+      "coordinates": [
+        40,
+        87
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "explicit",
+      "seeds": [
+        119978099,
+        219976301
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 4,
+      "tensor": 0,
+      "coordinates": [
+        17,
+        80
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "genuine",
+      "seeds": [
+        119989338,
+        219987540
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 4,
+      "tensor": 0,
+      "coordinates": [
+        17,
+        80
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "both",
+      "seeds": [
+        119989338,
+        219987540
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 4,
+      "tensor": 0,
+      "coordinates": [
+        17,
+        80
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "explicit",
+      "seeds": [
+        119989338,
+        219987540
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 5,
+      "tensor": 1,
+      "coordinates": [
+        97,
+        68
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "genuine",
+      "seeds": [
+        120000577,
+        219998779
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 5,
+      "tensor": 1,
+      "coordinates": [
+        97,
+        68
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "both",
+      "seeds": [
+        120000577,
+        219998779
+      ]
+    },
+    {
+      "task": "lstm",
+      "group": 5,
+      "tensor": 1,
+      "coordinates": [
+        97,
+        68
+      ],
+      "factors": [
+        0.5,
+        0.99
+      ],
+      "shapes": [
+        168,
+        196,
+        28,
+        28,
+        168,
+        196,
+        28,
+        28
+      ],
+      "action": "explicit",
+      "seeds": [
+        120000577,
+        219998779
+      ]
+    }
+  ],
+  "stress": [
+    {
+      "task": "cubic",
+      "group": 0,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 0,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 0,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 1,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 1,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 1,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 2,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 2,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 2,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 3,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 3,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 3,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 4,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 4,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 4,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 5,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 5,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 5,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 6,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 6,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 6,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 7,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 7,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 7,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 8,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 8,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 8,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 9,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 9,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 9,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 10,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 10,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 10,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 11,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 11,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "cubic",
+      "group": 11,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 12,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 12,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 12,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 13,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 13,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 13,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 14,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 14,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 14,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 15,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 15,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 15,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 16,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 16,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 16,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 17,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 17,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 17,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.0,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 18,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 18,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 18,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 0.03,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 19,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 19,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 19,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 3.5e-05,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 20,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 20,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 20,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 0.01,
+      "scale": 2e-07,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 21,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 21,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 21,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 0.03,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 22,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 22,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 22,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 3.5e-05,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 23,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "genuine",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 23,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "explicit",
+      "seeds": [
+        1213,
+        2011
+      ]
+    },
+    {
+      "task": "sine",
+      "group": 23,
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "offset": 0.7,
+      "curve": 3.0,
+      "scale": 2e-07,
+      "action": "kink",
+      "seeds": [
+        1213,
+        2011
+      ]
+    }
+  ]
+}
