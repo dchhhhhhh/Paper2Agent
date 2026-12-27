@@ -133,7 +133,50 @@ def delivered_student(root,epoch,stage,reference):
         if arm=="linear":
             require(both["correct_by_class"]==dict(original=classes["A"],two_views=classes["flipA"]))
     return dict(epoch=epoch,original=first["top1"],twoViews=both["top1"],
-                averaged=scores["linear-C"],averageViews=scores["linear-flip"],rows=rows)
+                averaged=scores["linear-C"],averageViews=scores["linear-flip"],rows=rows,
+                adjusted=adjusted_student(root,epoch))
+
+
+def adjusted_student(root,n):
+    folder=root/"dkd"/f"student-{n}-adjusted"
+    raw=root/"dkd"/f"student-{n}-raw"
+    require(folder.resolve().is_relative_to(root.resolve()))
+    summary=source(folder,"paired.json")
+    if summary is None:
+        return None
+    plan=source(folder,"plan.json")
+    result=source(folder,"verified.json")
+    origin=source(raw,"verified.json")
+    before=source(raw,"plan.json")["arms"]["A"]["snapshot"]
+    after=plan["arms"]["L"]["snapshot"]
+    require(summary["primary"]=="original" and plan["epoch"]==summary["epoch"]==result["epoch"]==n
+            and summary["raw"]==digest(raw,"verified.json") and summary["adjusted"]==digest(folder,"verified.json")
+            and summary["analysis"]==sha(ARCHIVE/"dkd/adjust_score.py") and summary["pairs"]==sha(ARCHIVE/"pairs.py")
+            and plan["fit_split"]=="train" and plan["test_used_for_selection"] is False
+            and plan["baseline"]==digest(raw,"plan.json") and plan["policy"]==sha(ARCHIVE/"dkd/ADJUST.md")
+            and plan["features"]==digest(folder,"student/fingerprints.json")
+            and result["status"]=="verified" and result["arm"]=="L" and result["plan"]==digest(folder,"plan.json"))
+    trial=plan["adjustment"]
+    grid=trial["trials"]
+    size=number(trial["selected"]["size"],0,2)
+    require(trial["fit_rows"]==40000 and [t["size"] for t in grid]==[0.,.0625,.125,.25,.5,1.,2.]
+            and all(t["n"]==10000 and count(t["correct"],10000)>=0 for t in grid)
+            and trial["selected"]==max(grid,key=lambda t:t["correct"]) and size==summary["size"]
+            and before["buffers"]==after["buffers"] and (before!=after)==bool(size)
+            and len(plan["updated"])==(2 if size else 0))
+    views={}
+    for k,sub in (("original",""),("two_views","flip/")):
+        old,new=origin[k],result[k]
+        row=summary["views"][k]
+        left,right=count(old["hits"],10000),count(new["hits"],10000)
+        require(new["count"]==new["replay_rows"]==10000 and new["classes_sha256"]==digest(folder,sub+"L-classes.npy",11000)
+                and left/100==row["before"]==old["top1"] and right/100==row["after"]==new["top1"]
+                and (size or old==new))
+        pair=compare(row,left,right,row["pairs"])
+        for key,idx in ((origin,2),(result,1)):
+            require(key["two_views"]["correct_by_class"][k]==[x[0]+x[idx] for x in row["data"]])
+        views[k]=dict(before=left/100,after=right/100,**pair)
+    return dict(size=size,views=views)
 
 
 def deliveries(root,short,long):

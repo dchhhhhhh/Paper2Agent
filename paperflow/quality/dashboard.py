@@ -260,6 +260,7 @@ def single_run(root):
 
 
 def traffic(root):
+    from .last_four_display import last_four
     rows = []
     for seed in (2026,2027,2028):
         for width,schedule in CONFIGS:
@@ -314,7 +315,7 @@ def traffic(root):
         summary=dict(scale=number(extra["scale"],0,1),
                      scores={k:number(extra["scores"][k]["mse"]) for k in ("baseline","selected","corrected")})
     return dict(curves=rows,winner=winner,results=results,ensemble=summary,sensors=sensors(root),single=single_run(root),
-                pairs=forecast_pairs(root,results,summary),readout=readout(root,results))
+                pairs=forecast_pairs(root,results,summary),readout=readout(root,results),end=last_four(root,rows))
 
 
 def budget(root, results, endpoint=24):

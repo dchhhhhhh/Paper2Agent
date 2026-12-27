@@ -122,10 +122,22 @@
 
 ### 如何重放这次补充对照
 
-只核查 Git 中的轻量记录时执行 `python -B -X utf8 -m evidence.accuracy.traffic.replay_score` 和 `python -B -X utf8 -m evidence.accuracy.traffic.replay_state`，无需原数据。若要重训，按[单模型运行说明](SINGLE.md)启动原始单模型。它仍在第 1 至 5 轮时，在另一终端运行下方捕获命令，保存第 6 轮快照。已经跑过第 6 轮且没有快照时，用新目录重跑，避免覆盖已完成的训练。
+只核查 Git 中的轻量记录时执行 `python -B -X utf8 -m evidence.accuracy.traffic.replay_score` 和 `python -B -X utf8 -m evidence.accuracy.traffic.replay_state`，无需原数据。日常使用自己的已验证任务可直接按[单模型运行说明](SINGLE.md)训练。
+
+重放本项补充实验需要保存了原始任务和模型权重的本机环境。它绑定的是 `traffic-reconnect` 及其[训练许可指纹](../paths-v2/traffic/permit.json)。新任务即使名称相同也必须有完全相同的许可、代码和材料。公开的轻量记录只支持计分和指纹核验。下列示例以仓库为当前目录，`$one`、`$fork` 选两个空的新目录。
+
+先在第一个终端启动单模型。若已保留本轮第 6 轮的快照，可直接复查已有记录。
 
 ```powershell
-$base = '.paperflow/traffic-study'
+$base = '../work/p0/runs/traffic-reconnect'
+$one = '../traffic-256'
+python -B -X utf8 -m paperflow.quality.traffic_single --base $base --out $one
+```
+
+原始单模型仍在第 1 至 5 轮时，在另一终端运行下方捕获命令，保存第 6 轮快照。已经跑过第 6 轮且没有快照时，用新目录重跑，避免覆盖已完成的训练。
+
+```powershell
+$base = '../work/p0/runs/traffic-reconnect'
 $one = '../traffic-256'
 $fork = '../traffic-ending'
 python -B -X utf8 -m evidence.accuracy.traffic.capture --single $one --out $fork --wait 86400

@@ -95,6 +95,30 @@ class ComparisonPanels(unittest.TestCase):
         with patch.object(display,"source",wrong),self.assertRaises(ValueError):
             display.delivered_student(display.ARCHIVE,24,"budget",record["budget"])
 
+    def test_raw_adjustment_uses_equal_views_and_training_selection(self):
+        result=display.adjusted_student(display.ARCHIVE,24)
+        self.assertEqual(result["size"],.125)
+        self.assertEqual(result["views"]["original"]["after"],72.14)
+        self.assertEqual(result["views"]["original"]["gained"],264)
+        self.assertEqual(result["views"]["two_views"]["delta"],.78)
+        self.assertEqual(result["views"]["two_views"]["lost"],158)
+
+    def test_no_display_if_adjustment_uses_different_training_images_or_wrong_view(self):
+        source=display.source
+        for change in ("split","view","step"):
+            def error(path,name):
+                record=source(path,name)
+                if path.name=="student-24-adjusted":
+                    if name=="plan.json" and change=="split":
+                        record["test_used_for_selection"]=True
+                    if name=="paired.json" and change=="view":
+                        record["views"]["original"]=record["views"]["two_views"]
+                    if name=="plan.json" and change=="step":
+                        record["adjustment"]["selected"]["size"]=1
+                return record
+            with self.subTest(change=change),patch.object(display,"source",error),self.assertRaises(ValueError):
+                display.adjusted_student(display.ARCHIVE,24)
+
     def test_skip_incomplete_studies(self):
         with patch.object(display,"source",return_value=None):
             self.assertEqual(display.classifier(display.ARCHIVE),[])

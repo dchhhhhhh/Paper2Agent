@@ -248,6 +248,22 @@ function singlePanel(d){
     note('重新核验训练许可，宽度 256，前 6 轮学习率恒定，之后减半。'+proof+'同种子重放用于查验执行过程，不增加独立样本。'))
 }
 
+function lastFourPanel(r){
+  if(!r)return ''
+  const names={width:'宽度 32 到 256',decay:'后四轮减半',averaging:'参数平均'}
+  const p=r.pairs.ema
+  return panel('扩大模型和降低学习率，各有多少作用？','开发种子 2026 · 仅验证集',
+    note('宽度 256 的两组共用第 6 轮断点。四轮中每个训练窗口和批次顺序都已核对。第 10 轮平均参数下，后期减半让验证 MSE '+(p.mean>=0?'降低 ':'升高 ')+n(Math.abs(p.mean),6)+'。')+
+    table(['隐藏宽度','恒定 · 普通','恒定 · 平均','减半 · 普通','减半 · 平均'],r.grid.map(([w,...v])=>[w,...v.map(x=>n(x,6))]))+
+    '<details class="q-more"><summary>查看 1,661 个验证窗口和六种改动顺序</summary>'+
+    table(['恒定换为减半','MSE 降低量','重采样中间 95%','改善窗口','退步窗口'],['ema','raw'].map(k=>{
+      const t=r.pairs[k]
+      return [k==='ema'?'平均参数':'普通参数',n(t.mean,6),t.bounds.map(x=>n(x,6)).join(' 至 '),numeral(t.gain),numeral(t.loss)]
+    }))+note('只看宽度 256。区间按连续 168 个预测起点分块重采样，不代表重复训练的波动。')+
+    table(['改动','平均降低量','最小值','最大值'],r.parts.map(x=>[names[x.key],n(x.mean,6),n(x.low,6),n(x.high,6)]))+
+    note('逐一改变宽度、学习率和参数平均方式，共有六种顺序。每种顺序的验证 MSE 总降幅均为 '+n(r.total,6)+'。负数表示该步误差升高。未用本表重新选择测试模型。')+'</details>')
+}
+
 function traffic(d,chosen){
   const group={'2026':'2026 · 开发','2027':'2027 · 确认','2028':'2028 · 确认',confirmation:'两个确认种子均值','average-selected':'所选三种子取平均的额外收益',ensemble:'两种配置分别取平均',correction:'平均后加校准的额外收益'}
   const sensitivity=(d.pairs||[]).map(x=>[group[x.tag],n(x.delta,6),x.bounds.map(t=>n(t,6)).join(' 至 '),x.origins[0],x.origins[2]])
@@ -267,6 +283,7 @@ function traffic(d,chosen){
   return section('哪种配置能降低预测误差？','用过去 96 小时预测未来 96 小时。开发阶段只看验证集，选定配置后再用两个新种子做配对确认。MSE 越低越好。',
     stats([['开发配置已冻结',ratio(done,5),'每种配置各训练 10 轮'],['验证选定配置',w?'D'+w.width:'待定',w?(w.mode==='raw'?'普通参数':'指数平均')+' · '+(w.schedule==='late'?'后期减半':'恒定学习率'):'所有配置完成后再选择'],['已核对测试结果',ratio(d.results.length,3),'每组覆盖 3,413 个测试窗口']])+
     singlePanel(d.single)+
+    lastFourPanel(d.end)+
     (current?panel('验证 MSE 随轮次变化',current.seed+' · '+label(current),curvePlot(current)):'')+
     panel('验证集比较','点击模型名称切换曲线 · 最低 MSE',rows.length?table(['种子','模型与学习率','轮次','普通参数','指数平均','状态'],rows):note('尚无训练记录。'))+
     panel('独立测试结果','按种子配对',results.length?table(['种子','基线 MSE','所选 MSE','误差降幅','改善窗口'],results)+
@@ -371,6 +388,19 @@ function studentPanel(records){
      note('重估统计量只使用训练图片。表中“直接保留”比较 C 换回 A，变化量以百分点计。区间反映图片差异，不能衡量换训练种子的波动。')+'</details>')
 }
 
+function adjustmentPanel(records){
+  const reports=records?.filter(r=>r.adjusted)||[]
+  if(!reports.length)return ''
+  const rows=reports.flatMap(r=>['original','two_views'].map(k=>{
+    const score=r.adjusted.views[k]
+    return [r.epoch,k==='original'?'原图':'原图与镜像',r.adjusted.size,pct(score.before),pct(score.after),
+      score.gained,score.lost,n(score.delta,2),score.bounds.map(t=>n(t,2)).join(' 至 ')]
+  }))
+  return panel('保留原始学生，只调最后一层','补充实验 · 训练集选择步幅',
+    table(['轮次','推理方式','步幅','调整前','调整后','改对','改错','净变化','重采样中间 95%'],rows)+
+    note('只改最后一个分类层。4 万张训练图确定方向，另外 1 万张训练图选择步幅，允许原样保留。每行的推理次数相同，净变化和区间以百分点计。第 24 轮用于探索，预先指定的主要比较是第 48 轮只看原图。'))
+}
+
 function studentStats(d,v){
   const latest=d.duration?.length?d.extended:d.budget
   if(!latest)return stats([['完整轮次',ratio(Math.floor(d.updates/782),20),'每轮覆盖 50,000 张训练图片'],['原始学生 A',pct(v?.A),v?'第 '+v.epoch+' 轮测试':'按预定轮次评估'],['参数平均后 C',pct(v?.C),v?'第 '+v.epoch+' 轮测试':'校准后再测试']])
@@ -391,6 +421,7 @@ function dkd(d){
   return section(d.budget?'最后四轮怎样训练，学生分得更准？':'相同训练量下，参数平均有效吗？','在 CIFAR-100 上分别观察学习率、训练时长和推理方式的影响。Top-1 是第一预测类别正确的比例，越高越好。主实验和补充实验共享训练起点。每个终点用相同的测试图逐张核对。'+
      (d.budget?' 下方先列最近一次完成配对核验的训练终点。':''),
      studentStats(d,v)+
+     adjustmentPanel(d.students)+
      studentPanel(d.students)+
      (d.budget?budgetPanel(d.budget):continuation(d.continuation))+
      horizonPanels(d)+
