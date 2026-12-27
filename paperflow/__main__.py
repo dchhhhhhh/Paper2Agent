@@ -52,6 +52,7 @@ def main():
     diagnostic.add_argument("--supplement", action="store_true", help="包含逐一复查，并对有线索的待核项补测弱梯度")
     diagnostic.add_argument("--sweep", action="store_true", help="增加引导方向，未定位时逐张量复查，包括整组已通过的实现")
     diagnostic.add_argument("--zeros", action="store_true", help="包括逐张量复查，再独立测量报告为零的梯度坐标")
+    diagnostic.add_argument("--retrace", action="store_true", help="包括零坐标复查，另用前向重放提出位置，回到原程序测量")
     diagnostic.add_argument("--out", type=Path, help="输出到任务目录之外的新 JSON 文件")
     package = commands.add_parser("export")
     package.add_argument("task")
@@ -75,7 +76,10 @@ def main():
             output.write(data)
         print(args.out.resolve(), len(data))
     elif args.action == "diagnose":
-        if args.zeros:
+        use_zeros = args.zeros or args.retrace
+        if args.retrace:
+            from .quality.retrace_diagnosis import investigate
+        elif args.zeros:
             from .quality.zero_diagnosis import investigate
         elif args.sweep:
             from .quality.sweep_diagnosis import investigate
@@ -98,19 +102,19 @@ def main():
             print("版本",r["revision"],"梯度一致性",r["status"],"原流程判断",r["earlier_gate"])
             for key,row in r["directions"].items():
                 print(" ",key,row["status"],", ".join(row.get("tensors",[])))
-            if args.isolate or args.supplement or args.sweep or args.zeros:
+            if args.isolate or args.supplement or args.sweep or use_zeros:
                 local = r["isolation"]
                 print("  独立复查",local["status"],"额外方向",local.get("extra","未完成"),
                       "确认位置",", ".join(local.get("tensors",[])) or "无")
                 if "reason" in local:
                     print("  待核原因", local["reason"])
-                if args.supplement or args.sweep or args.zeros:
+                if args.supplement or args.sweep or use_zeros:
                     extra = r["supplement"]
                     print("  弱梯度补查", extra["status"], "新增方向", extra.get("extra","未完成"),
                           "定位张量", ", ".join(extra["tensors"]) or "无")
                     if "reason" in extra:
                         print("  待核原因",extra["reason"])
-                if args.sweep or args.zeros:
+                if args.sweep or use_zeros:
                     guided, result = r["alignment"], r["sweep"]
                     print("  引导方向复查", guided["status"], "新增方向", guided.get("extra","未完成"))
                     print("  逐张量复查后的判断", result["status"], "确认位置", ", ".join(result["tensors"]) or "无")
@@ -121,7 +125,7 @@ def main():
                               "额外前向计算",result["forwards"])
                     else:
                         print("  先前已确认位置，本次未逐张量扫描。")
-                if args.zeros:
+                if use_zeros:
                     final = r["zeros"]
                     if "reason" in final:
                         print("  零坐标复查待核", final["reason"], "保留上面的测量记录。")
@@ -132,6 +136,20 @@ def main():
                         print("  零坐标复查", meaning[scan["status"]], "新增方向", scan["probes"],
                               "额外前向计算", scan["forwards"])
                         print("  合并后判断", final["status"], "确认位置", ", ".join(final["tensors"]) or "无")
+                if args.retrace:
+                    result = r["retrace"]
+                    if "reason" in result:
+                        print("  前向重放待核",result["reason"])
+                    else:
+                        scan = result["scan"]
+                        coords = [r["conditions"][0]["names"][i]+"["+str(j)+"]"
+                                  for i,j in scan["coordinates"] or []]
+                        print("  前向重放",{"failed":"两个输入下数值失配","quiet":"未发现新线索",
+                              "inconclusive":"位置或证据不足"}[scan["status"]],
+                              "确认的扁平坐标",", ".join(coords) or "无")
+                        print("  综合判断",result["status"],"张量",", ".join(result["tensors"]) or "无")
+                        if scan["status"]!="quiet":
+                            print("  请对照论文确认该路径是否应当传播梯度。")
                 previous = r["prior_evidence"]
                 if previous and previous["mechanisms"]:
                     print("  原记录确认的机制",", ".join(previous["mechanisms"]),previous["artifact"])
