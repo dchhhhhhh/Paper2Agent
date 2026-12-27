@@ -37,6 +37,14 @@ class RestoreThreads(unittest.TestCase):
                 fork.run(parent/"task",parent/"one",out,"late")
             self.assertEqual(torch.get_num_threads(),2)
 
+    def test_disagreeing_momentum_is_caught_even_if_weights_match(self):
+        from evidence.accuracy.traffic import replay_state as state
+        report=state.read(state.ARCHIVE/"training-state.json")
+        state.check(report,state.ARCHIVE,state.OUT)
+        report["replay"]["adam"][1]["exp_avg"]["digest"]="0"*64
+        with self.assertRaises(ValueError):
+            state.check(report,state.ARCHIVE,state.OUT)
+
     def test_load_the_real_checkpoint_probe(self):
         stats=scoring.runtime(scoring.registered.ARCHIVE,False)
         self.assertTrue(stats["repeat_exact"])
