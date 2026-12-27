@@ -104,9 +104,12 @@ def observe(m,seed):
                 gaps.append(abs(balanced.project(g,v)-exact)/(1+abs(exact)))
                 projections.append(exact)
         c,d = consensus.inspect(fn,p,seed),balanced.inspect(fn,p,seed)
-        for i,(x,y) in enumerate(zip(c["root"]["scores"],d["root"]["tests"],strict=True)):
-            check(x["analytic"]==projections[i*2] and y["analytic"]==projections[i*2+1],
-                  "Projections changed")
+        # Each previous method stops independently when it has two decisive votes.
+        # Audit every observation, including the third vote in only one method.
+        for offset,measured in enumerate((c["root"]["scores"],d["root"]["tests"])):
+            check(2<=len(measured)<=3,"Invalid number of directions")
+            for i,x in enumerate(measured):
+                check(x["analytic"]==projections[i*2+offset],"Projection changed")
         # The existing 'changed' field counts corrupted coordinates relative to that
         # condition's intended function. Preserve real, correct slope changes separately.
         corrupt = facts["changed"] if m["mode"]=="fault" else 0
