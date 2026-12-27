@@ -1,0 +1,692 @@
+{
+  "itransformer-genuine": {
+    "control": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    }
+  },
+  "itransformer": {
+    "control": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    },
+    "fault": {
+      "n": 18,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 18,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 18,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 18,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 18,
+        "inconclusive": 0
+      }
+    }
+  },
+  "all": {
+    "control": {
+      "n": 24,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 24,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 24,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    },
+    "fault": {
+      "n": 72,
+      "inactive": [
+        61,
+        62,
+        63
+      ],
+      "changes": [
+        53,
+        54,
+        55
+      ],
+      "calls": 15,
+      "before": {
+        "exact": 66,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 66,
+        "inconclusive": 3
+      },
+      "after": {
+        "exact": 69,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 69,
+        "inconclusive": 0
+      }
+    }
+  },
+  "genuine": {
+    "control": {
+      "n": 24,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 24,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 24,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    }
+  },
+  "half": {
+    "fault": {
+      "n": 24,
+      "inactive": [
+        61
+      ],
+      "changes": [
+        53
+      ],
+      "calls": 5,
+      "before": {
+        "exact": 22,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 22,
+        "inconclusive": 1
+      },
+      "after": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 0
+      }
+    }
+  },
+  "itransformer-half": {
+    "fault": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      }
+    }
+  },
+  "itransformer-stop": {
+    "fault": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      }
+    }
+  },
+  "stop": {
+    "fault": {
+      "n": 24,
+      "inactive": [
+        62
+      ],
+      "changes": [
+        54
+      ],
+      "calls": 5,
+      "before": {
+        "exact": 22,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 22,
+        "inconclusive": 1
+      },
+      "after": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 0
+      }
+    }
+  },
+  "itransformer-small": {
+    "fault": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      }
+    }
+  },
+  "small": {
+    "fault": {
+      "n": 24,
+      "inactive": [
+        63
+      ],
+      "changes": [
+        55
+      ],
+      "calls": 5,
+      "before": {
+        "exact": 22,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 22,
+        "inconclusive": 1
+      },
+      "after": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 0
+      }
+    }
+  },
+  "dkd": {
+    "control": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    },
+    "fault": {
+      "n": 18,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 18,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 18,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 18,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 18,
+        "inconclusive": 0
+      }
+    }
+  },
+  "dkd-genuine": {
+    "control": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    }
+  },
+  "dkd-half": {
+    "fault": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      }
+    }
+  },
+  "dkd-stop": {
+    "fault": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      }
+    }
+  },
+  "dkd-small": {
+    "fault": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      }
+    }
+  },
+  "simvp": {
+    "control": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    },
+    "fault": {
+      "n": 18,
+      "inactive": [
+        61,
+        62,
+        63
+      ],
+      "changes": [
+        53,
+        54,
+        55
+      ],
+      "calls": 15,
+      "before": {
+        "exact": 12,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 12,
+        "inconclusive": 3
+      },
+      "after": {
+        "exact": 15,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 15,
+        "inconclusive": 0
+      }
+    }
+  },
+  "simvp-genuine": {
+    "control": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    }
+  },
+  "simvp-half": {
+    "fault": {
+      "n": 6,
+      "inactive": [
+        61
+      ],
+      "changes": [
+        53
+      ],
+      "calls": 5,
+      "before": {
+        "exact": 4,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 4,
+        "inconclusive": 1
+      },
+      "after": {
+        "exact": 5,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 5,
+        "inconclusive": 0
+      }
+    }
+  },
+  "simvp-stop": {
+    "fault": {
+      "n": 6,
+      "inactive": [
+        62
+      ],
+      "changes": [
+        54
+      ],
+      "calls": 5,
+      "before": {
+        "exact": 4,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 4,
+        "inconclusive": 1
+      },
+      "after": {
+        "exact": 5,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 5,
+        "inconclusive": 0
+      }
+    }
+  },
+  "simvp-small": {
+    "fault": {
+      "n": 6,
+      "inactive": [
+        63
+      ],
+      "changes": [
+        55
+      ],
+      "calls": 5,
+      "before": {
+        "exact": 4,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 4,
+        "inconclusive": 1
+      },
+      "after": {
+        "exact": 5,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 5,
+        "inconclusive": 0
+      }
+    }
+  },
+  "tdgnn-genuine": {
+    "control": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    }
+  },
+  "tdgnn": {
+    "control": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 6,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    },
+    "fault": {
+      "n": 18,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 18,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 18,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 18,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 18,
+        "inconclusive": 0
+      }
+    }
+  },
+  "tdgnn-half": {
+    "fault": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      }
+    }
+  },
+  "tdgnn-stop": {
+    "fault": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      }
+    }
+  },
+  "tdgnn-small": {
+    "fault": {
+      "n": 6,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 6,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 6,
+        "inconclusive": 0
+      }
+    }
+  }
+}

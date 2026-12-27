@@ -1,0 +1,258 @@
+{
+  "analytic-genuine": {
+    "control": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 75,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 75,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    }
+  },
+  "analytic": {
+    "control": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 75,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 75,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    },
+    "fault": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 18,
+      "before": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 52
+      },
+      "after": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 52
+      }
+    },
+    "nonsmooth": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 0,
+        "inconclusive": 75
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 0,
+        "inconclusive": 75
+      }
+    }
+  },
+  "all": {
+    "control": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 75,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 75,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    },
+    "fault": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 18,
+      "before": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 52
+      },
+      "after": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 52
+      }
+    },
+    "nonsmooth": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 0,
+        "inconclusive": 75
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 0,
+        "inconclusive": 75
+      }
+    }
+  },
+  "genuine": {
+    "control": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 75,
+        "failed": 0,
+        "inconclusive": 0
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 75,
+        "failed": 0,
+        "inconclusive": 0
+      }
+    }
+  },
+  "stop": {
+    "fault": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 18,
+      "before": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 52
+      },
+      "after": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 52
+      }
+    }
+  },
+  "analytic-stop": {
+    "fault": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 18,
+      "before": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 52
+      },
+      "after": {
+        "exact": 23,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 23,
+        "inconclusive": 52
+      }
+    }
+  },
+  "analytic-kink": {
+    "nonsmooth": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 0,
+        "inconclusive": 75
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 0,
+        "inconclusive": 75
+      }
+    }
+  },
+  "kink": {
+    "nonsmooth": {
+      "n": 75,
+      "inactive": [],
+      "changes": [],
+      "calls": 0,
+      "before": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 0,
+        "inconclusive": 75
+      },
+      "after": {
+        "exact": 0,
+        "wrong": 0,
+        "quiet": 0,
+        "failed": 0,
+        "inconclusive": 75
+      }
+    }
+  }
+}

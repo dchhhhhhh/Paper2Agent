@@ -21,6 +21,7 @@ GROUPS = {
         ("accuracy.transfer.sweep_score", "逐张量筛查和历史回归"),
         ("accuracy.transfer.zero_score", "零坐标复查与真实驻点对照"),
         ("accuracy.transfer.retrace_score", "反向非零时的独立坐标测量"),
+        ("accuracy.transfer.midpoint_score", "邻近步长复查及解析控制"),
         ("accuracy.local_check", "四条已存任务的八份实现"),
         ("accuracy.sweep_cli", "八份已存实现的逐张量复查及原始许可"),
         ("accuracy.zeros_cli", "八份已存实现的零坐标测量与位置复查"),
