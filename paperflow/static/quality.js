@@ -89,6 +89,26 @@ function deepResults(data,name){
     note('另构造 '+z.cancel.n+' 个真实导数为零的对照，'+(z.cancel.n-z.cancel.inactive)+' 个达到精确零，'+z.cancel.inactive+' 个有舍入残差。合计 '+z.cancel.failed+' 次明确警报。梯度减半但仍非零时，单靠本项只发现 '+ratio(z.half.failed,z.half.n)+'。没有警报不能作为通过依据。'))
 }
 
+function precisionStudy(s,name){
+  if(!s)return ''
+  const p=s.total,m=s.midpoint
+  const types={half:'反向导数减半',stop:'显式截断后减半',small:'缩小 1%'}
+  const rows=Object.entries(s.actions).map(([k,v])=>[types[k],v.n,v.old,v.old_hold,v.new,v.exact,v.pending])
+  const summary=stats([['复查前定位',ratio(p.old,p.n),'另有 '+p.old_hold+' 个待核 · '+p.old_pass+' 个误放'],
+    ['复查后定位',ratio(p.new,p.n),'其中 '+p.exact+' 个找到张量内坐标'],['正常对照通过',ratio(s.clean,32),'含真实斜率变化']])
+  const report=panel('梯度仍然存在，能发现它只偏了 1% 吗？','16 个位置 · 80 个受控条件',
+    table(['错误写法','故障','原定位','原待核','新定位','精确到坐标','仍待核'],rows)+
+    note('重放前向计算找出可疑位置，再回到原程序，改变该位置的输入，用两种步长、两个输入核对斜率。新增定位来自原来待核的条件。不能用这个差值推算错误放行率。')+
+    note(Object.entries(s.rows).map(([k,v])=>name[k]+'　'+v.old+' → '+v.new+' / '+v.n).join('　·　')))
+  if(!m)return summary+report
+  const a=m.total
+  return summary+report+panel('只有一个步长能测准时，补测相邻步长有用吗？','另一批 24 个位置 · 96 个条件',
+    table(['模型','有效故障','原定位','补测后','仍待核','未生效'],Object.entries(m.rows).map(([k,r])=>
+      [name[k],r.n,r.old,r.new,r.pending,r.inactive]))+
+    note('精确到坐标的次数从 '+a.old+' 增至 '+a.new+'，共补测 '+a.calls+' 次。多找到的三个错误都在同一个 SimVP 位置。其余 '+a.inactive+' 次干预时原导数恰为零，不计成检出或漏报。正常对照 '+ratio(m.clean,24)+' 无警报。')+
+    note('两批实验都在已研究的四种接口中改变局部导数。诊断不改源码，也不能单独批准训练。'))
+}
+
 function transfers(d){
   if(!d?.trials?.length)return section('不同模型能共用一种诊断方法吗？','未找到已复核的数值记录。','')
   const name={itransformer:'iTransformer',dkd:'DKD',simvp:'SimVP',tdgnn:'TDGNN-w',all:'合计'}
@@ -106,7 +126,7 @@ function transfers(d){
   const located=(d.locations||[]).map(({task,points:[v0,v1]})=>
     [cases[task],v0.leads??'已定位',v0.before,alarm[v0.alarm],v0.after,alarm[v1.alarm]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
-  const newest=deepResults(d.coverage,name)
+  const newest=precisionStudy(d.precision,name)+deepResults(d.coverage,name)
   return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。历史回归和新条件分开计数。',
     newest+(newest?'<details class="q-more"><summary>查看早期对照与复查方法</summary>':'')+
     stats([['多方向完整定位',ratio(a.exact+b.exact,a.n+b.n),'第一组 · 单故障和双故障'],['双故障全部找全',ratio(b.exact,b.n),'第一组 · 同时定位两处'],['正常对照通过',ratio(c.passed,c.n),'第一组 · 恒等变换']])+

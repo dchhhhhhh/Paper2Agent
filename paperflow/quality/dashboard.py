@@ -645,6 +645,7 @@ def locations(base, live):
 
 
 def transfers():
+    from .trace_display import summary as precision_summary
     confirmed=source(ARCHIVE,"transfer/confirm-summary.json")
     balanced=source(ARCHIVE,"transfer/balanced-summary.json")
     def counts(s,n):
@@ -712,7 +713,7 @@ def transfers():
                         raise ValueError("弱梯度分组计分不完整")
     return dict(trials=trials,balanced=rows,live=live,isolation=isolation,weak=weak,
                 alignment=direction_results(ARCHIVE),coverage=coverage_results(ARCHIVE),
-                locations=locations(ARCHIVE,live))
+                locations=locations(ARCHIVE,live),precision=precision_summary(ARCHIVE))
 
 
 def pooling(folder, row, locked):

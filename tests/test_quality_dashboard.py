@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from paperflow.quality.dashboard import overview, pooling, direction_results, coverage_results, locations
+from paperflow.quality.trace_display import summary as precision_summary
 
 
 class QualityDashboard(unittest.TestCase):
@@ -120,6 +121,36 @@ class QualityDashboard(unittest.TestCase):
         self.write("transfer/aligned-fresh-summary.json",doc)
         with self.assertRaises(ValueError):
             direction_results(self.root)
+
+    def test_nonzero_coordinate_summary_and_inactive_changes(self):
+        self.assertIsNone(precision_summary(self.root))
+        src=Path("evidence/accuracy")
+        fresh="transfer/retrace-fresh-summary.json"
+        second="transfer/midpoint-new-summary.json"
+        self.write(fresh,json.loads((src/fresh).read_bytes()))
+        old=precision_summary(self.root)
+        self.assertIsNone(old["midpoint"])
+        self.assertEqual([old["total"][k] for k in ("n","old","old_hold","new","exact","missed")],
+                         [48,33,15,48,48,0])
+        docs=json.loads((src/second).read_bytes())
+        self.write(second,docs)
+        more=precision_summary(self.root)["midpoint"]
+        self.assertEqual([more["total"][k] for k in ("n","inactive","old","new","calls")],[69,3,66,69,15])
+        docs["all"]["fault"]["inactive"].pop()
+        self.write(second,docs)
+        with self.assertRaises(ValueError):
+            precision_summary(self.root)
+
+    def test_trace_summaries_have_two_consistent_groupings(self):
+        key="transfer/retrace-fresh-summary.json"
+        result=json.loads((Path("evidence/accuracy")/key).read_bytes())
+        for group in ("simvp","small"):
+            extra=result[group]["fault"]["extra"]
+            extra["exact"]-=1
+            self.write(key,result)
+            with self.assertRaises(ValueError):
+                precision_summary(self.root)
+            extra["exact"]+=1
 
     def test_local_coverage_must_match_by_model_and_by_trial(self):
         path=Path("evidence/accuracy/transfer/sweep-fresh-summary.json")
