@@ -85,8 +85,8 @@ function deepResults(data,name){
   return sweep+panel('一个坐标的梯度突然变成零，怎么查？','仅沿零坐标的方向再测',
     table(['条件','故障数','原定位','补查后定位','待核','漏过','正常通过'],
       [row(z,'新测 · 单处清零'),row(recorded,'上表回归 · 多类故障')])+
-    note('只改变自动微分声称梯度为零的坐标，检查前向结果是否仍随之变化。两行交代不同样本，第二行沿用上表的 93 个条件。')+
-    note('独立边界测试中，'+z.cancel.n+' 个应当为零的对照发出 '+z.cancel.failed+' 次明确警报。梯度只减半时，'+z.half.n+' 个错误中单靠本项发现 '+z.half.failed+' 个。没有警报不能作为通过依据。'))
+    note('只扰动自动微分报告为零的坐标，检查前向结果是否随之变化。第一行是新测样本，第二行复用上表的 93 个条件。')+
+    note('另构造 '+z.cancel.n+' 个真实导数为零的对照，'+(z.cancel.n-z.cancel.inactive)+' 个达到精确零，'+z.cancel.inactive+' 个有舍入残差。合计 '+z.cancel.failed+' 次明确警报。梯度减半但仍非零时，单靠本项只发现 '+ratio(z.half.failed,z.half.n)+'。没有警报不能作为通过依据。'))
 }
 
 function transfers(d){
@@ -102,6 +102,9 @@ function transfers(d){
     x.triggered,x.extra,ratio(x.clean.F.passed,x.clean.F.n)])
   const separated=extra.map(x=>[x.fresh?'新条件':'历史回归',x.E.n,x.C.exact,x.D.exact,x.E.exact,x.E.failed,x.E.inconclusive,x.E.passed,ratio(x.clean.passed,x.clean.n)])
   const live=d.live.map(r=>[cases[r.task],status[r.steps[0].status],status[r.steps[0].gate],status[r.steps[1].status],status[r.steps[1].gate]])
+  const alarm={quiet:'无新警报',failed:'确认失配',inconclusive:'待核'}
+  const located=(d.locations||[]).map(({task,points:[v0,v1]})=>
+    [cases[task],v0.leads??'已定位',v0.before,alarm[v0.alarm],v0.after,alarm[v1.alarm]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
   const newest=deepResults(d.coverage,name)
   return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。历史回归和新条件分开计数。',
@@ -121,7 +124,11 @@ function transfers(d){
       note('把一个张量的梯度缩小，或屏蔽一部分坐标。只有整组结果待核且留下定位线索时才追加测量。定位指找全对应张量，不要求指出具体元素。DKD 有一处已检出，但两个输入的局部证据不足，未计为定位成功。')):'')+
     equalDirections(d.alignment)+(newest?'</details>':'')+
     panel('回到实际任务核对','四条已有记录',table(['原任务','修复前梯度','原流程','修复后梯度','复测流程'],live)+
-      note('注意力轴用错时，梯度仍然与前向一致。公式检查可以发现这类错误。这里是已有任务的只读复查，两条 DKD 记录包含相同类别的故障。'))+
+      note('注意力轴用错时，梯度仍然与前向一致。独立的公式检查发现了这类错误。两条 DKD 记录分别检查目标和非目标类别的损失。'))+
+    (located.length?panel('能把排查范围缩小到哪些参数？','原任务的只读复查',
+      table(['任务','原可疑张量','原定位数','零坐标复查','合并后定位数','修复后复查'],located)+
+      note('Traffic 查询分支断开时，两个输入都把范围缩小到两个注意力层的投影权重和偏置。多个参数受同一处断路影响。DKD 的非目标损失断开时仍有其他梯度，须保留原诊断。')+
+      note('命令行可执行 <code>python -m paperflow diagnose 任务名 --zeros</code>。本项不签发训练许可。')):'')+
     note('在已研究论文中人为改变实现，只能测出这些条件下的表现。尚无法由此估计全新论文的错误率。'))
 }
 

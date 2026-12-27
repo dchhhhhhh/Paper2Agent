@@ -1,0 +1,86 @@
+{
+  "prior": "c79e4721ff184c0d0c5c6ddde34f18460c87bd14885f6fda9d6ee4e949b85d5a",
+  "current": "3160488e5fa768e3dbadb42ee682daf47ae095123491d917135e7c808c1f3ae4",
+  "tasks": {
+    "traffic-reconnect": [
+      {
+        "suspected": 16,
+        "prior": 0,
+        "confirmed": 4,
+        "status": "failed",
+        "zero": "failed",
+        "probes": 24,
+        "forwards": 122
+      },
+      {
+        "suspected": 0,
+        "prior": 0,
+        "confirmed": 0,
+        "status": "passed",
+        "zero": "quiet",
+        "probes": 3,
+        "forwards": 17
+      }
+    ],
+    "dkd-reconnect": [
+      {
+        "suspected": null,
+        "prior": 1,
+        "confirmed": 1,
+        "status": "failed",
+        "zero": "failed",
+        "probes": 6,
+        "forwards": 32
+      },
+      {
+        "suspected": 0,
+        "prior": 0,
+        "confirmed": 0,
+        "status": "passed",
+        "zero": "quiet",
+        "probes": 0,
+        "forwards": 2
+      }
+    ],
+    "traffic-repair": [
+      {
+        "suspected": 0,
+        "prior": 0,
+        "confirmed": 0,
+        "status": "passed",
+        "zero": "quiet",
+        "probes": 0,
+        "forwards": 2
+      },
+      {
+        "suspected": 0,
+        "prior": 0,
+        "confirmed": 0,
+        "status": "passed",
+        "zero": "quiet",
+        "probes": 3,
+        "forwards": 17
+      }
+    ],
+    "dkd-recovery": [
+      {
+        "suspected": null,
+        "prior": 1,
+        "confirmed": 1,
+        "status": "failed",
+        "zero": "quiet",
+        "probes": 0,
+        "forwards": 2
+      },
+      {
+        "suspected": 0,
+        "prior": 0,
+        "confirmed": 0,
+        "status": "passed",
+        "zero": "quiet",
+        "probes": 0,
+        "forwards": 2
+      }
+    ]
+  }
+}

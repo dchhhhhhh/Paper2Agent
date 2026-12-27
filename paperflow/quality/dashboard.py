@@ -446,6 +446,37 @@ def coverage_results(base):
     return panels
 
 
+def locations(base, live):
+    doc = source(base, "diagnosis-v5/summary.json")
+    if doc is None:
+        return []
+    for key, version in (("prior", 4), ("current", 5)):
+        artifact = base/f"diagnosis-v{version}/delta.json.gz"
+        if (not artifact.is_file() or artifact.is_symlink()
+                or not artifact.resolve().is_relative_to(base.resolve())
+                or artifact.stat().st_size > 2_000_000 or doc[key] != sha(artifact)):
+            raise ValueError("诊断摘要与测量来源不符")
+    if set(doc["tasks"]) != {t["task"] for t in live}:
+        raise ValueError("缺少任务定位记录")
+    rows = []
+    for task in live:
+        points = []
+        for case, previous in zip(doc["tasks"][task["task"]], task["steps"], strict=True):
+            candidates = None if case["suspected"] is None else count(case["suspected"], 256)
+            before, after = (count(case[key], 4) for key in ("prior", "confirmed"))
+            alarm = case["zero"]
+            if (alarm not in ("quiet", "failed", "inconclusive")
+                    or case["status"] != previous["status"]
+                    or (after > 0 and case["status"] != "failed")
+                    or (before and before != after)
+                    or (not before and (after > 0) != (alarm == "failed"))):
+                raise ValueError("零坐标复查的定位记录不一致")
+            points.append(dict(before=before, after=after, leads=candidates, alarm=alarm,
+                               probes=count(case["probes"], 1536), forwards=count(case["forwards"], 20000)))
+        rows.append(dict(task=task["task"], points=points))
+    return rows
+
+
 def transfers():
     confirmed=source(ARCHIVE,"transfer/confirm-summary.json")
     balanced=source(ARCHIVE,"transfer/balanced-summary.json")
@@ -513,7 +544,8 @@ def transfers():
                     if sum(r[arm][field] for r in figures[:-1])!=figures[-1][arm][field]:
                         raise ValueError("弱梯度分组计分不完整")
     return dict(trials=trials,balanced=rows,live=live,isolation=isolation,weak=weak,
-                alignment=direction_results(ARCHIVE),coverage=coverage_results(ARCHIVE))
+                alignment=direction_results(ARCHIVE),coverage=coverage_results(ARCHIVE),
+                locations=locations(ARCHIVE,live))
 
 
 def pooling(folder, row, locked):

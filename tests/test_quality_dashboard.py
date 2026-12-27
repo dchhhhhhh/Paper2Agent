@@ -4,7 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from paperflow.quality.dashboard import overview, pooling, direction_results, coverage_results
+from paperflow.quality.dashboard import overview, pooling, direction_results, coverage_results, locations
 
 
 class QualityDashboard(unittest.TestCase):
@@ -38,6 +38,33 @@ class QualityDashboard(unittest.TestCase):
         self.assertEqual(doc["traffic"]["curves"][0]["raw"],[.52])
         self.assertNotIn("PRIVATE",json.dumps(doc))
         self.assertNotIn("SECRET",json.dumps(doc))
+
+    def test_zeros_do_not_hide_other_evidence(self):
+        import shutil
+        results = overview()["transfer"]
+        rows = {v["task"]:v["points"] for v in results["locations"]}
+        initial, repaired = rows["traffic-reconnect"]
+        self.assertEqual((initial["leads"],initial["before"],initial["after"]),(16,0,4))
+        self.assertEqual(repaired["alarm"],"quiet")
+        other = rows["dkd-recovery"][0]
+        self.assertEqual((other["alarm"],other["before"],other["after"]),("quiet",1,1))
+        self.assertEqual(locations(self.root,results["live"]),[])
+        for version in (4,5):
+            key = f"diagnosis-v{version}/delta.json.gz"
+            (self.root/key).parent.mkdir()
+            shutil.copyfile(Path("evidence/accuracy")/key,self.root/key)
+        filename = "diagnosis-v5/summary.json"
+        doc = json.loads((Path("evidence/accuracy")/filename).read_bytes())
+        self.write(filename,doc)
+        self.assertEqual(locations(self.root,results["live"]),results["locations"])
+        doc["tasks"]["dkd-recovery"][0]["confirmed"] = 0
+        self.write(filename,doc)
+        with self.assertRaises(ValueError):
+            locations(self.root,results["live"])
+        doc["prior"] = "unmatched"
+        self.write(filename,doc)
+        with self.assertRaisesRegex(ValueError,"来源"):
+            locations(self.root,results["live"])
 
     def test_sections_expose_harm_as_well_as_method_coverage(self):
         doc=overview()["retrieval"]["sections"]
