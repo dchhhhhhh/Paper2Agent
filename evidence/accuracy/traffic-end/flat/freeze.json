@@ -1,0 +1,126 @@
+{
+  "study": "8e6e8a5eab41244a975b7b3119967fccbd042c3dc2571e95030e067f281199ab",
+  "checkpoint": "10f9fffa84e6c053b7c9ebb2f6c47053ff646bf2bceee540d55b679d7845630b",
+  "history": [
+    {
+      "metrics": {
+        "epoch": 7,
+        "train_windows": 12089,
+        "train_count": 199613568,
+        "train_mse": 0.2712886400988581,
+        "lr": 0.001,
+        "steps": 2646,
+        "raw": {
+          "sse": 53876762.28948555,
+          "elements": 137451072,
+          "windows": 1661,
+          "mse": 0.3919704772436082
+        },
+        "ema": {
+          "sse": 52925872.1564178,
+          "elements": 137451072,
+          "windows": 1661,
+          "mse": 0.3850524509289953
+        }
+      },
+      "proof": {
+        "inputs": "36f6db5131758a0470e533f78f055c20729dcceea7ea6f78baf2c6066724335c",
+        "first": 0.2672875225543976,
+        "rng0": "5ae47b0e92c99cad77d79049a57b35b5e8bdcd338d3a4a1489926b4e83720c85",
+        "gen0": "87665305c9d94bb4bd45e69e0f8a8b14921d33bed0d9ad5ccc7a34343fc92740",
+        "rng1": "036b0f6215d24ac50b2e1436322b185b04a1cfdc40207d377a59b8013893d81c",
+        "gen1": "c68fd6fcb6c77247cd89f7eaa7266721dfcc40d1b74eb6f62408e40a3f4502ef"
+      }
+    },
+    {
+      "metrics": {
+        "epoch": 8,
+        "train_windows": 12089,
+        "train_count": 199613568,
+        "train_mse": 0.26840344305463065,
+        "lr": 0.001,
+        "steps": 3024,
+        "raw": {
+          "sse": 53999488.24307619,
+          "elements": 137451072,
+          "windows": 1661,
+          "mse": 0.39286334735225775
+        },
+        "ema": {
+          "sse": 52625661.566696465,
+          "elements": 137451072,
+          "windows": 1661,
+          "mse": 0.382868323985836
+        }
+      },
+      "proof": {
+        "inputs": "580aedad3d7df1113321b992cd387ae79274dc32688c4e89ea4d3b340347fb7b",
+        "first": 0.25002872943878174,
+        "rng0": "036b0f6215d24ac50b2e1436322b185b04a1cfdc40207d377a59b8013893d81c",
+        "gen0": "c68fd6fcb6c77247cd89f7eaa7266721dfcc40d1b74eb6f62408e40a3f4502ef",
+        "rng1": "a7db11a66955a1ba028df3a2753dd914625ded66de2bfb38832027f1c24a0fb3",
+        "gen1": "6a90980851272a4d5c76fe0d17c02ea9fba826651cec42dfd24043c8ee3a031d"
+      }
+    },
+    {
+      "metrics": {
+        "epoch": 9,
+        "train_windows": 12089,
+        "train_count": 199613568,
+        "train_mse": 0.26672021503661086,
+        "lr": 0.001,
+        "steps": 3402,
+        "raw": {
+          "sse": 54188366.73934788,
+          "elements": 137451072,
+          "windows": 1661,
+          "mse": 0.39423749812113423
+        },
+        "ema": {
+          "sse": 52475260.29459184,
+          "elements": 137451072,
+          "windows": 1661,
+          "mse": 0.3817741071862418
+        }
+      },
+      "proof": {
+        "inputs": "99a35f0d8cce3a18ca7f9a549fab4451610229d9513b50784b9a9f131892db69",
+        "first": 0.219303160905838,
+        "rng0": "a7db11a66955a1ba028df3a2753dd914625ded66de2bfb38832027f1c24a0fb3",
+        "gen0": "6a90980851272a4d5c76fe0d17c02ea9fba826651cec42dfd24043c8ee3a031d",
+        "rng1": "701ea54c100660d3b0bf3fb429896bfde4aa5fb06406958f5d1db60703f90f1a",
+        "gen1": "f1aa77dbb0726de72bb3e696f4c4b57c9191a42131efac0ef0c674fb6ede3253"
+      }
+    },
+    {
+      "metrics": {
+        "epoch": 10,
+        "train_windows": 12089,
+        "train_count": 199613568,
+        "train_mse": 0.26453686981286373,
+        "lr": 0.001,
+        "steps": 3780,
+        "raw": {
+          "sse": 54554798.26489162,
+          "elements": 137451072,
+          "windows": 1661,
+          "mse": 0.39690340330624424
+        },
+        "ema": {
+          "sse": 52227468.79512832,
+          "elements": 137451072,
+          "windows": 1661,
+          "mse": 0.3799713456954946
+        }
+      },
+      "proof": {
+        "inputs": "123ac7c19d8fda3255e501cc4c665a4d0724e2b2ef84563678fd07093bc22494",
+        "first": 0.2581365704536438,
+        "rng0": "701ea54c100660d3b0bf3fb429896bfde4aa5fb06406958f5d1db60703f90f1a",
+        "gen0": "f1aa77dbb0726de72bb3e696f4c4b57c9191a42131efac0ef0c674fb6ede3253",
+        "rng1": "8bd0c6bd574c1145720d43b8b044fcf40071c2035a91325aebd11cc733947d1e",
+        "gen1": "34bca992da479b19c36916886599395d8711c0a20c8d1c00ca2a4b83bc0a432a"
+      }
+    }
+  ]
+}
