@@ -1,0 +1,196 @@
+{
+  "inputs": "3bcd265f6fce4201dcc29c178706f5203503eda450cf8d82d2539f8c7bc8ad75",
+  "answers": "deca7c43b1c323332b22e52eb227a57008e92cdc4cc5e7dab9214f90ac4fda89",
+  "any_of": {
+    "n": 888,
+    "papers": 276,
+    "hits": {
+      "D": 587,
+      "H": 513,
+      "G": 585,
+      "E": 585
+    },
+    "comparisons": {
+      "E-D": {
+        "gained": 29,
+        "lost": 31,
+        "delta_pp": -0.2252,
+        "cluster95_pp": [
+          -1.938,
+          1.4382
+        ]
+      },
+      "G-D": {
+        "gained": 27,
+        "lost": 29,
+        "delta_pp": -0.2252,
+        "cluster95_pp": [
+          -1.9277,
+          1.36
+        ]
+      },
+      "E-G": {
+        "gained": 13,
+        "lost": 13,
+        "delta_pp": 0.0,
+        "cluster95_pp": [
+          -1.0346,
+          1.0479
+        ]
+      },
+      "H-D": {
+        "gained": 38,
+        "lost": 112,
+        "delta_pp": -8.3333,
+        "cluster95_pp": [
+          -11.2503,
+          -5.6644
+        ]
+      }
+    }
+  },
+  "sets": {
+    "n": 800,
+    "papers": 272,
+    "hits": {
+      "D": 413,
+      "H": 355,
+      "G": 419,
+      "E": 420
+    },
+    "comparisons": {
+      "E-D": {
+        "gained": 29,
+        "lost": 22,
+        "delta_pp": 0.875,
+        "cluster95_pp": [
+          -0.798,
+          2.5548
+        ]
+      },
+      "G-D": {
+        "gained": 29,
+        "lost": 23,
+        "delta_pp": 0.75,
+        "cluster95_pp": [
+          -0.9975,
+          2.5068
+        ]
+      },
+      "E-G": {
+        "gained": 12,
+        "lost": 11,
+        "delta_pp": 0.125,
+        "cluster95_pp": [
+          -0.9639,
+          1.2173
+        ]
+      },
+      "H-D": {
+        "gained": 31,
+        "lost": 89,
+        "delta_pp": -7.25,
+        "cluster95_pp": [
+          -9.9267,
+          -4.4871
+        ]
+      }
+    }
+  },
+  "course": {
+    "reference": {
+      "n": 20,
+      "hits": {
+        "D": 7,
+        "H": 8,
+        "G": 4,
+        "E": 5
+      },
+      "papers": {
+        "forecast": {
+          "n": 5,
+          "hits": {
+            "D": 0,
+            "H": 3,
+            "G": 0,
+            "E": 0
+          }
+        },
+        "dkd": {
+          "n": 5,
+          "hits": {
+            "D": 2,
+            "H": 1,
+            "G": 0,
+            "E": 1
+          }
+        },
+        "simvp": {
+          "n": 5,
+          "hits": {
+            "D": 4,
+            "H": 3,
+            "G": 3,
+            "E": 3
+          }
+        },
+        "tdgnn": {
+          "n": 5,
+          "hits": {
+            "D": 1,
+            "H": 1,
+            "G": 1,
+            "E": 1
+          }
+        }
+      }
+    },
+    "additional": {
+      "n": 5,
+      "hits": {
+        "D": 0,
+        "H": 2,
+        "G": 0,
+        "E": 0
+      },
+      "papers": {
+        "forecast": {
+          "n": 2,
+          "hits": {
+            "D": 0,
+            "H": 1,
+            "G": 0,
+            "E": 0
+          }
+        },
+        "dkd": {
+          "n": 1,
+          "hits": {
+            "D": 0,
+            "H": 1,
+            "G": 0,
+            "E": 0
+          }
+        },
+        "simvp": {
+          "n": 1,
+          "hits": {
+            "D": 0,
+            "H": 0,
+            "G": 0,
+            "E": 0
+          }
+        },
+        "tdgnn": {
+          "n": 1,
+          "hits": {
+            "D": 0,
+            "H": 0,
+            "G": 0,
+            "E": 0
+          }
+        }
+      }
+    }
+  }
+}
