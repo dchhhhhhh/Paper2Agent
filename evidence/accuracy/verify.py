@@ -30,6 +30,7 @@ GROUPS = {
         ("accuracy.zeros_cli", "八份已存实现的零坐标测量与位置复查"),
         ("accuracy.retrace_cli", "前向重放与已存四条任务的逐版本读数"),
         ("accuracy.coordinate_cli", "超出完整定位范围后逐个交叉核对位置"),
+        ("accuracy.increment_cli", "原任务的分项复核及八份实现的适用条件"),
     ],
     "reader": [
         ("accuracy.retrieval.metrics", "按论文分组的证据检索与排序选择"),
