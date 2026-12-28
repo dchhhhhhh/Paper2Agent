@@ -1,0 +1,499 @@
+{
+  "stress-correct": {
+    "before": {
+      "quiet": 24
+    },
+    "after": {
+      "quiet": 24
+    },
+    "changes": [],
+    "calls": 0,
+    "replays": 0,
+    "traces": 0
+  },
+  "cubic-correct": {
+    "before": {
+      "quiet": 12
+    },
+    "after": {
+      "quiet": 12
+    },
+    "changes": [],
+    "calls": 0,
+    "replays": 0,
+    "traces": 0
+  },
+  "stress-fault": {
+    "before": {
+      "exact": 16,
+      "inconclusive": 8
+    },
+    "after": {
+      "exact": 24
+    },
+    "changes": [
+      22,
+      25,
+      31,
+      34,
+      58,
+      61,
+      67,
+      70
+    ],
+    "calls": 464,
+    "replays": 480,
+    "traces": 16
+  },
+  "cubic-fault": {
+    "before": {
+      "exact": 8,
+      "inconclusive": 4
+    },
+    "after": {
+      "exact": 12
+    },
+    "changes": [
+      22,
+      25,
+      31,
+      34
+    ],
+    "calls": 232,
+    "replays": 240,
+    "traces": 8
+  },
+  "stress-corner": {
+    "before": {
+      "inconclusive": 24
+    },
+    "after": {
+      "inconclusive": 24
+    },
+    "changes": [],
+    "calls": 1392,
+    "replays": 1440,
+    "traces": 48
+  },
+  "cubic-corner": {
+    "before": {
+      "inconclusive": 12
+    },
+    "after": {
+      "inconclusive": 12
+    },
+    "changes": [],
+    "calls": 696,
+    "replays": 720,
+    "traces": 24
+  },
+  "sine-correct": {
+    "before": {
+      "quiet": 12
+    },
+    "after": {
+      "quiet": 12
+    },
+    "changes": [],
+    "calls": 0,
+    "replays": 0,
+    "traces": 0
+  },
+  "sine-fault": {
+    "before": {
+      "exact": 8,
+      "inconclusive": 4
+    },
+    "after": {
+      "exact": 12
+    },
+    "changes": [
+      58,
+      61,
+      67,
+      70
+    ],
+    "calls": 232,
+    "replays": 240,
+    "traces": 8
+  },
+  "sine-corner": {
+    "before": {
+      "inconclusive": 12
+    },
+    "after": {
+      "inconclusive": 12
+    },
+    "changes": [],
+    "calls": 696,
+    "replays": 720,
+    "traces": 24
+  },
+  "network-correct": {
+    "before": {
+      "quiet": 24
+    },
+    "after": {
+      "quiet": 24
+    },
+    "changes": [],
+    "calls": 0,
+    "replays": 0,
+    "traces": 0
+  },
+  "conv-correct": {
+    "before": {
+      "quiet": 12
+    },
+    "after": {
+      "quiet": 12
+    },
+    "changes": [],
+    "calls": 0,
+    "replays": 0,
+    "traces": 0
+  },
+  "0.01-correct": {
+    "before": {
+      "quiet": 8
+    },
+    "after": {
+      "quiet": 8
+    },
+    "changes": [],
+    "calls": 0,
+    "replays": 0,
+    "traces": 0
+  },
+  "network-fault": {
+    "before": {
+      "inconclusive": 36,
+      "exact": 12
+    },
+    "after": {
+      "exact": 42,
+      "inconclusive": 6
+    },
+    "changes": [
+      1,
+      2,
+      5,
+      6,
+      17,
+      18,
+      21,
+      22,
+      29,
+      30,
+      33,
+      34,
+      41,
+      42,
+      45,
+      46,
+      49,
+      50,
+      53,
+      54,
+      65,
+      66,
+      77,
+      78,
+      81,
+      82,
+      89,
+      90,
+      93,
+      94
+    ],
+    "calls": 1972,
+    "replays": 2040,
+    "traces": 68
+  },
+  "conv-fault": {
+    "before": {
+      "inconclusive": 18,
+      "exact": 6
+    },
+    "after": {
+      "exact": 22,
+      "inconclusive": 2
+    },
+    "changes": [
+      1,
+      2,
+      5,
+      6,
+      17,
+      18,
+      21,
+      22,
+      29,
+      30,
+      33,
+      34,
+      41,
+      42,
+      45,
+      46
+    ],
+    "calls": 986,
+    "replays": 1020,
+    "traces": 34
+  },
+  "0.01-fault": {
+    "before": {
+      "inconclusive": 4,
+      "exact": 12
+    },
+    "after": {
+      "exact": 16
+    },
+    "changes": [
+      1,
+      2,
+      49,
+      50
+    ],
+    "calls": 116,
+    "replays": 120,
+    "traces": 4
+  },
+  "network-corner": {
+    "before": {
+      "inconclusive": 24
+    },
+    "after": {
+      "inconclusive": 24
+    },
+    "changes": [],
+    "calls": 1392,
+    "replays": 1440,
+    "traces": 48
+  },
+  "conv-corner": {
+    "before": {
+      "inconclusive": 12
+    },
+    "after": {
+      "inconclusive": 12
+    },
+    "changes": [],
+    "calls": 696,
+    "replays": 720,
+    "traces": 24
+  },
+  "0.01-corner": {
+    "before": {
+      "inconclusive": 8
+    },
+    "after": {
+      "inconclusive": 8
+    },
+    "changes": [],
+    "calls": 464,
+    "replays": 480,
+    "traces": 16
+  },
+  "1e-05-correct": {
+    "before": {
+      "quiet": 8
+    },
+    "after": {
+      "quiet": 8
+    },
+    "changes": [],
+    "calls": 0,
+    "replays": 0,
+    "traces": 0
+  },
+  "1e-05-fault": {
+    "before": {
+      "inconclusive": 16
+    },
+    "after": {
+      "exact": 16
+    },
+    "changes": [
+      5,
+      6,
+      17,
+      18,
+      29,
+      30,
+      41,
+      42,
+      53,
+      54,
+      65,
+      66,
+      77,
+      78,
+      89,
+      90
+    ],
+    "calls": 928,
+    "replays": 960,
+    "traces": 32
+  },
+  "1e-05-corner": {
+    "before": {
+      "inconclusive": 8
+    },
+    "after": {
+      "inconclusive": 8
+    },
+    "changes": [],
+    "calls": 464,
+    "replays": 480,
+    "traces": 16
+  },
+  "1e-07-correct": {
+    "before": {
+      "quiet": 8
+    },
+    "after": {
+      "quiet": 8
+    },
+    "changes": [],
+    "calls": 0,
+    "replays": 0,
+    "traces": 0
+  },
+  "1e-07-fault": {
+    "before": {
+      "inconclusive": 16
+    },
+    "after": {
+      "inconclusive": 6,
+      "exact": 10
+    },
+    "changes": [
+      21,
+      22,
+      33,
+      34,
+      45,
+      46,
+      81,
+      82,
+      93,
+      94
+    ],
+    "calls": 928,
+    "replays": 960,
+    "traces": 32
+  },
+  "1e-07-corner": {
+    "before": {
+      "inconclusive": 8
+    },
+    "after": {
+      "inconclusive": 8
+    },
+    "changes": [],
+    "calls": 464,
+    "replays": 480,
+    "traces": 16
+  },
+  "attention-correct": {
+    "before": {
+      "quiet": 12
+    },
+    "after": {
+      "quiet": 12
+    },
+    "changes": [],
+    "calls": 0,
+    "replays": 0,
+    "traces": 0
+  },
+  "attention-fault": {
+    "before": {
+      "inconclusive": 18,
+      "exact": 6
+    },
+    "after": {
+      "exact": 20,
+      "inconclusive": 4
+    },
+    "changes": [
+      49,
+      50,
+      53,
+      54,
+      65,
+      66,
+      77,
+      78,
+      81,
+      82,
+      89,
+      90,
+      93,
+      94
+    ],
+    "calls": 986,
+    "replays": 1020,
+    "traces": 34
+  },
+  "attention-corner": {
+    "before": {
+      "inconclusive": 12
+    },
+    "after": {
+      "inconclusive": 12
+    },
+    "changes": [],
+    "calls": 696,
+    "replays": 720,
+    "traces": 24
+  },
+  "limit-fault": {
+    "before": {
+      "inconclusive": 4
+    },
+    "after": {
+      "inconclusive": 4
+    },
+    "changes": [],
+    "calls": 232,
+    "replays": 240,
+    "traces": 8
+  },
+  "unresolved-fault": {
+    "before": {
+      "inconclusive": 2
+    },
+    "after": {
+      "inconclusive": 2
+    },
+    "changes": [],
+    "calls": 116,
+    "replays": 120,
+    "traces": 4
+  },
+  "nonlinear-fault": {
+    "before": {
+      "inconclusive": 2
+    },
+    "after": {
+      "inconclusive": 2
+    },
+    "changes": [],
+    "calls": 116,
+    "replays": 120,
+    "traces": 4
+  },
+  "grouped": {
+    "total": 24,
+    "both": [
+      6,
+      21
+    ],
+    "disagree": [
+      0,
+      0
+    ]
+  }
+}
