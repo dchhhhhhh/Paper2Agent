@@ -109,6 +109,17 @@ function precisionStudy(s,name){
     note('两批实验都在已研究的四种接口中改变局部导数。诊断不改源码，也不能单独批准训练。'))
 }
 
+function incrementStudy(d){
+  if(!d)return ''
+  const names={conv:'一维卷积',attention:'自注意力',network:'合计'}
+  const s=d.networks.at(-1),weak=d.scales.at(-1)
+  return panel('很小的分支梯度，能从总损失里找回来吗？','两个小网络 · 共 8 个位置',
+    table(['网络','分项复查前','分项复查后','仍待核'],d.networks.map(x=>
+      [names[x.name],ratio(x.old,x.n),ratio(x.now,x.n),x.pending]))+
+    note('先测相关分支的变化，再按符号合并。两种错误写法都找全的位置与系数组合，从 '+ratio(d.grouped[0],24)+' 增至 '+ratio(d.grouped[1],24)+'。全部 '+s.pending+' 个待核条件都在最小系数 10⁻⁷ 下，该组找全 '+ratio(weak.now,weak.n)+'。')+
+    note('24 个正常对照没有新警报，24 个尖点都保留待核。可用 <code>diagnose 任务名 --increments</code> 只读复查。4 条实际任务的 8 份实现都没有需要追加测量的匹配位置。'))
+}
+
 function locationStudy(d){
   if(!d)return ''
   const title={sparse:'已知 · 两处失配',recurrent:'新 GRU 与 LSTM',known:'已知 · 二次函数',stress:'新三次与正弦函数'}
@@ -153,7 +164,7 @@ function transfers(d){
   const located=(d.locations||[]).map(({task,points:[v0,v1]})=>
     [cases[task],v0.leads??'已定位',v0.before,alarm[v0.alarm],v0.after,alarm[v1.alarm]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
-  const newest=precisionStudy(d.precision,name)+locationStudy(d.positions)+examplePanel(d.examples,cases)+deepResults(d.coverage,name)
+  const newest=incrementStudy(d.increments)+precisionStudy(d.precision,name)+locationStudy(d.positions)+examplePanel(d.examples,cases)+deepResults(d.coverage,name)
   return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。历史回归和新条件分开计数。',
     newest+(newest?'<details class="q-more"><summary>查看早期对照与复查方法</summary>':'')+
     stats([['多方向完整定位',ratio(a.exact+b.exact,a.n+b.n),'第一组 · 单故障和双故障'],['双故障全部找全',ratio(b.exact,b.n),'第一组 · 同时定位两处'],['正常对照通过',ratio(c.passed,c.n),'第一组 · 恒等变换']])+
