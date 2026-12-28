@@ -420,12 +420,40 @@ function orderPanel(rows){
     note('两组共享原始训练起点和 10,000 张测试图。区间按真实类别内配对重采样计算，不能估计重新初始化后的波动。')+'</details>')
 }
 
+function reflectionPanel(rows){
+  if(!rows?.length)return ''
+  const label={'24':'24 轮 · 原顺序','24-1':'24 轮 · 组 1','24-2':'24 轮 · 组 2','48':'48 轮 · 主对照'}
+  const measures={training:'拟合加镜像 · 单次推理',training_two:'拟合加镜像 · 两次推理',
+    inference_L:'原图拟合 · 加镜像推理',inference_M:'镜像拟合 · 加镜像推理',one_vs_two:'原图拟合双次 → 镜像拟合单次'}
+  const detail=rows.flatMap(r=>Object.entries(measures).map(([tag,desc])=>{
+    const x=r.changes[tag]
+    return [label[r.condition],desc,x.gained,x.lost,n(x.delta,2),x.bounds.map(t=>n(t,2)).join(' 至 ')]
+  }))
+  const primary=rows.find(x=>x.condition==='48').changes.training
+  return panel('在训练时用镜像，单次推理能否获益？','只调整学生的分类层',
+    note('两组使用相同的 4 万张训练图。第二组在拟合时为每张图加一份水平镜像，仍用相同的 1 万张训练原图选择步幅。下表前两项成绩只看原图，后两项再加一次镜像推理。')+
+    table(['条件','原图拟合','加镜像拟合','原图拟合 · 双次','加镜像拟合 · 双次','单次收益'],rows.map(r=>
+       [label[r.condition],...r.top1.map(pct),n(r.changes.training.delta,2)]))+
+    note('第 48 轮单次推理时，拟合加入镜像，改对 '+primary.gained+' 张，改错 '+primary.lost+' 张，净变化 '+n(primary.delta,2)+' 个百分点。所有条件共用 10,000 张测试图片。')+
+    '<details class="q-more"><summary>按相同图片检查训练和推理效果</summary>'+
+    table(['条件','比较','改对','改错','净变化','中间 95%'],detail)+
+    table(['条件','双次减单次的训练收益差','中间 95%'],rows.map(r=>
+      [label[r.condition],n(r.delta,2),r.bounds.map(t=>n(t,2)).join(' 至 ')]))+
+    note('比较按每张图的四次对错联合计数，变化量单位均为百分点。区间来自类别内重采样，不代表换训练种子的波动。')+'</details>')
+}
+
 function studentStats(d,v){
   const latest=d.duration?.length?d.extended:d.budget
   if(!latest)return stats([['完整轮次',ratio(Math.floor(d.updates/782),20),'每轮覆盖 50,000 张训练图片'],['原始学生 A',pct(v?.A),v?'第 '+v.epoch+' 轮测试':'按预定轮次评估'],['参数平均后 C',pct(v?.C),v?'第 '+v.epoch+' 轮测试':'校准后再测试']])
   const epoch=latest===d.extended?48:24
   const s=latest.scores
   const delivery=d.students?.find(t=>t.epoch===epoch)
+  if(delivery?.adjusted){
+    const x=delivery.adjusted.views
+    return stats([['原始学生',pct(x.original.before),'第 '+epoch+' 轮 · 末四轮降低学习率'],
+      ['调整分类层',pct(x.original.after),'同一个学生 · 每张图推理一次'],
+      ['调整后再加镜像',pct(x.two_views.after),'同一个学生 · 每张图推理两次']])
+  }
   return stats([['恒定学习率 · A',pct(s['flat-A']),'第 '+epoch+' 轮 · 只看原图'],
     ['末四轮降低 · A',pct(s['linear-A']),'第 '+epoch+' 轮 · 只看原图'],
     delivery?['末四轮降低 · A 加翻转',pct(delivery.twoViews),'同一个学生 · 每张图推理两次']:
@@ -445,6 +473,7 @@ function dkd(d){
      (d.budget?budgetPanel(d.budget):continuation(d.continuation))+
      horizonPanels(d)+
      orderPanel(d.orders)+
+     reflectionPanel(d.reflection)+
      headPanel(d.heads)+
      panel('学生模型训练',numeral(d.updates)+' / 15,640 次更新',finish(d.updates,15640)+note('从第 1 轮状态继续，教师参数保持冻结。这里仅覆盖原方案 240 轮中的前 20 轮。'))+
      panel('全量测试 Top-1','每组 10,000 张图片',rows.length?table(['冻结位置','A · 原始','B · 重新校准','C · 平均后校准','C 相对 B'],rows):note('第 5 轮和第 20 轮分别固定三个版本的权重，重放全部分类分数后才显示结果。'))+
