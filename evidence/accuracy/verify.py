@@ -40,6 +40,7 @@ GROUPS = {
         ("accuracy.retrieval.course_check", "四篇课程论文的候选顺序与短语覆盖"),
         ("accuracy.retrieval.section_score", "按章节查找的覆盖变化和普通问题的退步"),
         ("accuracy.retrieval.bias_check", "分题型与统一章节偏移的拟合、逐题得失和课程复核"),
+        ("accuracy.retrieval.first_score", "初读目录、逐篇词数上限和跨任务证据覆盖"),
     ],
     "traffic": [
         ("accuracy.traffic.score", "Traffic 选型、测试误差、组合预测和分段波动"),
