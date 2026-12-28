@@ -55,6 +55,7 @@ def main():
     diagnostic.add_argument("--retrace", action="store_true", help="包括零坐标复查，另用前向重放提出位置，回到原程序测量")
     diagnostic.add_argument("--coordinates", action="store_true", help="包含前向重放，复查同一张量多个位置，超限时只列已确认示例")
     diagnostic.add_argument("--increments", action="store_true", help="包含坐标复核，对两次匹配且仍待核的微弱斜率分项计算变化")
+    diagnostic.add_argument("--sites", action="store_true", help="独立从源代码行定位可能的梯度截断，仅在内存中验证")
     diagnostic.add_argument("--out", type=Path, help="输出到任务目录之外的新 JSON 文件")
     package = commands.add_parser("export")
     package.add_argument("task")
@@ -78,10 +79,15 @@ def main():
             output.write(data)
         print(args.out.resolve(), len(data))
     elif args.action == "diagnose":
+        if args.sites and any((args.isolate, args.supplement, args.sweep, args.zeros, args.retrace,
+                               args.coordinates, args.increments)):
+            parser.error("--sites 是独立的源代码行检查，请单独运行")
         use_coordinates = args.coordinates or args.increments
         use_retrace = args.retrace or use_coordinates
         use_zeros = args.zeros or use_retrace
-        if args.increments:
+        if args.sites:
+            from .quality.site_diagnosis import investigate, display
+        elif args.increments:
             from .quality.increment_diagnosis import investigate
         elif args.coordinates:
             from .quality.coordinate_diagnosis import investigate
@@ -106,6 +112,9 @@ def main():
             args.out.parent.mkdir(parents=True,exist_ok=True)
             with args.out.open("xb") as f:
                 f.write(canonical(report))
+        if args.sites:
+            display(report)
+            return
         for r in report["revisions"]:
             print("版本",r["revision"],"梯度一致性",r["status"],"原流程判断",r["earlier_gate"])
             for key,row in r["directions"].items():
