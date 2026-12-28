@@ -25,6 +25,7 @@ GROUPS = {
         ("accuracy.transfer.sparse_score", "同一张量多处失配与双向循环单元对照"),
         ("accuracy.transfer.curvature_score", "两侧斜率、循环网络新位置与不光滑对照"),
         ("accuracy.transfer.increment_score", "逐项算变化与双分支弱信号对照"),
+        ("accuracy.transfer.sites_score", "定位源码行、双断点与歧义对照"),
         ("accuracy.local_check", "四条已存任务的八份实现"),
         ("accuracy.sweep_cli", "八份已存实现的逐张量复查及原始许可"),
         ("accuracy.zeros_cli", "八份已存实现的零坐标测量与位置复查"),
