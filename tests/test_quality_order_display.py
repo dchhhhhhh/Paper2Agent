@@ -8,6 +8,20 @@ from paperflow.quality import order_display as display
 
 
 class OrderDisplay(unittest.TestCase):
+    def test_render_all_held_pairs_without_using_test_labels(self):
+        rows=display.order_effect(display.ARCHIVE)
+        self.assertEqual([r["case"] for r in rows], [1, 2])
+        self.assertEqual([r["views"]["original"]["schedule"]["delta"] for r in rows], [13.64, 16.05])
+        self.assertEqual([r["views"]["two_views"]["adjustment"]["delta"] for r in rows], [.66, .77])
+        before=display.source
+        def changed(d, name):
+            item=before(d, name)
+            if name=="paired.json":
+                item["cases"]["1"]["views"]["original"]["top1"][0] += .01
+            return item
+        with patch.object(display,"source",changed), self.assertRaises(ValueError):
+            display.order_effect(display.ARCHIVE)
+
     def test_incomplete_results_are_not_zero(self):
         with TemporaryDirectory() as directory:
             self.assertEqual(display.order_effect(Path(directory)), [])
