@@ -39,6 +39,7 @@ GROUPS = {
         ("accuracy.retrieval.ablation_check", "注意力、等权、本段和线性排序的配对差异"),
         ("accuracy.retrieval.course_check", "四篇课程论文的候选顺序与短语覆盖"),
         ("accuracy.retrieval.section_score", "按章节查找的覆盖变化和普通问题的退步"),
+        ("accuracy.retrieval.bias_check", "分题型与统一章节偏移的拟合、逐题得失和课程复核"),
     ],
     "traffic": [
         ("accuracy.traffic.score", "Traffic 选型、测试误差、组合预测和分段波动"),
