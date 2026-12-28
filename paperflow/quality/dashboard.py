@@ -788,6 +788,7 @@ def section_results(folder):
 
 def retrieval(root):
     from .bias_display import summary as bias_summary
+    from .first_display import results as reading_results
     progress=source(root,"retrieval/progress.json")
     pairs=0
     if progress:
@@ -828,6 +829,7 @@ def retrieval(root):
     done = 184122 if len(output)==2 else (137835 if selection else 0)
     return dict(pairs=max(done,pairs),scores=output,choice=choice,coverage=coverage,
                 bias=bias_summary(folder,output) if coverage else None,
+                initial=reading_results(folder) if coverage else None,
                 sections=section_results(folder) if coverage else None)
 
 

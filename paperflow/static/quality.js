@@ -230,6 +230,20 @@ function sections(d){
     note('普通问答中，全文学习排序命中 '+ratio(d.hits.D,d.n)+'。优先指定章节后为 '+ratio(d.hits.H,d.n)+'，保留首段再分章为 '+ratio(d.hits.K,d.n)+'。工作台保留全文查找，分章作为补充。'))
 }
 
+function initialReading(d){
+  if(!d)return ''
+  const names={U:'全文等距',R:'全文择段',C:'限制总词数',J:'分章等距',B:'分章择段',T:'公式与细节'}
+  const [check,dev]=d.reports
+  const r=d.course
+  const show=(x,k)=>ratio(x.hits[k],x.n)
+  const rows=Object.keys(names).map(k=>[names[k],show(check.sets,k),show(dev.any_of,k),show(dev.sets,k),numeral(dev.costs[k].words),show(r.reference,k),show(r.additional,k),show(r.p0,k)])
+  const effect=dev.sets.effects.CU
+  return panel('没有具体问题时，先读哪 15 段？','每篇只选一次 · 下表与每题前三段分开计分',
+    table(['初读方式','确认完整','开发任一','开发完整','开发总词数','课程短语','其他窗口','P0 规格'],rows)+
+    note('在公开开发集，限制总词数相对全文等距多找齐 '+effect.gain+' 题、丢失 '+effect.loss+' 题。净增 '+n(effect.delta,2)+' 个百分点，按论文重采样的中间 95% 为 '+effect.bounds.map(x=>n(x,2)).join(' 至 ')+'。每篇单独限制词数，可能未用完 15 段。')+
+    note('在课程论文中，全文择段选出的 60 段中有 '+d.distribution.e+' 段在实验部分，只有 '+d.distribution.m+' 段来自方法部分。工作台的“初读论文”保留分章等距。P0 规格含重合标注，单独展示。'))
+}
+
 function sectionBias(d){
   if(!d)return ''
   const title=r=>(r.split==='dev'?'开发':'确认')+' · '+(r.metric==='any_of'?'任一':'完整')
@@ -261,7 +275,7 @@ function retrieval(d){
   return section('能在前三段中找到论文证据吗？','对同一篇英文论文中的候选段落排序。任一命中要求展示的三段中至少出现一处标注，完整覆盖要求找齐至少一套可定位证据。',
     stats([['本机拟合',title,d.choice?'固定训练 '+d.choice.epoch+' 轮 · 3 个种子':'按论文划分选型'],['任一命中',show(dev,'any_of'),'公开开发集 · 学习排序'],['完整覆盖',show(dev,'sets'),'公开开发集 · 学习排序']])+
     (!dev?panel('本地编码进度','问题与段落配对',finish(d.pairs,184122)+note(numeral(d.pairs)+' / 184,122 对。先在训练集内完成选型与确认，再评估公开开发集。')):'')+
-    blocks+d.scores.map(comparePooling).join('')+extra+sections(d.sections)+sectionBias(d.bias)+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
+    initialReading(d.initial)+blocks+d.scores.map(comparePooling).join('')+extra+sections(d.sections)+sectionBias(d.bias)+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
 }
 
 function readoutPanels(report){
