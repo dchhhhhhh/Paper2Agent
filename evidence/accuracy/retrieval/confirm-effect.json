@@ -1,0 +1,100 @@
+{
+  "inputs": "bd3456ddf7d36bfba475a7b8a136abd885ac30e0c0285698218708a668260227",
+  "answers": "53d4052651e4e1f485efe69f3bfa61454d2d68a292ddcdccb05d4e6c6f502daf",
+  "any_of": {
+    "n": 405,
+    "papers": 168,
+    "hits": {
+      "D": 243,
+      "H": 215,
+      "G": 247,
+      "E": 242
+    },
+    "comparisons": {
+      "E-D": {
+        "gained": 13,
+        "lost": 14,
+        "delta_pp": -0.2469,
+        "cluster95_pp": [
+          -2.8503,
+          2.3364
+        ]
+      },
+      "G-D": {
+        "gained": 16,
+        "lost": 12,
+        "delta_pp": 0.9877,
+        "cluster95_pp": [
+          -1.5191,
+          3.5717
+        ]
+      },
+      "E-G": {
+        "gained": 5,
+        "lost": 10,
+        "delta_pp": -1.2346,
+        "cluster95_pp": [
+          -3.1665,
+          0.5209
+        ]
+      },
+      "H-D": {
+        "gained": 16,
+        "lost": 44,
+        "delta_pp": -6.9136,
+        "cluster95_pp": [
+          -11.0811,
+          -3.1042
+        ]
+      }
+    }
+  },
+  "sets": {
+    "n": 371,
+    "papers": 164,
+    "hits": {
+      "D": 185,
+      "H": 154,
+      "G": 188,
+      "E": 183
+    },
+    "comparisons": {
+      "E-D": {
+        "gained": 9,
+        "lost": 11,
+        "delta_pp": -0.5391,
+        "cluster95_pp": [
+          -3.0995,
+          1.8973
+        ]
+      },
+      "G-D": {
+        "gained": 10,
+        "lost": 7,
+        "delta_pp": 0.8086,
+        "cluster95_pp": [
+          -1.348,
+          3.038
+        ]
+      },
+      "E-G": {
+        "gained": 4,
+        "lost": 9,
+        "delta_pp": -1.3477,
+        "cluster95_pp": [
+          -3.1916,
+          0.5264
+        ]
+      },
+      "H-D": {
+        "gained": 9,
+        "lost": 40,
+        "delta_pp": -8.3558,
+        "cluster95_pp": [
+          -11.9565,
+          -4.9298
+        ]
+      }
+    }
+  }
+}
