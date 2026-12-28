@@ -54,6 +54,7 @@ def main():
     diagnostic.add_argument("--zeros", action="store_true", help="包括逐张量复查，再独立测量报告为零的梯度坐标")
     diagnostic.add_argument("--retrace", action="store_true", help="包括零坐标复查，另用前向重放提出位置，回到原程序测量")
     diagnostic.add_argument("--coordinates", action="store_true", help="包含前向重放，复查同一张量多个位置，超限时只列已确认示例")
+    diagnostic.add_argument("--increments", action="store_true", help="包含坐标复核，对两次匹配且仍待核的微弱斜率分项计算变化")
     diagnostic.add_argument("--out", type=Path, help="输出到任务目录之外的新 JSON 文件")
     package = commands.add_parser("export")
     package.add_argument("task")
@@ -77,9 +78,12 @@ def main():
             output.write(data)
         print(args.out.resolve(), len(data))
     elif args.action == "diagnose":
-        use_retrace = args.retrace or args.coordinates
+        use_coordinates = args.coordinates or args.increments
+        use_retrace = args.retrace or use_coordinates
         use_zeros = args.zeros or use_retrace
-        if args.coordinates:
+        if args.increments:
+            from .quality.increment_diagnosis import investigate
+        elif args.coordinates:
             from .quality.coordinate_diagnosis import investigate
         elif args.retrace:
             from .quality.retrace_diagnosis import investigate
@@ -154,7 +158,7 @@ def main():
                         print("  综合判断",result["status"],"张量",", ".join(result["tensors"]) or "无")
                         if scan["status"]!="quiet":
                             print("  请对照论文确认该路径是否应当传播梯度。")
-                if args.coordinates:
+                if use_coordinates:
                     details = r["locations"]
                     labels = {"complete":"两次输入中的共同候选均已确认",
                               "partial":"候选超限，以下仅为已确认示例，其余待核",
@@ -165,6 +169,17 @@ def main():
                         print("  两次输入均确认",", ".join(
                             r["conditions"][0]["names"][i]+"["+str(j)+"]"
                             for i,j in details["confirmed"]))
+                if args.increments:
+                    inc = r["increments"]
+                    if inc["mode"] == "measured":
+                        names = r["conditions"][0]["names"]
+                        points = ", ".join(f"{names[i]}[{j}]" for i, j in inc["confirmed"])
+                        print("  分项复核", "两次输入均确认梯度失配 " + points if points else "证据仍然不足",
+                              "新增原函数求值", inc["calls"], "图重放", inc["replays"])
+                    elif inc["mode"] == "unavailable":
+                        print("  分项复核未完成，保留待核", inc["reason"])
+                    else:
+                        print("  无符合条件的待核位置，保留原记录。")
                 previous = r["prior_evidence"]
                 if previous and previous["mechanisms"]:
                     print("  原记录确认的机制",", ".join(previous["mechanisms"]),previous["artifact"])
