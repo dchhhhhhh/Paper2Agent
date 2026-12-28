@@ -109,6 +109,22 @@ function precisionStudy(s,name){
     note('两批实验都在已研究的四种接口中改变局部导数。诊断不改源码，也不能单独批准训练。'))
 }
 
+function siteStudy(d,cases,name){
+  if(!d)return ''
+  const rows=d.rows.map(r=>[cases[r.task],r.tensors,numeral(r.coordinates),
+    r.lines.length?'第 '+r.lines.join('、')+' 行':'无梯度警报',r.after?'无梯度警报':'待核'])
+  const h=d.internal
+  const inner=h?h.rows.map(r=>[name[r.name],ratio(r.old,r.targets),ratio(r.new,r.targets),ratio(r.quiet,r.n-r.targets),r.wrong,r.held]):[]
+  return panel('能从异常梯度找到对应的源码行吗？','四条实际任务 · 同一份代码测两次输入',
+    table(['修复前任务','影响张量','影响坐标','共同指向','修复后'],rows)+
+    note('表中是每次输入的影响量。仅在内存中逐项恢复梯度，检查前向值是否保持不变、导数能否与重放及数值测量吻合。注意力轴写错时，导数仍可自洽，须另外核对论文公式。')+
+    note('输出层对照中，只查单处能找全 '+ratio(d.single,d.target)+'，检查组合后找全 '+ratio(d.exact,d.target)+'。另有 '+d.quiet+' 组正常、'+d.held+' 组位置有歧义或不适用，后者保留待核。'))+
+    (h?panel('把断点移到模型内部','四个接口 · 每组含前段、后段与两处同时断开',
+      table(['重放图','原定位','补测后','对照无警报','误指','待核'],inner)+
+      note('三个条件都定位正确的有 '+h.pairs+' 组。这些行位于实验生成的程序，原步骤已经找全，不需要补测。')+
+      note('另查历史样本。SimVP 补测 '+h.extra+' 次后，两种输入共同指向第 125 行，定位由 '+ratio(h.old,h.past)+' 变为 '+ratio(h.new,h.past)+'。该例已用于开发，不能据此估计未见论文的收益。所有定位供复查，训练许可不变。')):'')
+}
+
 function incrementStudy(d){
   if(!d)return ''
   const names={conv:'一维卷积',attention:'自注意力',network:'合计'}
@@ -164,7 +180,7 @@ function transfers(d){
   const located=(d.locations||[]).map(({task,points:[v0,v1]})=>
     [cases[task],v0.leads??'已定位',v0.before,alarm[v0.alarm],v0.after,alarm[v1.alarm]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
-  const newest=incrementStudy(d.increments)+precisionStudy(d.precision,name)+locationStudy(d.positions)+examplePanel(d.examples,cases)+deepResults(d.coverage,name)
+  const newest=siteStudy(d.sites,cases,name)+incrementStudy(d.increments)+precisionStudy(d.precision,name)+locationStudy(d.positions)+examplePanel(d.examples,cases)+deepResults(d.coverage,name)
   return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。历史回归和新条件分开计数。',
     newest+(newest?'<details class="q-more"><summary>查看早期对照与复查方法</summary>':'')+
     stats([['多方向完整定位',ratio(a.exact+b.exact,a.n+b.n),'第一组 · 单故障和双故障'],['双故障全部找全',ratio(b.exact,b.n),'第一组 · 同时定位两处'],['正常对照通过',ratio(c.passed,c.n),'第一组 · 恒等变换']])+

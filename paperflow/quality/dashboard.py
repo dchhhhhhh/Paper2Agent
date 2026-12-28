@@ -654,6 +654,7 @@ def locations(base, live):
 def transfers():
     from .comparison_display import coordinates,examples
     from .increment_display import summary as increments_summary
+    from .site_display import summary as site_summary
     from .trace_display import summary as precision_summary
     confirmed=source(ARCHIVE,"transfer/confirm-summary.json")
     balanced=source(ARCHIVE,"transfer/balanced-summary.json")
@@ -724,7 +725,7 @@ def transfers():
                 alignment=direction_results(ARCHIVE),coverage=coverage_results(ARCHIVE),
                 locations=locations(ARCHIVE,live),precision=precision_summary(ARCHIVE),
                 positions=coordinates(ARCHIVE),examples=examples(ARCHIVE,live),
-                increments=increments_summary(ARCHIVE))
+                increments=increments_summary(ARCHIVE),sites=site_summary(ARCHIVE))
 
 
 def pooling(folder, row, locked):
