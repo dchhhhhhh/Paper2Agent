@@ -1,0 +1,2431 @@
+{
+  "files": {
+    "retrace": "4a5332bfaee6de97bcc895a24df5fb94694fa98670dcd248750d17cdfa1d2c6f",
+    "balanced": "4160ec4e26d6927d0103b704edf329088bbeef39ff3a5e728ce1acca6781377f",
+    "consensus": "7a08c6ff381e5c933fe9b39c93c5577611cd293fb1f53c91964420e5bb906a85",
+    "sweep": "f03cf4126b7ea37e763cc551723a1af42cf72976fec59ff63acb018a5d3962bd",
+    "gradient_audit": "dbcd5ea1bdb10f8077a545dc6fac74fa5a79e8b1a65e44365830d10962f6368f",
+    "alignment": "60a816db8cd79794bc14586ba2ce951d5b25b0cbff7c07e0fe9d4782e7845799",
+    "zero_support": "ff92c521486c651d60fc5c488e2efd222f9adda4f485bcb5389d872b131d3b39",
+    "isolate": "d0f921c4361c651c42082bc4d4879d66b9e10ac1bc3037d8c3a3da020f776411",
+    "local_support": "f1285a6457212256c1ea5d7b3ebfd6e1da9dc22332b74dc9f0af77c89fbcc57c",
+    "policy": "a2bb8987ef22c040f2b4a5103a3c29588cbd3cfe7b0d3deebefb6c022adea69c",
+    "study": "ffe0f2b9f8aff6ebc733b5f3a035dd18d263c976a07f4a3f7c549527e569a303",
+    "score": "026c028f71fe1fb2ebcb52e04d56a748108e50c6f5aa28f8da0a1f10014537d4",
+    "experiment": "f8413590226f3418a84d40f3c2581314796d9db7a59846d8ea12e81d506d3de1",
+    "numeric": "7bc396592092ed9c98d7e4fc0be7d19ce5bcbcb77dc3e413f728345073595ff2",
+    "history": "be162cd1f5f12fce3f3a29fc62d7be70869f68850821f53cd92534961f2703af",
+    "prior": "600b0b149caebabfe2052439e80d1ee9382d43199dc4a01dc8e6dc4213dc790e",
+    "prior_score": "24aabf470043dc64180d0fbc724afb3d255b877ff8872a1d9660948887c5e3bf",
+    "previous": "a8639a65dc4fa00c8886d98da167e3b4b2a8240ea319a5a529d542426b9d1237",
+    "extension": "a079f52a3ea553c576dfc8bd57040773c027967573eb317a01defd3ccbc6c3d3",
+    "baseline": "6bda8325b1b3e8ea1a460173a1bbcbe994401d1554f5e08855e6ee4fdbf61b64",
+    "supplement": "0da8572aafa361021e00c3e466dd793010d6766e59834bc9023763ffb3431f3e",
+    "summary": "3c6b829fe5f3aa5d9d8701c5780b9a53b1390bcaca92c6542821c0661577fb81",
+    "midpoint": "cb87925e5fb80306141adb45e7f37bbc08ae7bd57b4312e26d80d0ef44a7c7d3",
+    "grid": "eebc379651b7e3f82c6a8132b9cb12ac1b8188474e780f165e50a68d82b35aa5",
+    "multiple": "14856cf77e3c9e759ef661e41b70426b1b40d4497721dcf74d472aa22b3ae12e",
+    "independent": "82d48bc7f6015c4bd467d603a1381dfaae3aa9a6e408455ab206b986900bb2dd",
+    "cases": "5937846b03594b677b041fd1d3f7c3d804eb440cacc0f22e2437f4de33c462a3",
+    "sparse": "d502e92e56ea94d135d99dca739e421b054cdf7dc891132b9efdb2ffa4f13763",
+    "curve_plan": "31330e46f5db25244cfc604cf003102e87616802166a2f252b5268315d42e8e4",
+    "audit_curve": "f130185b49e63962224d059ede0571cb212a00c24e7414d6efa7b61a1c4758cf",
+    "study_curve": "4f37017706d928b42580f47858be86ebbfe2aa92f304b70e678a3fa556d3b8f8",
+    "function": "feaf6fdcad138f9666567c903aba85f8ebc4545bd90a4cd83a070c33e624a879",
+    "older": "de0812a16c02d64eae8208047ec4b18322e8baf88912c2af327d32f224dd3903",
+    "double": "c9e8ddf4ea073d81bf3994fbb1b85b4db14ebec10a35bcd471906b23ebf2554f",
+    "paired": "b22824d491542167470e8b9570a1dccdec497314bf4b04a7689c52e7fd36b91f",
+    "parent": "22e30a72a7e1f6c153618475d0577a8d293133bfe9943ff157656b7562463eff",
+    "raw": "d63657ec6a5cdbb5e8a345d5b0aed9168a5fcc12ef7e4a58772bdb85fb47c00b",
+    "proposal": "4466e126635ae54f6a661de90f499c63874fe4c37429bac9f4cd409c83c1ca0b",
+    "probe": "8b25ec1ac6c96b41b6bb34b58f41cbdcad763ed0ee8dd2522060ae870b3611b9",
+    "decision": "55a0df66c44330f52acc8587c6f1e13a9143715ee676513019b8ccbd702f008d"
+  },
+  "torch": "2.5.1+cpu",
+  "cases": [
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 0.01,
+      "group": 0,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 0.01,
+      "group": 0,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 0.01,
+      "group": 0,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 0.01,
+      "group": 0,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 1e-05,
+      "group": 0,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 1e-05,
+      "group": 0,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 1e-05,
+      "group": 0,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 1e-05,
+      "group": 0,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 1e-07,
+      "group": 0,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 1e-07,
+      "group": 0,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 1e-07,
+      "group": 0,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        2
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        79590449,
+        68432048
+      ],
+      "scale": 1e-07,
+      "group": 0,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 0.01,
+      "group": 1,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 0.01,
+      "group": 1,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 0.01,
+      "group": 1,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 0.01,
+      "group": 1,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 1e-05,
+      "group": 1,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 1e-05,
+      "group": 1,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 1e-05,
+      "group": 1,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 1e-05,
+      "group": 1,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 1e-07,
+      "group": 1,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 1e-07,
+      "group": 1,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 1e-07,
+      "group": 1,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        178977885,
+        157320237
+      ],
+      "scale": 1e-07,
+      "group": 1,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 0.01,
+      "group": 2,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 0.01,
+      "group": 2,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 0.01,
+      "group": 2,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 0.01,
+      "group": 2,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 1e-05,
+      "group": 2,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 1e-05,
+      "group": 2,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 1e-05,
+      "group": 2,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 1e-05,
+      "group": 2,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 1e-07,
+      "group": 2,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 1e-07,
+      "group": 2,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 1e-07,
+      "group": 2,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        6029538,
+        12322332
+      ],
+      "scale": 1e-07,
+      "group": 2,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 0.01,
+      "group": 3,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 0.01,
+      "group": 3,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 0.01,
+      "group": 3,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 0.01,
+      "group": 3,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 1e-05,
+      "group": 3,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 1e-05,
+      "group": 3,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 1e-05,
+      "group": 3,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 1e-05,
+      "group": 3,
+      "action": "kink"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 1e-07,
+      "group": 3,
+      "action": "genuine"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 1e-07,
+      "group": 3,
+      "action": "hook"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 1e-07,
+      "group": 3,
+      "action": "explicit"
+    },
+    {
+      "task": "conv",
+      "tensor": 3,
+      "coordinates": [
+        7
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        36,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        124978073,
+        32704434
+      ],
+      "scale": 1e-07,
+      "group": 3,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 0.01,
+      "group": 0,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 0.01,
+      "group": 0,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 0.01,
+      "group": 0,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 0.01,
+      "group": 0,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 1e-05,
+      "group": 0,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 1e-05,
+      "group": 0,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 1e-05,
+      "group": 0,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 1e-05,
+      "group": 0,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 1e-07,
+      "group": 0,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 1e-07,
+      "group": 0,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 1e-07,
+      "group": 0,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        6
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        88891903,
+        99290754
+      ],
+      "scale": 1e-07,
+      "group": 0,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 0.01,
+      "group": 1,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 0.01,
+      "group": 1,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 0.01,
+      "group": 1,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 0.01,
+      "group": 1,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 1e-05,
+      "group": 1,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 1e-05,
+      "group": 1,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 1e-05,
+      "group": 1,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 1e-05,
+      "group": 1,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 1e-07,
+      "group": 1,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 1e-07,
+      "group": 1,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 1e-07,
+      "group": 1,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        4
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        78495556,
+        137570002
+      ],
+      "scale": 1e-07,
+      "group": 1,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 0.01,
+      "group": 2,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 0.01,
+      "group": 2,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 0.01,
+      "group": 2,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 0.01,
+      "group": 2,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 1e-05,
+      "group": 2,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 1e-05,
+      "group": 2,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 1e-05,
+      "group": 2,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 1e-05,
+      "group": 2,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 1e-07,
+      "group": 2,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 1e-07,
+      "group": 2,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 1e-07,
+      "group": 2,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        3
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        69794229,
+        62306588
+      ],
+      "scale": 1e-07,
+      "group": 2,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 0.01,
+      "group": 3,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 0.01,
+      "group": 3,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 0.01,
+      "group": 3,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 0.01,
+      "group": 3,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 1e-05,
+      "group": 3,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 1e-05,
+      "group": 3,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 1e-05,
+      "group": 3,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 1e-05,
+      "group": 3,
+      "action": "kink"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 1e-07,
+      "group": 3,
+      "action": "genuine"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 1e-07,
+      "group": 3,
+      "action": "hook"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 1e-07,
+      "group": 3,
+      "action": "explicit"
+    },
+    {
+      "task": "attention",
+      "tensor": 5,
+      "coordinates": [
+        5
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        48,
+        12,
+        16,
+        4,
+        12,
+        8
+      ],
+      "seeds": [
+        11952883,
+        131126372
+      ],
+      "scale": 1e-07,
+      "group": 3,
+      "action": "kink"
+    },
+    {
+      "task": "unresolved",
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "seeds": [
+        13,
+        51
+      ],
+      "scale": 2e-07,
+      "group": 0,
+      "action": "hook"
+    },
+    {
+      "task": "unresolved",
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "seeds": [
+        13,
+        51
+      ],
+      "scale": 2e-07,
+      "group": 0,
+      "action": "explicit"
+    },
+    {
+      "task": "nonlinear",
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "seeds": [
+        13,
+        51
+      ],
+      "scale": 2e-07,
+      "group": 0,
+      "action": "hook"
+    },
+    {
+      "task": "nonlinear",
+      "tensor": 0,
+      "coordinates": [
+        0
+      ],
+      "factors": [
+        0.5
+      ],
+      "shapes": [
+        1
+      ],
+      "seeds": [
+        13,
+        51
+      ],
+      "scale": 2e-07,
+      "group": 0,
+      "action": "explicit"
+    }
+  ]
+}
