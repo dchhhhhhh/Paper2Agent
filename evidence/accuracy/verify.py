@@ -49,6 +49,7 @@ GROUPS = {
         ("accuracy.dkd.score", "DKD 第 5、20 轮全部分类比较"),
         ("accuracy.dkd.student_replay", "DKD 交付模型与对照组的逐项重放"),
         ("accuracy.dkd.budget", "第 24 轮学习率分支与配对计分"),
+        ("accuracy.dkd.adjust_score", "原始学生仅调整最后一层"),
         ("accuracy.dkd.raw_score", "原始学生交付与同视图条件逐图比较"),
         ("accuracy.dkd.head_score", "两个分类层更新方向与官方标签"),
         ("accuracy.dkd.reshuffle_score", "仅更换末四轮训练顺序和增强"),
