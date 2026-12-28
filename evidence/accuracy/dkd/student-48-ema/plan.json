@@ -1,0 +1,39 @@
+{
+  "epoch": 48,
+  "branches": [
+    [
+      24,
+      "flat"
+    ],
+    [
+      44,
+      "plateau"
+    ],
+    [
+      48,
+      "linear"
+    ]
+  ],
+  "arms": {
+    "C": {
+      "snapshot": {
+        "parameters": "353858cb098ece78c99447f6f7149836ab0978ffd5a8c2dbe51ca1a65ad2a627",
+        "buffers": "66e9fcf61fe33c70ee0091e42b33bc394198f182d971354be23a2cd7c63326c0",
+        "parameter_count": 1233540
+      },
+      "weight": "edaff9b27843f5075772855c591e32ccbef92c0d5afc819e48871faf1e81a22d",
+      "source": "ema",
+      "calibrated": true
+    }
+  },
+  "freeze": "54468082e958049acefbc640b069c39869eae1a6a49a61ff334623cdab0078e5",
+  "code": "ef06164cca9faac8a10d8ce021055b3bd9348c7dbd521cd0b7d77761f0335b70",
+  "calibration": "b21a9872aa1837471a46284b1ece0f4806caafc16bc22cfc9fab28fb0ecab68e",
+  "views": "8b1f279ab45dd04483bb54598d4bea02956f0f359aee2530149a55a94971f4b0",
+  "training": "735e79b04f092ca3d2e6d07f368c0a7d70d48c48d28865950cc24454cf45129b",
+  "test": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864",
+  "test_used_for_selection": false,
+  "batch_size": 64,
+  "calibration_size": 8192,
+  "ids_sha256": "05791475c7e1d53bfbf29561ee3919eb1b0533139d5a06d15b4156ff6821bf51"
+}

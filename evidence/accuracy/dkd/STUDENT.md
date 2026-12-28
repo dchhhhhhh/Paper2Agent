@@ -38,6 +38,31 @@ python -B -X utf8 -m paperflow.quality.dkd_student --base $base --out $out --end
 python -B -X utf8 -m paperflow.quality.dkd_student --base $base --out $out --endpoint 24 --weights raw --verify-only
 ```
 
+## 第 48 轮交付哪一份
+
+若希望提高单次推理的准确率，优先选择**末段降低学习率、保留原始学生 A、仅按训练标签调整最后一层**。若 CPU 时间有限，可沿用第 24 轮的同一方案。这里的三种学生均复用各自的训练断点，测试分数只用于报告。
+
+| 48 轮学生 | 原图单次推理 | 原图与镜像各推理一次 | 本地交付物 |
+| --- | ---: | ---: | --- |
+| 平均后重估统计量 C | 71.71% | 72.41% | `student-48-ema/C.pt` |
+| 保留末轮参数与统计量 A | 73.39% | 73.66% | `student-48-raw/A.pt` |
+| 只调整 A 的分类层 L | **73.99%** | **74.27%** | `student-48-adjusted/L.pt` |
+
+已从同一条训练路线分别重建交付物。[C 的内部状态](student-48-ema/weights.json)与[原始学生 A](student-48-raw/weights.json)各自对应的 62 个张量均和成对实验完全相同。文件封装不同，所以另存每个张量的指纹。[C 的预测](student-48-ema/verified.json)与原配对实验逐图一致。[L 的训练内选择与核验](ADJUST_RESULTS.md)记录了每个候选步幅和改对、改错的图片数。不要把 L 的双视图得分写成原始 DKD 的单次推理成绩。
+
+只交付 A 和 L 时，使用已通过单轮复核的任务和独立长程目录。完成第一个命令后才开始拟合分类层。`fit` 只读训练图片，固定步幅后用 `score` 计分。在相同目录运行 `verify` 可重算已有 L 的输出。
+
+```powershell
+$base = '.paperflow/student'
+$out = '../long-student'
+python -B -X utf8 -m paperflow.quality.dkd_student --base $base --out $out --endpoint 48 --weights raw
+python -B -X utf8 -m paperflow.quality.student_adjust --base $base --out $out --endpoint 48 --action fit
+python -B -X utf8 -m paperflow.quality.student_adjust --base $base --out $out --endpoint 48 --action score
+python -B -X utf8 -m paperflow.quality.student_adjust --base $base --out $out --endpoint 48 --action verify
+```
+
+只想查看已提交的逐图比较，用 `python -B -X utf8 -m evidence.accuracy.verify --group dkd`。这一步不会重新训练。
+
 ## 看结果和重放
 
 默认 `--weights ema` 使用从第 1 轮末开始的指数平均副本。对固定 8,192 张不做增强的训练图片重新估计批归一化统计量。`--weights raw` 直接使用末轮参数和统计量。两个选项独立保存，不会自动挑选测试成绩高的权重。
