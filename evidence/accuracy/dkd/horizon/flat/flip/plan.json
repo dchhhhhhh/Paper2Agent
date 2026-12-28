@@ -1,0 +1,10 @@
+{
+  "epoch": 48,
+  "arm": "flat",
+  "original": "70decc1546c7d1c2822f54e09bb73de1c1fb21d6c54546bfce562272f87928f9",
+  "paired": "34f80c02bcf6e309b233cc4a3d83546430e2b6fd717e6b453beeaf6b1e6a1830",
+  "test_used_for_selection": false,
+  "arms": [
+    "C"
+  ]
+}
