@@ -56,6 +56,7 @@ def main():
     diagnostic.add_argument("--coordinates", action="store_true", help="包含前向重放，复查同一张量多个位置，超限时只列已确认示例")
     diagnostic.add_argument("--increments", action="store_true", help="包含坐标复核，对两次匹配且仍待核的微弱斜率分项计算变化")
     diagnostic.add_argument("--sites", action="store_true", help="独立从源代码行定位可能的梯度截断，仅在内存中验证")
+    diagnostic.add_argument("--finer", action="store_true", help="配合 --sites 对唯一组合的数值待核位置做小步幅复查")
     diagnostic.add_argument("--out", type=Path, help="输出到任务目录之外的新 JSON 文件")
     package = commands.add_parser("export")
     package.add_argument("task")
@@ -79,13 +80,17 @@ def main():
             output.write(data)
         print(args.out.resolve(), len(data))
     elif args.action == "diagnose":
+        if args.finer and not args.sites:
+            parser.error("--finer 需要配合 --sites 一起运行")
         if args.sites and any((args.isolate, args.supplement, args.sweep, args.zeros, args.retrace,
                                args.coordinates, args.increments)):
             parser.error("--sites 是独立的源代码行检查，请单独运行")
         use_coordinates = args.coordinates or args.increments
         use_retrace = args.retrace or use_coordinates
         use_zeros = args.zeros or use_retrace
-        if args.sites:
+        if args.finer:
+            from .quality.site_followup import investigate, display
+        elif args.sites:
             from .quality.site_diagnosis import investigate, display
         elif args.increments:
             from .quality.increment_diagnosis import investigate
