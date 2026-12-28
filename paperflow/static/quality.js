@@ -230,6 +230,17 @@ function sections(d){
     note('普通问答中，全文学习排序命中 '+ratio(d.hits.D,d.n)+'。优先指定章节后为 '+ratio(d.hits.H,d.n)+'，保留首段再分章为 '+ratio(d.hits.K,d.n)+'。工作台保留全文查找，分章作为补充。'))
 }
 
+function sectionBias(d){
+  if(!d)return ''
+  const title=r=>(r.split==='dev'?'开发':'确认')+' · '+(r.metric==='any_of'?'任一':'完整')
+  const docs=d.rows.map(r=>[title(r),r.n,...['D','H','G','E'].map(k=>r.hits[k]),r.gain+' / '+r.lost,n(r.change,2)+' ['+r.bounds.map(x=>n(x,2)).join(', ')+']'])
+  const course=d.course.map(r=>[r.group==='reference'?'课程原文':'另取窗口',r.n,...['D','H','G','E'].map(k=>r.hits[k]),'—','—'])
+  return panel('只微调章节得分，有没有改善？','保持原有全文候选 · 各次先拟合后计分',
+    table(['证据','总数','全文','整章提前','统一偏移','按题型偏移','新增 / 丢失','差值与区间，百分点'],docs.concat(course))+
+    note('最后两列比较按题型偏移与全文。区间按论文配对重采样。开发集多找齐了几套证据，至少命中一处的题数和课程原文覆盖却下降，保留原全文排序。')+
+    note('课程论文每篇展示 15 个不重复的窗口，合并五问检查原文短语。另取窗口出自同四篇论文。'))
+}
+
 function retrieval(d){
   if(!d)return ''
   const dev=d.scores.find(x=>x.split==='dev')
@@ -250,7 +261,7 @@ function retrieval(d){
   return section('能在前三段中找到论文证据吗？','对同一篇英文论文中的候选段落排序。任一命中要求展示的三段中至少出现一处标注，完整覆盖要求找齐至少一套可定位证据。',
     stats([['本机拟合',title,d.choice?'固定训练 '+d.choice.epoch+' 轮 · 3 个种子':'按论文划分选型'],['任一命中',show(dev,'any_of'),'公开开发集 · 学习排序'],['完整覆盖',show(dev,'sets'),'公开开发集 · 学习排序']])+
     (!dev?panel('本地编码进度','问题与段落配对',finish(d.pairs,184122)+note(numeral(d.pairs)+' / 184,122 对。先在训练集内完成选型与确认，再评估公开开发集。')):'')+
-    blocks+d.scores.map(comparePooling).join('')+extra+sections(d.sections)+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
+    blocks+d.scores.map(comparePooling).join('')+extra+sections(d.sections)+sectionBias(d.bias)+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
 }
 
 function readoutPanels(report){
