@@ -401,6 +401,25 @@ function adjustmentPanel(records){
     note('只改最后一个分类层。4 万张训练图确定方向，另外 1 万张训练图选择步幅，允许原样保留。每行的推理次数相同，净变化和区间以百分点计。第 24 轮用于探索，预先指定的主要比较是第 48 轮只看原图。'))
 }
 
+function orderPanel(rows){
+  if(!rows?.length)return ''
+  const measures=(r,k)=>{
+    const s=r.views[k]
+    return ['第 '+r.case+' 组',...s.top1.map(x=>pct(x)),n(s.schedule.delta,2),n(s.adjustment.delta,2),r.step]
+  }
+  const labels=['图片顺序与增强','恒定','末段降低','再调分类层','降低的收益','调整的收益','步幅']
+  const detail=rows.flatMap(r=>['original','two_views'].flatMap(k=>['schedule','adjustment'].map(change=>{
+    const x=r.views[k][change]
+    return [r.case,k==='original'?'原图':'原图与镜像',change==='schedule'?'降低学习率':'再调分类层',x.gained,x.lost,n(x.delta,2),x.bounds.map(t=>n(t,2)).join(' 至 ')]
+  })))
+  return panel('换个顺序训练，收益还在吗？','第 24 轮 · 只换最后四轮的顺序和增强',
+    table(labels,rows.map(r=>measures(r,'original')))+
+    note('上表只看原图。两组都从同一个第 20 轮断点开始。组间换顺序和增强，组内保持一致。“降低的收益”比较恒定与末段降低两组。“调整的收益”比较末段降低组调整分类层前后。收益以百分点计。')+
+    '<details class="q-more"><summary>查看两视图及逐图变化</summary>'+
+    table(labels,rows.map(r=>measures(r,'two_views')))+table(['组别','推理方式','改动','改对','改错','净变化','重采样中间 95%'],detail)+
+    note('两组共享原始训练起点和 10,000 张测试图。区间按真实类别内配对重采样计算，不能估计重新初始化后的波动。')+'</details>')
+}
+
 function studentStats(d,v){
   const latest=d.duration?.length?d.extended:d.budget
   if(!latest)return stats([['完整轮次',ratio(Math.floor(d.updates/782),20),'每轮覆盖 50,000 张训练图片'],['原始学生 A',pct(v?.A),v?'第 '+v.epoch+' 轮测试':'按预定轮次评估'],['参数平均后 C',pct(v?.C),v?'第 '+v.epoch+' 轮测试':'校准后再测试']])
@@ -425,6 +444,7 @@ function dkd(d){
      studentPanel(d.students)+
      (d.budget?budgetPanel(d.budget):continuation(d.continuation))+
      horizonPanels(d)+
+     orderPanel(d.orders)+
      headPanel(d.heads)+
      panel('学生模型训练',numeral(d.updates)+' / 15,640 次更新',finish(d.updates,15640)+note('从第 1 轮状态继续，教师参数保持冻结。这里仅覆盖原方案 240 轮中的前 20 轮。'))+
      panel('全量测试 Top-1','每组 10,000 张图片',rows.length?table(['冻结位置','A · 原始','B · 重新校准','C · 平均后校准','C 相对 B'],rows):note('第 5 轮和第 20 轮分别固定三个版本的权重，重放全部分类分数后才显示结果。'))+
