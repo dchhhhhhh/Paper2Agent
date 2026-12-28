@@ -363,7 +363,7 @@ function horizonPanels(d){
     note('以下分别计算两个终点最后四轮降低学习率相对恒定的增益，再用 48 轮的增益减去 24 轮的增益。单位为百分点。')+
     table(['末段降低的增益','24 轮','48 轮','增益之差','差值区间'],rows.map(r=>
       [names[r.view],n(r.schedule_24.delta,2),n(r.schedule_48.delta,2),n(r.interaction.delta,2),band(r.interaction)]))+
-    note('同一图像的四个预测一起重采样。仅一条训练起点，最长 48 轮，占原方案 240 轮的五分之一。'))
+    note('同一图像的四个预测一起重采样。这项对照共用一个训练起点，比较到第 48 轮，占原方案 240 轮的五分之一。'))
 }
 
 function headPanel(rows){
@@ -453,7 +453,45 @@ function reflectionPanel(rows){
     note('比较按每张图的四次对错联合计数，变化量单位均为百分点。区间来自类别内重采样，不代表换训练种子的波动。')+'</details>')
 }
 
+function lengthPanel(d){
+  if(!d)return ''
+  const names={'48':'48 轮 · 末 4 轮降','short':'60 轮 · 末 4 轮降','long':'60 轮 · 末 12 轮降'}
+  if(!d.scores){
+    return panel('延长至 60 轮，何时开始降低学习率？','同一恒定组第 48 轮断点',
+      ['short','long'].map(k=>{
+        const r=d.progress[k]
+        return note(names[k]+' · '+(r?(r.frozen?'已固定权重':'第 '+r.epoch+' 轮')+' · '+numeral(r.updates)+' / 9,384 次更新':'等待记录'))+
+          finish(r?.updates||0,9384)
+      }).join('')+note('两组都完成训练、固定分类层并重放全部测试后才显示对比成绩。'))
+  }
+  const code={A:'原始 · 单次',L:'调整 · 单次',A2:'原始 · 双次',L2:'调整 · 双次'}
+  const p=d.changes['short.A->long.A']
+  const change=(x)=>n(x,2)
+  const span=(x)=>x.bounds.map(change).join(' 至 ')
+  const details=Object.entries(d.changes).map(([k,x])=>{
+    const [left,right]=k.split('->').map(a=>a.split('.'))
+    const who=left[0]===right[0]?names[left[0]]:names[right[0]]+' 减 '+names[left[0]]
+    const how=left[1]===right[1]?code[left[1]]:code[right[1]]+' 减 '+code[left[1]]
+    return [who,how,x.gained,x.lost,change(x.delta),span(x)]
+  })
+  return panel('末段学习率下降多长时间？','共同起点 · 训练到第 60 轮',
+    table(['训练方案',...Object.values(code)],['48','short','long'].map(k=>
+      [names[k],...Object.keys(code).map(m=>pct(d.scores[k+'.'+m]))]))+
+    note('主比较只用第 60 轮原始学生和原图。从末 4 轮改为末 12 轮降低学习率，改对 '+p.gained+' 张，改错 '+p.lost+' 张。差值为 '+change(p.delta)+' 个百分点，重采样中间 95% 为 '+span(p)+'。')+
+    note('调整只用训练图片，双次推理增加一次水平翻转。第 48 轮那行是此前的末段降低组。新训练从另一条恒定学习率的第 48 轮断点继续。')+
+    '<details class="q-more"><summary>查看 60 轮与 48 轮逐图比较</summary>'+
+    table(['训练条件','推理与调整','改对','改错','差值','中间 95%'],details)+
+    note('每次按真实类别重采样 10,000 张图片，共 5,000 次。差值单位为百分点，只反映当前学生对图片组成的敏感程度。')+'</details>')
+}
+
 function studentStats(d,v){
+  if(d.lengthStudy?.scores){
+    const s=d.lengthStudy.scores
+    const delta=d.lengthStudy.changes['short.A->long.A'].delta
+    return stats([['末 4 轮降低',pct(s['short.A']),'第 60 轮 · 原始学生 · 单次'],
+      ['末 12 轮降低',pct(s['long.A']),'第 60 轮 · 原始学生 · 单次'],
+      ['主比较',n(delta,2)+' 个百分点','末 12 轮减末 4 轮']])
+  }
   const latest=d.duration?.length?d.extended:d.budget
   if(!latest)return stats([['完整轮次',ratio(Math.floor(d.updates/782),20),'每轮覆盖 50,000 张训练图片'],['原始学生 A',pct(v?.A),v?'第 '+v.epoch+' 轮测试':'按预定轮次评估'],['参数平均后 C',pct(v?.C),v?'第 '+v.epoch+' 轮测试':'校准后再测试']])
   const epoch=latest===d.extended?48:24
@@ -476,9 +514,10 @@ function dkd(d){
   const group={'A->B':'统计量校准','B->C':'参数平均','A->C':'校准和平均','C->flip-C':'平均模型加翻转'}
   const sensitivity=d.results.flatMap(r=>(r.pairs||[]).map(x=>[r.epoch,group[x.tag],x.gain,x.loss,n(x.delta,2),x.bounds.map(t=>n(t,2)).join(' 至 '),x.classes.join(' / ')]))
   const rows=d.results.map(r=>[r.epoch===5?'第 5 轮 · 中间':'第 20 轮 · 主终点',pct(r.A),pct(r.B),pct(r.C),n(r.C-r.B,2)+' 个百分点'])
-  return section(d.budget?'最后四轮怎样训练，学生分得更准？':'相同训练量下，参数平均有效吗？','在 CIFAR-100 上分别观察学习率、训练时长和推理方式的影响。Top-1 是第一预测类别正确的比例，越高越好。主实验和补充实验共享训练起点。每个终点用相同的测试图逐张核对。'+
+  return section(d.lengthStudy?'什么时候降低学习率，学生分得更准？':d.budget?'最后四轮怎样训练，学生分得更准？':'相同训练量下，参数平均有效吗？','在 CIFAR-100 上分别观察学习率、训练时长和推理方式的影响。Top-1 是第一预测类别正确的比例，越高越好。主实验和补充实验共享训练起点。每个终点用相同的测试图逐张核对。'+
      (d.budget?' 下方先列最近一次完成配对核验的训练终点。':''),
      studentStats(d,v)+
+     lengthPanel(d.lengthStudy)+
      adjustmentPanel(d.students)+
      studentPanel(d.students)+
      (d.budget?budgetPanel(d.budget):continuation(d.continuation))+

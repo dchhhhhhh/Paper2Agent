@@ -473,6 +473,7 @@ def dkd(root):
     from .comparison_display import classifier, deliveries
     from .order_display import order_effect
     from .mirror_display import projection as reflection
+    from .length_display import projection as length_study
     done = source(root,"dkd/finished.json")
     state = done or source(root,"dkd/progress.json") or {}
     curve=[]
@@ -516,7 +517,8 @@ def dkd(root):
     return dict(updates=count(state.get("updates",len(curve)*782),15640),complete=bool(done),results=results,
                 curve=curve,budget=short,continuation=continuation(root),extension=continuation(root,True),
                 extended=long,duration=duration(root,short,long),heads=classifier(root),
-                students=deliveries(root,short,long),orders=order_effect(root),reflection=reflection(root))
+                students=deliveries(root,short,long),orders=order_effect(root),reflection=reflection(root),
+                lengthStudy=length_study(root))
 
 
 def direction_results(base):
