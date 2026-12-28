@@ -1,0 +1,33 @@
+{
+  "policy": "05ab728047d2e217bb4f5bc3b50e0f4eebed1ed783bbbca6544a8e933238eacb",
+  "runner": "9477fca9998d7052f8bb71b415ee68a47fb4d6818e90189ff4ce49986762a370",
+  "warmup": "8fdd1db252314ce42d54520e5e7d10eaf707210081717d7c3165e1eeb7fe6d3a",
+  "completion": "9e34b9cbf67298400b25b467797f0a677f9bd1243fe6a451919c80cfc7a65ceb",
+  "checkpoint": "4081de630bf4763f0746c77b6269d6ff70d2b6a34abf8184d95234f8c2bc449d",
+  "study": "4ed39227e6550fd8ca10600233756f2c0b8f9c53709a08dff2919ae90ff483bb",
+  "model": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+  "start_student": {
+    "parameters": "1e9081407c73a8415353386752b7191e52da610c84347e18fe820a2165511465",
+    "buffers": "babed67b7dcbfdb07bd807885d164117395d513d2545346398d4fe3bf1641dd9",
+    "parameter_count": 1233540
+  },
+  "start_average": {
+    "parameters": "9b1100c33d55893a6f349c2669e8bafad6899b9ecc9e6cc51822f3a388169208",
+    "buffers": "5be58687b531b8dd64c997e97266125ae49b0a79f8332107232532b34184ef04",
+    "parameter_count": 1233540
+  },
+  "teacher": {
+    "parameters": "c0b36718817eabb9115730742092a4b8a6f96bcddd71eb58dd600470c037ce43",
+    "buffers": "4a206fa419d84fda863a5a4203da78aa860e0caa881c79ebb7f2ebc535a4a890",
+    "parameter_count": 7433860
+  },
+  "momentum": "096e9c9d86a658b055fc5d3d351b6d303ea3bc8a8cf03f453bb55da759b097e4",
+  "rng": "63aa7b8963f1610ab439bdf98eb875ad28e949e24bb44845a22cf8c55fe42323",
+  "decay": 0.995,
+  "total_updates": 3128,
+  "test_used_for_selection": false,
+  "fork": "cf4d6ce4a291a58867d4ab331bab0f4507d38f1c228c186c25b6d6f86610ce99",
+  "start_epoch": 44,
+  "end_epoch": 48,
+  "arm": "flat"
+}
