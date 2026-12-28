@@ -1,0 +1,14 @@
+{
+  "epoch": 24,
+  "parent": "12b955fa18cb1b57e5fcaf4d138a7d639675f9e780ae135e194e9deadf990948",
+  "arms": {
+    "linear": {
+      "snapshot": {
+        "parameters": "ccbcffccd8be60967424c1c81eaaf2ee8a0185ee28f752b61ac3eee487dfb0d5",
+        "buffers": "8825496ef62758c870aac96a84b229b6a183fd918e424e5629039e9fdb5e58db",
+        "parameter_count": 1233540
+      },
+      "weight": "45e5cf2d84fb7b7dd06e3bda5e0ff2d9fb5e804f0886434ac987320775ab3585"
+    }
+  }
+}
