@@ -1,5 +1,19 @@
 # Paper2Agent 本地复现工作流
 
+## 还没列出问题时，先看论文哪些位置
+
+任务材料核对通过后，点任务标题旁的“初读论文”。在页面中按原文顺序查看最多 15 个窗口，点击页码核对 PDF。这个入口无需提取草稿、模型服务或训练许可。原来的“核对上下文”用于检查已经提取的具体引文，两种用途独立。
+
+默认分章等距浏览。需要看定义与公式时，可以切换到“公式与细节”。同一篇中的短语可能跨窗口，或落在未选的段落中。全文择段模型在英文问答语料中有用，在四篇课程论文上过于偏向实验设置，不能代替完整的方法阅读。[方法与计分口径](../evidence/accuracy/retrieval/FIRST_READ.md)
+
+也可以离线浏览其他带文字层的英文 PDF。命令只在本地读取，输出文件包含所选的原文，请另选未使用的文件名。可将示例的路径换成本机 PDF。此入口只生成阅读目录，不自动新增可训练任务。
+
+```powershell
+python -B -X utf8 -m paperflow.quality.reading_list --pdf examples/reproducebench/dkd/materials/paper.pdf --view spread --out ../dkd-reading.json
+```
+
+`--view` 支持分章等距 `spread`、公式与细节 `detail`、全文等距 `uniform`、在分章区间内择段 `within`、全文择段 `learned` 与限制总词数的 `limited`。后三项读取仓库内冻结的 26 个参数。输出含页码、该页从零起算的规范化词偏移、PDF 指纹和选段原文。
+
 ## 用浏览器演示
 
 从仓库根目录运行 `python -m pip install -r requirements-web.txt` 和 `python -m paperflow.web`，打开 [127.0.0.1:8765](http://127.0.0.1:8765)。可用 `--root` 指向已有本地任务目录。服务仅监听回环地址。关闭浏览器不会取消后台任务。停止服务前建议等当前 CPU 任务完成。

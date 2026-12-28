@@ -237,6 +237,11 @@ def build_app(root=RUNS, *, studies=None):
         from .quality.reading_window import inspect_page
         return inspect_page(desk.job(name),key)
 
+    @app.get("/api/tasks/{name}/first-read/{mode}")
+    def reading_list(name: str, mode: str):
+        from .quality.reading_list import for_task
+        return for_task(desk.job(name),mode)
+
     @app.get("/api/tasks/{name}/paper")
     def paper(name: str):
         job = desk.job(name)

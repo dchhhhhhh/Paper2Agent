@@ -1,5 +1,6 @@
 import {esc,icon,asset,api,code,link,btn,status,tone,form,summary,banner} from './ui.js'
 import {qualityPage} from './quality.js'
+import {openReading} from './reading.js'
 import {mechanisms,sources,results,logs,selected,firstIssue} from './panels.js'
 
 const el=s=>document.querySelector(s)
@@ -319,6 +320,7 @@ document.addEventListener('click',event=>{
   if(action==='confirm-fork'){const kind=el('#case-kind').value;dialog.close();move(kind)}
   if(action==='close')dialog.close()
   if(action==='context'&&d)openContext(d)
+  if(action==='read-paper'&&d)openReading(d,show,get,()=>state.job?.id)
   if(action==='clear-file'){const p=el('[name=paper]');p.value='';p.dispatchEvent(new Event('change',{bubbles:true}))}
   if(action==='local-paper'){const data=new FormData();data.set('field','paper');post(api(d)+'/material',data)}
   if(action==='settings'){

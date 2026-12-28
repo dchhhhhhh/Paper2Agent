@@ -92,9 +92,10 @@ export function summary(d){
   const phase=d.progress?.phase
   const info=d.active&&d.stage==='train'?(phase==='testing'?'测试中':phase==='audit'?'独立复算中':'训练中'):undefined
   const fork=d.approved&&!d.fault&&!d.active?btn('challenge','建立错误对照','branch'):''
+  const reading=d.input_files?.paper?btn('read-paper','初读论文','manual'):''
   return `<div class="hero"><div><div class="title-line"><h1>${esc(d.title)}</h1>${tag(d.status,info)}</div>
     <div class="flex subtitle"><span>${esc(d.scope)}</span><span>${mode}</span>${d.fault?'<span>受控错例</span>':''}</div>
-  </div><div class="control">${fork}${next(d)}</div></div>${scope(d)}`
+  </div><div class="control">${reading}${fork}${next(d)}</div></div>${scope(d)}`
 }
 
 export function banner(d){
