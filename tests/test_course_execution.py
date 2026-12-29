@@ -237,6 +237,36 @@ class IndependentReceipts(TestCase):
                 self.assertFalse(row["success"] or row["raw_artifacts_verified"])
                 self.assertTrue(row["receipt_only"] and row["reasons"])
 
+    def test_self_consistent_receipt_cannot_change_training_inputs(self):
+        # Rebuild all submitted hashes so only the independent release pins can catch drift.
+        for key, fields in (("dkd", ("config", "card", "trainer", "seed")),
+                            ("itransformer", ("card_sha256", "loader_sha256", "paper_sha256"))):
+            for field in fields:
+                with self.subTest(key, field=field), TemporaryDirectory() as out:
+                    root = Path(out)
+                    fixture(root, key)
+                    task = read(root/"task.json")
+                    result = task["result"]
+                    folder = root/"training"/result["folder"]
+                    if key == "dkd":
+                        log = folder/"inputs.json"
+                        data = read(log)
+                        data[field] = 0 if field == "seed" else "0"*64
+                        log.write_text(json.dumps(data), encoding="utf8")
+                    else:
+                        log = folder/"training.jsonl"
+                        start, rest = log.read_bytes().split(b"\n", 1)
+                        first = dict(json.loads(start), **{field:"0"*64})
+                        log.write_bytes(json.dumps(first).encode()+b"\n"+rest)
+                    result["files"][log.name] = sha(log)
+                    artifact = root/"artifacts/result.json"
+                    artifact.write_text(json.dumps(result), encoding="utf8")
+                    task["assets"]["result.json"] = sha(artifact)
+                    (root/"task.json").write_text(json.dumps(task), encoding="utf8")
+                    row = execution.inspect_run(root, profile=key, budget_seconds=3600, allow_receipt=True)
+                    self.assertFalse(row["success"] or row["checks"]["valid_metric"])
+                    self.assertIn("训练程序" if field == "trainer" else "训练输入", row["reasons"][0])
+
     def test_old_log_cannot_be_forwarded_as_new_execution(self):
         with TemporaryDirectory() as out:
             root = Path(out)

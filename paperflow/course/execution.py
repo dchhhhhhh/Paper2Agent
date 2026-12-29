@@ -200,6 +200,9 @@ def _records(files, result, profile, local, kit=None):
         _require(records[log][-1] != kit.original_finish,
                  "回执复用了包内的历史训练记录")
         actual = records[log][0] if traffic else records["inputs.json"]
+        if not traffic:
+            _require(actual["trainer"] == kit.manifest["included"]["dkd_cpu.py"],
+                     "DKD 训练程序与独立包不匹配")
         _require(actual["torch"].split("+")[0] == env["packages"]["torch"].split("+")[0]
                  and (actual["python"] == env["python"] if traffic else actual["numpy"] == env["packages"]["numpy"]),
                  "回执环境与实际训练日志不符")
@@ -217,6 +220,8 @@ def _traffic(data, result, pins, begin, end):
     _require(start["model_sha256"] == metrics["model_sha256"] == result["model_sha256"] == digests["candidate.py"]
              and result["permit_sha256"] == digests["release.json"]
              and start["config_sha256"] == pins["config"] and start["config"] == read(PROFILES["itransformer"].settings)
+             and start["card_sha256"] == pins["execution_card"] and start["paper_sha256"] == pins["paper"]
+             and start["loader_sha256"] == pins["dataloader"]
              and start["data_sha256"] == audit["raw_data_verification"]["csv_sha256"] == pins["series"]
              and audit["raw_data_verification"]["truth_elementwise_exact"] is True, "训练输入或真值核对失败")
     epochs = [e for e in events if e["event"] == "epoch"]
@@ -254,6 +259,8 @@ def _dkd(data, result, pins, begin, end):
              datetime.fromisoformat(events[-1]["time"]).replace(microsecond=0) <= end,
              "DKD 训练或测试流程不完整")
     _require(meta["permit"] == result["permit_sha256"] and meta["candidate"] == result["model_sha256"]
+             and meta["card"] == pins["task"] and meta["config"] == pins["step"]
+             and meta["seed"] == read(PROFILES["dkd"].card.with_name("step.json"))["seed"]
              and meta["plan"] == read(PROFILES["dkd"].settings)
              and meta["train"] == pins["train_data"] and meta["test"] == test["test_sha256"] == pins["test_data"]
              and meta["teacher"] == pins["teacher_weights"]
