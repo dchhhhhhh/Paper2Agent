@@ -1,0 +1,20 @@
+{
+  "version": "course-v1",
+  "model": "gpt-6.3-astra",
+  "budget_seconds": 3600,
+  "budget_basis": "retrospective",
+  "attempts": [
+    {
+      "id": "traffic-repair",
+      "profile": "itransformer",
+      "source": "../p0_live/itransformer",
+      "reviews": "judges/traffic-repair"
+    },
+    {
+      "id": "dkd-recovery",
+      "profile": "dkd",
+      "source": "../p0_live/dkd",
+      "reviews": "judges/dkd-recovery"
+    }
+  ]
+}
