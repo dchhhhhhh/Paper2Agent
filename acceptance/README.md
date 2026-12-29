@@ -1,5 +1,7 @@
 # 在第二台电脑验收独立 CPU 复现包
 
+请在 [Issue #4](https://github.com/dchhhhhhh/Paper2Agent/issues/4) 交回 `dkd-receipt.zip`、`traffic96-receipt.zip` 和本机复算记录。收到回执后，仓库维护者按[统一评价说明](../evidence/course/README.md)核对。验收同学只需完成本页操作，无需运行外评模型。
+
 这次检查同学能否脱离主仓库，使用已经生成的代码重新训练、测试并独立复算。先做 DKD，接着做 Traffic。两个包都固定自 [5db37ed](https://github.com/dchhhhhhh/Paper2Agent/commit/5db37ede231b8b93ab01c3610376b4a0305227de) 的导出程序和[两次在线修复任务](../evidence/p0_live/README.md)。无需模型账号、显卡或原仓库。每个 ZIP 解压到独立空目录，材料另外准备。
 
 | 下载 | 训练范围 | ZIP 的 SHA-256 |
