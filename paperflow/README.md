@@ -43,6 +43,10 @@ python -B -X utf8 -m paperflow.quality.reading_list --pdf examples/reproducebenc
 
 对已有任务执行 `python -m paperflow diagnose traffic-study --isolate`，可以逐版本只读复查反向梯度、可疑参数和原检查定位的机制。可用 `--out ../diagnosis.json` 导出到任务根目录外尚不存在的文件。这项补充诊断保留原有训练许可。
 
+**输出有很多维，担心梯度在投影时被抵消**　执行 `python -m paperflow diagnose traffic-study --directions --out ../directions.json`。换成你的任务名即可。若任务存储在其他目录，把 `--root 任务目录` 写在 `diagnose` 前。该选项独立运行，不能同时指定其他诊断选项。
+
+程序先核对输入和源码来自当前任务，再用两组输入检查每个版本。只有在两组都指向同一个坐标、初次证据仍不足时，才尝试按输出的局部变化选择复查方向。输出记录包含原流程决定、初检、另取随机方向和按响应方向复查的读数。若多个位置同时失配超出范围，请另用 `--sites`。没有测出失配时，仍需回到论文核对注意力轴、损失函数或评价目标。此检查不修改已有任务、训练损失和许可。[方向实验的条件和限制](../evidence/accuracy/transfer/RESPONSE.md)
+
 若整体验证出现待核，可用 `python -m paperflow diagnose traffic-study --supplement` 进行相同复查，并对有定位线索的情况追加[弱信号局部测量](../evidence/accuracy/transfer/LOCAL_RESULTS.md)。只有两个输入、候选位置和其他张量都提供一致证据才报告新位置。该命令只读，输出保留原判断，不会批准训练。
 
 加深检查可以执行 `python -m paperflow diagnose traffic-study --sweep`。该选项包括前述复查和[同等测量次数下的梯度引导](../evidence/accuracy/transfer/ALIGNMENT_RESULTS.md)。对尚未定位的版本，即使整组测量通过，也会[分别检查各张量](../evidence/accuracy/transfer/SWEEP.md)。这会增加前向计算。已确认位置时跳过扫描。最多报告 4 个同时确认的张量，超过时保留线索供人工核对。查看[八个历史版本的复核记录](../evidence/accuracy/diagnosis-v4/README.md)。
