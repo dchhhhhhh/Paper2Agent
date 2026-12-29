@@ -125,6 +125,17 @@ function siteStudy(d,cases,name){
       note('另查历史样本。SimVP 补测 '+h.extra+' 次后，两种输入共同指向第 125 行，定位由 '+ratio(h.old,h.past)+' 变为 '+ratio(h.new,h.past)+'。该例已用于开发，不能据此估计未见论文的收益。所有定位供复查，训练许可不变。')):'')
 }
 
+function directionStudy(d,names){
+  if(!d)return ''
+  const fixed=d.strict
+  const rows=d.tasks.map(x=>[names[x.key],...['B','R','D'].map(k=>ratio(x.hits[k],x.total))])
+  rows.push(['三个尺度都找到',...['B','R','D'].map(k=>ratio(fixed[k],16))])
+  return panel('换一个观察方向，能查出更多反传问题吗？','四个向量接口 · 相同输入、权重与判错规则',
+    table(['完整定位','初检','再随机一次','按输出变化定向'],rows)+
+    note('每个接口 4 个位置，每处测试 3 个信号尺度。两次输入都确认同一位置才计入。相对再随机一次，定向复查多找到 '+d.gain+' 个、失去 '+d.loss+' 个。')+
+    note('另测 48 个正常条件和 48 个尖点。定向组误报分别为 '+d.clean.wrong+' 和 '+d.corners.wrong+' 个，尖点待核 '+d.corners.inconclusive+' 个。只能在诊断向量输出时换方向，训练目标和许可保持不变。'))
+}
+
 function incrementStudy(d){
   if(!d)return ''
   const names={conv:'一维卷积',attention:'自注意力',network:'合计'}
@@ -180,7 +191,7 @@ function transfers(d){
   const located=(d.locations||[]).map(({task,points:[v0,v1]})=>
     [cases[task],v0.leads??'已定位',v0.before,alarm[v0.alarm],v0.after,alarm[v1.alarm]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
-  const newest=siteStudy(d.sites,cases,name)+incrementStudy(d.increments)+precisionStudy(d.precision,name)+locationStudy(d.positions)+examplePanel(d.examples,cases)+deepResults(d.coverage,name)
+  const newest=directionStudy(d.directions,name)+siteStudy(d.sites,cases,name)+incrementStudy(d.increments)+precisionStudy(d.precision,name)+locationStudy(d.positions)+examplePanel(d.examples,cases)+deepResults(d.coverage,name)
   return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。历史回归和新条件分开计数。',
     newest+(newest?'<details class="q-more"><summary>查看早期对照与复查方法</summary>':'')+
     stats([['多方向完整定位',ratio(a.exact+b.exact,a.n+b.n),'第一组 · 单故障和双故障'],['双故障全部找全',ratio(b.exact,b.n),'第一组 · 同时定位两处'],['正常对照通过',ratio(c.passed,c.n),'第一组 · 恒等变换']])+
@@ -230,6 +241,20 @@ function sections(d){
     note('普通问答中，全文学习排序命中 '+ratio(d.hits.D,d.n)+'。优先指定章节后为 '+ratio(d.hits.H,d.n)+'，保留首段再分章为 '+ratio(d.hits.K,d.n)+'。工作台保留全文查找，分章作为补充。'))
 }
 
+function methodReading(d){
+  if(!d)return ''
+  const names={J:'分章等距',O:'减少重叠',P:'再看技术细节',M:'方法优先'}
+  const books={forecast:'iTransformer',dkd:'DKD',simvp:'SimVP',tdgnn:'TDGNN-w'}
+  const rows=d.totals.map(x=>[names[x.key],numeral(x.words),x.methods,x.experiments,ratio(x.reference,20),ratio(x.additional,5),ratio(x.p0,10)])
+  return panel('怎样多读方法，又不增加取段词数？','四篇课程论文 · 每篇 15 段',
+    table(['初读目录','展示词数','方法段','实验段','参考短语','另取窗口','P0 规格'],rows)+
+    note('方法优先多找到 DKD 和 SimVP 的四条参考，但也丢了两条补充依据。P0 规格总数不变，具体进出各两条。任务中的“初读论文”默认分章等距，切换“方法优先”可找标有“新增”的位置。')+
+    '<details class="q-more"><summary>按论文查看新增段落和短语覆盖</summary>'+
+    table(['论文','每篇词数','新增段落','分章等距','方法优先'],d.papers.map(x=>
+      [books[x.key],numeral(x.words),x.added,ratio(x.before,5),ratio(x.after,5)]))+
+    note('两个目录各自满足相同的词数上限。合并阅读会增加总词数。短语命中只用于检查原文位置。')+'</details>')
+}
+
 function initialReading(d){
   if(!d)return ''
   const names={U:'全文等距',R:'全文择段',C:'限制总词数',J:'分章等距',B:'分章择段',T:'公式与细节'}
@@ -275,7 +300,7 @@ function retrieval(d){
   return section('能在前三段中找到论文证据吗？','对同一篇英文论文中的候选段落排序。任一命中要求展示的三段中至少出现一处标注，完整覆盖要求找齐至少一套可定位证据。',
     stats([['本机拟合',title,d.choice?'固定训练 '+d.choice.epoch+' 轮 · 3 个种子':'按论文划分选型'],['任一命中',show(dev,'any_of'),'公开开发集 · 学习排序'],['完整覆盖',show(dev,'sets'),'公开开发集 · 学习排序']])+
     (!dev?panel('本地编码进度','问题与段落配对',finish(d.pairs,184122)+note(numeral(d.pairs)+' / 184,122 对。先在训练集内完成选型与确认，再评估公开开发集。')):'')+
-    initialReading(d.initial)+blocks+d.scores.map(comparePooling).join('')+extra+sections(d.sections)+sectionBias(d.bias)+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
+    initialReading(d.initial)+methodReading(d.focus)+blocks+d.scores.map(comparePooling).join('')+extra+sections(d.sections)+sectionBias(d.bias)+note('QASPER 开发集曾用于早期评估。这里衡量证据定位，无法直接推出问答准确率或论文复现成功率。点击任务中的“核对上下文”可回到原文。'))
 }
 
 function readoutPanels(report){

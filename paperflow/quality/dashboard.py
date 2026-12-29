@@ -652,6 +652,7 @@ def locations(base, live):
 
 
 def transfers():
+    from .supplement_display import directions
     from .comparison_display import coordinates,examples
     from .increment_display import summary as increments_summary
     from .site_display import summary as site_summary
@@ -725,7 +726,7 @@ def transfers():
                 alignment=direction_results(ARCHIVE),coverage=coverage_results(ARCHIVE),
                 locations=locations(ARCHIVE,live),precision=precision_summary(ARCHIVE),
                 positions=coordinates(ARCHIVE),examples=examples(ARCHIVE,live),
-                increments=increments_summary(ARCHIVE),sites=site_summary(ARCHIVE))
+                increments=increments_summary(ARCHIVE),sites=site_summary(ARCHIVE),directions=directions(ARCHIVE))
 
 
 def pooling(folder, row, locked):
@@ -787,6 +788,7 @@ def section_results(folder):
 
 
 def retrieval(root):
+    from .supplement_display import reading
     from .bias_display import summary as bias_summary
     from .first_display import results as reading_results
     progress=source(root,"retrieval/progress.json")
@@ -830,6 +832,7 @@ def retrieval(root):
     return dict(pairs=max(done,pairs),scores=output,choice=choice,coverage=coverage,
                 bias=bias_summary(folder,output) if coverage else None,
                 initial=reading_results(folder) if coverage else None,
+                focus=reading(folder) if coverage else None,
                 sections=section_results(folder) if coverage else None)
 
 
