@@ -45,6 +45,10 @@ python -B -X utf8 -m paperflow.quality.reading_list --pdf examples/reproducebenc
 
 **输出有很多维，担心梯度在投影时被抵消**　执行 `python -m paperflow diagnose traffic-study --directions --out ../directions.json`。换成你的任务名即可。若任务存储在其他目录，把 `--root 任务目录` 写在 `diagnose` 前。该选项独立运行，不能同时指定其他诊断选项。
 
+如果两次输入的前向数值都很小，且定向复查仍待核，程序会对已有读数[换单位复核](../evidence/accuracy/transfer/UNITS_RESULTS.md)。出现“换单位后两个输入均指向”时，可在报告里查 `response.units` 里的位置、换算倍数和两次投票。此时原状态仍为待核。应先查论文是否有意在该处停止梯度，再判断是否要改代码。
+
+如果原始方向检查或换算只提出一个坐标，再用[七档步长](../evidence/accuracy/transfer/SHAPE_RESULTS.md)观察完整输出向量。两组输入都支持局部平滑时，保留该线索。否则显示“完整输出的局部变化不稳定”，不据此改代码。报告版本 `response-2` 的 `response.measurements` 保存原始判定，`response.shape` 记录复查的坐标、每次步长及最终选择。该字段为空表示没有进入单点复核。多个候选不适用这项检查。
+
 程序先核对输入和源码来自当前任务，再用两组输入检查每个版本。只有在两组都指向同一个坐标、初次证据仍不足时，才尝试按输出的局部变化选择复查方向。输出记录包含原流程决定、初检、另取随机方向和按响应方向复查的读数。若多个位置同时失配超出范围，请另用 `--sites`。没有测出失配时，仍需回到论文核对注意力轴、损失函数或评价目标。此检查不修改已有任务、训练损失和许可。[方向实验的条件和限制](../evidence/accuracy/transfer/RESPONSE.md)
 
 若整体验证出现待核，可用 `python -m paperflow diagnose traffic-study --supplement` 进行相同复查，并对有定位线索的情况追加[弱信号局部测量](../evidence/accuracy/transfer/LOCAL_RESULTS.md)。只有两个输入、候选位置和其他张量都提供一致证据才报告新位置。该命令只读，输出保留原判断，不会批准训练。

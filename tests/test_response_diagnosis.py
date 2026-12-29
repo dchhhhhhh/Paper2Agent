@@ -52,3 +52,42 @@ class LiveDirections(TestCase):
         rows[0]["precision_ok"]=False
         with self.assertRaises(ValueError):
             verify.inspect(rows,zero,{"kind":"function"})
+
+    def test_unit_hint_is_visible_but_does_not_override_a_hold(self):
+        def tiny(x, k, t, a):
+            y = x[0, 0]
+            weak = (y + y.detach()) * (2.**-33)
+            return weak, x[0, 1] * (2.**-32)
+        result = verify.inspect(self.rows(), tiny, {"kind":"function"})
+        self.assertEqual(result["status"], "inconclusive")
+        self.assertEqual(result["points"], [])
+        self.assertFalse(result["training_authorized"] or result["units"]["training_authorized"])
+        self.assertEqual(result["units"]["lead"], dict(name="student_logits",coordinate=0))
+        out = StringIO()
+        with redirect_stdout(out):
+            verify.display(dict(revisions=[dict(revision=0, earlier_gate="hold", response=result)]))
+        self.assertIn("待核，换单位后两个输入均指向 student_logits[0]", out.getvalue())
+
+    def test_a_corner_hidden_from_the_projection_stays_on_hold(self):
+        from paperflow.quality import response
+        centers = {}
+        for seed in diagnose.INPUTS:
+            generator = torch.Generator().manual_seed(seed)
+            x = torch.randn(6,11,generator=generator)
+            k = torch.randn(6,11,generator=generator)
+            centers[k[0,0].item()] = (x[0,0].item(), response.random_unit(2,seed))
+        def kink(x,k,t,a):
+            origin,main = centers[k[0,0].item()]
+            z = x[0,0]-origin
+            cross = torch.stack((-main[1],main[0]))
+            y = main*((z+z.detach())*.5+.25)+cross*(8*z.square()+1.e-6*z.abs())
+            return y[0],y[1]
+        r = verify.inspect(self.rows(),kink,{"kind":"function"})
+        self.assertEqual(r["measurements"]["decisions"]["D"]["status"],"failed")
+        self.assertEqual((r["stage"],r["status"],r["points"]),("shape","inconclusive",[]))
+        self.assertFalse(r["shape"]["supported"] or r["training_authorized"])
+        self.assertNotIn("lead",r["units"])
+        out=StringIO()
+        with redirect_stdout(out):
+            verify.display(dict(revisions=[dict(revision=0,earlier_gate="hold",response=r)]))
+        self.assertIn("完整输出的局部变化不稳定",out.getvalue())
