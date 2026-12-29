@@ -1,0 +1,169 @@
+{
+  "itransformer": {
+    "task": {
+      "method": "iTransformer",
+      "dataset": "Traffic",
+      "lookback_len": 96,
+      "label_len": 48,
+      "pred_len": 96,
+      "metric": {
+        "name": "MSE",
+        "reduction": "element_mean"
+      },
+      "evaluation_split": "test"
+    },
+    "points": [
+      {
+        "id": "scale",
+        "title": "历史统计与尺度还原",
+        "page": 4,
+        "claim": "按图4及接口约定，每个样本、每个变量仅沿T步历史计算均值μ和经数值保护的标准差σ，二者形状均为[B,1,N]。令Z=(X−μ)/σ，全部S个预测步用同一组统计量还原为Ŷ=σ⊙Ỹ+μ。"
+      },
+      {
+        "id": "tokens",
+        "title": "变量表征与时间顺序",
+        "page": 4,
+        "claim": "将Z转为[B,N,T]，逐变量独立应用共享多层感知机E∶ℝᵀ→ℝᴰ，得H⁰[b,n,:]=E(Z[b,:,n])。每个变量对应一个向量，时间位置可有不同权重，变量置换使向量同步置换，参数与N无关。"
+      },
+      {
+        "id": "attention",
+        "title": "自注意力的作用轴",
+        "page": 5,
+        "claim": "每个样本每头由H线性投影得Q、K、V∈ℝ^{N×dₖ}。A=QKᵀ/√dₖ∈ℝ^{N×N}，沿键变量轴计算wᵢⱼ=exp(Aᵢⱼ)/∑ₘexp(Aᵢₘ)，输出Oᵢ=∑ⱼwᵢⱼVⱼ。样本间相互独立。"
+      },
+      {
+        "id": "block",
+        "title": "编码块与残差",
+        "page": 5,
+        "claim": "按第13页算法1堆叠L块，每块计算U=LN₁(H+自注意力(H))，H′=LN₂(U+F(U))，形状保持[B,N,D]。两次层归一化均在残差相加后沿D轴进行，F为逐变量共享的非线性前馈网络。"
+      },
+      {
+        "id": "forecast",
+        "title": "多步预测与输出",
+        "page": 4,
+        "claim": "仅用历史输入，对末层各变量应用共享多层感知机P∶ℝᴰ→ℝˢ，一次产生[B,N,S]，转置得Ỹ[b,:,n]=P(Hᴸ[b,n,:])，还原尺度后返回[B,S,N]。无需未来标签、解码器输入或递归回填。"
+      }
+    ],
+    "reference": "thuml/iTransformer/c2426e68ca13f74aaec08045c5c724d8ad328124",
+    "files": {
+      "model/iTransformer.py": {
+        "sha256": "6f34777a5a12c253a293f79e7e1fd5b6f79ac100b443951e051e269e7e2542db",
+        "lines": 80
+      },
+      "layers/Embed.py": {
+        "sha256": "2de7e5049a696d320a23a8bdb6e08e823cf7fa3f246a0a49555fcd729c5c8398",
+        "lines": 143
+      },
+      "layers/Transformer_EncDec.py": {
+        "sha256": "985c31f4ae187b08afaa9663dc960a40544b2ec33ab55389ceab3930edc1ce02",
+        "lines": 134
+      },
+      "layers/SelfAttention_Family.py": {
+        "sha256": "38ac67428d528b8e145e4944ca059b40629a8446c891142602d5aaadc38dfd9e",
+        "lines": 331
+      },
+      "experiments/exp_long_term_forecasting.py": {
+        "sha256": "53fe88ddeb4bb0c438928a560dbd7870c7c7c9f74ae9dd8075f971efc51e4103",
+        "lines": 329
+      },
+      "scripts/multivariate_forecasting/Traffic/iTransformer.sh": {
+        "sha256": "a99bb693993918480eecb3e04a9bcee127cf4188d814a6ae6c8238267cb4ab97",
+        "lines": 87
+      },
+      "data_provider/data_loader.py": {
+        "sha256": "8e68d2d9ed29f74a7645a96cebe6aee20d53722f4ca993a8f1e6d4b5a997193c",
+        "lines": 535
+      },
+      "run.py": {
+        "sha256": "650873cfd6fee1f0415d4e8fd69943ad736fd1bab6495b640aa27b1a769f59f9",
+        "lines": 166
+      },
+      "utils/tools.py": {
+        "sha256": "0beca0c862392b5d58d19912daf287e1da9df16b4d5c30f1fcd681ac77befed2",
+        "lines": 115
+      },
+      "data_provider/data_factory.py": {
+        "sha256": "767842dd13738391e0b850dc4b6d869350946fe8f0382ccf04bf472889c8b6e5",
+        "lines": 54
+      }
+    }
+  },
+  "dkd": {
+    "task": {
+      "method": "DKD",
+      "dataset": "CIFAR-100",
+      "teacher": "resnet32x4",
+      "student": "resnet8x4",
+      "metric": {
+        "name": "accuracy",
+        "reduction": "top1",
+        "unit": "percent",
+        "selection": "all"
+      },
+      "evaluation_split": "test"
+    },
+    "points": [
+      {
+        "id": "target",
+        "title": "目标类蒸馏 TCKD",
+        "page": 3,
+        "claim": "师生分别逐行计算p_i=exp(z_i/τ)/∑_j exp(z_j/τ)，按真实标签y构造b=(p_y,∑_{i≠y}p_i)，形状为[B,2]。接口第一项为(τ²/B)∑_r KL(b师_r‖b生_r)。"
+      },
+      {
+        "id": "other",
+        "title": "非目标类蒸馏 NCKD",
+        "page": 3,
+        "claim": "师生分别逐行排除真实类别y，按相同类序构造形状为[B,C−1]的q，其中q_i=exp(z_i/τ)/∑_{j≠y}exp(z_j/τ)，i≠y。第二项为(τ²/B)∑_r KL(q师_r‖q生_r)，对学生z_y的偏导为0。"
+      },
+      {
+        "id": "separate",
+        "title": "两项蒸馏的解耦",
+        "page": 5,
+        "claim": "式(6)的经典蒸馏为TCKD+(1−p师_y)NCKD，式(7)改为αTCKD+βNCKD。接口依次返回含τ²的目标类、非目标类批均损失，不乘α、β或教师置信度因子(1−p师_y)。"
+      },
+      {
+        "id": "temperature",
+        "title": "温度和损失尺度",
+        "page": 5,
+        "claim": "算法1对师生的全类和非目标类分数均先除以同一正温度τ再归一化，组合损失整体乘τ²。题设要求由调用者传入温度，将公共因子分配至两个返回值，各乘τ²一次。"
+      },
+      {
+        "id": "direction",
+        "title": "散度方向与批次归约",
+        "page": 3,
+        "claim": "两项均逐行计算D_r=∑_i P_{ri}ln(P_{ri}/Q_{ri})，P为教师分布，Q为学生分布。题设要求分别返回τ²∑_r D_r/B，类别维求和、批次维取均值，两个零维标量张量均保留学生梯度。"
+      }
+    ],
+    "reference": "megvii-research/mdistiller/a08d46f10d6102bd6e3f258ca5ac880b020ea259",
+    "files": {
+      "mdistiller/distillers/DKD.py": {
+        "sha256": "d1f5e3cd94e200ee3124126cc7fa8a26150b740f93d128581fcb83f0751212b8",
+        "lines": 84
+      },
+      "mdistiller/engine/trainer.py": {
+        "sha256": "69c45fb0a06724e8f33da53fe4819260ec7e4be299304f677849b3e5623b1878",
+        "lines": 374
+      },
+      "configs/cifar100/dkd/res32x4_res8x4.yaml": {
+        "sha256": "4f65065055387be47781a4441439ad6e7533cf475b4b220b12869e765f6e323f",
+        "lines": 18
+      },
+      "mdistiller/models/cifar/resnet.py": {
+        "sha256": "ffa923d6e1a2c09ee8470a620e013ec13c82c56cfcc5d70f4c9ba6934792911c",
+        "lines": 254
+      },
+      "mdistiller/dataset/cifar100.py": {
+        "sha256": "5afc5d61735225736528fa4a74c03c66470859a608846afb64fb54d20858e0bb",
+        "lines": 195
+      },
+      "mdistiller/engine/cfg.py": {
+        "sha256": "0e45e053eb87db381028a6aa1bbac2c160a913f99ee05792d362e7b3054f67db",
+        "lines": 172
+      },
+      "mdistiller/engine/utils.py": {
+        "sha256": "8de7ef68980fe1dfce0484997692185c98e9c741277c79accddcd7465f196401",
+        "lines": 103
+      }
+    }
+  }
+}
