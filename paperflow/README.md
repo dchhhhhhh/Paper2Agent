@@ -39,6 +39,8 @@ python -B -X utf8 -m paperflow.quality.reading_list --pdf examples/reproducebenc
 
 **只跑一条 DKD 训练路线**　已有完成单轮训练和复算的任务时，执行 `python -m paperflow.quality.dkd_student --base .paperflow/dkd-study --out ../long-student --endpoint 24`。它会恢复优化器与随机数状态，在指定轮次交付学生权重、分类结果和重放记录。[20、24、48 轮的路径及独立复核](../evidence/accuracy/dkd/STUDENT.md)。
 
+**训练到 60 轮**　执行 `python -m paperflow.quality.dkd_sixty --base .paperflow/dkd-study --out ../student-60 --arm long`。末 12 轮线性降低学习率，分别交付原始学生和训练集调整分类层后的学生。请预留 CPU 时间，使用独立的输出目录。[恢复方法](../evidence/accuracy/dkd/SIXTY_STUDENT.md) · [单次及双次推理比较](../evidence/accuracy/dkd/LENGTH_RESULTS.md)
+
 对已有任务执行 `python -m paperflow diagnose traffic-study --isolate`，可以逐版本只读复查反向梯度、可疑参数和原检查定位的机制。可用 `--out ../diagnosis.json` 导出到任务根目录外尚不存在的文件。这项补充诊断保留原有训练许可。
 
 若整体验证出现待核，可用 `python -m paperflow diagnose traffic-study --supplement` 进行相同复查，并对有定位线索的情况追加[弱信号局部测量](../evidence/accuracy/transfer/LOCAL_RESULTS.md)。只有两个输入、候选位置和其他张量都提供一致证据才报告新位置。该命令只读，输出保留原判断，不会批准训练。

@@ -8,6 +8,35 @@ from evidence.accuracy.dkd import length_score
 
 
 class ScheduleDisplay(TestCase):
+    def test_finished_study_matches_all_scores_and_paired_gains(self):
+        data = display.projection(display.ARCHIVE)
+        self.assertEqual(data["steps"], dict(short=.125, long=.125))
+        self.assertEqual(data["scores"], {
+            "48.A": 73.39, "48.L": 73.99, "48.A2": 73.66, "48.L2": 74.27,
+            "short.A": 73.79, "short.L": 73.95, "short.A2": 74.25, "short.L2": 74.75,
+            "long.A": 74.53, "long.L": 75.02, "long.A2": 75.06, "long.L2": 75.51,
+        })
+        self.assertEqual(len(data["changes"]), 24)
+        self.assertEqual(data["changes"][display.PRIMARY],
+                         dict(gained=306, lost=232, delta=.74, bounds=[.28975,1.19], better=55, worse=27))
+
+    def test_changed_primary_or_mismatched_frozen_inputs_are_rejected(self):
+        original = display.source
+        for filename in ("lock.json", "long/freeze.json", "paired.json"):
+            def corrupt(base, name):
+                d = original(base, name)
+                if filename == name:
+                    if name == "lock.json":
+                        d["primary"] = "short.L->long.L"
+                    elif name == "long/freeze.json":
+                        d["epochs"][0]["inputs"] = "different"
+                    else:
+                        d["comparisons"][display.PRIMARY]["pairs"]["lost"] += 1
+                return d
+            with self.subTest(name=filename), mock.patch.object(display, "source", side_effect=corrupt):
+                with self.assertRaises(ValueError):
+                    display.projection(display.ARCHIVE)
+
     def test_missing_run_or_partial_training(self):
         with TemporaryDirectory() as folder:
             self.assertIsNone(display.projection(Path(folder)))

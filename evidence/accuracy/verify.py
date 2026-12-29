@@ -62,6 +62,7 @@ GROUPS = {
         ("accuracy.dkd.head_score", "两个分类层更新方向与官方标签"),
         ("accuracy.dkd.reshuffle_score", "仅更换末四轮训练顺序和增强"),
         ("accuracy.dkd.horizon", "两个训练时长与末段学习率的配对比较"),
+        ("accuracy.dkd.length_score", "第 60 轮末段长短与分类层逐图对照"),
     ],
 }
 
