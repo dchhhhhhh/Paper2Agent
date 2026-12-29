@@ -20,6 +20,9 @@
 /evidence/traffic_cpu_probe/** -text
 /evidence/paper_search/*.jsonl -text
 /evidence/paper_search/*.json -text
+# Source fingerprints are part of the registered initial reading comparisons.
+/paper_search.py text eol=lf
+/evidence/paper_search/qasper.py text eol=lf
 /examples/itransformer_traffic/cpu_full.json -text
 /examples/itransformer_traffic/task.json -text
 /examples/reproducebench/*/task.json -text
