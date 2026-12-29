@@ -1,0 +1,70 @@
+{
+  "profile": "dkd",
+  "level": "paper",
+  "version": "course-v1",
+  "model": "gpt-6.3-astra",
+  "binding": "79ed24e5c65dd9961de945009605e0b8a1cb48b15bafd248ee1a7793c8756366",
+  "reply": {
+    "items": [
+      {
+        "id": "target",
+        "reason": "师生将温度缩放后的真实类分数与非目标类的 logsumexp 拼成两列再归一化，数学上等价于构造 [B,2] 分组概率，首项为批均 KL 乘 τ²。",
+        "candidate": "model.py:102",
+        "reference": "",
+        "points": 20
+      },
+      {
+        "id": "other",
+        "reason": "师生使用相同掩码逐行排除真实类，按原类序构造 [B,C−1] 分数并重新归一化。第二项为批均 KL 乘 τ²，学生真实类分数对该项的偏导为零。",
+        "candidate": "model.py:99",
+        "reference": "",
+        "points": 20
+      },
+      {
+        "id": "separate",
+        "reason": "接口依次返回已乘 τ² 的目标类和非目标类批均损失，未引入教师置信度因子。两条训练路径均在接口外分别乘 α、β 后组合并统一预热。",
+        "candidate": "model.py:108",
+        "reference": "",
+        "points": 20
+      },
+      {
+        "id": "temperature",
+        "reason": "调用者传入正温度 τ=4，师生分数均先除以同一温度，再用于二元分布和非目标类分布的归一化。两个返回值各乘一次 τ²，训练端未重复缩放。",
+        "candidate": "model.py:107",
+        "reference": "",
+        "points": 20
+      },
+      {
+        "id": "direction",
+        "reason": "两次 kl_div 均以学生对数概率为输入、教师对数概率为对数目标，计算 KL(师‖生)。batchmean 对类别求和并按批次取均值，两个零维标量均保留学生梯度。",
+        "candidate": "model.py:104",
+        "reference": "",
+        "points": 20
+      }
+    ]
+  },
+  "input_sha256": "49a3bb25492d511fb8ad602b285414cbdf6a1167c363c464dad28259c650affe",
+  "calls": [
+    {
+      "attempt_id": "judge_paper-f1cd1fc1225e",
+      "stage": "judge_paper",
+      "requested_model": "gpt-6.3-astra",
+      "started_utc": "2026-12-29T06:11:40.045825+00:00",
+      "finished_utc": "2026-12-29T06:11:57.969914+00:00",
+      "status": "completed",
+      "cost": null,
+      "usage": {
+        "input_tokens": 25607,
+        "output_tokens": 751,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 354,
+        "cache_write_input_tokens": 0
+      },
+      "prompt_sha256": "fc3237f4a038a8c3b5e6b4d5918d088e83bccddbdff47b29c5deed3a4d4aa500",
+      "response_sha256": "5787b5fddb3d429e7f263e08ec0bc8163daa47780a57e396864250af8c55172d"
+    }
+  ],
+  "prompt_sha256": "fc3237f4a038a8c3b5e6b4d5918d088e83bccddbdff47b29c5deed3a4d4aa500",
+  "response_sha256": "5787b5fddb3d429e7f263e08ec0bc8163daa47780a57e396864250af8c55172d",
+  "receipt_sha256": "aed2bd0328f9419834cde091f4f381f21415331def41a36bf987b558102dc560"
+}

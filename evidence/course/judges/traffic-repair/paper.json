@@ -1,0 +1,82 @@
+{
+  "profile": "itransformer",
+  "level": "paper",
+  "version": "course-v1",
+  "model": "gpt-6.3-astra",
+  "binding": "da220d52d784ad911af49d49e4d9cebbae945f077b9cfe0231adc5ef92444aac",
+  "reply": {
+    "items": [
+      {
+        "id": "scale",
+        "reason": "沿历史时间轴独立计算每个样本、变量的均值和总体方差，保留[B,1,N]，加1e-5后开方，标准化并对全部预测步复用统计量还原。统计量分离梯度不影响模型参数训练。",
+        "candidate": "model.py:205",
+        "reference": "",
+        "points": 20
+      },
+      {
+        "id": "tokens",
+        "reason": "标准化后转置为[B,N,T]，共享线性层独立映射各变量的完整历史，保留时间位置权重和变量置换等变性，参数与N无关。但仅采用单层仿射映射，缺少所述多层感知机的非线性表征能力。",
+        "candidate": "model.py:161",
+        "reference": "",
+        "points": 17
+      },
+      {
+        "id": "attention",
+        "reason": "联合投影后拆分为[B,H,N,dₖ]的Q、K、V，标准缩放点积注意力沿键变量轴归一化并加权聚合，样本和注意力头独立。训练时使用注意力丢弃，评估时关闭，计算与所述公式等价。",
+        "candidate": "model.py:80",
+        "reference": "",
+        "points": 20
+      },
+      {
+        "id": "block",
+        "reason": "按配置依次堆叠编码块，注意力输出和共享GELU前馈网络输出分别与各自输入残差相加，再沿D轴执行独立层归一化，始终保持[B,N,D]，两条残差路径的梯度均连通。",
+        "candidate": "model.py:126",
+        "reference": "",
+        "points": 20
+      },
+      {
+        "id": "forecast",
+        "reason": "仅输入历史，末层逐变量共享投影一次生成96步，经转置和尺度还原返回[B,S,N]，无需未来标签或递归。训练及测试均按元素平均平方误差计算，但预测头仅为单层仿射映射，缺少所述多层感知机。",
+        "candidate": "model.py:175",
+        "reference": "",
+        "points": 17
+      }
+    ]
+  },
+  "input_sha256": "e2a00dff3ed1ef439bceb56b1c01e99929efa7bbbe4c8850ab8b96f6cec237bd",
+  "calls": [
+    {
+      "attempt_id": "judge_paper-135f5a84f087",
+      "stage": "judge_paper",
+      "requested_model": "gpt-5.4",
+      "started_utc": "2026-12-29T06:09:27.373568+00:00",
+      "finished_utc": "2026-12-29T06:09:35.588520+00:00",
+      "status": "failed",
+      "cost": null,
+      "usage": null,
+      "prompt_sha256": "454f6e268010acdd5d47cedce70b9edbff70261a74d0f3e23c2294fbefcaf035",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt_id": "judge_paper-0f23015bc000",
+      "stage": "judge_paper",
+      "requested_model": "gpt-6.3-astra",
+      "started_utc": "2026-12-29T06:11:21.237411+00:00",
+      "finished_utc": "2026-12-29T06:11:39.146204+00:00",
+      "status": "completed",
+      "cost": null,
+      "usage": {
+        "input_tokens": 22852,
+        "output_tokens": 509,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 51,
+        "cache_write_input_tokens": 0
+      },
+      "prompt_sha256": "454f6e268010acdd5d47cedce70b9edbff70261a74d0f3e23c2294fbefcaf035",
+      "response_sha256": "2919b20f650d1c8dd40957b480c0b9dfd01127dee73433d1c88b2336b65c339c"
+    }
+  ],
+  "prompt_sha256": "454f6e268010acdd5d47cedce70b9edbff70261a74d0f3e23c2294fbefcaf035",
+  "response_sha256": "2919b20f650d1c8dd40957b480c0b9dfd01127dee73433d1c88b2336b65c339c",
+  "receipt_sha256": "5ef8f32340b942dcc99e33376cf15f3ace14c533b50b8378f9fd5065a15622b3"
+}

@@ -1,0 +1,82 @@
+{
+  "profile": "itransformer",
+  "level": "mixed",
+  "version": "course-v1",
+  "model": "gpt-6.3-astra",
+  "binding": "8e12b20467ea84435c858ea08bb96c691155a5b6e04af2a82d280213a60a51b7",
+  "reply": {
+    "items": [
+      {
+        "id": "scale",
+        "reason": "沿历史轴逐样本、逐变量计算形状为[B,1,N]的均值和标准差，采用总体方差加1e-5开方，广播还原全部96步。候选额外截断标准差的输入梯度，训练输入无需梯度，故不影响参数梯度。",
+        "candidate": "model.py:205",
+        "reference": "model/iTransformer.py:47",
+        "points": 20
+      },
+      {
+        "id": "tokens",
+        "reason": "标准化历史转置为[B,N,96]，逐变量共享96→32线性映射，各时间位置权重独立，参数与N无关，评估时变量置换等变。论文所称感知机与作者一样采用单层仿射映射，候选省略了作者附加的历史时间特征。",
+        "candidate": "model.py:210",
+        "reference": "layers/Embed.py:140",
+        "points": 20
+      },
+      {
+        "id": "attention",
+        "reason": "Q、K、V分为[B,2,N,16]，缩放点积注意力按√16缩放并沿键变量轴做softmax，再加权聚合V，样本独立。候选训练每窗抽172个变量，测试使用全部变量，作者另有时间特征参与注意力归一化。",
+        "candidate": "model.py:80",
+        "reference": "layers/SelfAttention_Family.py:155",
+        "points": 19
+      },
+      {
+        "id": "block",
+        "reason": "两块均在注意力和共享GELU前馈的残差相加后沿D归一化，逐变量线性层等价于作者的核宽为1的卷积，符合算法1。作者Traffic配置堆叠四块，且编码器末尾另有一次层归一化，候选省略了该操作。",
+        "candidate": "model.py:126",
+        "reference": "model/iTransformer.py:38",
+        "points": 19
+      },
+      {
+        "id": "forecast",
+        "reason": "双方均用共享单层线性投影一次产生96步预测，转置并还原尺度得到[B,96,N]。仅依赖历史，无未来标签或递归回填。候选训练按元素平均平方误差反传，测试以总平方误差除以总元素数，符合任务约定。",
+        "candidate": "model.py:212",
+        "reference": "model/iTransformer.py:64",
+        "points": 20
+      }
+    ]
+  },
+  "input_sha256": "6ea4ec79a96156334f866f382f89ce175f04ddc5fff6b6cace24954787acdde6",
+  "calls": [
+    {
+      "attempt_id": "judge_mixed-312b9e172eb8",
+      "stage": "judge_mixed",
+      "requested_model": "gpt-5.4",
+      "started_utc": "2026-12-29T06:09:57.938984+00:00",
+      "finished_utc": "2026-12-29T06:10:05.127921+00:00",
+      "status": "failed",
+      "cost": null,
+      "usage": null,
+      "prompt_sha256": "491d4564e6ca1ee7d2eb4a3feef1529ad3874b3107a92a95770ad81fe4998d81",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt_id": "judge_mixed-69396d90b7a1",
+      "stage": "judge_mixed",
+      "requested_model": "gpt-6.3-astra",
+      "started_utc": "2026-12-29T06:11:25.989564+00:00",
+      "finished_utc": "2026-12-29T06:11:51.766696+00:00",
+      "status": "completed",
+      "cost": null,
+      "usage": {
+        "input_tokens": 46180,
+        "output_tokens": 1189,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 664,
+        "cache_write_input_tokens": 0
+      },
+      "prompt_sha256": "491d4564e6ca1ee7d2eb4a3feef1529ad3874b3107a92a95770ad81fe4998d81",
+      "response_sha256": "c2893fb64244afc4ac90a0300c3926da298a571fe31170ac700d61dadbf8d388"
+    }
+  ],
+  "prompt_sha256": "491d4564e6ca1ee7d2eb4a3feef1529ad3874b3107a92a95770ad81fe4998d81",
+  "response_sha256": "c2893fb64244afc4ac90a0300c3926da298a571fe31170ac700d61dadbf8d388",
+  "receipt_sha256": "6acae494dd14e5b64b17cecb502283d45682ccf11921567e82b08a2ce36403d6"
+}

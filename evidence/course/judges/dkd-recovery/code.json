@@ -1,0 +1,63 @@
+{
+  "profile": "dkd",
+  "level": "code",
+  "version": "course-v1",
+  "model": "gpt-6.3-astra",
+  "binding": "08e33ac45f98aa9b6bf1c2a86d69b818df29debc10b0c71ce1e5ee1c3ee16f45",
+  "reply": {
+    "items": [
+      {
+        "id": "structure",
+        "reason": "师生网络均采用32通道输入卷积和64、128、256通道的三段残差网络，教师每段5块、学生每段1块，池化及100类分类头一致。省略的中间特征不参与DKD计算。",
+        "candidate": "model.py:80",
+        "reference": "mdistiller/models/cifar/resnet.py:242",
+        "points": 25
+      },
+      {
+        "id": "details",
+        "reason": "残差块的双卷积、批归一化及投影捷径一致。通过logsumexp聚合非目标类，并对其余99类单独归一化，两项KL均按批平均且乘温度平方，教师无梯度，学生梯度等价。",
+        "candidate": "model.py:106",
+        "reference": "mdistiller/distillers/DKD.py:28",
+        "points": 25
+      },
+      {
+        "id": "training",
+        "reason": "交叉熵、蒸馏权重1和8、温度4、20轮预热及SGD参数一致。但实际配置仅训练1轮，参考为240轮，预热系数仅达0.05，未触发学习率衰减，且衰减条件会使各节点提前一轮。",
+        "candidate": "examples/reproducebench/dkd/cpu.json:4",
+        "reference": "configs/cifar100/dkd/res32x4_res8x4.yaml:11",
+        "points": 17
+      },
+      {
+        "id": "integrity",
+        "reason": "数据划分、随机裁剪、翻转及标准化一致，具备完整批次训练、断点恢复和全测试集Top-1统计。候选仅评估末轮，参考逐轮评估并保存最佳模型。动态加载的模型文件未提供，无法核实其与所示源码一致。",
+        "candidate": "dkd_cpu.py:253",
+        "reference": "mdistiller/engine/trainer.py:113",
+        "points": 19
+      }
+    ]
+  },
+  "input_sha256": "a00cf5ad1186934965b2847c6bdedb0a8d952c68073959479fea682dc9f44928",
+  "calls": [
+    {
+      "attempt_id": "judge_code-978702fd035f",
+      "stage": "judge_code",
+      "requested_model": "gpt-6.3-astra",
+      "started_utc": "2026-12-29T06:11:54.268549+00:00",
+      "finished_utc": "2026-12-29T06:12:19.192104+00:00",
+      "status": "completed",
+      "cost": null,
+      "usage": {
+        "input_tokens": 37916,
+        "output_tokens": 925,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 500,
+        "cache_write_input_tokens": 0
+      },
+      "prompt_sha256": "afc9f80456c68bbdaebc55009dbcba9d7414f04b2d394622a1479031eeb6bb11",
+      "response_sha256": "64fee884da7fcc729f0726e7977cc32f5f564a3818e67541b9dc9a3f6ea7d856"
+    }
+  ],
+  "prompt_sha256": "afc9f80456c68bbdaebc55009dbcba9d7414f04b2d394622a1479031eeb6bb11",
+  "response_sha256": "64fee884da7fcc729f0726e7977cc32f5f564a3818e67541b9dc9a3f6ea7d856",
+  "receipt_sha256": "da77635fab2ec200b3a2f9f2bc21df4cf6c727088c05c37b14f021b9d6b92fde"
+}

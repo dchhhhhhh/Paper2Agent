@@ -1,0 +1,75 @@
+{
+  "profile": "itransformer",
+  "level": "code",
+  "version": "course-v1",
+  "model": "gpt-6.3-astra",
+  "binding": "8d436d7860f9cd1b3d2b8c98f88baaf97091607e6b2367ee2eb6c1a45ccfca47",
+  "reply": {
+    "items": [
+      {
+        "id": "structure",
+        "reason": "均将各变量的96步历史嵌入为独立词元，经跨变量自注意力编码后直接预测96步。候选将作者的4层8头、模型宽度512、前馈宽度512缩为2层2头、32和64，且未加入时间协变量词元。",
+        "candidate": "examples/itransformer_traffic/cpu_first_run.json:5",
+        "reference": "scripts/multivariate_forecasting/Traffic/iTransformer.sh:20",
+        "points": 19
+      },
+      {
+        "id": "details",
+        "reason": "合并QKV、无掩码缩放点积注意力及逐变量线性前馈与参考实现数学等价，GELU、残差和块内后归一化一致。候选缺少编码器末端独立LayerNorm，且分离标准差梯度，后者影响输入求导但不阻断模型参数梯度。",
+        "candidate": "model.py:212",
+        "reference": "model/iTransformer.py:38",
+        "points": 21
+      },
+      {
+        "id": "training",
+        "reason": "均使用逐元素平均MSE反向传播和Adam，初始学习率0.001，最多10轮。候选批量32、学习率恒定、早停耐心10轮，作者批量16、前两轮后逐轮减半、早停耐心3轮，随机种子也不同。",
+        "candidate": "examples/itransformer_traffic/cpu_first_run.json:14",
+        "reference": "utils/tools.py:14",
+        "points": 16
+      },
+      {
+        "id": "integrity",
+        "reason": "候选调用指定数据加载器，按验证集选优并重载权重，对全部测试窗口及变量按元素计算MSE。训练每窗仅随机抽取172个变量，作者联合训练全部862个变量。候选还保留训练和验证尾批，作者丢弃不足一批的窗口。未提供实测结果。",
+        "candidate": "experiment_runner.py:79",
+        "reference": "experiments/exp_long_term_forecasting.py:141",
+        "points": 20
+      }
+    ]
+  },
+  "input_sha256": "fb89da29bd5a4f593d709ba622e4b418a9a633383a5a8556fd070133c2409e00",
+  "calls": [
+    {
+      "attempt_id": "judge_code-5c7780068888",
+      "stage": "judge_code",
+      "requested_model": "gpt-5.4",
+      "started_utc": "2026-12-29T06:09:45.398835+00:00",
+      "finished_utc": "2026-12-29T06:09:50.436013+00:00",
+      "status": "failed",
+      "cost": null,
+      "usage": null,
+      "prompt_sha256": "077a560f180ba3a498ff6e77546274f0bd060d67016017e489e15a27ace58046",
+      "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt_id": "judge_code-806ffd6a2ee2",
+      "stage": "judge_code",
+      "requested_model": "gpt-6.3-astra",
+      "started_utc": "2026-12-29T06:11:27.158400+00:00",
+      "finished_utc": "2026-12-29T06:11:53.308312+00:00",
+      "status": "completed",
+      "cost": null,
+      "usage": {
+        "input_tokens": 45640,
+        "output_tokens": 1078,
+        "cached_input_tokens": 0,
+        "reasoning_output_tokens": 624,
+        "cache_write_input_tokens": 0
+      },
+      "prompt_sha256": "077a560f180ba3a498ff6e77546274f0bd060d67016017e489e15a27ace58046",
+      "response_sha256": "9b1e3ebe8ae20cf926751e3b7a818d1427e72942e1fd7cdd9b9f2cdd4bfed64d"
+    }
+  ],
+  "prompt_sha256": "077a560f180ba3a498ff6e77546274f0bd060d67016017e489e15a27ace58046",
+  "response_sha256": "9b1e3ebe8ae20cf926751e3b7a818d1427e72942e1fd7cdd9b9f2cdd4bfed64d",
+  "receipt_sha256": "c885a3e9b1a306e06e5748d1a3a7b392728e2abb07e653b09c4490f3a62687a3"
+}

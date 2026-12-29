@@ -1,0 +1,433 @@
+{
+  "version": "course-v1",
+  "model": "gpt-6.3-astra",
+  "plan_sha256": "3df62a863cc83ceeee6b5003ed6b5217558f10e4e8d724b77b3f9a895cbb0de7",
+  "budget_basis": "retrospective",
+  "budget_seconds": 3600,
+  "attempts": [
+    {
+      "id": "traffic-repair",
+      "profile": "itransformer",
+      "execution": {
+        "success": true,
+        "metric": "MSE",
+        "value": 0.48807391010105955,
+        "elapsed_seconds": 681.0,
+        "checks": {
+          "within_budget": true,
+          "no_fatal_error": true,
+          "artifacts": true,
+          "valid_metric": true
+        },
+        "reasons": [],
+        "scope": "宽度 32，2 层 2 头，10 轮 CPU",
+        "evidence": {
+          "lineage.json": "9b9e964dc41dd583e7a4aaa5e87f937052fd717ece6c1f5556550db69ec6917c",
+          "permit.json": "1a818b8bea19394ae6eee11abe6557de53c45ce563f6407b0dd5c6b8ad5a0ee3",
+          "spec.json": "688132345e2134d1764a572a5df0298cd65809b19fdea931966854141dfa2813",
+          "inputs.json": "c414ed98ffe10dcc6211ea8437a5ba1a5373768b00ddf5e5f87799bb24d4b580",
+          "result.json": "62567a3575e3f65d03361382fa94b4ccf23d3f12c29acc6ce4ee5228f5ab6a9a",
+          "r0.source.json": "3d33cbdd8982ac2164049e82b0c182b58ce63bb83b360efeaed5c538b856543f",
+          "r0.checks.json": "44ba8416e68f7f707029614863ed18b58d23c825cbb40250bfaf4dc1f5cc05d2",
+          "r0.json": "f6ed8d505befb1daf7dda8f47c7615f12ffd1db9dea6b7027e883c0e1b4a0fe4",
+          "r0.py": "187a8ced6ff72be45105b9b554abe8028e3f5d39ca9a7455256bbfe36db5ce6f",
+          "r1.source.json": "ef9b79f57d08dc0b48a49af1f84815395de010fb93bc57543d1d03c9ff5d5f6a",
+          "r1.checks.json": "5cc5f78c7704160af0d23c4686d347bdadeb1d52bacb8d94687d1b652f03ba50",
+          "r1.json": "bb604793ff04dc584899ca2602c46720a53928e1aeb8d687d0474dcdda4f694d",
+          "r1.py": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+          "r1.diff": "eab0dbb6f1ef5e2f3016c45e530c448ab71cbb79c8d59e5c8dfdacb29d624ed4",
+          "training/training.jsonl": "64998c80ae67cbef655f75486a245e37b89fd6d1e1883b071a3f006eaf8fae95",
+          "training/metrics.json": "7798ea2ff7260bdffda365208c978d400821a66cc01c3c82ca9325c2b0722f31"
+        },
+        "source": "archive",
+        "model_sha256": "3eaf62419507d1e1758b88cdf1d2b133b9029b906893eed92c6ced0ff328efbc",
+        "raw_artifacts_verified": false,
+        "receipt_only": false
+      },
+      "reference": 0.4008,
+      "gap_percent": 17.881289758550874,
+      "scores": {
+        "paper": 94,
+        "code": 76,
+        "mixed": 98
+      },
+      "reviews": {
+        "paper": [
+          {
+            "id": "scale",
+            "reason": "沿历史时间轴独立计算每个样本、变量的均值和总体方差，保留[B,1,N]，加1e-5后开方，标准化并对全部预测步复用统计量还原。统计量分离梯度不影响模型参数训练。",
+            "candidate": "model.py:205",
+            "reference": "",
+            "points": 20,
+            "label": "历史统计与尺度还原"
+          },
+          {
+            "id": "tokens",
+            "reason": "标准化后转置为[B,N,T]，共享线性层独立映射各变量的完整历史，保留时间位置权重和变量置换等变性，参数与N无关。但仅采用单层仿射映射，缺少所述多层感知机的非线性表征能力。",
+            "candidate": "model.py:161",
+            "reference": "",
+            "points": 17,
+            "label": "变量表征与时间顺序"
+          },
+          {
+            "id": "attention",
+            "reason": "联合投影后拆分为[B,H,N,dₖ]的Q、K、V，标准缩放点积注意力沿键变量轴归一化并加权聚合，样本和注意力头独立。训练时使用注意力丢弃，评估时关闭，计算与所述公式等价。",
+            "candidate": "model.py:80",
+            "reference": "",
+            "points": 20,
+            "label": "自注意力的作用轴"
+          },
+          {
+            "id": "block",
+            "reason": "按配置依次堆叠编码块，注意力输出和共享GELU前馈网络输出分别与各自输入残差相加，再沿D轴执行独立层归一化，始终保持[B,N,D]，两条残差路径的梯度均连通。",
+            "candidate": "model.py:126",
+            "reference": "",
+            "points": 20,
+            "label": "编码块与残差"
+          },
+          {
+            "id": "forecast",
+            "reason": "仅输入历史，末层逐变量共享投影一次生成96步，经转置和尺度还原返回[B,S,N]，无需未来标签或递归。训练及测试均按元素平均平方误差计算，但预测头仅为单层仿射映射，缺少所述多层感知机。",
+            "candidate": "model.py:175",
+            "reference": "",
+            "points": 17,
+            "label": "多步预测与输出"
+          }
+        ],
+        "code": [
+          {
+            "id": "structure",
+            "reason": "均将各变量的96步历史嵌入为独立词元，经跨变量自注意力编码后直接预测96步。候选将作者的4层8头、模型宽度512、前馈宽度512缩为2层2头、32和64，且未加入时间协变量词元。",
+            "candidate": "examples/itransformer_traffic/cpu_first_run.json:5",
+            "reference": "scripts/multivariate_forecasting/Traffic/iTransformer.sh:20",
+            "points": 19,
+            "label": "模型整体结构"
+          },
+          {
+            "id": "details",
+            "reason": "合并QKV、无掩码缩放点积注意力及逐变量线性前馈与参考实现数学等价，GELU、残差和块内后归一化一致。候选缺少编码器末端独立LayerNorm，且分离标准差梯度，后者影响输入求导但不阻断模型参数梯度。",
+            "candidate": "model.py:212",
+            "reference": "model/iTransformer.py:38",
+            "points": 21,
+            "label": "各模块实现细节"
+          },
+          {
+            "id": "training",
+            "reason": "均使用逐元素平均MSE反向传播和Adam，初始学习率0.001，最多10轮。候选批量32、学习率恒定、早停耐心10轮，作者批量16、前两轮后逐轮减半、早停耐心3轮，随机种子也不同。",
+            "candidate": "examples/itransformer_traffic/cpu_first_run.json:14",
+            "reference": "utils/tools.py:14",
+            "points": 16,
+            "label": "损失、优化器与超参数"
+          },
+          {
+            "id": "integrity",
+            "reason": "候选调用指定数据加载器，按验证集选优并重载权重，对全部测试窗口及变量按元素计算MSE。训练每窗仅随机抽取172个变量，作者联合训练全部862个变量。候选还保留训练和验证尾批，作者丢弃不足一批的窗口。未提供实测结果。",
+            "candidate": "experiment_runner.py:79",
+            "reference": "experiments/exp_long_term_forecasting.py:141",
+            "points": 20,
+            "label": "数据处理、训练及测试完整性"
+          }
+        ],
+        "mixed": [
+          {
+            "id": "scale",
+            "reason": "沿历史轴逐样本、逐变量计算形状为[B,1,N]的均值和标准差，采用总体方差加1e-5开方，广播还原全部96步。候选额外截断标准差的输入梯度，训练输入无需梯度，故不影响参数梯度。",
+            "candidate": "model.py:205",
+            "reference": "model/iTransformer.py:47",
+            "points": 20,
+            "label": "历史统计与尺度还原"
+          },
+          {
+            "id": "tokens",
+            "reason": "标准化历史转置为[B,N,96]，逐变量共享96→32线性映射，各时间位置权重独立，参数与N无关，评估时变量置换等变。论文所称感知机与作者一样采用单层仿射映射，候选省略了作者附加的历史时间特征。",
+            "candidate": "model.py:210",
+            "reference": "layers/Embed.py:140",
+            "points": 20,
+            "label": "变量表征与时间顺序"
+          },
+          {
+            "id": "attention",
+            "reason": "Q、K、V分为[B,2,N,16]，缩放点积注意力按√16缩放并沿键变量轴做softmax，再加权聚合V，样本独立。候选训练每窗抽172个变量，测试使用全部变量，作者另有时间特征参与注意力归一化。",
+            "candidate": "model.py:80",
+            "reference": "layers/SelfAttention_Family.py:155",
+            "points": 19,
+            "label": "自注意力的作用轴"
+          },
+          {
+            "id": "block",
+            "reason": "两块均在注意力和共享GELU前馈的残差相加后沿D归一化，逐变量线性层等价于作者的核宽为1的卷积，符合算法1。作者Traffic配置堆叠四块，且编码器末尾另有一次层归一化，候选省略了该操作。",
+            "candidate": "model.py:126",
+            "reference": "model/iTransformer.py:38",
+            "points": 19,
+            "label": "编码块与残差"
+          },
+          {
+            "id": "forecast",
+            "reason": "双方均用共享单层线性投影一次产生96步预测，转置并还原尺度得到[B,96,N]。仅依赖历史，无未来标签或递归回填。候选训练按元素平均平方误差反传，测试以总平方误差除以总元素数，符合任务约定。",
+            "candidate": "model.py:212",
+            "reference": "model/iTransformer.py:64",
+            "points": 20,
+            "label": "多步预测与输出"
+          }
+        ]
+      },
+      "bindings": {
+        "paper": {
+          "inputs": "da220d52d784ad911af49d49e4d9cebbae945f077b9cfe0231adc5ef92444aac",
+          "receipt": "5ef8f32340b942dcc99e33376cf15f3ace14c533b50b8378f9fd5065a15622b3"
+        },
+        "code": {
+          "inputs": "8d436d7860f9cd1b3d2b8c98f88baaf97091607e6b2367ee2eb6c1a45ccfca47",
+          "receipt": "c885a3e9b1a306e06e5748d1a3a7b392728e2abb07e653b09c4490f3a62687a3"
+        },
+        "mixed": {
+          "inputs": "8e12b20467ea84435c858ea08bb96c691155a5b6e04af2a82d280213a60a51b7",
+          "receipt": "6acae494dd14e5b64b17cecb502283d45682ccf11921567e82b08a2ce36403d6"
+        }
+      },
+      "notes": [],
+      "system_usage": {
+        "calls": 4,
+        "failed": 0,
+        "input_tokens": 135451,
+        "output_tokens": 11133,
+        "usage_unknown": 0,
+        "cost": null
+      },
+      "judge_usage": {
+        "calls": 6,
+        "failed": 3,
+        "input_tokens": 114672,
+        "output_tokens": 2776,
+        "usage_unknown": 3,
+        "cost": null
+      }
+    },
+    {
+      "id": "dkd-recovery",
+      "profile": "dkd",
+      "execution": {
+        "success": true,
+        "metric": "Top-1",
+        "value": 17.84,
+        "elapsed_seconds": 1745.0,
+        "checks": {
+          "within_budget": true,
+          "no_fatal_error": true,
+          "artifacts": true,
+          "valid_metric": true
+        },
+        "reasons": [],
+        "scope": "ResNet32×4 → ResNet8×4，1 轮 CPU",
+        "evidence": {
+          "lineage.json": "030c32db10c2aebc9e443b530d9cccf8f6352eadc55887a4a602c1dc203a869f",
+          "permit.json": "656457445820c8f88dd97b15383fc8efebfecd02f3ebf6346046795e114a24d4",
+          "spec.json": "3d691ae4661842399de7353dcf6549e41755f93545278d4bb1c486693d9b3eb4",
+          "inputs.json": "30becd974e2b728c8c268fa0a3729dc5e176ed125061b9e203adbad877e76c1f",
+          "result.json": "b32da4759e028cd2016bff65b28bc065326b646d166ba06912755c0caa3f7c07",
+          "r0.source.json": "8c493f1208a97b9820dcd9f1a65313d0fb4b5d1faba3293b4cc0ccf0a622da25",
+          "r0.checks.json": "fa8d50ce84837ab0f60890e0bbdc1e224a0aba25256eb539458533ec4b1a4875",
+          "r0.json": "ab8349255e9abd63ef2882d5ce693e4701740e7583866fdc2c9e796fe0f2fe7c",
+          "r0.py": "679f385c735305277576dca5064181b402eb472e842985f037ca192bfbf2418d",
+          "r1.source.json": "744f3410b6572804bc00e309398902e1285dc073b907dc1b40f44c52b51599f3",
+          "r1.checks.json": "d28c11de5210631734055aba81547a8c0b5962af3fa1cfc426d293d3decc967d",
+          "r1.json": "8b71224be33cdfb7c5a72b8413eb17081c765509e2d887b45e98c1c0bfa2e8a7",
+          "r1.py": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+          "r1.diff": "622a061c06bdf23f7a6aca39c4e2a49e2c8fbc3e3b04a45206edb9f2f4d2f976",
+          "training/inputs.json": "f0d993602303343cba2e92706e8a70dd249a1a4c6564f9e9f79a582ae88e3198",
+          "training/workflow.jsonl": "4fd087ed54778cffe901054cbe2c8ac317d869bb034307d90c4b612b15565c2a",
+          "training/progress.json": "670bcb7c83dd79099241b316ce5e03167c68f87c271dee413135aed7ed89c266",
+          "training/frozen.json": "5aa86635ce13fba35dc8a050336c4551863004cfef5475baffee68f6048358de",
+          "training/verification.json": "09b9b55c0b36e583c05307ba263cd21b82aa125adfdfb8cb8d8cf4f86397201a"
+        },
+        "source": "archive",
+        "model_sha256": "fcbbe916b05d5daa7cc079ca2d8068d3ad2ead6129aef4d594c8edbcfa0fabb2",
+        "raw_artifacts_verified": false,
+        "receipt_only": false
+      },
+      "reference": 74.56,
+      "gap_percent": 317.9372197309417,
+      "scores": {
+        "paper": 100,
+        "code": 86,
+        "mixed": 100
+      },
+      "reviews": {
+        "paper": [
+          {
+            "id": "target",
+            "reason": "师生将温度缩放后的真实类分数与非目标类的 logsumexp 拼成两列再归一化，数学上等价于构造 [B,2] 分组概率，首项为批均 KL 乘 τ²。",
+            "candidate": "model.py:102",
+            "reference": "",
+            "points": 20,
+            "label": "目标类蒸馏 TCKD"
+          },
+          {
+            "id": "other",
+            "reason": "师生使用相同掩码逐行排除真实类，按原类序构造 [B,C−1] 分数并重新归一化。第二项为批均 KL 乘 τ²，学生真实类分数对该项的偏导为零。",
+            "candidate": "model.py:99",
+            "reference": "",
+            "points": 20,
+            "label": "非目标类蒸馏 NCKD"
+          },
+          {
+            "id": "separate",
+            "reason": "接口依次返回已乘 τ² 的目标类和非目标类批均损失，未引入教师置信度因子。两条训练路径均在接口外分别乘 α、β 后组合并统一预热。",
+            "candidate": "model.py:108",
+            "reference": "",
+            "points": 20,
+            "label": "两项蒸馏的解耦"
+          },
+          {
+            "id": "temperature",
+            "reason": "调用者传入正温度 τ=4，师生分数均先除以同一温度，再用于二元分布和非目标类分布的归一化。两个返回值各乘一次 τ²，训练端未重复缩放。",
+            "candidate": "model.py:107",
+            "reference": "",
+            "points": 20,
+            "label": "温度和损失尺度"
+          },
+          {
+            "id": "direction",
+            "reason": "两次 kl_div 均以学生对数概率为输入、教师对数概率为对数目标，计算 KL(师‖生)。batchmean 对类别求和并按批次取均值，两个零维标量均保留学生梯度。",
+            "candidate": "model.py:104",
+            "reference": "",
+            "points": 20,
+            "label": "散度方向与批次归约"
+          }
+        ],
+        "code": [
+          {
+            "id": "structure",
+            "reason": "师生网络均采用32通道输入卷积和64、128、256通道的三段残差网络，教师每段5块、学生每段1块，池化及100类分类头一致。省略的中间特征不参与DKD计算。",
+            "candidate": "model.py:80",
+            "reference": "mdistiller/models/cifar/resnet.py:242",
+            "points": 25,
+            "label": "模型整体结构"
+          },
+          {
+            "id": "details",
+            "reason": "残差块的双卷积、批归一化及投影捷径一致。通过logsumexp聚合非目标类，并对其余99类单独归一化，两项KL均按批平均且乘温度平方，教师无梯度，学生梯度等价。",
+            "candidate": "model.py:106",
+            "reference": "mdistiller/distillers/DKD.py:28",
+            "points": 25,
+            "label": "各模块实现细节"
+          },
+          {
+            "id": "training",
+            "reason": "交叉熵、蒸馏权重1和8、温度4、20轮预热及SGD参数一致。但实际配置仅训练1轮，参考为240轮，预热系数仅达0.05，未触发学习率衰减，且衰减条件会使各节点提前一轮。",
+            "candidate": "examples/reproducebench/dkd/cpu.json:4",
+            "reference": "configs/cifar100/dkd/res32x4_res8x4.yaml:11",
+            "points": 17,
+            "label": "损失、优化器与超参数"
+          },
+          {
+            "id": "integrity",
+            "reason": "数据划分、随机裁剪、翻转及标准化一致，具备完整批次训练、断点恢复和全测试集Top-1统计。候选仅评估末轮，参考逐轮评估并保存最佳模型。动态加载的模型文件未提供，无法核实其与所示源码一致。",
+            "candidate": "dkd_cpu.py:253",
+            "reference": "mdistiller/engine/trainer.py:113",
+            "points": 19,
+            "label": "数据处理、训练及测试完整性"
+          }
+        ],
+        "mixed": [
+          {
+            "id": "target",
+            "reason": "师生均将温度缩放后的目标类分数与非目标类的logsumexp拼接，再逐行归一化，数学上等价于作者按掩码聚合概率，得到[B,2]分布并计算含τ²的批均KL。",
+            "candidate": "model.py:101",
+            "reference": "mdistiller/distillers/DKD.py:49",
+            "points": 20,
+            "label": "目标类蒸馏 TCKD"
+          },
+          {
+            "id": "other",
+            "reason": "师生使用相同掩码逐行提取[B,C−1]分数并独立归一化，计算含τ²的批均KL。作者通过减1000近似屏蔽目标类，候选直接删除该类，严格保证学生目标分数梯度为零，符合论文。",
+            "candidate": "model.py:99",
+            "reference": "mdistiller/distillers/DKD.py:25",
+            "points": 20,
+            "label": "非目标类蒸馏 NCKD"
+          },
+          {
+            "id": "separate",
+            "reason": "接口按顺序返回含τ²的TCKD和NCKD，均未乘教师置信度或额外权重。作者在损失函数内部加权，候选将α和β的加权移至训练调用处，组合公式等价且符合题设接口。",
+            "candidate": "model.py:108",
+            "reference": "mdistiller/distillers/DKD.py:32",
+            "points": 20,
+            "label": "两项蒸馏的解耦"
+          },
+          {
+            "id": "temperature",
+            "reason": "师生分数均先除以调用者传入的同一温度，再用于两个分支的归一化。两项KL分别乘一次τ²，训练配置温度为4，与作者实现及论文的整体缩放等价。",
+            "candidate": "model.py:107",
+            "reference": "mdistiller/distillers/DKD.py:29",
+            "points": 20,
+            "label": "温度和损失尺度"
+          },
+          {
+            "id": "direction",
+            "reason": "两项均以学生对数概率为输入、教师对数概率为目标，启用log_target计算KL(教师‖学生)。batchmean等价于作者对全部元素求和后除以批量大小，两个标量均保留学生梯度。",
+            "candidate": "model.py:104",
+            "reference": "mdistiller/distillers/DKD.py:17",
+            "points": 20,
+            "label": "散度方向与批次归约"
+          }
+        ]
+      },
+      "bindings": {
+        "paper": {
+          "inputs": "79ed24e5c65dd9961de945009605e0b8a1cb48b15bafd248ee1a7793c8756366",
+          "receipt": "aed2bd0328f9419834cde091f4f381f21415331def41a36bf987b558102dc560"
+        },
+        "code": {
+          "inputs": "08e33ac45f98aa9b6bf1c2a86d69b818df29debc10b0c71ce1e5ee1c3ee16f45",
+          "receipt": "da77635fab2ec200b3a2f9f2bc21df4cf6c727088c05c37b14f021b9d6b92fde"
+        },
+        "mixed": {
+          "inputs": "59ce2c8f459a20221d60e7fdf80d9c95f706516fa004002c619a1be779c68cf3",
+          "receipt": "3e6193a4285c08853e6905557b40505c84a13fc1fd75cce1fe0d48feb0670f73"
+        }
+      },
+      "notes": [],
+      "system_usage": {
+        "calls": 4,
+        "failed": 0,
+        "input_tokens": 99544,
+        "output_tokens": 8301,
+        "usage_unknown": 0,
+        "cost": null
+      },
+      "judge_usage": {
+        "calls": 3,
+        "failed": 0,
+        "input_tokens": 101956,
+        "output_tokens": 2221,
+        "usage_unknown": 0,
+        "cost": null
+      }
+    }
+  ],
+  "papers": {
+    "itransformer": {
+      "n": 1,
+      "success_rate": 1.0,
+      "gap_percent": 17.881289758550874,
+      "paper": 94.0,
+      "code": 76.0,
+      "mixed": 98.0
+    },
+    "dkd": {
+      "n": 1,
+      "success_rate": 1.0,
+      "gap_percent": 317.9372197309417,
+      "paper": 100.0,
+      "code": 86.0,
+      "mixed": 100.0
+    }
+  },
+  "overall": {
+    "success_rate": 1.0,
+    "gap_percent": 167.90925474474628,
+    "paper": 97.0,
+    "code": 81.0,
+    "mixed": 99.0
+  }
+}
