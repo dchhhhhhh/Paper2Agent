@@ -83,3 +83,83 @@ def _directions(tokens):
     return dict(tasks=rows, clean=outcomes("clean","D"), corners=outcomes("corner","D"),
                 strict=data["complete"], gain=data["gained"], loss=data["lost"],
                 pilot=data["pilot"], retry=data["retry"], calls=dict(data["calls"]))
+
+
+def teacher_results(root, archive):
+    """Show the published cross-tab only for the exact frozen student comparison."""
+    from .dashboard import ARCHIVE, source
+    if archive.resolve() != ARCHIVE.resolve():
+        return None
+    host = archive / "dkd" / "length"
+    paired = root / "dkd" / "length" / "paired.json"
+    if not (host / "teacher-counts.json").is_file() or not paired.is_file():
+        return None
+    if (paired.is_symlink() or paired.stat().st_size > 2_000_000
+            or not paired.resolve().is_relative_to(root.resolve())
+            or sha(paired) != "7317a872ccfa7b056274d0ca714ec24cd4abc2a6f2647a7d672233831db68cd6"):
+        return None
+    files = ("teacher-counts.json", "teacher-order.npy", "overlap.json")
+    expected = ("51f4194bebef9c7055c69ad5d72e6db204f45514a09afae52591ba57c884e366",
+                "0b6f49f301209adbc171ba58493c55c549fc8e60991a59eab699407b78ce02b5",
+                "888b77671c9aa05d4908606d488298a0f5f2353d32e617dd865603a30acf2d92")
+    if pins(host, files) != expected:
+        raise ValueError("师生对比的预测或记录有变化")
+    record = source(host, "teacher-counts.json")
+    return record["summary"]
+
+
+def unit_summary(archive):
+    """Only summarize the public study. User task files are never deserialized here."""
+    from evidence.accuracy.transfer import unit_score as study
+    folder = archive / "transfer"
+    if folder.resolve() != study.HERE.resolve() or not (folder / "unit-summary.json").exists():
+        return None
+    files = ("unit-inputs.json", "unit-results.json.gz", "unit-summary.json",
+             "response-inputs.json", "response-results.json.gz", "response-summary.json")
+    key = (pins(folder, files), tuple(sorted(study.register()["files"].items())))
+    return deepcopy(_units(key))
+
+
+@lru_cache(maxsize=1)
+def _units(tokens):
+    from evidence.accuracy.transfer import unit_score as study
+    data = study.summarize(study.retrieve(study.HERE / "unit-results.json.gz"))
+    if data != study.read(study.HERE / "unit-summary.json"):
+        raise ValueError("换单位复核与归档计数不一致")
+    fresh = data["fresh"]
+    tables = fresh["groups"]
+    def results(key, field):
+        return {k: tables[key][k].get(field, 0) for k in study.ARMS}
+    return dict(
+        views=[dict(key=view, hits=results(view + "/fault", "exact"),
+                    pending=results(view + "/fault", "inconclusive"),
+                    inactive=results(view + "/fault", "inactive")) for view in study.VIEWS],
+        all=fresh["all_views"],
+        pairs=fresh["paired"],
+        normal=results("clean", "wrong"), corners=results("corner", "wrong"),
+        old={k: data["regression"]["groups"]["fault"][k].get("exact", 0)
+             for k in study.ARMS},
+    )
+
+
+def shape_summary(archive):
+    """Report the new analytic conditions separately from repeated historical inputs."""
+    from evidence.accuracy.transfer import shape_score as study
+    folder = archive / "transfer"
+    if folder.resolve() != study.HERE.resolve() or not (folder / "shape-counts.json").exists():
+        return None
+    files = ("shape-counts.json", "shape.json.gz", "unit-inputs.json")
+    key = (pins(folder, files), tuple(sorted(study.pins().items())),
+           tuple(sorted(study.prior.pins().items())),
+           tuple(sorted(study.units.register()["files"].items())))
+    return deepcopy(_shape(key))
+
+
+@lru_cache(maxsize=1)
+def _shape(tokens):
+    from evidence.accuracy.transfer import shape_score as study
+    data = study.score(study.retrieve(study.HERE / "shape.json.gz"))
+    if data != study.read(study.HERE / "shape-counts.json"):
+        raise ValueError("多步长复查与归档不一致")
+    return dict(adopted=data["adopt"], groups={k: dict(v) for k, v in data["groups"].items()
+                                               if k.startswith(("history/", "new/"))})

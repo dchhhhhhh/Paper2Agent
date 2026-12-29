@@ -470,6 +470,7 @@ def duration(root, short, long):
 
 
 def dkd(root):
+    from .supplement_display import teacher_results
     from .comparison_display import classifier, deliveries
     from .order_display import order_effect
     from .mirror_display import projection as reflection
@@ -518,7 +519,7 @@ def dkd(root):
                 curve=curve,budget=short,continuation=continuation(root),extension=continuation(root,True),
                 extended=long,duration=duration(root,short,long),heads=classifier(root),
                 students=deliveries(root,short,long),orders=order_effect(root),reflection=reflection(root),
-                lengthStudy=length_study(root))
+                lengthStudy=length_study(root),teacher=teacher_results(root, ARCHIVE))
 
 
 def direction_results(base):
@@ -652,7 +653,7 @@ def locations(base, live):
 
 
 def transfers():
-    from .supplement_display import directions
+    from .supplement_display import directions, unit_summary, shape_summary
     from .comparison_display import coordinates,examples
     from .increment_display import summary as increments_summary
     from .site_display import summary as site_summary
@@ -726,7 +727,8 @@ def transfers():
                 alignment=direction_results(ARCHIVE),coverage=coverage_results(ARCHIVE),
                 locations=locations(ARCHIVE,live),precision=precision_summary(ARCHIVE),
                 positions=coordinates(ARCHIVE),examples=examples(ARCHIVE,live),
-                increments=increments_summary(ARCHIVE),sites=site_summary(ARCHIVE),directions=directions(ARCHIVE))
+                increments=increments_summary(ARCHIVE),sites=site_summary(ARCHIVE),directions=directions(ARCHIVE),
+                units=unit_summary(ARCHIVE),shape=shape_summary(ARCHIVE))
 
 
 def pooling(folder, row, locked):

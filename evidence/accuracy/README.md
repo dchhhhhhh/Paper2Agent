@@ -7,8 +7,10 @@
 ## 针对实际问题选择路径
 
 - **判断生成的实现是否可信。** 先看[局部重连前后](paths-v2/README.md)和[计算图修改](../../paperflow/reconnect.py)，再看[八份真实实现的坐标复查](diagnosis-v7/README.md)。单独修好验证器不会改变一份已经正确的实现的预测精度。
+- **核对很小的梯度异常。** 对已登记的任务运行 `python -m paperflow diagnose 任务名 --directions`。先看[缩小输出与固定偏移](transfer/UNITS_RESULTS.md)对定位的影响，再看[七档步长复核](transfer/SHAPE_RESULTS.md)。跨四个接口的 24 个位置中，三种输出表示共 72 个平滑故障。初步线索有 59 条，固定两档支持 50 条，七档支持 57 条。两个同源的折点误报均转为待核。该检查保留原有训练许可。
 - **提高 Traffic-96 预测精度。** 参考[从修复后的任务训练一条轨迹](traffic/SINGLE.md)，使用宽度 256、末四轮降低学习率和参数平均。额外的输出层只使用训练数据。两次确认的单模型测试 MSE 均值为 0.403028。用[第六轮断点](traffic/FORK.md)和[完整的验证集对照](traffic/README.md)区分容量与学习率的作用。
 - **安排 DKD 的训练和交付。** [同样训练 60 轮](dkd/LENGTH_RESULTS.md)，末 12 轮降低学习率的原始学生单次为 74.53%，比末 4 轮组高 0.74 个百分点。额外调整分类层后单次为 75.02%。按[单组命令](dkd/SIXTY_STUDENT.md)可只训练长末段组。预算较少时可使用[第 24 或 48 轮方案](dkd/STUDENT.md)。
+- **解释仍然分错的图片。** 对照[教师和学生的前五名](dkd/TEACHER_RESULTS.md)。在四种做法都错的 2,156 张图中，741 张教师答对。其中 638 张学生也把正确类别排在了第 2 至 5 名。另有 497 张原始学生正确、教师错误。对照只用于查找错误模式，不参与调整模型。
 - **追查论文依据。** 初读可先[分章等距](retrieval/FIRST_RESULTS.md)，再按需[补读方法](retrieval/FOCUS_RESULTS.md)。有了具体问题，再看[章节与全文检索](retrieval/SECTION_RESULTS.md)及[题型偏移对照](retrieval/BIAS_RESULTS.md)。四篇课程论文的短语覆盖不能代表数学机制提取正确率。
 
 ## 用五个例子理解判断依据

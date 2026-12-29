@@ -125,6 +125,33 @@ function siteStudy(d,cases,name){
       note('另查历史样本。SimVP 补测 '+h.extra+' 次后，两种输入共同指向第 125 行，定位由 '+ratio(h.old,h.past)+' 变为 '+ratio(h.new,h.past)+'。该例已用于开发，不能据此估计未见论文的收益。所有定位供复查，训练许可不变。')):'')
 }
 
+function unitStudy(d){
+  if(!d)return ''
+  const desc={native:'原始输出',small:'只换单位',offset:'缩小后另加偏移'}
+  const cells=(name,item)=>[name,...['R','RU','D','DU'].map(k=>ratio(item[k],24))]
+  const rows=d.views.map(v=>cells(desc[v.key],v.hits))
+  rows.push(cells('三种都找到',d.all))
+  const x=d.pairs.DU
+  return panel('同样的错误，换个单位还找得到吗？','24 个位置 · 每处两组输入 · 单点复核前',
+    table(['定位成功','再随机','随机加换算','定向','定向加换算'],rows)+
+    note('换算只重用两次输入的实测值。定向加换算后，原始输出与只换单位的条件中，有 '+x.both+' 个位置都找到，仅原始找到 '+x.native_only+' 个，仅换单位找到 '+x.small_only+' 个。')+
+    note('另测正常条件和尖点各 72 个，定向加换算分别误报 '+d.normal.DU+' 和 '+d.corners.DU+' 个。三行受控错误共用同一批位置。换算只补充线索，不改变训练许可。'))
+}
+
+function shapeStudy(d){
+  if(!d)return ''
+  const g=d.groups
+  const rows=[
+    ['原有平滑故障','history/fault'],['原有折点误报','history/corner'],['原有正常误报','history/clean'],
+    ['新增平滑故障','new/smooth'],['新增较大折点误报','new/medium'],['新增较小折点误报','new/tiny'],['新增正常误报','new/clean']
+  ].map(([label,key])=>[label,...['S','C','M'].map(k=>ratio(g[key][k],g[key].n))])
+  const chosen=d.adopted?'七档':'固定两档'
+  return panel('哪些线索经得起更小步长的复查？','原有 24 个位置 · 另加 56 个解析对照',
+    table(['复查的条件','单点线索','两档复核','七档复核'],rows)+
+    note('平滑故障要尽量找全，折点和正常输入的误报要尽量少。原有条件沿用上表的三个输出版本，每一行的 72 次测量来自相同的 24 个位置。')+
+    note('沿着同一坐标缩小扰动。平滑曲线两侧的斜率差会缩小，绝对值在折点的差会留下。只读诊断采用'+chosen+'复核，无法确认时保留待核。'))
+}
+
 function directionStudy(d,names){
   if(!d)return ''
   const fixed=d.strict
@@ -191,7 +218,7 @@ function transfers(d){
   const located=(d.locations||[]).map(({task,points:[v0,v1]})=>
     [cases[task],v0.leads??'已定位',v0.before,alarm[v0.alarm],v0.after,alarm[v1.alarm]])
   const a=d.trials[1].C,b=d.trials[2].C,c=d.trials[0].C
-  const newest=directionStudy(d.directions,name)+siteStudy(d.sites,cases,name)+incrementStudy(d.increments)+precisionStudy(d.precision,name)+locationStudy(d.positions)+examplePanel(d.examples,cases)+deepResults(d.coverage,name)
+  const newest=unitStudy(d.units)+shapeStudy(d.shape)+directionStudy(d.directions,name)+siteStudy(d.sites,cases,name)+incrementStudy(d.increments)+precisionStudy(d.precision,name)+locationStudy(d.positions)+examplePanel(d.examples,cases)+deepResults(d.coverage,name)
   return section('反向传播错了，能找到具体位置吗？','对四个模型接口分别改变梯度，保持前向结果不变。系统需要在两组输入中找全被改动的张量，不能多报。历史回归和新条件分开计数。',
     newest+(newest?'<details class="q-more"><summary>查看早期对照与复查方法</summary>':'')+
     stats([['多方向完整定位',ratio(a.exact+b.exact,a.n+b.n),'第一组 · 单故障和双故障'],['双故障全部找全',ratio(b.exact,b.n),'第一组 · 同时定位两处'],['正常对照通过',ratio(c.passed,c.n),'第一组 · 恒等变换']])+
@@ -519,6 +546,22 @@ function reflectionPanel(rows){
     note('比较按每张图的四次对错联合计数，变化量单位均为百分点。区间来自类别内重采样，不代表换训练种子的波动。')+'</details>')
 }
 
+function teacherPanel(d){
+  if(!d)return ''
+  const label={all:'全部图片',miss_A:'原始学生分错',miss_four:'四种做法都错'}
+  const rows=Object.entries(label).map(([k,s])=>[s,numeral(d[k].n),...d[k].teacher.map(numeral),numeral(d[k].same_wrong)])
+  const r=d.miss_four
+  const different=d.all.teacher[0]-d.miss_A.teacher[0]
+  const opposite=d.all.student[0]-different
+  return panel('学生一直分错的图，教师能分对多少？','固定第 60 轮学生 · 训练结束后分析',
+    table(['图片范围','张数','教师第 1','教师第 2 至 5','教师前五以外','师生同错一类'],rows)+
+    note('列标题中的名次指真实类别在教师预测中的位置。最后一列属于教师未排对第一名的图片，和前面几列有重叠。教师只看原图。')+
+    note('四种做法都错的 '+numeral(r.n)+' 张中，教师分对 '+numeral(r.teacher[0])+' 张，其中 '+numeral(r.table[1][0])+' 张在原始学生处排第 2 至 5 名。全部图片中也有 '+numeral(opposite)+' 张原始学生分对、教师分错。两者的差异不能直接换算成可提高的准确率。')+
+    '<details class="q-more"><summary>查看共同错例中真实类别的名次</summary>'+
+    table(['原始学生','教师第 1','教师第 2 至 5','教师前五以外'],[1,2].map(j=>[j===1?'第 2 至 5':'前五以外',...r.table[j].map(numeral)]))+
+    note('四种做法分别为原始学生、调整分类层、翻转推理、调整后翻转推理。这里只比较已冻结的预测，不参与调参。')+'</details>')
+}
+
 function lengthPanel(d){
   if(!d)return ''
   const names={'48':'48 轮 · 末 4 轮降','short':'60 轮 · 末 4 轮降','long':'60 轮 · 末 12 轮降'}
@@ -584,6 +627,7 @@ function dkd(d){
      (d.budget?' 下方先列最近一次完成配对核验的训练终点。':''),
      studentStats(d,v)+
      lengthPanel(d.lengthStudy)+
+     teacherPanel(d.teacher)+
      adjustmentPanel(d.students)+
      studentPanel(d.students)+
      (d.budget?budgetPanel(d.budget):continuation(d.continuation))+

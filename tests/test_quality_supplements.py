@@ -17,6 +17,56 @@ class SupplementDisplay(TestCase):
             (base / "transfer" / "response-summary.json").write_text("{}", encoding="utf8")
             self.assertIsNone(display.directions(base))
             self.assertIsNone(display.reading(base))
+            for name in ("unit-summary.json", "shape-counts.json"):
+                (base / "transfer" / name).write_text("{}", encoding="utf8")
+            self.assertIsNone(display.unit_summary(base))
+            self.assertIsNone(display.shape_summary(base))
+            self.assertIsNone(display.teacher_results(base, ARCHIVE))
+            self.assertIsNone(display.teacher_results(ARCHIVE, base))
+
+    def test_teacher_is_tied_to_the_exact_student_prediction_record(self):
+        data = display.teacher_results(ARCHIVE, ARCHIVE)
+        self.assertEqual(data["all"]["teacher"][0], 7942)
+        self.assertEqual(data["miss_four"]["table"][1][0], 638)
+        self.assertEqual(data["miss_four"]["teacher"], [741,933,482])
+        self.assertEqual(data["miss_four"]["n"], 2156)
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            path = root / "dkd" / "length" / "paired.json"
+            path.parent.mkdir(parents=True)
+            path.write_bytes((ARCHIVE / path.relative_to(root)).read_bytes())
+            self.assertEqual(display.teacher_results(root, ARCHIVE), data)
+            path.write_bytes(path.read_bytes()+b" ")
+            self.assertIsNone(display.teacher_results(root, ARCHIVE))
+        with patch.object(display, "pins", return_value=()), self.assertRaises(ValueError):
+            display.teacher_results(ARCHIVE, ARCHIVE)
+
+    def test_direction_supplement_and_shape_filter_have_separate_counts(self):
+        units = display.unit_summary(ARCHIVE)
+        self.assertEqual([v["hits"]["D"] for v in units["views"]], [24,18,12])
+        self.assertEqual([v["hits"]["DU"] for v in units["views"]], [24,23,12])
+        self.assertEqual([units["normal"]["DU"],units["corners"]["DU"]], [0,2])
+        units["views"].clear()
+        self.assertEqual(len(display.unit_summary(ARCHIVE)["views"]),3)
+        shape = display.shape_summary(ARCHIVE)
+        self.assertIs(shape["adopted"],True)
+        for name, row in [("history/fault",(72,59,50,57)), ("history/corner",(72,2,0,0)),
+                          ("new/tiny",(16,16,8,0)), ("new/smooth",(16,16,8,16))]:
+            self.assertEqual(tuple(shape["groups"][name][k] for k in ("n","S","C","M")),row)
+        shape["groups"].clear()
+        self.assertEqual(len(display.shape_summary(ARCHIVE)["groups"]),7)
+
+    def test_warm_shape_and_unit_cache_recheck_inputs(self):
+        from evidence.accuracy.transfer import shape_score as shape, unit_score as units
+        display.unit_summary(ARCHIVE)
+        display.shape_summary(ARCHIVE)
+        with patch.object(shape,"pins",return_value={}), self.assertRaises(ValueError):
+            display.shape_summary(ARCHIVE)
+        with patch.object(units,"register",return_value={"files":{}}):
+            with self.assertRaises(ValueError):
+                display.unit_summary(ARCHIVE)
+            with self.assertRaises(ValueError):
+                display.shape_summary(ARCHIVE)
 
     def test_method_focus_has_equal_budget_and_loses_some_anchors(self):
         report = display.reading(ARCHIVE / "retrieval")
