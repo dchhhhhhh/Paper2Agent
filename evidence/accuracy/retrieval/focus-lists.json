@@ -1,0 +1,785 @@
+{
+  "files": {
+    "focus.py": "bab0739081ba7402d6c6f5634665236b3a2137750d054ee80964dae58c57a9fc",
+    "focus_study.py": "18d73eccb7c1ca5ad6a67ad72171ede34b96571cb24bae2541e41be6f670ac2e",
+    "first_read.py": "b38681554fd55bdf398707d9cd6c54ec4c5102ffb5486dad9d4fcb954eeec81f",
+    "FOCUS.md": "b4d4da07cd90c93dd3fbea35944e4f68488508e44299fc35b25f6ecd65148d64",
+    "first-dev-lists.json": "dc6f6aa4ae2211c4bca263591e6c259852cef978f8c9ed36fbcf7042c7b30fa4",
+    "sections-course.json": "4fcc8c0bf11fdde27530af3f99a045678fc51eab32317f545acc88434cfdce86",
+    "section_score.py": "7b52b89e008685adade7b532e3e8ac2c65ba57740b20cbe712e8d43686e865f5",
+    "paper_search.py": "599b0faafd4670ce7fdd8a8c7349ea614f629cb7a9cb8f732d59f252c2c2548b"
+  },
+  "papers": {
+    "forecast": {
+      "J": {
+        "selected": [
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          25,
+          26,
+          28,
+          31,
+          35,
+          38,
+          42,
+          45,
+          49
+        ],
+        "changes": []
+      },
+      "O": {
+        "selected": [
+          15,
+          17,
+          18,
+          20,
+          22,
+          23,
+          25,
+          26,
+          28,
+          31,
+          35,
+          38,
+          42,
+          45,
+          49
+        ],
+        "changes": []
+      },
+      "P": {
+        "selected": [
+          15,
+          17,
+          19,
+          20,
+          22,
+          23,
+          24,
+          27,
+          28,
+          31,
+          34,
+          40,
+          42,
+          43,
+          50
+        ],
+        "changes": [
+          {
+            "remove": 38,
+            "add": 40,
+            "gain": 1300,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 25,
+            "add": 19,
+            "gain": 1156,
+            "extra_words": -34,
+            "saved": 0
+          },
+          {
+            "remove": 18,
+            "add": 27,
+            "gain": 904,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 35,
+            "add": 43,
+            "gain": 780,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 49,
+            "add": 50,
+            "gain": 780,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 26,
+            "add": 24,
+            "gain": 672,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 45,
+            "add": 34,
+            "gain": 390,
+            "extra_words": 0,
+            "saved": 0
+          }
+        ]
+      },
+      "M": {
+        "selected": [
+          15,
+          17,
+          19,
+          20,
+          22,
+          23,
+          25,
+          27,
+          28,
+          40,
+          42,
+          50,
+          68,
+          73,
+          87
+        ],
+        "changes": [
+          {
+            "remove": 38,
+            "add": 73,
+            "gain": 2080,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 35,
+            "add": 19,
+            "gain": 1818,
+            "extra_words": -68,
+            "saved": 0
+          },
+          {
+            "remove": 45,
+            "add": 27,
+            "gain": 1310,
+            "extra_words": -68,
+            "saved": 0
+          },
+          {
+            "remove": 26,
+            "add": 68,
+            "gain": 1108,
+            "extra_words": 68,
+            "saved": 0
+          },
+          {
+            "remove": 49,
+            "add": 40,
+            "gain": 780,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 18,
+            "add": 87,
+            "gain": 764,
+            "extra_words": 68,
+            "saved": 0
+          },
+          {
+            "remove": 31,
+            "add": 50,
+            "gain": 260,
+            "extra_words": 0,
+            "saved": 0
+          }
+        ]
+      }
+    },
+    "dkd": {
+      "J": {
+        "selected": [
+          16,
+          18,
+          21,
+          23,
+          26,
+          29,
+          31,
+          34,
+          36,
+          39,
+          43,
+          46,
+          49,
+          53,
+          56
+        ],
+        "changes": []
+      },
+      "O": {
+        "selected": [
+          16,
+          18,
+          21,
+          23,
+          26,
+          29,
+          31,
+          34,
+          36,
+          39,
+          43,
+          46,
+          49,
+          53,
+          56
+        ],
+        "changes": []
+      },
+      "P": {
+        "selected": [
+          16,
+          18,
+          24,
+          26,
+          28,
+          31,
+          33,
+          35,
+          37,
+          40,
+          41,
+          43,
+          46,
+          52,
+          53
+        ],
+        "changes": [
+          {
+            "remove": 39,
+            "add": 40,
+            "gain": 1820,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 29,
+            "add": 28,
+            "gain": 1040,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 23,
+            "add": 24,
+            "gain": 520,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 56,
+            "add": 41,
+            "gain": 450,
+            "extra_words": -34,
+            "saved": 0
+          },
+          {
+            "remove": 34,
+            "add": 33,
+            "gain": 390,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 36,
+            "add": 37,
+            "gain": 130,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 21,
+            "add": 35,
+            "gain": 390,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 49,
+            "add": 52,
+            "gain": 38,
+            "extra_words": -34,
+            "saved": 0
+          }
+        ]
+      },
+      "M": {
+        "selected": [
+          16,
+          17,
+          19,
+          21,
+          24,
+          26,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          40,
+          46,
+          53
+        ],
+        "changes": [
+          {
+            "remove": 56,
+            "add": 27,
+            "gain": 3500,
+            "extra_words": -34,
+            "saved": 0
+          },
+          {
+            "remove": 39,
+            "add": 24,
+            "gain": 2404,
+            "extra_words": -34,
+            "saved": 0
+          },
+          {
+            "remove": 49,
+            "add": 37,
+            "gain": 2302,
+            "extra_words": -34,
+            "saved": 0
+          },
+          {
+            "remove": 43,
+            "add": 40,
+            "gain": 1300,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 34,
+            "add": 33,
+            "gain": 390,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 36,
+            "add": 35,
+            "gain": 1598,
+            "extra_words": 34,
+            "saved": 0
+          },
+          {
+            "remove": 23,
+            "add": 19,
+            "gain": 192,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 18,
+            "add": 17,
+            "gain": 316,
+            "extra_words": 0,
+            "saved": 0
+          }
+        ]
+      }
+    },
+    "simvp": {
+      "J": {
+        "selected": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          18,
+          19,
+          20,
+          23,
+          29,
+          34,
+          40,
+          45,
+          51
+        ],
+        "changes": []
+      },
+      "O": {
+        "selected": [
+          0,
+          2,
+          5,
+          6,
+          8,
+          10,
+          18,
+          19,
+          20,
+          23,
+          29,
+          34,
+          40,
+          45,
+          51
+        ],
+        "changes": [
+          {
+            "remove": 1,
+            "add": 6,
+            "gain": 816,
+            "extra_words": 68,
+            "saved": 0
+          },
+          {
+            "remove": 3,
+            "add": 8,
+            "gain": 816,
+            "extra_words": 68,
+            "saved": 0
+          },
+          {
+            "remove": 4,
+            "add": 10,
+            "gain": 408,
+            "extra_words": 34,
+            "saved": 0
+          }
+        ]
+      },
+      "P": {
+        "selected": [
+          1,
+          3,
+          5,
+          8,
+          18,
+          19,
+          20,
+          31,
+          34,
+          38,
+          40,
+          44,
+          50,
+          52,
+          83
+        ],
+        "changes": [
+          {
+            "remove": 4,
+            "add": 8,
+            "gain": 2636,
+            "extra_words": 68,
+            "saved": 0
+          },
+          {
+            "remove": 2,
+            "add": 83,
+            "gain": 2004,
+            "extra_words": 68,
+            "saved": 0
+          },
+          {
+            "remove": 23,
+            "add": 49,
+            "gain": 1170,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 29,
+            "add": 31,
+            "gain": 1040,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 51,
+            "add": 52,
+            "gain": 650,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 0,
+            "add": 38,
+            "gain": 488,
+            "extra_words": 34,
+            "saved": 0
+          },
+          {
+            "remove": 45,
+            "add": 44,
+            "gain": 130,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 49,
+            "add": 50,
+            "gain": 130,
+            "extra_words": 0,
+            "saved": 0
+          }
+        ]
+      },
+      "M": {
+        "selected": [
+          1,
+          3,
+          5,
+          8,
+          18,
+          19,
+          20,
+          31,
+          34,
+          38,
+          40,
+          44,
+          50,
+          52,
+          83
+        ],
+        "changes": [
+          {
+            "remove": 4,
+            "add": 8,
+            "gain": 2636,
+            "extra_words": 68,
+            "saved": 0
+          },
+          {
+            "remove": 2,
+            "add": 83,
+            "gain": 2004,
+            "extra_words": 68,
+            "saved": 0
+          },
+          {
+            "remove": 23,
+            "add": 49,
+            "gain": 1170,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 29,
+            "add": 31,
+            "gain": 1040,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 51,
+            "add": 52,
+            "gain": 650,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 0,
+            "add": 38,
+            "gain": 488,
+            "extra_words": 34,
+            "saved": 0
+          },
+          {
+            "remove": 45,
+            "add": 44,
+            "gain": 130,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 49,
+            "add": 50,
+            "gain": 130,
+            "extra_words": 0,
+            "saved": 0
+          }
+        ]
+      }
+    },
+    "tdgnn": {
+      "J": {
+        "selected": [
+          24,
+          27,
+          29,
+          32,
+          35,
+          38,
+          41,
+          43,
+          46,
+          50,
+          54,
+          59,
+          63,
+          68,
+          72
+        ],
+        "changes": []
+      },
+      "O": {
+        "selected": [
+          24,
+          27,
+          29,
+          32,
+          35,
+          38,
+          41,
+          43,
+          46,
+          50,
+          54,
+          59,
+          63,
+          68,
+          72
+        ],
+        "changes": []
+      },
+      "P": {
+        "selected": [
+          24,
+          27,
+          30,
+          32,
+          35,
+          38,
+          40,
+          43,
+          46,
+          48,
+          50,
+          56,
+          59,
+          65,
+          68
+        ],
+        "changes": [
+          {
+            "remove": 54,
+            "add": 65,
+            "gain": 1430,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 41,
+            "add": 40,
+            "gain": 1040,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 72,
+            "add": 56,
+            "gain": 1040,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 29,
+            "add": 30,
+            "gain": 650,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 63,
+            "add": 48,
+            "gain": 390,
+            "extra_words": 0,
+            "saved": 0
+          }
+        ]
+      },
+      "M": {
+        "selected": [
+          24,
+          27,
+          29,
+          31,
+          33,
+          35,
+          37,
+          39,
+          41,
+          43,
+          45,
+          47,
+          56,
+          59,
+          65
+        ],
+        "changes": [
+          {
+            "remove": 54,
+            "add": 39,
+            "gain": 3172,
+            "extra_words": -34,
+            "saved": 0
+          },
+          {
+            "remove": 72,
+            "add": 31,
+            "gain": 2528,
+            "extra_words": -34,
+            "saved": 0
+          },
+          {
+            "remove": 63,
+            "add": 37,
+            "gain": 2206,
+            "extra_words": -34,
+            "saved": 0
+          },
+          {
+            "remove": 32,
+            "add": 33,
+            "gain": 852,
+            "extra_words": 34,
+            "saved": 0
+          },
+          {
+            "remove": 68,
+            "add": 65,
+            "gain": 780,
+            "extra_words": 0,
+            "saved": 0
+          },
+          {
+            "remove": 38,
+            "add": 45,
+            "gain": 604,
+            "extra_words": 34,
+            "saved": 0
+          },
+          {
+            "remove": 46,
+            "add": 47,
+            "gain": 908,
+            "extra_words": 34,
+            "saved": 0
+          },
+          {
+            "remove": 50,
+            "add": 56,
+            "gain": 520,
+            "extra_words": 0,
+            "saved": 0
+          }
+        ]
+      }
+    }
+  }
+}
