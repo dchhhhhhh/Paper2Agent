@@ -1,0 +1,31 @@
+{
+  "arm": "long",
+  "decay_epochs": 12,
+  "policy": "8d09ebcfc6ed70dd2feaf11994eb0128f647593c180b430df25af208d2319882",
+  "audit": "1f2dc8167fe316b0a1944bbacfcded75006fa16d630dda6b642b83aa1e52b5f8",
+  "runner": "bc2f95194e9237eebe31b5632b18e52da7f91877b05077601bf0673322d01f58",
+  "batch": "b960cd9ce07def89e5240e98f235806836b7c3252601dc575f36b15c7d5a2ea4",
+  "common": "b89d0d6c174ec64e354ef69dde1a102f3051c4b6171aaea93f988da1f9f4099b",
+  "parent": "781fcdcec1c16585c1bcc281e9d2fb203d70d5887456aa4a2a8bf35a67297229",
+  "teacher": {
+    "parameters": "c0b36718817eabb9115730742092a4b8a6f96bcddd71eb58dd600470c037ce43",
+    "buffers": "4a206fa419d84fda863a5a4203da78aa860e0caa881c79ebb7f2ebc535a4a890",
+    "parameter_count": 7433860
+  },
+  "start_student": {
+    "parameters": "b5c873ad868bd3e670910b07595e9fb01db5fda12f335edfdf7f60e3bc705b91",
+    "buffers": "b6be979afd853d752392be2566498659b684468b333ae1e708d26c287664c00d",
+    "parameter_count": 1233540
+  },
+  "start_average": {
+    "parameters": "f48a60f46225ac13367da97cba38172e2e3258c80f217affadd7f24f8935f75e",
+    "buffers": "5be58687b531b8dd64c997e97266125ae49b0a79f8332107232532b34184ef04",
+    "parameter_count": 1233540
+  },
+  "momentum": "ebc77fc17bbfda97f771f98e761769ee90ca2c0de0a1b2d59bd9d89758a947a1",
+  "rng": "63aa7b8963f1610ab439bdf98eb875ad28e949e24bb44845a22cf8c55fe42323",
+  "start_epoch": 48,
+  "end_epoch": 60,
+  "total_updates": 9384,
+  "test_used_for_selection": false
+}
