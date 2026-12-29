@@ -1,4 +1,4 @@
-import {icon} from './ui.js'
+import {esc,icon} from './ui.js'
 
 const tabs=[['agent','验证与修复'],['transfer','跨论文诊断'],['retrieval','论文检索'],['traffic','Traffic 预测'],['dkd','DKD 分类']]
 const labels={cut:'梯度断路',forward:'前向错误',control:'正确对照',permutation:'交换投影'}
@@ -15,7 +15,58 @@ const label=(curve)=>'D'+curve.width+' · '+(curve.schedule==='late'?'后期减�
 const local=(names,tasks)=>names.filter(([id])=>tasks.some(t=>t.id===id)).map(([id,title])=>`<a href="#${id}">${title} ${icon('arrow',15)}</a>`).join('')
 const section=(title,explanation,content)=>`<div class="q-intro"><h1>${title}</h1><p>${explanation}</p></div>${content}`
 
-function agent(d){
+const courseLevels=[['mixed','Mixed-Level','综合对齐',20],['paper','Paper-Level','论文对齐',20],['code','Code-Level','代码对齐',25]]
+const courseName=(a,i)=>(i+1)+' · '+(a.profile==='itransformer'?'iTransformer':'DKD')
+const courseScore=x=>Number.isFinite(x)?String(x):'—'
+
+function courseReview(a,i){
+  const usage=[['复现',a.system_usage],['外评',a.judge_usage]].flatMap(([name,x])=>x?[
+    [name,numeral(x.calls),numeral(x.failed),numeral(x.input_tokens),numeral(x.output_tokens),numeral(x.usage_unknown)]
+  ]:[])
+  const reviews=courseLevels.map(([key,label,title,max])=>{
+    const items=a.reviews[key]
+    if(!items.length)return ''
+    return '<h3>'+title+' · '+label+'　'+courseScore(a.scores[key])+' / 100</h3>'+
+      items.map(item=>'<details><summary>'+esc(item.label)+'　'+courseScore(item.points)+' / '+max+'</summary>'+
+        '<p>'+esc(item.reason)+'</p>'+
+        (item.candidate?'<p>复现实现　<code>'+esc(item.candidate)+'</code></p>':'')+
+        (item.reference?'<p>作者实现　<code>'+esc(item.reference)+'</code></p>':'')+'</details>').join('')
+  }).join('')
+  return '<details class="q-more q-course-review"><summary>'+courseName(a,i)+'　'+esc(a.execution.scope)+'　查看评分依据与代码行</summary>'+
+    '<p>尝试编号　<code>'+esc(a.id)+'</code></p>'+
+    (usage.length?table(['调用','次数','失败','已知输入 Token','已知输出 Token','用量未知（次）'],usage)+
+      note('外评请求失败只计入外评账本。未返回货币账单，金额未知。'):'')+
+    (reviews||note('没有可用的逐项评分依据。'))+'</details>'
+}
+
+function coursePanel(d){
+  if(!d)return ''
+  if(d.unavailable)return panel('课程复现评价','归档演练',note('课程记录暂时无法核对。其余实验仍可查看。'))
+  const overall=d.overall
+  const entries=d.attempts.map((a,i)=>{
+    const e=a.execution
+    const value=e.metric==='MSE'?'MSE '+n(e.value,6):'Top-1 '+pct(e.value)
+    const ref=e.metric==='MSE'?n(a.reference,4):pct(a.reference)
+    return [courseName(a,i),'<strong>'+courseScore(a.scores.mixed)+'</strong>',
+      courseScore(a.scores.paper),courseScore(a.scores.code),
+      e.success?'成功':'<b class="q-course-alert">失败</b>',n(e.elapsed_seconds,1),value,ref,pct(a.gap_percent)]
+  })
+  const failures=d.attempts.map((a,i)=>a.execution.success?'':note('<b class="q-course-alert">'+courseName(a,i)+
+    ' 执行失败</b>　'+(a.execution.reasons.map(esc).join('。')||'缺少失败原因。'))).join('')
+  const budget=Number.isFinite(d.budget_seconds)?numeral(d.budget_seconds)+' 秒':'未指定'
+  const rate=Number.isFinite(overall.success_rate)?pct(overall.success_rate*100):'—'
+  return panel('课程复现评价','<b class="q-course-alert">CPU 限定规模 · 归档演练 · 非官方榜单</b>',
+    stats([['综合对齐 · Mixed-Level',n(overall.mixed,2)+' / 100','论文 '+n(overall.paper,2)+' 分 · 代码 '+n(overall.code,2)+' 分'],
+           ['执行成功率',rate,'共 '+d.attempts.length+' 次尝试 · 按论文等权'],
+           ['平均性能差距',pct(overall.gap_percent),'差距越小越好 · 失败计 100%']])+
+    '<p class="q-foot q-course-budget"><b class="q-course-alert">事后设定的单次预算为 '+budget+'</b>。从请求 CPU 训练计至独立复算完成，包含暂停与重试。</p>'+
+    table(['尝试','综合','论文','代码','执行','用时（秒）','测试指标','参考值','性能差距'],entries)+failures+
+    note('Mixed-Level 将复现代码与论文关键点、作者实现共同对照。Paper-Level 和 Code-Level 分别以论文关键点和作者实现为依据。评审模型为 '+esc(d.model||'未记录')+'。')+
+    note('成功时，性能差距为实测值与参考值之差的绝对值除以实测值。先对每篇的尝试取平均，再按论文等权汇总。缺失值显示为“—”。')+
+    d.attempts.map(courseReview).join(''))
+}
+
+function agent(d,course){
   const cuts=d.rows.find(x=>x.kind==='cut'),healthy=d.rows.find(x=>x.kind==='control')
   const ready=d.reviewed===d.samples
   const stress=d.stress
@@ -27,7 +78,7 @@ function agent(d){
       r.reviewed?r.second.hold:'—',quality?'—':ratio(r.repaired,r.reviewed)]
   })
   const changes=stress.map((r,i)=>[i?'局部重连':'历史部件替换',ratio(r.total,40),ratio(r.passed,r.within),ratio(r.preserved,r.within),r.total===40?ratio(r.excess_hold,8):'—'])
-  return section('验证器能拦住哪些错误？','用同一份实现比较原流程、加入梯度检查后的流程，以及允许局部重连的流程。只有重新通过全部检查才记录为修复成功。',
+  return coursePanel(course)+section('验证器能拦住哪些错误？','用同一份实现比较原流程、加入梯度检查后的流程，以及允许局部重连的流程。只有重新通过全部检查才记录为修复成功。',
     stats([['梯度错例的初次放行',cuts.old.pass+' → '+cuts.first.pass,'共 '+cuts.total+' 个断路，越少越好'],
            ['正确实现通过',ratio(healthy.first.pass,healthy.total),'含等价实现与冻结分支'],
            ['只重连梯度后通过',ratio(cuts.local,cuts.reviewed),ready?'全部复测完成':'按已完成断路样本计算']])+
@@ -649,7 +700,7 @@ function dkd(d){
 }
 
 export function qualityPage(data,tab,tasks,chosen){
-  const body=tab==='traffic'?traffic(data.traffic,chosen):tab==='dkd'?dkd(data.dkd):tab==='retrieval'?retrieval(data.retrieval):tab==='transfer'?transfers(data.transfer):agent(data.agent)
+  const body=tab==='traffic'?traffic(data.traffic,chosen):tab==='dkd'?dkd(data.dkd):tab==='retrieval'?retrieval(data.retrieval):tab==='transfer'?transfers(data.transfer):agent(data.agent,data.course)
   const links=local(['agent','transfer'].includes(tab)?[['traffic-reconnect','注意力重连'],['dkd-reconnect','损失梯度重连'],['traffic-gradient','注意力在线修复'],['dkd-gradient','损失在线修复']]:tab==='traffic'?[['traffic-repair','查看原始 Traffic 任务']]:tab==='retrieval'?[['traffic-repair','核对 Traffic 原文'],['dkd-recovery','核对 DKD 原文']]:[['dkd-recovery','查看原始 DKD 任务']],tasks)
   const nav=tabs.map(([name,title])=>`<a href="#research/quality/${name}" ${tab===name?'aria-current="page"':''}>${title}</a>`).join('')
   return `<article id="quality-view"><div class="q-switch"><nav aria-label="实验类型">${nav}</nav><span>${data.mode==='local'?'本机记录':'随仓库发布的记录'} · CPU</span></div>${body}<div class="q-links">${links}<a href="/api/quality" download="quality-overview.json">下载实验摘要 ${icon('download',15)}</a></div></article>`

@@ -43,6 +43,14 @@
 .q-more{margin:13px 0 0;font-size:13px;color:var(--soft)}
 .q-more summary{color:var(--deep);font-weight:570;cursor:pointer;padding:6px 0}
 .q-more p{line-height:1.75;margin:6px 0 0}
+.q-course-alert{color:var(--amber);font-weight:600}
+.q-course-review{overflow-wrap:anywhere;border-top:1px solid var(--line);padding-top:6px}
+.q-course-review h3{font-size:14px;color:var(--ink);margin:15px 0 6px}
+.q-course-review details{margin:0;padding:0 0 0 13px;border-top:none;border-left:2px solid var(--line)}
+.q-course-review details[open]{border-color:var(--green);padding-bottom:10px}
+.q-course-review code{white-space:normal;color:var(--ink)}
+.q-course-review>summary{min-height:34px}
+.q-course-budget{margin-bottom:12px}
 .q-compare{display:grid;gap:14px}
 .q-score{display:grid;grid-template-columns:minmax(112px,1.5fr) minmax(65px,4fr) minmax(75px,1fr);align-items:center;gap:12px;font-size:13px}
 .q-score>strong{text-align:right;font-variant-numeric:tabular-nums}

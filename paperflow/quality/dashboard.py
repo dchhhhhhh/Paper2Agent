@@ -869,12 +869,52 @@ def agent(root):
     return dict(samples=len(baseline),reviewed=len(cases),rows=rows,stress=stress)
 
 
+def course_results():
+    """Only the checked course archive can supply scores, never a local study path."""
+    try:
+        from ..course.report import published
+        report = published()
+        if report is None:
+            return None
+
+        def fields(record, names):
+            return {key: record[key] for key in names}
+
+        levels = ("mixed", "paper", "code")
+        result = fields(report, ("budget_seconds", "model"))
+        result["overall"] = fields(report["overall"], (*levels, "success_rate", "gap_percent"))
+        result["attempts"] = []
+        for attempt in report["attempts"]:
+            row = fields(attempt, ("id", "profile", "gap_percent", "reference"))
+            for key in ("system_usage", "judge_usage"):
+                usage = attempt.get(key)
+                row[key] = fields(usage, ("calls", "failed", "input_tokens", "output_tokens",
+                                         "usage_unknown")) if usage else None
+            row["execution"] = fields(attempt["execution"],
+                                      ("success", "metric", "value", "scope", "elapsed_seconds", "reasons"))
+            row["scores"] = fields(attempt["scores"], levels)
+            row["reviews"] = {
+                level: [fields(item, ("label", "points", "reason", "candidate", "reference"))
+                        for item in attempt["reviews"].get(level, [])]
+                for level in levels
+            }
+            result["attempts"].append(row)
+        return result
+    except ModuleNotFoundError as exc:
+        if exc.name in ("paperflow.course", "paperflow.course.report"):
+            return None
+        return {"unavailable": True}
+    except (ImportError, ValueError, TypeError, KeyError, AttributeError, OSError, RuntimeError, AssertionError):
+        # A broken optional archive must not block the other views or expose paths.
+        return {"unavailable": True}
+
+
 def overview(path=None):
     root = ARCHIVE if path is None else Path(path).resolve()
     if not root.is_dir():
         raise ValueError("找不到实验记录目录")
     try:
         return dict(mode="archive" if path is None else "local",transfer=transfers(),retrieval=retrieval(root),
-                    agent=agent(root),traffic=traffic(root),dkd=dkd(root))
+                    agent=agent(root),traffic=traffic(root),dkd=dkd(root),course=course_results())
     except (KeyError,TypeError,IndexError,AttributeError,OSError) as exc:
         raise ValueError("实验摘要不完整，请检查本地实验记录") from exc
