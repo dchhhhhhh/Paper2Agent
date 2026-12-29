@@ -320,7 +320,8 @@ document.addEventListener('click',event=>{
   if(action==='confirm-fork'){const kind=el('#case-kind').value;dialog.close();move(kind)}
   if(action==='close')dialog.close()
   if(action==='context'&&d)openContext(d)
-  if(action==='read-paper'&&d)openReading(d,show,get,()=>state.job?.id)
+  if(action==='read-paper'&&d&&location.hash==='#'+d.id)
+    openReading(d,show,get,()=>location.hash==='#'+d.id?state.job?.id:null)
   if(action==='clear-file'){const p=el('[name=paper]');p.value='';p.dispatchEvent(new Event('change',{bubbles:true}))}
   if(action==='local-paper'){const data=new FormData();data.set('field','paper');post(api(d)+'/material',data)}
   if(action==='settings'){
@@ -346,7 +347,11 @@ document.addEventListener('change',e=>{
 el('#new-task').innerHTML=icon('plus',18)+' 新建复现任务'
 el('#quality-nav').innerHTML=icon('sliders',16)+' 质量对照实验'
 el('#help').innerHTML=icon('manual',17)+' 使用指南'
-window.addEventListener('hashchange',()=>reload(true))
+window.addEventListener('hashchange',()=>{
+  // A PDF or a pending request belongs to the previous task.
+  if(dialog.open)dialog.close()
+  reload(true)
+})
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)reload()})
 setInterval(()=>{if(!document.hidden&&!state.posting)reload()},4000)
 reload(true)

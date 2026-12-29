@@ -2,6 +2,7 @@ import {esc,api,icon} from './ui.js'
 
 const modes = {
   spread:['分章等距','尽量在方法和实验章节中均匀取段。'],
+  mechanism:['方法优先','在分章等距的总词数内，尽量多读方法章节。标记“新增”的段落可用于补读。核对训练和评价设置时请同时查看分章等距目录。'],
   within:['分章择段','保留章节分布，在每个区间里用训练好的模型选一段。'],
   detail:['公式与细节','优先寻找定义、公式、训练设置和评估细节。'],
   learned:['全文择段','用英文论文中已标注的证据位置训练排序模型，预测哪些位置值得先读。'],
@@ -29,13 +30,13 @@ export function openReading(job, show, get, current) {
     pick.value=String(position)
     prev.disabled=position===0
     next.disabled=position===rows.length-1
-    const cap=data.method==='limited'?'，上限 '+data.reference_words.toLocaleString('zh-CN')+' 词':''
-    const section=['spread','within','detail'].includes(mode.value)&&!data.annotated_sections?' 未识别到完整的章节，按全文划分区间。':''
+    const cap=['limited','mechanism'].includes(data.method)?'，上限 '+data.reference_words.toLocaleString('zh-CN')+' 词':''
+    const section=['spread','within','detail','mechanism'].includes(mode.value)&&!data.annotated_sections?' 未识别到完整的章节，请结合全文核对。':''
     const caution=['learned','limited'].includes(data.method)?'<p>该模型在四篇课程论文上偏向实验设置，未找到 20 条参考短语中的任何一条。核对方法时请同时查看分章等距或公式与细节。</p>':''
     view.innerHTML='<p>'+modes[data.method][1]+section+'</p>'+caution+
       '<small>从 '+data.windows+' 段中选择 '+rows.length+' 段 · 共 '+data.words.toLocaleString('zh-CN')+' 词'+cap+'</small>'+
       '<ol><li><div><a target="_blank" rel="noopener" href="'+api(job)+'/paper#page='+entry.page+'">PDF 第 '+entry.page+' 页 '+icon('external',13)+'</a>'+
-      '<small>'+roles[entry.section]+' · 从本页第 '+(1+entry.offset)+' 词起</small></div>'+
+      '<small>'+(entry.added?'新增 · ':'')+roles[entry.section]+' · 从本页第 '+(1+entry.offset)+' 词起</small></div>'+
       '<p lang="en" data-first-text>'+esc(entry.text)+'</p></li></ol>'
   }
   async function load() {
@@ -49,7 +50,7 @@ export function openReading(job, show, get, current) {
       if(!visible())return
       if(result.method!==key||result.paper!==job.input_files.paper.sha256||result.training_authorized!==false||!result.passages?.length)throw Error('论文版本不一致，请刷新后再试。')
       data=result
-      data.passages.forEach((row,i)=>pick.add(new Option((i+1)+' / '+data.passages.length+' · 第 '+row.page+' 页 · '+roles[row.section],String(i))))
+      data.passages.forEach((row,i)=>pick.add(new Option((i+1)+' / '+data.passages.length+' · 第 '+row.page+' 页 · '+roles[row.section]+(row.added?' · 新增':''),String(i))))
       pick.disabled=false
       select(0)
     }catch(e){if(visible())view.textContent=e.message}

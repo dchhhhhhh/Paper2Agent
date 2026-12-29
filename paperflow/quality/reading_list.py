@@ -7,11 +7,11 @@ from pathlib import Path
 
 from paper_search import windows
 from ..catalog import ROOT, read, sha
-from . import first_read as fr, sections
+from . import first_read as fr, focus, sections
 from .reading_window import extract
 
 STUDY = ROOT/"evidence/accuracy/retrieval"
-VIEWS = {"spread":"J","detail":"T","uniform":"U","learned":"R","limited":"C","within":"B"}
+VIEWS = {"spread":"J","detail":"T","uniform":"U","learned":"R","limited":"C","within":"B","mechanism":"M"}
 
 
 def coefficients():
@@ -45,15 +45,23 @@ def build(pages,mode):
     weights, stamp = coefficients() if trained else ([0.]*len(fr.NAMES),None)
     docs = [s.text for s in spans]
     orders = fr.shortlist(docs,roles,weights)
+    if mode == "mechanism":
+        solution = focus.refine([(p.page, p.offset) for p in spans],
+                                [len(s.split()) for s in docs], "".join(r[0] for r in roles),
+                                [fr.technical(x) for x in fr.design(docs, roles)], orders["J"], "M")
+        orders["M"] = solution["selected"]
     ranked = orders[VIEWS[mode]]
     snippets = []
     for i in sorted(ranked):
         passage = spans[i]
         snippets.append(dict(index=i, page=passage.page, offset=passage.offset, section=roles[i],
                              text=passage.text, words=len(passage.text.split())))
+        if mode == "mechanism":
+            snippets[-1]["added"] = i not in orders["J"]
+    reference = orders["J"] if mode == "mechanism" else orders["U"]
     return dict(version=1, method=mode, pages=len(pages), windows=len(spans), passages=snippets,
                 words=sum(s["words"] for s in snippets),
-                reference_words=sum(len(docs[i].split()) for i in orders["U"]),
+                reference_words=sum(len(docs[i].split()) for i in reference),
                 model=stamp, annotated_sections=all(r in roles for r in ("experiment","method")), remote_calls=0,
                 review_required=True, training_authorized=False)
 

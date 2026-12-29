@@ -41,6 +41,7 @@ GROUPS = {
         ("accuracy.retrieval.section_score", "按章节查找的覆盖变化和普通问题的退步"),
         ("accuracy.retrieval.bias_check", "分题型与统一章节偏移的拟合、逐题得失和课程复核"),
         ("accuracy.retrieval.first_score", "初读目录、逐篇词数上限和跨任务证据覆盖"),
+        ("accuracy.retrieval.focus_study", "方法优先目录逐词复核与课程原文得失"),
     ],
     "traffic": [
         ("accuracy.traffic.score", "Traffic 选型、测试误差、组合预测和分段波动"),

@@ -28,8 +28,15 @@ class Reading(TestCase):
                 self.assertEqual(refs, sorted(set(refs)))
                 self.assertLessEqual(len(refs), 15)
                 self.assertEqual(item["words"],sum(len(source[i].text.split()) for i in refs))
-                if mode=="limited":
+                if mode in ("limited", "mechanism"):
                     self.assertLessEqual(item["words"], item["reference_words"])
+                if mode == "mechanism":
+                    base = reader.build(pages, "spread")
+                    usual = {row["index"] for row in base["passages"]}
+                    self.assertEqual(base["words"], item["reference_words"])
+                    self.assertEqual(len(entries), len(usual))
+                    self.assertEqual([r["added"] for r in entries], [i not in usual for i in refs])
+                    self.assertIsNone(item["model"])
                 if mode in ("within","learned","limited"):
                     self.assertTrue(item["model"])
                 for row in entries:
@@ -46,6 +53,9 @@ class Reading(TestCase):
                 reader.build(*cases)
         with TemporaryDirectory() as folder, patch.object(reader,"STUDY",Path(folder)):
             self.assertIsNone(reader.build(["still available"],"spread")["model"])
+            single = reader.build(["still available"],"mechanism")
+            self.assertFalse(single["passages"][0]["added"])
+            self.assertFalse(single["annotated_sections"])
             with self.assertRaises(ValueError):
                 reader.build(["text"],"learned")
 
@@ -81,6 +91,11 @@ class Reading(TestCase):
                     self.assertEqual(r.status_code,200,r.text)
                     self.assertEqual(r.json()["passages"][0]["text"],"no quoted evidence required")
                     self.assertNotIn(folder,r.text)
+                    other=client.get(uri+"mechanism")
+                    self.assertEqual(other.status_code,200,other.text)
+                    self.assertFalse(other.json()["passages"][0]["added"])
+                    self.assertFalse(other.json()["training_authorized"])
                     job.paper.write_bytes(b"different")
+                    self.assertEqual(client.get(uri+"mechanism").status_code,422)
                     self.assertEqual(client.get(uri+"spread").status_code,422)
                 self.assertEqual(files(),before)
