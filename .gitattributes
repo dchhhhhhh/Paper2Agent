@@ -56,6 +56,10 @@
 /verification_trial.py -text
 /verification_planner.py -text
 /evidence/generalization/**/*.json text eol=lf
+# The pre-existing PDF extraction receipts fingerprint these literal CRLF files.
+/evidence/generalization/dkd/draft.json -text !eol whitespace=cr-at-eol
+/evidence/generalization/simvp/draft.json -text !eol whitespace=cr-at-eol
+/evidence/generalization/tdgnn/draft.json -text !eol whitespace=cr-at-eol
 /examples/itransformer_traffic/cpu_first_run.json -text
 /examples/itransformer_traffic/materials/itransformer_loader/**/*.py -text
 /runs/**/model.py -text
