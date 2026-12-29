@@ -29,3 +29,15 @@ python -B -X utf8 -m paperflow.quality.dkd_sixty --base $base --out $out --arm l
 - 以 `long` 为例，`$out/length/long/delivery.json` 把三段前置断点、所选路线及两个模型的测试方案关联起来。`evaluation/A/A.pt` 与 `evaluation/L/L.pt` 是学生的参数和缓冲区，须用同一任务的 `build_student()` 恢复。两个目录各自留有 `verified.json` 和逐图记录。权重与原始数据留在本机。
 
 学生 A 与 L 各自只有一个网络。双次推理需要把同一张图再水平翻转一次，分数取平均。面向相同推理预算比较时优先看单次推理。正式配对实验固定了共用的第 48 轮恒定断点，两个分支均确认后才进入测试。单组交付命令不会跳过成对实验的检查。
+
+## 确认同一断点是否生成相同文件
+
+这一步适用于拿到同一组 CPU 训练断点、希望核对后处理的情况。从仓库根目录运行。只读交付单并检查 SHA-256 文件指纹，无需安装 PyTorch，也不加载任何权重。
+
+```powershell
+python -B -X utf8 -S -m evidence.accuracy.dkd.delivery_check --root $out --arm long
+```
+
+命令独立核对 [已冻结的成对实验](LENGTH_RESULTS.md) 中的交付依据。覆盖 4 个断点说明，1 份拟合方案，1 份训练特征清单与 2 份训练数组，以及 A、L 各 7 个文件。后者包括权重、模型方案、核验结果和 4 份测试数组。只看准确率会漏掉图片次序或分数的变化。
+
+独立训练时，断点中还包括耗时等随环境变化的记录。这些指纹可能不同。此时请用 `--action verify` 从自己的权重和原图复算，并按相同测试条件比较准确率。不能把文件不同直接解释成复现失败。
