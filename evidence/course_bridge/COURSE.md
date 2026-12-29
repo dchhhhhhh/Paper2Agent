@@ -1,5 +1,7 @@
 # Paper2Agent 课程交付清单
 
+本文记录早期开发计划。当前交付以[第二台电脑独立包验收](../../acceptance/README.md)、[工作台使用说明](../../paperflow/README.md)与[最新实验记录](../accuracy/README.md)为准。
+
 这里按选题课件第 2 至 10 页，对照仓库中的实验与[两项 CPU 训练](../cpu_training/README.md)。清单中的验收项和分工是下一阶段建议，勾选前需要实际运行记录。技术框架、页面数量和迭代次序由小组选择。中期汇报课件第 2、3 页另要求交代仓库、分工、进度、设计、界面、创新和问题。
 
 ## 先把一次真实使用做完整
@@ -19,7 +21,7 @@
 
 | 任务 | 目前能出示的证据 | 界面应如何显示 |
 | --- | --- | --- |
-| iTransformer / Traffic-96 | CPU 窄配置完整训练与全量测试，复算 MSE 为 0.4880739101。全规模配置已验证[真实训练和断点恢复](../cpu_training/README.md)，10 轮任务见 [Issue #1](https://github.com/dchhhhhhh/Paper2Agent/issues/1)。 | 区分训练批损失、验证选模和最终测试 MSE。 |
+| iTransformer / Traffic-96 | CPU 窄配置完整训练与全量测试，复算 MSE 为 0.4880739101。全规模配置已验证[真实训练和断点恢复](../cpu_training/README.md)，当前同伴验收使用[窄版独立包](../../acceptance/README.md)。 | 区分训练批损失、验证选模和最终测试 MSE。 |
 | DKD / CIFAR-100 | 从[初次单批次检查](../dkd_step/README.md)扩展到 [CPU 单轮训练和全量复核](../cpu_training/README.md)，50,000 张训练、10,000 张测试，Top-1 为 16.86%。 | 展示第 4 步中断恢复、教师冻结、最后一轮选模和测试重放。240 轮仍待完成。 |
 | SimVP / TDGNN-w | [合成输入下的机制实验与留出测试](../RESULTS.md) | 机制研究，未完成数据集训练。 |
 
