@@ -1,0 +1,204 @@
+{
+  "study": "486877c6659dad0ade07182c36392cec9cbcc0f1b65292df0c893aa11c4eb7a4",
+  "epoch": 60,
+  "ema_steps": 46138,
+  "teacher_unchanged": true,
+  "checkpoint": "fccd263d901926e0b063057017eee00a568edea9c3cef514b11a7d551c4bae0b",
+  "raw_snapshot": {
+    "parameters": "33c3387d3bc9cc035a475f3771d2f400033f0387a3c8996b073311f17a3266df",
+    "buffers": "830add80963dccbc7fb7e46347abdc327c90efb67a918eef5e374e7b81999ff9",
+    "parameter_count": 1233540
+  },
+  "ema_snapshot": {
+    "parameters": "55725d82dbb145fd40c99150c552353a845f576fa2b666b7c3005b8e8561058f",
+    "buffers": "5be58687b531b8dd64c997e97266125ae49b0a79f8332107232532b34184ef04",
+    "parameter_count": 1233540
+  },
+  "momentum": "27ae62af8b8de1d6fa25f5e707a84f0d8b578f8e10e549fdb97e76bd0f2ae9da",
+  "rng": "63aa7b8963f1610ab439bdf98eb875ad28e949e24bb44845a22cf8c55fe42323",
+  "updates": 9384,
+  "first": {
+    "lr": 0.05,
+    "student": {
+      "parameters": "db6c12cc48177e85243f4d8ee0e53f77198515860d8c5fbeb625b553c45d5521",
+      "buffers": "bde62a8d1b1460eb5f6d751c3a1cc563a51815aaa85bb5aea1dd2ac8743de034",
+      "parameter_count": 1233540
+    },
+    "momentum": "c51c09596932b89fe22179389587d0984cc3d82283da15a1dba20d93e49f9b16",
+    "average": {
+      "parameters": "980d0fa5160ee3f5601526ec8ab1f5807706c4f0ae5db64c9bd24ef781cb1a14",
+      "buffers": "5be58687b531b8dd64c997e97266125ae49b0a79f8332107232532b34184ef04",
+      "parameter_count": 1233540
+    },
+    "loss": 9.974266052246094,
+    "hits": 51,
+    "inputs": "7fe4d42f4d42f8490d1989ac8c30fe81970e6105621cf5e6ed6817e04410438c"
+  },
+  "epochs": [
+    {
+      "epoch": 49,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 782,
+      "lr_first": 0.05,
+      "lr_last": 0.05,
+      "lr_digest": "cc5d6cd3a0606364bd4f9580a70a9b3cafd60c56e84f062c247c02a7487ac208",
+      "inputs": "a55bd49511ad2c37c7b8f2e8fc2968f6f7ce9715a17986116b182cd4f8c92f25",
+      "order": "1b883ab5552453484e4b9983bb9b05d045d9fc45bcfa4e2361081c4326eaa5fb",
+      "train_top1_percent": 68.658,
+      "train_loss": 11.934960696411133
+    },
+    {
+      "epoch": 50,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 1564,
+      "lr_first": 0.05,
+      "lr_last": 0.05,
+      "lr_digest": "cc5d6cd3a0606364bd4f9580a70a9b3cafd60c56e84f062c247c02a7487ac208",
+      "inputs": "f8604cc5fe17b04ea77c9161e8d53cf927215b1db0f4e3855cefa9954cf77e29",
+      "order": "b7c0c67c62968a34e60002f7c5880c70a9f26f4e3737fc32f99975846307fa3e",
+      "train_top1_percent": 68.712,
+      "train_loss": 11.940032621154785
+    },
+    {
+      "epoch": 51,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 2346,
+      "lr_first": 0.05,
+      "lr_last": 0.05,
+      "lr_digest": "cc5d6cd3a0606364bd4f9580a70a9b3cafd60c56e84f062c247c02a7487ac208",
+      "inputs": "3a150962786caf5a87fc995e7b26853328e894af233c902c3a49492d2ca0d60e",
+      "order": "d939015947dadbad1e8a5b2d251d4717743e25401ead166a99f3e5ec3f744ae7",
+      "train_top1_percent": 68.68,
+      "train_loss": 11.918832673645019
+    },
+    {
+      "epoch": 52,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 3128,
+      "lr_first": 0.05,
+      "lr_last": 0.05,
+      "lr_digest": "cc5d6cd3a0606364bd4f9580a70a9b3cafd60c56e84f062c247c02a7487ac208",
+      "inputs": "0eb8bce2ef261fc18cd097711e9c5b9e26db76022d8becff970417a9bd7bfa37",
+      "order": "259310a0561839d592bf8b2127e52ce06e39f08da131abe982a894a891b18bd5",
+      "train_top1_percent": 68.98,
+      "train_loss": 11.861496985168458
+    },
+    {
+      "epoch": 53,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 3910,
+      "lr_first": 0.05,
+      "lr_last": 0.05,
+      "lr_digest": "cc5d6cd3a0606364bd4f9580a70a9b3cafd60c56e84f062c247c02a7487ac208",
+      "inputs": "c5bc338aa961182772c4772f4623a36593678002416a2e6f011610fe2644df7e",
+      "order": "6e152655abca5139caf73897d82d666254a5352d49ae4e064606db275ed95d03",
+      "train_top1_percent": 69.034,
+      "train_loss": 11.832599926757812
+    },
+    {
+      "epoch": 54,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 4692,
+      "lr_first": 0.05,
+      "lr_last": 0.05,
+      "lr_digest": "cc5d6cd3a0606364bd4f9580a70a9b3cafd60c56e84f062c247c02a7487ac208",
+      "inputs": "d92e97bd9ba173b73987f3be9affdf0ea5e74b0e7cbbb5314f203335cb08ebc5",
+      "order": "8ff174a80a6c589b39b869bcbb27cafc1840b9c1c99561f16b21f1fdfaf122c1",
+      "train_top1_percent": 68.98,
+      "train_loss": 11.834681030273437
+    },
+    {
+      "epoch": 55,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 5474,
+      "lr_first": 0.05,
+      "lr_last": 0.05,
+      "lr_digest": "cc5d6cd3a0606364bd4f9580a70a9b3cafd60c56e84f062c247c02a7487ac208",
+      "inputs": "9d2d024ceba4952ea572689ea699e8c5b26995ce8cbc3e252e7a6ce8aa63ae9e",
+      "order": "08e90822ef65125c6d607c88ccca49ee281e9d60cc9560fcb5e0656c1baee441",
+      "train_top1_percent": 69.072,
+      "train_loss": 11.87023285095215
+    },
+    {
+      "epoch": 56,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 6256,
+      "lr_first": 0.05,
+      "lr_last": 0.05,
+      "lr_digest": "cc5d6cd3a0606364bd4f9580a70a9b3cafd60c56e84f062c247c02a7487ac208",
+      "inputs": "71c52962d92c2854df97bbaba2dc6a00cab72913e001a3db4976a47b7d4858c3",
+      "order": "4e80e45e34bd728069b21b934e5ec1e515216e38225b5eb37d37afb344dc5d24",
+      "train_top1_percent": 69.078,
+      "train_loss": 11.809427262573243
+    },
+    {
+      "epoch": 57,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 7038,
+      "lr_first": 0.05,
+      "lr_last": 0.03751598465473146,
+      "lr_digest": "6422dfbd2e665909ba1c446303d6601f75c9a1bd0243efe408c5f9c102438844",
+      "inputs": "992a975f6ce4c9c46c00d10ed78f94657b721b6396861fa68307ea83f9910a30",
+      "order": "9ec09408359a0b0b9f550d30d250c18a7c03b834f7202d2ef135f25f7dea6be7",
+      "train_top1_percent": 70.352,
+      "train_loss": 11.493344104003906
+    },
+    {
+      "epoch": 58,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 7820,
+      "lr_first": 0.037500000000000006,
+      "lr_last": 0.025015984654731458,
+      "lr_digest": "d6b268223025f833a5e7bdbd435c4947910e3fefcb5195632dd3bd0f6b10d5fd",
+      "inputs": "eaef39f085fbb551c4a3a4bcde9fe4cf7424f1274936f71d5565ec4244ef760a",
+      "order": "2741fb1619014cadcc2151f23902f46d0dae2d4cad4aae48f4489d43f9415afb",
+      "train_top1_percent": 73.228,
+      "train_loss": 10.733180651245117
+    },
+    {
+      "epoch": 59,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 8602,
+      "lr_first": 0.025,
+      "lr_last": 0.012515984654731459,
+      "lr_digest": "585318ef39ad0d7bb2feb2aa7d3d2f8765fd91642b1feb69e4df2730157462b8",
+      "inputs": "9b87be693df7e3f3e6ff9da67ca771d88396921c04563999893102c6bed758c6",
+      "order": "94ea839ec1087c9ed4cce6bb4b1914c00eb8be16fc543a94d6cc08ce89e7bc5e",
+      "train_top1_percent": 76.036,
+      "train_loss": 9.832722875671386
+    },
+    {
+      "epoch": 60,
+      "samples": 50000,
+      "batches": 782,
+      "updates": 9384,
+      "lr_first": 0.0125,
+      "lr_last": 1.5984654731457802e-05,
+      "lr_digest": "4c2e439f6d006df7eefc50f039401ce249734045c8d44b5207d5ee63c91e637e",
+      "inputs": "9552482900583417172859125043f9c249cd97dd44a7cb7008cf77507a5970c2",
+      "order": "79b7c168ac298c746350a56a005e670704168169b0be8d61e2d5cb719bf93bf1",
+      "train_top1_percent": 79.816,
+      "train_loss": 8.821083008422852
+    }
+  ],
+  "partial": {
+    "inputs": "",
+    "schedule": "",
+    "loss_sum": 0.0,
+    "samples": 0,
+    "hits": 0
+  },
+  "seconds": 23417.046000000002,
+  "raw": "f7058343a04be51f7cbe99c12cfa2545d36585f544577777a3fcbb11e180a33c"
+}
