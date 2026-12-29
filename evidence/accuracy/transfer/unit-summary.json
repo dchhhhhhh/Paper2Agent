@@ -1,0 +1,3622 @@
+{
+  "plan": "206843e31e3c3665d36bf8a79aaef21d4d7f95bbeada525e9bd06b28685c612b",
+  "regression": {
+    "groups": {
+      "clean": {
+        "R": {
+          "quiet": 48
+        },
+        "RU": {
+          "quiet": 48
+        },
+        "D": {
+          "quiet": 48
+        },
+        "DU": {
+          "quiet": 48
+        }
+      },
+      "1.0/clean": {
+        "R": {
+          "quiet": 16
+        },
+        "RU": {
+          "quiet": 16
+        },
+        "D": {
+          "quiet": 16
+        },
+        "DU": {
+          "quiet": 16
+        }
+      },
+      "itransformer/1.0/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "fault": {
+        "R": {
+          "exact": 42,
+          "inconclusive": 6
+        },
+        "RU": {
+          "exact": 47,
+          "inconclusive": 1
+        },
+        "D": {
+          "exact": 45,
+          "inconclusive": 3
+        },
+        "DU": {
+          "exact": 47,
+          "inconclusive": 1
+        }
+      },
+      "1.0/fault": {
+        "R": {
+          "exact": 16
+        },
+        "RU": {
+          "exact": 16
+        },
+        "D": {
+          "exact": 16
+        },
+        "DU": {
+          "exact": 16
+        }
+      },
+      "itransformer/1.0/fault": {
+        "R": {
+          "exact": 4
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "exact": 4
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "corner": {
+        "R": {
+          "inconclusive": 48
+        },
+        "RU": {
+          "inconclusive": 48
+        },
+        "D": {
+          "inconclusive": 48
+        },
+        "DU": {
+          "inconclusive": 48
+        }
+      },
+      "1.0/corner": {
+        "R": {
+          "inconclusive": 16
+        },
+        "RU": {
+          "inconclusive": 16
+        },
+        "D": {
+          "inconclusive": 16
+        },
+        "DU": {
+          "inconclusive": 16
+        }
+      },
+      "itransformer/1.0/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "1e-05/clean": {
+        "R": {
+          "quiet": 16
+        },
+        "RU": {
+          "quiet": 16
+        },
+        "D": {
+          "quiet": 16
+        },
+        "DU": {
+          "quiet": 16
+        }
+      },
+      "itransformer/1e-05/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "1e-05/fault": {
+        "R": {
+          "exact": 16
+        },
+        "RU": {
+          "exact": 16
+        },
+        "D": {
+          "exact": 16
+        },
+        "DU": {
+          "exact": 16
+        }
+      },
+      "itransformer/1e-05/fault": {
+        "R": {
+          "exact": 4
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "exact": 4
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "1e-05/corner": {
+        "R": {
+          "inconclusive": 16
+        },
+        "RU": {
+          "inconclusive": 16
+        },
+        "D": {
+          "inconclusive": 16
+        },
+        "DU": {
+          "inconclusive": 16
+        }
+      },
+      "itransformer/1e-05/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "1e-07/clean": {
+        "R": {
+          "quiet": 16
+        },
+        "RU": {
+          "quiet": 16
+        },
+        "D": {
+          "quiet": 16
+        },
+        "DU": {
+          "quiet": 16
+        }
+      },
+      "itransformer/1e-07/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "1e-07/fault": {
+        "R": {
+          "exact": 10,
+          "inconclusive": 6
+        },
+        "RU": {
+          "exact": 15,
+          "inconclusive": 1
+        },
+        "D": {
+          "exact": 13,
+          "inconclusive": 3
+        },
+        "DU": {
+          "exact": 15,
+          "inconclusive": 1
+        }
+      },
+      "itransformer/1e-07/fault": {
+        "R": {
+          "exact": 4
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "exact": 4
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "1e-07/corner": {
+        "R": {
+          "inconclusive": 16
+        },
+        "RU": {
+          "inconclusive": 16
+        },
+        "D": {
+          "inconclusive": 16
+        },
+        "DU": {
+          "inconclusive": 16
+        }
+      },
+      "itransformer/1e-07/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "dkd/1.0/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "dkd/1.0/fault": {
+        "R": {
+          "exact": 4
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "exact": 4
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "dkd/1.0/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "dkd/1e-05/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "dkd/1e-05/fault": {
+        "R": {
+          "exact": 4
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "exact": 4
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "dkd/1e-05/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "dkd/1e-07/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "dkd/1e-07/fault": {
+        "R": {
+          "inconclusive": 3,
+          "exact": 1
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "inconclusive": 2,
+          "exact": 2
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "dkd/1e-07/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "simvp/1.0/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "simvp/1.0/fault": {
+        "R": {
+          "exact": 4
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "exact": 4
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "simvp/1.0/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "simvp/1e-05/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "simvp/1e-05/fault": {
+        "R": {
+          "exact": 4
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "exact": 4
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "simvp/1e-05/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "simvp/1e-07/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "simvp/1e-07/fault": {
+        "R": {
+          "exact": 1,
+          "inconclusive": 3
+        },
+        "RU": {
+          "exact": 3,
+          "inconclusive": 1
+        },
+        "D": {
+          "exact": 3,
+          "inconclusive": 1
+        },
+        "DU": {
+          "exact": 3,
+          "inconclusive": 1
+        }
+      },
+      "simvp/1e-07/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "tdgnn/1.0/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "tdgnn/1.0/fault": {
+        "R": {
+          "exact": 4
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "exact": 4
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "tdgnn/1.0/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "tdgnn/1e-05/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "tdgnn/1e-05/fault": {
+        "R": {
+          "exact": 4
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "exact": 4
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "tdgnn/1e-05/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      },
+      "tdgnn/1e-07/clean": {
+        "R": {
+          "quiet": 4
+        },
+        "RU": {
+          "quiet": 4
+        },
+        "D": {
+          "quiet": 4
+        },
+        "DU": {
+          "quiet": 4
+        }
+      },
+      "tdgnn/1e-07/fault": {
+        "R": {
+          "exact": 4
+        },
+        "RU": {
+          "exact": 4
+        },
+        "D": {
+          "exact": 4
+        },
+        "DU": {
+          "exact": 4
+        }
+      },
+      "tdgnn/1e-07/corner": {
+        "R": {
+          "inconclusive": 4
+        },
+        "RU": {
+          "inconclusive": 4
+        },
+        "D": {
+          "inconclusive": 4
+        },
+        "DU": {
+          "inconclusive": 4
+        }
+      }
+    },
+    "details": [
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "inconclusive",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "inconclusive",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      }
+    ],
+    "all_views": {
+      "R": 10,
+      "RU": 15,
+      "D": 13,
+      "DU": 15
+    },
+    "paired": {}
+  },
+  "fresh": {
+    "groups": {
+      "clean": {
+        "R": {
+          "quiet": 72
+        },
+        "RU": {
+          "quiet": 72
+        },
+        "D": {
+          "quiet": 72
+        },
+        "DU": {
+          "quiet": 72
+        }
+      },
+      "native/clean": {
+        "R": {
+          "quiet": 24
+        },
+        "RU": {
+          "quiet": 24
+        },
+        "D": {
+          "quiet": 24
+        },
+        "DU": {
+          "quiet": 24
+        }
+      },
+      "itransformer/native/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "fault": {
+        "R": {
+          "exact": 41,
+          "inconclusive": 31
+        },
+        "RU": {
+          "exact": 53,
+          "inconclusive": 19
+        },
+        "D": {
+          "exact": 54,
+          "inconclusive": 18
+        },
+        "DU": {
+          "exact": 59,
+          "inconclusive": 13
+        }
+      },
+      "native/fault": {
+        "R": {
+          "exact": 24
+        },
+        "RU": {
+          "exact": 24
+        },
+        "D": {
+          "exact": 24
+        },
+        "DU": {
+          "exact": 24
+        }
+      },
+      "itransformer/native/fault": {
+        "R": {
+          "exact": 6
+        },
+        "RU": {
+          "exact": 6
+        },
+        "D": {
+          "exact": 6
+        },
+        "DU": {
+          "exact": 6
+        }
+      },
+      "corner": {
+        "R": {
+          "inconclusive": 70,
+          "wrong": 2
+        },
+        "RU": {
+          "inconclusive": 70,
+          "wrong": 2
+        },
+        "D": {
+          "inconclusive": 70,
+          "wrong": 2
+        },
+        "DU": {
+          "inconclusive": 70,
+          "wrong": 2
+        }
+      },
+      "native/corner": {
+        "R": {
+          "inconclusive": 24
+        },
+        "RU": {
+          "inconclusive": 24
+        },
+        "D": {
+          "inconclusive": 24
+        },
+        "DU": {
+          "inconclusive": 24
+        }
+      },
+      "itransformer/native/corner": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      },
+      "small/clean": {
+        "R": {
+          "quiet": 24
+        },
+        "RU": {
+          "quiet": 24
+        },
+        "D": {
+          "quiet": 24
+        },
+        "DU": {
+          "quiet": 24
+        }
+      },
+      "itransformer/small/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "small/fault": {
+        "R": {
+          "exact": 11,
+          "inconclusive": 13
+        },
+        "RU": {
+          "exact": 23,
+          "inconclusive": 1
+        },
+        "D": {
+          "exact": 18,
+          "inconclusive": 6
+        },
+        "DU": {
+          "exact": 23,
+          "inconclusive": 1
+        }
+      },
+      "itransformer/small/fault": {
+        "R": {
+          "exact": 3,
+          "inconclusive": 3
+        },
+        "RU": {
+          "exact": 6
+        },
+        "D": {
+          "exact": 6
+        },
+        "DU": {
+          "exact": 6
+        }
+      },
+      "small/corner": {
+        "R": {
+          "inconclusive": 23,
+          "wrong": 1
+        },
+        "RU": {
+          "inconclusive": 23,
+          "wrong": 1
+        },
+        "D": {
+          "inconclusive": 23,
+          "wrong": 1
+        },
+        "DU": {
+          "inconclusive": 23,
+          "wrong": 1
+        }
+      },
+      "itransformer/small/corner": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      },
+      "offset/clean": {
+        "R": {
+          "quiet": 24
+        },
+        "RU": {
+          "quiet": 24
+        },
+        "D": {
+          "quiet": 24
+        },
+        "DU": {
+          "quiet": 24
+        }
+      },
+      "itransformer/offset/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "offset/fault": {
+        "R": {
+          "exact": 6,
+          "inconclusive": 18
+        },
+        "RU": {
+          "exact": 6,
+          "inconclusive": 18
+        },
+        "D": {
+          "exact": 12,
+          "inconclusive": 12
+        },
+        "DU": {
+          "exact": 12,
+          "inconclusive": 12
+        }
+      },
+      "itransformer/offset/fault": {
+        "R": {
+          "exact": 3,
+          "inconclusive": 3
+        },
+        "RU": {
+          "exact": 3,
+          "inconclusive": 3
+        },
+        "D": {
+          "exact": 6
+        },
+        "DU": {
+          "exact": 6
+        }
+      },
+      "offset/corner": {
+        "R": {
+          "inconclusive": 23,
+          "wrong": 1
+        },
+        "RU": {
+          "inconclusive": 23,
+          "wrong": 1
+        },
+        "D": {
+          "inconclusive": 23,
+          "wrong": 1
+        },
+        "DU": {
+          "inconclusive": 23,
+          "wrong": 1
+        }
+      },
+      "itransformer/offset/corner": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      },
+      "dkd/native/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "dkd/native/fault": {
+        "R": {
+          "exact": 6
+        },
+        "RU": {
+          "exact": 6
+        },
+        "D": {
+          "exact": 6
+        },
+        "DU": {
+          "exact": 6
+        }
+      },
+      "dkd/native/corner": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      },
+      "dkd/small/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "dkd/small/fault": {
+        "R": {
+          "inconclusive": 5,
+          "exact": 1
+        },
+        "RU": {
+          "exact": 6
+        },
+        "D": {
+          "inconclusive": 5,
+          "exact": 1
+        },
+        "DU": {
+          "exact": 6
+        }
+      },
+      "dkd/small/corner": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      },
+      "dkd/offset/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "dkd/offset/fault": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      },
+      "dkd/offset/corner": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      },
+      "simvp/native/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "simvp/native/fault": {
+        "R": {
+          "exact": 6
+        },
+        "RU": {
+          "exact": 6
+        },
+        "D": {
+          "exact": 6
+        },
+        "DU": {
+          "exact": 6
+        }
+      },
+      "simvp/native/corner": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      },
+      "simvp/small/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "simvp/small/fault": {
+        "R": {
+          "exact": 2,
+          "inconclusive": 4
+        },
+        "RU": {
+          "exact": 5,
+          "inconclusive": 1
+        },
+        "D": {
+          "exact": 5,
+          "inconclusive": 1
+        },
+        "DU": {
+          "exact": 5,
+          "inconclusive": 1
+        }
+      },
+      "simvp/small/corner": {
+        "R": {
+          "inconclusive": 5,
+          "wrong": 1
+        },
+        "RU": {
+          "inconclusive": 5,
+          "wrong": 1
+        },
+        "D": {
+          "inconclusive": 5,
+          "wrong": 1
+        },
+        "DU": {
+          "inconclusive": 5,
+          "wrong": 1
+        }
+      },
+      "simvp/offset/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "simvp/offset/fault": {
+        "R": {
+          "exact": 2,
+          "inconclusive": 4
+        },
+        "RU": {
+          "exact": 2,
+          "inconclusive": 4
+        },
+        "D": {
+          "exact": 5,
+          "inconclusive": 1
+        },
+        "DU": {
+          "exact": 5,
+          "inconclusive": 1
+        }
+      },
+      "simvp/offset/corner": {
+        "R": {
+          "inconclusive": 5,
+          "wrong": 1
+        },
+        "RU": {
+          "inconclusive": 5,
+          "wrong": 1
+        },
+        "D": {
+          "inconclusive": 5,
+          "wrong": 1
+        },
+        "DU": {
+          "inconclusive": 5,
+          "wrong": 1
+        }
+      },
+      "tdgnn/native/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "tdgnn/native/fault": {
+        "R": {
+          "exact": 6
+        },
+        "RU": {
+          "exact": 6
+        },
+        "D": {
+          "exact": 6
+        },
+        "DU": {
+          "exact": 6
+        }
+      },
+      "tdgnn/native/corner": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      },
+      "tdgnn/small/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "tdgnn/small/fault": {
+        "R": {
+          "exact": 5,
+          "inconclusive": 1
+        },
+        "RU": {
+          "exact": 6
+        },
+        "D": {
+          "exact": 6
+        },
+        "DU": {
+          "exact": 6
+        }
+      },
+      "tdgnn/small/corner": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      },
+      "tdgnn/offset/clean": {
+        "R": {
+          "quiet": 6
+        },
+        "RU": {
+          "quiet": 6
+        },
+        "D": {
+          "quiet": 6
+        },
+        "DU": {
+          "quiet": 6
+        }
+      },
+      "tdgnn/offset/fault": {
+        "R": {
+          "inconclusive": 5,
+          "exact": 1
+        },
+        "RU": {
+          "inconclusive": 5,
+          "exact": 1
+        },
+        "D": {
+          "inconclusive": 5,
+          "exact": 1
+        },
+        "DU": {
+          "inconclusive": 5,
+          "exact": 1
+        }
+      },
+      "tdgnn/offset/corner": {
+        "R": {
+          "inconclusive": 6
+        },
+        "RU": {
+          "inconclusive": 6
+        },
+        "D": {
+          "inconclusive": 6
+        },
+        "DU": {
+          "inconclusive": 6
+        }
+      }
+    },
+    "details": [
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "inconclusive",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "inconclusive",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "inconclusive",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "inconclusive",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "inconclusive",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "wrong",
+        "RU": "wrong",
+        "D": "wrong",
+        "DU": "wrong"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "wrong",
+        "RU": "wrong",
+        "D": "wrong",
+        "DU": "wrong"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "exact",
+        "DU": "exact"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "quiet",
+        "RU": "quiet",
+        "D": "quiet",
+        "DU": "quiet"
+      },
+      {
+        "R": "exact",
+        "RU": "exact",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      },
+      {
+        "R": "inconclusive",
+        "RU": "inconclusive",
+        "D": "inconclusive",
+        "DU": "inconclusive"
+      }
+    ],
+    "all_views": {
+      "R": 6,
+      "RU": 6,
+      "D": 12,
+      "DU": 12
+    },
+    "paired": {
+      "R": {
+        "both": 11,
+        "native_only": 13,
+        "small_only": 0,
+        "neither": 0
+      },
+      "RU": {
+        "both": 23,
+        "native_only": 1,
+        "small_only": 0,
+        "neither": 0
+      },
+      "D": {
+        "both": 18,
+        "native_only": 6,
+        "small_only": 0,
+        "neither": 0
+      },
+      "DU": {
+        "both": 23,
+        "native_only": 1,
+        "small_only": 0,
+        "neither": 0
+      }
+    }
+  }
+}

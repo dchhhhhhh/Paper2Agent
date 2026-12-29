@@ -26,6 +26,7 @@ GROUPS = {
         ("accuracy.transfer.curvature_score", "两侧斜率、循环网络新位置与不光滑对照"),
         ("accuracy.transfer.increment_score", "逐项算变化与双分支弱信号对照"),
         ("accuracy.transfer.response_score", "四个向量接口在不同方向上的定位与误报"),
+        ("accuracy.transfer.unit_score", "24 个新位置的输出缩放、偏移与尖点误报"),
         ("accuracy.transfer.sites_score", "定位源码行、双断点与歧义对照"),
         ("accuracy.transfer.internal_score", "四种模型内部的早晚断点与历史待核补测"),
         ("accuracy.local_check", "四条已存任务的八份实现"),
