@@ -28,6 +28,7 @@ GROUPS = {
         ("accuracy.transfer.response_score", "四个向量接口在不同方向上的定位与误报"),
         ("accuracy.transfer.unit_score", "24 个新位置的输出缩放、偏移与尖点误报"),
         ("accuracy.transfer.coherence_score", "复核初检提前停止的风险与完整向量的得失"),
+        ("accuracy.transfer.shape_score", "用多步长区分大曲率和折点并复核误报与损失"),
         ("accuracy.transfer.sites_score", "定位源码行、双断点与歧义对照"),
         ("accuracy.transfer.internal_score", "四种模型内部的早晚断点与历史待核补测"),
         ("accuracy.local_check", "四条已存任务的八份实现"),

@@ -1,0 +1,191 @@
+{
+  "groups": {
+    "history/clean": {
+      "n": 72,
+      "S": 0,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "native/clean": {
+      "n": 24,
+      "S": 0,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "history/fault": {
+      "n": 72,
+      "S": 59,
+      "C": 50,
+      "M": 57,
+      "gain": 7,
+      "loss": 0
+    },
+    "native/fault": {
+      "n": 24,
+      "S": 24,
+      "C": 20,
+      "M": 24,
+      "gain": 4,
+      "loss": 0
+    },
+    "history/corner": {
+      "n": 72,
+      "S": 2,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "native/corner": {
+      "n": 24,
+      "S": 0,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "small/clean": {
+      "n": 24,
+      "S": 0,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "small/fault": {
+      "n": 24,
+      "S": 23,
+      "C": 20,
+      "M": 23,
+      "gain": 3,
+      "loss": 0
+    },
+    "small/corner": {
+      "n": 24,
+      "S": 1,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "offset/clean": {
+      "n": 24,
+      "S": 0,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "offset/fault": {
+      "n": 24,
+      "S": 12,
+      "C": 10,
+      "M": 10,
+      "gain": 0,
+      "loss": 0
+    },
+    "offset/corner": {
+      "n": 24,
+      "S": 1,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "control/clean": {
+      "n": 12,
+      "S": 0,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "control/smooth": {
+      "n": 12,
+      "S": 12,
+      "C": 12,
+      "M": 12,
+      "gain": 0,
+      "loss": 0
+    },
+    "control/curved": {
+      "n": 12,
+      "S": 12,
+      "C": 0,
+      "M": 12,
+      "gain": 12,
+      "loss": 0
+    },
+    "control/large": {
+      "n": 12,
+      "S": 12,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "control/medium": {
+      "n": 12,
+      "S": 12,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "control/tiny": {
+      "n": 12,
+      "S": 12,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "new/clean": {
+      "n": 8,
+      "S": 0,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "new/smooth": {
+      "n": 16,
+      "S": 16,
+      "C": 8,
+      "M": 16,
+      "gain": 8,
+      "loss": 0
+    },
+    "new/medium": {
+      "n": 16,
+      "S": 16,
+      "C": 0,
+      "M": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    "new/tiny": {
+      "n": 16,
+      "S": 16,
+      "C": 8,
+      "M": 0,
+      "gain": 0,
+      "loss": 8
+    }
+  },
+  "gains": [
+    109,
+    112,
+    118,
+    121,
+    145,
+    148,
+    154
+  ],
+  "losses": [],
+  "adopt": true
+}
