@@ -66,6 +66,7 @@ GROUPS = {
         ("accuracy.dkd.horizon", "两个训练时长与末段学习率的配对比较"),
         ("accuracy.dkd.length_score", "第 60 轮末段长短与分类层逐图对照"),
         ("accuracy.dkd.overlap", "调整分类层和翻转推理的逐图重合与互补"),
+        ("accuracy.dkd.teacher_score", "冻结教师与四种学生做法的共同错例及前五名"),
     ],
 }
 
