@@ -1,0 +1,102 @@
+{
+  "arm": "short",
+  "epoch": 60,
+  "source": "ce01ac28c24b698b93bd462e66f623cfacb6c6a6a0a444a53d0f6428b45d9b68",
+  "code": {
+    "LENGTH.md": "8d09ebcfc6ed70dd2feaf11994eb0128f647593c180b430df25af208d2319882",
+    "ADJUST.md": "5bc6be96a396b2dabb585cb72a058230f2a8921464c23eb611cbff3685b02289",
+    "length_eval.py": "9310f4122d7e2e5eb8dc0d29d2b0f5e732c581a340b18f6f25c80de6208d8c92",
+    "length_score.py": "6129252871bd8c80c0c8166c4d3b360524d26ca3cd36fb5084f34583546d5439",
+    "length_audit.py": "1f2dc8167fe316b0a1944bbacfcded75006fa16d630dda6b642b83aa1e52b5f8",
+    "adjust_score.py": "1bd8dd4b3e63e8a2823e2d41cf36f82bf8084f381afd3aab5ab1d5f8306ceaa6",
+    "raw_score.py": "96eba02f03f744844c52c535412bbe3607402793d2625d753921599531889de2",
+    "pairs.py": "bac97719ea58874164a247c8ed0dd8a9fdcbf2fbed6ee53b5064a64f56ec165c",
+    "dkd_eval.py": "b21a9872aa1837471a46284b1ece0f4806caafc16bc22cfc9fab28fb0ecab68e",
+    "dkd_student.py": "ef06164cca9faac8a10d8ce021055b3bd9348c7dbd521cd0b7d77761f0335b70",
+    "dkd_flip.py": "8b1f279ab45dd04483bb54598d4bea02956f0f359aee2530149a55a94971f4b0",
+    "student_adjust.py": "7dc0f1fc89ed0d6abf38f6a20a40b52d6ef50d2c51362302ea6d587004d8fc0c",
+    "classifier_update.py": "ce2925b53de4b81345b8ae73f11b5481dc77eddb1559fbb5d7b1a7aea5d809e4",
+    "classifier_fit.py": "3e1370ec6687f1f8d89e9b8b59574d78e6fa23a38d24b491878e1cb05d8a220d"
+  },
+  "teacher_unchanged": true,
+  "test_used_for_selection": false,
+  "test": "4b67687d9933c4db8f0831104447f15b93774f4f464bd0516f0f0f2ac83b7864",
+  "features": "aae7b0238a2c75b2cc01d35b4e429b5ac05d6ce753989f5d2cd2764cb8cf4b41",
+  "updated": [
+    "fc.weight",
+    "fc.bias"
+  ],
+  "adjustment": {
+    "trials": [
+      {
+        "size": 0.0,
+        "correct": 8321,
+        "n": 10000,
+        "predicted": "abfde583f2e2b1a6f522070adac6a742e193ef31a2c66df400a73622afc3c5ed"
+      },
+      {
+        "size": 0.0625,
+        "correct": 8354,
+        "n": 10000,
+        "predicted": "e778e0187907eb4749441d5fddae094e070035cfcace9ed0b2c96e1addd93b80"
+      },
+      {
+        "size": 0.125,
+        "correct": 8370,
+        "n": 10000,
+        "predicted": "8164e12979669e36c1c0287f0559722424e8037399ff14ba4fb24ae881f64647"
+      },
+      {
+        "size": 0.25,
+        "correct": 8296,
+        "n": 10000,
+        "predicted": "8a715d5a3406ff5dbbd2f5737c092af111b41778817f6186a63bf9139bc964ba"
+      },
+      {
+        "size": 0.5,
+        "correct": 7821,
+        "n": 10000,
+        "predicted": "7a02d05aec07944eee884324f58cf09cdd476e7fe55e41c712ec8e0bdb130f3d"
+      },
+      {
+        "size": 1.0,
+        "correct": 6792,
+        "n": 10000,
+        "predicted": "dc126ea3f54eaaec0d4be92935c07617e102290d0aa70bd6865f98d609c90aca"
+      },
+      {
+        "size": 2.0,
+        "correct": 5249,
+        "n": 10000,
+        "predicted": "9e114703c32e65c59f3eab2f44b9bc130734cfa509f551fc74a13faafb84edba"
+      }
+    ],
+    "selected": {
+      "size": 0.125,
+      "correct": 8370,
+      "n": 10000,
+      "predicted": "8164e12979669e36c1c0287f0559722424e8037399ff14ba4fb24ae881f64647"
+    },
+    "lambda_value": 0.0010520916596327874,
+    "equation_error": 5.5294310796760726e-18,
+    "solve_gap": 6.2363308961366215e-16,
+    "original_rms": 0.005601212436930324,
+    "direction": "86ce5f83381c8380b497b51d16f4f4b3b0334a4d6a84bc64bad3aa519c50b08b",
+    "gradient_error": 2.220446049250313e-16,
+    "original": "8a036312edd1cb027e0b3e72e28769f63da23808246d0f7cd53b203ba72a874c",
+    "head": "e185d54b5c81da59cb527fdd47cbbd19aa716a52010f2102e5211ef8249396dc",
+    "fit_rows": 40000
+  },
+  "models": {
+    "A": {
+      "parameters": "33c3387d3bc9cc035a475f3771d2f400033f0387a3c8996b073311f17a3266df",
+      "buffers": "830add80963dccbc7fb7e46347abdc327c90efb67a918eef5e374e7b81999ff9",
+      "parameter_count": 1233540
+    },
+    "L": {
+      "parameters": "19c0184ce2d052a350378842100747f4b2ba11823b744ba63789e595acf73de0",
+      "buffers": "830add80963dccbc7fb7e46347abdc327c90efb67a918eef5e374e7b81999ff9",
+      "parameter_count": 1233540
+    }
+  }
+}
