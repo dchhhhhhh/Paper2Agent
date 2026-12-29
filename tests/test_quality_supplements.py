@@ -46,3 +46,24 @@ class SupplementDisplay(TestCase):
             display._reading(("changed",))
         with patch.object(response, "summarize", return_value={}), self.assertRaises(ValueError):
             display._directions(("changed",))
+
+    def test_cached_report_does_not_hide_changes_to_referenced_inputs(self):
+        from evidence.accuracy.retrieval import focus_study as focus
+        from evidence.accuracy.transfer import response_score as response
+
+        folder = ARCHIVE / "retrieval"
+        display.reading(folder)
+        display.directions(ARCHIVE)
+        actual = display.sha
+        def changed_draft(path):
+            return "0"*64 if Path(path).name == "draft.json" else actual(path)
+
+        with patch.object(display, "sha", changed_draft), patch.object(focus, "sha", changed_draft):
+            with self.assertRaisesRegex(ValueError, "Draft changed"):
+                display.reading(folder)
+        with patch.object(focus, "source", return_value={}), self.assertRaises(ValueError):
+            display.reading(folder)
+        with patch.object(response, "files", return_value={}), self.assertRaises(ValueError):
+            display.directions(ARCHIVE)
+        self.assertEqual(display.reading(folder)["totals"][-1]["reference"], 14)
+        self.assertEqual(display.directions(ARCHIVE)["gain"], 3)

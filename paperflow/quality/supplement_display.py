@@ -22,7 +22,12 @@ def reading(folder):
         return None
     sources=("focus-score.json","focus-lists.json","focus-other.json","first-dev-score.json",
              "first-dev-lists.json","sections-locations.json","sections-course.json","sections-scores.json")
-    return deepcopy(_reading(pins(folder, sources)))
+    # The report also depends on three extracted drafts outside this folder
+    # and the frozen reading code. A warm cache must not hide a changed draft.
+    drafts = tuple(f"{name}/draft.json" for name in study.CASES[1:])
+    key = (pins(folder, sources), pins(study.ROOT / "evidence/generalization", drafts),
+           tuple(sorted(study.source().items())))
+    return deepcopy(_reading(key))
 
 
 @lru_cache(maxsize=1)
@@ -57,7 +62,8 @@ def directions(archive):
     if folder.resolve()!=study.HERE.resolve() or not (folder/"response-summary.json").exists():
         return None
     names=("response-inputs.json","response-results.json.gz","response-summary.json")
-    return deepcopy(_directions(pins(folder,names)))
+    key = (pins(folder, names), tuple(sorted(study.files().items())))
+    return deepcopy(_directions(key))
 
 
 @lru_cache(maxsize=1)
