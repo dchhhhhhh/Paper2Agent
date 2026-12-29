@@ -1,0 +1,857 @@
+{
+  "lists": "705d8b442730c4c4b7a340ee034a8c2d889d1e5d1543569283036aacf799eee0",
+  "supplement": "38bca3374191c14b7b4330ac80b9af23c9161418e841cb6d681be3d365eb584d",
+  "work": {
+    "forecast": {
+      "J": {
+        "slots": 15,
+        "swaps": 0,
+        "unique": 1766,
+        "cost": 1834,
+        "method": 9,
+        "experiment": 6
+      },
+      "O": {
+        "slots": 15,
+        "swaps": 0,
+        "unique": 1766,
+        "cost": 1834,
+        "method": 9,
+        "experiment": 6
+      },
+      "P": {
+        "slots": 15,
+        "swaps": 7,
+        "unique": 1732,
+        "cost": 1834,
+        "method": 9,
+        "experiment": 6
+      },
+      "M": {
+        "slots": 15,
+        "swaps": 7,
+        "unique": 1766,
+        "cost": 1834,
+        "method": 9,
+        "experiment": 3
+      }
+    },
+    "dkd": {
+      "J": {
+        "slots": 15,
+        "swaps": 0,
+        "unique": 1792,
+        "cost": 1792,
+        "method": 9,
+        "experiment": 6
+      },
+      "O": {
+        "slots": 15,
+        "swaps": 0,
+        "unique": 1792,
+        "cost": 1792,
+        "method": 9,
+        "experiment": 6
+      },
+      "P": {
+        "slots": 15,
+        "swaps": 8,
+        "unique": 1724,
+        "cost": 1792,
+        "method": 9,
+        "experiment": 6
+      },
+      "M": {
+        "slots": 15,
+        "swaps": 8,
+        "unique": 1724,
+        "cost": 1792,
+        "method": 12,
+        "experiment": 3
+      }
+    },
+    "simvp": {
+      "J": {
+        "slots": 15,
+        "swaps": 0,
+        "unique": 1627,
+        "cost": 1831,
+        "method": 3,
+        "experiment": 6
+      },
+      "O": {
+        "slots": 15,
+        "swaps": 3,
+        "unique": 1797,
+        "cost": 1831,
+        "method": 3,
+        "experiment": 6
+      },
+      "P": {
+        "slots": 15,
+        "swaps": 8,
+        "unique": 1797,
+        "cost": 1831,
+        "method": 3,
+        "experiment": 7
+      },
+      "M": {
+        "slots": 15,
+        "swaps": 8,
+        "unique": 1797,
+        "cost": 1831,
+        "method": 3,
+        "experiment": 7
+      }
+    },
+    "tdgnn": {
+      "J": {
+        "slots": 15,
+        "swaps": 0,
+        "unique": 1940,
+        "cost": 1940,
+        "method": 9,
+        "experiment": 6
+      },
+      "O": {
+        "slots": 15,
+        "swaps": 0,
+        "unique": 1940,
+        "cost": 1940,
+        "method": 9,
+        "experiment": 6
+      },
+      "P": {
+        "slots": 15,
+        "swaps": 5,
+        "unique": 1940,
+        "cost": 1940,
+        "method": 9,
+        "experiment": 6
+      },
+      "M": {
+        "slots": 15,
+        "swaps": 8,
+        "unique": 1940,
+        "cost": 1940,
+        "method": 12,
+        "experiment": 3
+      }
+    }
+  },
+  "totals": {
+    "J": {
+      "slots": 60,
+      "swaps": 0,
+      "unique": 7125,
+      "cost": 7397,
+      "method": 30,
+      "experiment": 24
+    },
+    "O": {
+      "slots": 60,
+      "swaps": 3,
+      "unique": 7295,
+      "cost": 7397,
+      "method": 30,
+      "experiment": 24
+    },
+    "P": {
+      "slots": 60,
+      "swaps": 28,
+      "unique": 7193,
+      "cost": 7397,
+      "method": 30,
+      "experiment": 25
+    },
+    "M": {
+      "slots": 60,
+      "swaps": 31,
+      "unique": 7227,
+      "cost": 7397,
+      "method": 36,
+      "experiment": 16
+    }
+  },
+  "labels": {
+    "reference": {
+      "n": 20,
+      "papers": {
+        "forecast": {
+          "J": [
+            1,
+            3,
+            5
+          ],
+          "O": [
+            1,
+            3,
+            5
+          ],
+          "P": [
+            1,
+            3,
+            4,
+            5
+          ],
+          "M": [
+            1,
+            3,
+            5
+          ]
+        },
+        "dkd": {
+          "J": [
+            3
+          ],
+          "O": [
+            3
+          ],
+          "P": [
+            3
+          ],
+          "M": [
+            1,
+            2,
+            3
+          ]
+        },
+        "simvp": {
+          "J": [
+            1,
+            3,
+            5
+          ],
+          "O": [
+            1,
+            3,
+            5
+          ],
+          "P": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "M": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "tdgnn": {
+          "J": [
+            2,
+            3,
+            4
+          ],
+          "O": [
+            2,
+            3,
+            4
+          ],
+          "P": [
+            2
+          ],
+          "M": [
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "comparisons": {
+        "J": {
+          "hits": 10,
+          "gained": 0,
+          "lost": 0
+        },
+        "O": {
+          "hits": 10,
+          "gained": 0,
+          "lost": 0
+        },
+        "P": {
+          "hits": 11,
+          "gained": 3,
+          "lost": 2
+        },
+        "M": {
+          "hits": 14,
+          "gained": 4,
+          "lost": 0
+        }
+      }
+    },
+    "additional": {
+      "n": 5,
+      "papers": {
+        "forecast": {
+          "J": [
+            1,
+            2
+          ],
+          "O": [
+            1,
+            2
+          ],
+          "P": [
+            1,
+            2
+          ],
+          "M": [
+            1,
+            2
+          ]
+        },
+        "dkd": {
+          "J": [
+            1
+          ],
+          "O": [
+            1
+          ],
+          "P": [
+            1
+          ],
+          "M": []
+        },
+        "simvp": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "tdgnn": {
+          "J": [
+            1
+          ],
+          "O": [
+            1
+          ],
+          "P": [
+            1
+          ],
+          "M": []
+        }
+      },
+      "comparisons": {
+        "J": {
+          "hits": 4,
+          "gained": 0,
+          "lost": 0
+        },
+        "O": {
+          "hits": 4,
+          "gained": 0,
+          "lost": 0
+        },
+        "P": {
+          "hits": 4,
+          "gained": 0,
+          "lost": 0
+        },
+        "M": {
+          "hits": 2,
+          "gained": 0,
+          "lost": 2
+        }
+      }
+    },
+    "p0": {
+      "n": 10,
+      "papers": {
+        "forecast": {
+          "J": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "O": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "P": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "M": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        "dkd": {
+          "J": [
+            3,
+            4,
+            5
+          ],
+          "O": [
+            3,
+            4,
+            5
+          ],
+          "P": [
+            4,
+            5
+          ],
+          "M": [
+            1,
+            2,
+            4
+          ]
+        },
+        "simvp": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "tdgnn": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        }
+      },
+      "comparisons": {
+        "J": {
+          "hits": 7,
+          "gained": 0,
+          "lost": 0
+        },
+        "O": {
+          "hits": 7,
+          "gained": 0,
+          "lost": 0
+        },
+        "P": {
+          "hits": 7,
+          "gained": 1,
+          "lost": 1
+        },
+        "M": {
+          "hits": 7,
+          "gained": 2,
+          "lost": 2
+        }
+      }
+    },
+    "method": {
+      "n": 3,
+      "papers": {
+        "forecast": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "dkd": {
+          "J": [
+            1
+          ],
+          "O": [
+            1
+          ],
+          "P": [],
+          "M": []
+        },
+        "simvp": {
+          "J": [
+            1
+          ],
+          "O": [
+            1
+          ],
+          "P": [
+            1
+          ],
+          "M": [
+            1
+          ]
+        },
+        "tdgnn": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        }
+      },
+      "comparisons": {
+        "J": {
+          "hits": 2,
+          "gained": 0,
+          "lost": 0
+        },
+        "O": {
+          "hits": 2,
+          "gained": 0,
+          "lost": 0
+        },
+        "P": {
+          "hits": 1,
+          "gained": 0,
+          "lost": 1
+        },
+        "M": {
+          "hits": 1,
+          "gained": 0,
+          "lost": 1
+        }
+      }
+    },
+    "training": {
+      "n": 3,
+      "papers": {
+        "forecast": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "dkd": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "simvp": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "tdgnn": {
+          "J": [
+            1
+          ],
+          "O": [
+            1
+          ],
+          "P": [
+            1
+          ],
+          "M": [
+            1
+          ]
+        }
+      },
+      "comparisons": {
+        "J": {
+          "hits": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "O": {
+          "hits": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "P": {
+          "hits": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "M": {
+          "hits": 1,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "evaluation": {
+      "n": 3,
+      "papers": {
+        "forecast": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "dkd": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "simvp": {
+          "J": [],
+          "O": [],
+          "P": [
+            1
+          ],
+          "M": [
+            1
+          ]
+        },
+        "tdgnn": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        }
+      },
+      "comparisons": {
+        "J": {
+          "hits": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "O": {
+          "hits": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "P": {
+          "hits": 1,
+          "gained": 1,
+          "lost": 0
+        },
+        "M": {
+          "hits": 1,
+          "gained": 1,
+          "lost": 0
+        }
+      }
+    },
+    "absent": {
+      "n": 0,
+      "papers": {
+        "forecast": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "dkd": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "simvp": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "tdgnn": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        }
+      },
+      "comparisons": {
+        "J": {
+          "hits": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "O": {
+          "hits": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "P": {
+          "hits": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "M": {
+          "hits": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "duplicate": {
+      "n": 0,
+      "papers": {
+        "forecast": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "dkd": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "simvp": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "tdgnn": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        }
+      },
+      "comparisons": {
+        "J": {
+          "hits": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "O": {
+          "hits": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "P": {
+          "hits": 0,
+          "gained": 0,
+          "lost": 0
+        },
+        "M": {
+          "hits": 0,
+          "gained": 0,
+          "lost": 0
+        }
+      }
+    },
+    "overlap": {
+      "n": 4,
+      "papers": {
+        "forecast": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "dkd": {
+          "J": [
+            1
+          ],
+          "O": [
+            1
+          ],
+          "P": [],
+          "M": []
+        },
+        "simvp": {
+          "J": [
+            1
+          ],
+          "O": [
+            1
+          ],
+          "P": [
+            1
+          ],
+          "M": [
+            1
+          ]
+        },
+        "tdgnn": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        }
+      },
+      "comparisons": {
+        "J": {
+          "hits": 2,
+          "gained": 0,
+          "lost": 0
+        },
+        "O": {
+          "hits": 2,
+          "gained": 0,
+          "lost": 0
+        },
+        "P": {
+          "hits": 1,
+          "gained": 0,
+          "lost": 1
+        },
+        "M": {
+          "hits": 1,
+          "gained": 0,
+          "lost": 1
+        }
+      }
+    },
+    "separate": {
+      "n": 5,
+      "papers": {
+        "forecast": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "dkd": {
+          "J": [],
+          "O": [],
+          "P": [],
+          "M": []
+        },
+        "simvp": {
+          "J": [],
+          "O": [],
+          "P": [
+            2
+          ],
+          "M": [
+            2
+          ]
+        },
+        "tdgnn": {
+          "J": [
+            1
+          ],
+          "O": [
+            1
+          ],
+          "P": [
+            1
+          ],
+          "M": [
+            1
+          ]
+        }
+      },
+      "comparisons": {
+        "J": {
+          "hits": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "O": {
+          "hits": 1,
+          "gained": 0,
+          "lost": 0
+        },
+        "P": {
+          "hits": 2,
+          "gained": 1,
+          "lost": 0
+        },
+        "M": {
+          "hits": 2,
+          "gained": 1,
+          "lost": 0
+        }
+      }
+    }
+  }
+}

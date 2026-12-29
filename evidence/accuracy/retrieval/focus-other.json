@@ -1,0 +1,82 @@
+{
+  "dkd": {
+    "source": "0947db9d9fc005a611ebe72064276adf2d29802df10345373f1d87654070fe68",
+    "requirements": [
+      {
+        "kind": "method",
+        "key": "a1c3ec9e8c7a8b750b6b75dc038b14be090f6e78aede0c35683a8805a6adeb02",
+        "ids": [
+          36
+        ]
+      },
+      {
+        "kind": "training",
+        "key": "f377ef2a93b643361e2fca61cf23a7866328b3961f2b49a572af8930aa538720",
+        "ids": [
+          74,
+          75
+        ]
+      },
+      {
+        "kind": "evaluation",
+        "key": "a30004d9bb4645421f8a194dead7e2b493b9ef82caae4d1e587fd536a00ac1a7",
+        "ids": [
+          42
+        ]
+      }
+    ]
+  },
+  "simvp": {
+    "source": "c43bf12e1eb8654491ff16ddb9956b949a4474274dc486e54c7f2cc96dffecfd",
+    "requirements": [
+      {
+        "kind": "method",
+        "key": "a549507a21a8b7659208080f921ecb7a03fee371432b42e4d839d4600f9c93c8",
+        "ids": [
+          19
+        ]
+      },
+      {
+        "kind": "training",
+        "key": "56e8957576e3ffbb8b6401e5aea2ea1673bb94704471db428c915885f524a76c",
+        "ids": [
+          7
+        ]
+      },
+      {
+        "kind": "evaluation",
+        "key": "ec495649c890f242882921ea23fceb1b6d1f58c0a8c5b65e6243c1ba4c61f299",
+        "ids": [
+          38
+        ]
+      }
+    ]
+  },
+  "tdgnn": {
+    "source": "cc79ce968379950393471cd105ddbc3c6ca4f1071d83e65655cf2fc8fb52193b",
+    "requirements": [
+      {
+        "kind": "method",
+        "key": "3ec40d5968894ed7d2099bb79056215537bf6fc1051c815c81d12e3f416bf1a4",
+        "ids": [
+          42
+        ]
+      },
+      {
+        "kind": "training",
+        "key": "a5fb46770d0fac4880623f1d16a0e04c673ef4660896e1e68fef669d8896f28f",
+        "ids": [
+          43
+        ]
+      },
+      {
+        "kind": "evaluation",
+        "key": "f9f15956d2e335f360fdcb7e7e6f4fc7fd842e73a588e65d8062a4965d0fe25a",
+        "ids": [
+          66,
+          67
+        ]
+      }
+    ]
+  }
+}
